@@ -33,6 +33,11 @@ namespace HotCPU
         public List<string> TraySensorIds { get; set; } = new();
         public string? Language { get; set; }
 
+        // Benchmark / leaderboard (Rust hotcpu-benchmark.exe)
+        // Leave BenchmarkUploadUrl empty until the remote site is ready.
+        public string BenchmarkUploadUrl { get; set; } = "";
+        public string BenchmarkDisplayName { get; set; } = "";
+
         // Logging settings
         public bool LogEnabled { get; set; } = false;
         public string LogPath { get; set; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "hotcpu", "HotCPU_Log.csv");
@@ -91,9 +96,10 @@ namespace HotCPU
                     }
                 }
             }
-            catch
+            catch (Exception ex)
             {
                 // Fall through to defaults — never throw on settings load.
+                DebugLog.Error("Settings", $"Loading settings from {path} failed; using defaults", ex);
                 settings = new AppSettings();
             }
 
@@ -141,9 +147,10 @@ namespace HotCPU
                     File.Move(tempPath, path);
                 }
             }
-            catch
+            catch (Exception ex)
             {
-                // Saving settings must never crash the app.
+                // Saving settings must never crash the app, but leave a trace.
+                DebugLog.Error("Settings", $"Saving settings to {path} failed", ex);
             }
         }
 
@@ -163,6 +170,13 @@ namespace HotCPU
             // Strings that feed into formatting / platform APIs must not be null.
             if (string.IsNullOrWhiteSpace(TrayFontFamily)) TrayFontFamily = "Segoe UI";
             if (string.IsNullOrWhiteSpace(ThemeMode)) ThemeMode = "Auto";
+            BenchmarkUploadUrl ??= "";
+            BenchmarkDisplayName ??= "";
+            // Soft cap so a corrupted settings file can't build a huge CLI string.
+            if (BenchmarkDisplayName.Length > 64)
+                BenchmarkDisplayName = BenchmarkDisplayName.Substring(0, 64);
+            if (BenchmarkUploadUrl.Length > 2048)
+                BenchmarkUploadUrl = BenchmarkUploadUrl.Substring(0, 2048);
 
             if (string.IsNullOrWhiteSpace(LogFormat))
             {

@@ -30,6 +30,9 @@
   <data name="SettingsForm_Tab_Logging" xml:space="preserve">
     <value>Логирование</value>
   </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Сохранить</value>
   </data>
@@ -170,6 +173,38 @@
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Установить драйвер PawnIO (для температуры ЦП)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Загрузка драйвера PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Установка драйвера PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>Тест производительности ЦП...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Настройки...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>Датчик ЦП недоступен</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU не удалось прочитать температуру ЦП. Установите бесплатный драйвер PawnIO, чтобы включить показания Ryzen/Intel.
+Щёлкните правой кнопкой мыши по значку в трее, чтобы установить его.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU уже запущен.
+Проверьте область уведомлений.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Перезапустить HotCPU сейчас?</value>
   </data>
 </root>
 

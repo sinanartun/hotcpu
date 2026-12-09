@@ -30,6 +30,9 @@
   <data name="SettingsForm_Tab_Logging" xml:space="preserve">
     <value>Journal</value>
   </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Enregistrer</value>
   </data>
@@ -170,6 +173,38 @@
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Installer le pilote PawnIO (pour la température du CPU)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Téléchargement du pilote PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Installation du pilote PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>Benchmark CPU...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Paramètres...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Quitter</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>Capteur CPU indisponible</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU n'a pas pu lire la température du CPU. Installez le pilote gratuit PawnIO pour activer les mesures Ryzen/Intel.
+Faites un clic droit sur l'icône de la barre d'état pour l'installer.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU est déjà en cours d'exécution.
+Vérifiez la zone de notification.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Voulez-vous redémarrer HotCPU maintenant ?</value>
   </data>
 </root>
 

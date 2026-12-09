@@ -91,5 +91,20 @@ namespace HotCPU.Helpers
 
             return name;
         }
+
+        /// <summary>
+        /// Format a bytes-per-second value (LibreHardwareMonitor's Throughput unit)
+        /// as a short human-readable string using decimal prefixes.
+        /// </summary>
+        public static string FormatBytesPerSecond(float bytesPerSecond)
+        {
+            if (float.IsNaN(bytesPerSecond) || float.IsInfinity(bytesPerSecond) || bytesPerSecond < 0)
+                bytesPerSecond = 0;
+
+            if (bytesPerSecond >= 1_000_000_000f) return $"{bytesPerSecond / 1_000_000_000f:F1} GB/s";
+            if (bytesPerSecond >= 1_000_000f) return $"{bytesPerSecond / 1_000_000f:F1} MB/s";
+            if (bytesPerSecond >= 1_000f) return $"{bytesPerSecond / 1_000f:F1} KB/s";
+            return $"{bytesPerSecond:F0} B/s";
+        }
     }
 }

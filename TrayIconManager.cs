@@ -41,6 +41,8 @@ namespace HotCPU
             UpdateTrayIcons();
         }
 
+        private static string S(string key) => HotCPU.Localization.LocalizationService.GetString(key);
+
         private void OnNotifyIconMouseClick(object? sender, MouseEventArgs e)
         {
             DebugLog.Info("Tray", $"MouseClick button={e.Button} cursor=({Cursor.Position.X},{Cursor.Position.Y})");
@@ -80,7 +82,7 @@ namespace HotCPU
             menu.Closed += (_, e) => DebugLog.Info("Menu", $"Closed reason={e.CloseReason}");
             menu.ItemClicked += (_, e) => DebugLog.Info("Menu", $"ItemClicked raw: {e.ClickedItem?.Text}");
 
-            _driverStatusItem = new ToolStripMenuItem("Install PawnIO driver (for CPU temperature)...")
+            _driverStatusItem = new ToolStripMenuItem(S("Tray_Menu_InstallPawnIo"))
             {
                 Visible = false,
             };
@@ -90,14 +92,28 @@ namespace HotCPU
                 PromptInstallPawnIo();
             };
 
-            var settingsItem = new ToolStripMenuItem("Settings...");
+            var benchmarkItem = new ToolStripMenuItem(S("Tray_Menu_Benchmark"));
+            benchmarkItem.Click += (s, e) =>
+            {
+                DebugLog.Info("Menu", "Benchmark clicked");
+                try
+                {
+                    BenchmarkManager.RunBenchmark(_settings);
+                }
+                catch (Exception ex)
+                {
+                    DebugLog.Error("Menu", "Benchmark launch failed", ex);
+                }
+            };
+
+            var settingsItem = new ToolStripMenuItem(S("Tray_Menu_Settings"));
             settingsItem.Click += (s, e) =>
             {
                 DebugLog.Info("Menu", "Settings clicked");
                 ShowSettings();
             };
 
-            var exitItem = new ToolStripMenuItem("Exit");
+            var exitItem = new ToolStripMenuItem(S("Tray_Menu_Exit"));
             exitItem.Click += (s, e) =>
             {
                 DebugLog.Info("Menu", "Exit clicked - invoking _exitAction");
@@ -114,6 +130,7 @@ namespace HotCPU
 
             menu.Items.Add(_driverStatusItem);
             menu.Items.Add(new ToolStripSeparator { Visible = false, Name = "DriverSeparator" });
+            menu.Items.Add(benchmarkItem);
             menu.Items.Add(settingsItem);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(exitItem);
@@ -140,6 +157,22 @@ namespace HotCPU
 
         private bool _driverInstallInProgress;
 
+        /// <summary>
+        /// Reload re-opens LibreHardwareMonitor, which can take seconds. Run it
+        /// off the UI thread so the tray and menus stay responsive.
+        /// </summary>
+        private async Task ReloadInBackgroundAsync()
+        {
+            try
+            {
+                await Task.Run(() => _temperatureService.Reload());
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Error("Tray", "Reload failed", ex);
+            }
+        }
+
         private async void PromptInstallPawnIo()
         {
             if (_driverInstallInProgress) return;
@@ -158,14 +191,16 @@ namespace HotCPU
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-                try { _temperatureService.Reload(); } catch { /* best-effort refresh */ }
+                await ReloadInBackgroundAsync();
                 _driverWarningShown = false;
                 return;
             }
 
             var choice = MessageBox.Show(
                 "HotCPU will download the official PawnIO driver (PawnIO_setup.exe, ~3 MB) from github.com/namazso/PawnIO.Setup and install it silently.\n\n" +
-                "The setup is signed by the PawnIO author. Windows will ask you once to approve the driver installation - no wizard windows to click through.\n\n" +
+                "HotCPU checks the download's SHA-256 and its digital signature before running it. Windows will ask you once to approve the driver installation - no wizard windows to click through.\n\n" +
+                "Important: HotCPU runs without admin rights, so it installs PawnIO in its \"unrestricted\" mode. In this mode any program on this PC, not only HotCPU, can use the PawnIO driver to read low-level hardware registers. " +
+                "If you don't want that, choose No to open the PawnIO download page and install it yourself.\n\n" +
                 "Continue?",
                 "Install PawnIO driver",
                 MessageBoxButtons.YesNoCancel,
@@ -186,7 +221,7 @@ namespace HotCPU
             if (_driverStatusItem != null)
             {
                 _driverStatusItem.Enabled = false;
-                _driverStatusItem.Text = "Downloading PawnIO driver...";
+                _driverStatusItem.Text = S("Tray_Menu_DownloadingPawnIo");
             }
 
             // Two-phase progress indicator: flip to "Installing..." once the
@@ -197,7 +232,7 @@ namespace HotCPU
                 if (_driverStatusItem == null) return;
                 if (pct >= 1.0)
                 {
-                    _driverStatusItem.Text = "Installing PawnIO driver...";
+                    _driverStatusItem.Text = S("Tray_Menu_InstallingPawnIo");
                 }
             });
 
@@ -215,7 +250,7 @@ namespace HotCPU
                 if (_driverStatusItem != null)
                 {
                     _driverStatusItem.Enabled = true;
-                    _driverStatusItem.Text = "Install PawnIO driver (for CPU temperature)...";
+                    _driverStatusItem.Text = S("Tray_Menu_InstallPawnIo");
                 }
             }
 
@@ -225,7 +260,7 @@ namespace HotCPU
                     // Re-open LHM so the freshly-registered driver is picked
                     // up immediately. Without this, the tray keeps showing
                     // dashes until the user restarts the app.
-                    try { _temperatureService.Reload(); } catch { /* best-effort refresh */ }
+                    await ReloadInBackgroundAsync();
 
                     MessageBox.Show(
                         "PawnIO is installed. HotCPU will start reading your CPU temperature on the next refresh. " +
@@ -244,8 +279,9 @@ namespace HotCPU
 
                 case PawnIoInstallOutcome.HashMismatch:
                     MessageBox.Show(
-                        "The downloaded PawnIO installer did not match the expected hash and was discarded. " +
-                        "Please install it manually from the official page.",
+                        "The downloaded PawnIO installer failed verification and was discarded." +
+                        (result.Detail != null ? $"\nReason: {result.Detail}" : string.Empty) +
+                        "\n\nPlease install it manually from the official page.",
                         "HotCPU",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
@@ -414,6 +450,7 @@ namespace HotCPU
                 bool isThroughputSensor = false;
                 bool isNetworkHardware = false;
                 string? hardwareName = null;
+                bool sensorMissing = false;
 
                 if (id == "DEFAULT_CPU")
                 {
@@ -448,16 +485,26 @@ namespace HotCPU
                     }
                     if (isNetworkHardware || isThroughputSensor)
                         renderBadge = false;
-                    // Determine level for THIS sensor individually based on global thresholds?
-                    // Yes, usage global settings for consistency.
-                    if (temp >= _settings.CriticalThreshold) level = TemperatureLevel.Critical;
-                    else if (temp >= _settings.HotThreshold) level = TemperatureLevel.Hot;
-                    else if (temp >= _settings.WarmThreshold) level = TemperatureLevel.Warm;
+
+                    // Temperature thresholds only make sense for temperatures.
+                    // A fan at 1200 RPM or a 4000 MHz clock must not render as Critical.
+                    if (string.Equals(sensor.Type, "Temperature", StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (temp >= _settings.CriticalThreshold) level = TemperatureLevel.Critical;
+                        else if (temp >= _settings.HotThreshold) level = TemperatureLevel.Hot;
+                        else if (temp >= _settings.WarmThreshold) level = TemperatureLevel.Warm;
+                    }
+                    else
+                    {
+                        suppressColorChange = true;
+                    }
                 }
                 else
                 {
-                    // Sensor not found (disconnected?)
-                    // Show 0 or ?
+                    // Sensor not found (disconnected / driver hiccup). Show
+                    // dashes rather than a believable "0.0".
+                    sensorMissing = true;
+                    suppressColorChange = true;
                     temp = 0;
                 }
                 
@@ -469,7 +516,7 @@ namespace HotCPU
                     string text = "";
                     if (_settings.ShowTrayIconTemperature)
                     {
-                        if (id == "DEFAULT_CPU" && !reading.HasCpuTemperature)
+                        if ((id == "DEFAULT_CPU" && !reading.HasCpuTemperature) || sensorMissing)
                         {
                             // No real CPU reading - render dashes instead of
                             // whatever the fallback happened to latch onto.
@@ -566,10 +613,8 @@ namespace HotCPU
 
             try
             {
-                host.BalloonTipTitle = "CPU sensor unavailable";
-                host.BalloonTipText =
-                    "HotCPU couldn't read your CPU temperature. Install the free PawnIO driver to enable Ryzen/Intel readings.\n" +
-                    "Right-click the tray icon to open the download page.";
+                host.BalloonTipTitle = S("Tray_Balloon_SensorTitle");
+                host.BalloonTipText = S("Tray_Balloon_SensorText");
                 host.BalloonTipIcon = ToolTipIcon.Warning;
                 host.ShowBalloonTip(8000);
             }
@@ -629,143 +674,22 @@ namespace HotCPU
         }
 
 
-        private static string FormatCompactValue(SensorTemp sensor)
-        {
-            float value = sensor.Value;
-            if (float.IsNaN(value) || float.IsInfinity(value)) return "0";
-            if (value < 0) value = 0;
-
-            string unit = sensor.Unit ?? string.Empty;
-            bool isThroughput = sensor.Type.Equals("Throughput", StringComparison.OrdinalIgnoreCase)
-                                || unit.Contains("/s", StringComparison.OrdinalIgnoreCase)
-                                || unit.Contains("bps", StringComparison.OrdinalIgnoreCase);
-
-            float v = value;
-            string suffix = "";
-
-            if (isThroughput)
-            {
-                if (unit.Contains("KB/s", StringComparison.OrdinalIgnoreCase))
-                {
-                    if (v >= 1024f * 1024f) { v /= 1024f * 1024f; suffix = "G"; }
-                    else if (v >= 1024f) { v /= 1024f; suffix = "M"; }
-                    else { suffix = "K"; }
-                }
-                else if (unit.Contains("MB/s", StringComparison.OrdinalIgnoreCase))
-                {
-                    if (v >= 1024f) { v /= 1024f; suffix = "G"; }
-                    else { suffix = "M"; }
-                }
-                else if (unit.Contains("GB/s", StringComparison.OrdinalIgnoreCase))
-                {
-                    suffix = "G";
-                }
-                else
-                {
-                    if (v >= 1_000_000f) { v /= 1_000_000f; suffix = "M"; }
-                    else if (v >= 1_000f) { v /= 1_000f; suffix = "K"; }
-                }
-            }
-            else if (v >= 1000f)
-            {
-                v /= 1000f;
-                suffix = "k";
-            }
-
-            string num;
-            if (v >= 100f) num = Math.Round(v).ToString();
-            else if (v >= 10f) num = Math.Round(v).ToString();
-            else if (v >= 1f) num = v.ToString(v >= 9.95f ? "F0" : "F1");
-            else num = "0";
-
-            if (num.EndsWith(".0", StringComparison.Ordinal))
-                num = num.Substring(0, num.Length - 2);
-
-            string text = num + suffix;
-
-            if (text.Length > 3)
-            {
-                num = ((int)Math.Round(v)).ToString();
-                if (num.Length > 2) num = num.Substring(0, 2);
-                text = num + suffix;
-            }
-
-            if (text.Length > 3)
-                text = text.Substring(0, 3);
-
-            return text;
-        }
-
-        private static string FormatUploadTwoLine(SensorTemp sensor)
-        {
-            float value = sensor.Value;
-            if (float.IsNaN(value) || float.IsInfinity(value)) value = 0;
-            if (value < 0) value = 0;
-
-            string unit = sensor.Unit ?? string.Empty;
-            bool isThroughput = sensor.Type.Equals("Throughput", StringComparison.OrdinalIgnoreCase)
-                                || unit.Contains("/s", StringComparison.OrdinalIgnoreCase)
-                                || unit.Contains("bps", StringComparison.OrdinalIgnoreCase);
-
-            if (!isThroughput)
-            {
-                return FormatCompactValue(sensor);
-            }
-
-            string unitLine = ResolveThroughputUnit(unit);
-            if (string.IsNullOrEmpty(unitLine))
-            {
-                return FormatCompactValue(sensor);
-            }
-
-            float v = value;
-            if (unitLine.Equals("B/s", StringComparison.OrdinalIgnoreCase))
-            {
-                if (v >= 1_000_000_000f) { v /= 1_000_000_000f; unitLine = "GB/s"; }
-                else if (v >= 1_000_000f) { v /= 1_000_000f; unitLine = "MB/s"; }
-                else if (v >= 1_000f) { v /= 1_000f; unitLine = "KB/s"; }
-            }
-            else if (unitLine.Equals("KB/s", StringComparison.OrdinalIgnoreCase))
-            {
-                if (v >= 1_000_000f) { v /= 1_000_000f; unitLine = "GB/s"; }
-                else if (v >= 1_000f) { v /= 1_000f; unitLine = "MB/s"; }
-            }
-            else if (unitLine.Equals("MB/s", StringComparison.OrdinalIgnoreCase))
-            {
-                if (v >= 1_000f) { v /= 1_000f; unitLine = "GB/s"; }
-            }
-
-            int iv = (int)Math.Round(v);
-            if (iv < 0) iv = 0;
-            if (iv > 999) iv = 999;
-            string valueLine = iv.ToString("D2");
-
-            return valueLine + "\n" + unitLine;
-        }
-
         private static string FormatThroughputInline(SensorTemp sensor)
         {
             float value = sensor.Value;
             if (float.IsNaN(value) || float.IsInfinity(value)) value = 0;
             if (value < 0) value = 0;
 
-            string unit = sensor.Unit ?? string.Empty;
-            string unitLine = ResolveThroughputUnit(unit);
-            if (string.IsNullOrEmpty(unitLine))
-                return FormatCompactValue(sensor);
-
-            // Convert to bytes per second using decimal units for display consistency.
-            double bytesPerSecond = unitLine.ToUpperInvariant() switch
+            // LibreHardwareMonitor reports Throughput in bytes per second.
+            // Other units are only handled for robustness.
+            double bytesPerSecond = ResolveThroughputUnit(sensor.Unit ?? string.Empty).ToUpperInvariant() switch
             {
                 "GB/S" => value * 1_000_000_000d,
                 "MB/S" => value * 1_000_000d,
                 "KB/S" => value * 1_000d,
-                "B/S" => value,
                 "BPS" => value / 8d,
-                _ => value * 1_000d
+                _ => value
             };
-
-            if (bytesPerSecond < 0) bytesPerSecond = 0;
 
             double displayValue;
             string suffix;
@@ -788,9 +712,7 @@ namespace HotCPU
             int iv = (int)Math.Round(displayValue);
             if (iv < 0) iv = 0;
             if (iv > 99) iv = 99;
-            string valueLine = iv.ToString("D2");
-
-            return valueLine + suffix;
+            return iv.ToString("D2") + suffix;
         }
 
         private static string ResolveThroughputUnit(string unit)

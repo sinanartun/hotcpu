@@ -15,6 +15,14 @@ namespace HotCPU
         private volatile bool _disposed;
         private readonly object _timerLock = new();
 
+        // Last known column name per sensor id, so a temporarily missing sensor
+        // keeps its CSV column.
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> _knownColumnNames = new(StringComparer.Ordinal);
+
+        // Header last written/seen per log path, so we don't re-read the file's
+        // first line on every write.
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> _headerCache = new(StringComparer.OrdinalIgnoreCase);
+
         public LoggerService(TemperatureService tempService, AppSettings settings)
         {
             _tempService = tempService;
@@ -51,9 +59,10 @@ namespace HotCPU
 
                 WriteLogEntry(entry, _settings);
             }
-            catch
+            catch (Exception ex)
             {
-                // Ignore logging errors to prevent crash
+                // Never let logging crash the app, but leave a trace.
+                DebugLog.Error("Logger", "Writing sensor log entry failed", ex);
             }
         }
 
@@ -68,11 +77,16 @@ namespace HotCPU
             var tracked = settings.LogSensorIds ?? new List<string>();
             if (tracked.Count == 0) return null;
 
-            var trackedSet = new HashSet<string>(tracked, StringComparer.Ordinal);
+            // Snapshot: the list may be replaced by the UI thread at any time.
+            var trackedIds = tracked.ToArray();
 
-            var allSensors = reading.AllTemps
-                .SelectMany(h => h.Sensors)
-                .Where(s => trackedSet.Contains(s.Identifier))
+            var byId = new Dictionary<string, SensorTemp>(StringComparer.Ordinal);
+            foreach (var s in reading.AllTemps.SelectMany(h => h.Sensors))
+                byId.TryAdd(s.Identifier, s);
+
+            var allSensors = trackedIds
+                .Where(byId.ContainsKey)
+                .Select(id => byId[id])
                 .ToList();
 
             if (allSensors.Count == 0) return null;
@@ -84,18 +98,37 @@ namespace HotCPU
                 { "Timestamp", timestamp.ToString("yyyy-MM-dd HH:mm:ss") }
             };
 
-            // Individual sensors — key by Name+Unit but de-dupe when two sensors
-            // happen to share the same simplified name (e.g. two "Core (°C)").
-            foreach (var sensor in allSensors)
+            // Individual sensors, in the configured order — key by Name+Unit but
+            // de-dupe when two sensors share the same simplified name (e.g. two
+            // "Core (°C)"). A tracked sensor that is briefly missing from this
+            // reading keeps its column (empty value) so the CSV header stays
+            // stable instead of rotating the file on every hiccup.
+            foreach (var id in trackedIds)
             {
-                string baseKey = $"{sensor.Name} ({sensor.Unit})";
+                string? baseKey;
+                object value;
+                if (byId.TryGetValue(id, out var sensor))
+                {
+                    baseKey = $"{sensor.Name} ({sensor.Unit})";
+                    _knownColumnNames[id] = baseKey;
+                    value = sensor.Value;
+                }
+                else if (_knownColumnNames.TryGetValue(id, out baseKey))
+                {
+                    value = string.Empty;
+                }
+                else
+                {
+                    continue; // never seen yet: no name to give the column
+                }
+
                 string key = baseKey;
                 int suffix = 2;
                 while (logEntry.ContainsKey(key))
                 {
                     key = $"{baseKey} #{suffix++}";
                 }
-                logEntry[key] = sensor.Value;
+                logEntry[key] = value;
             }
 
             if (settings.LogAverage)
@@ -161,17 +194,18 @@ namespace HotCPU
                 }
                 else if (format == "CSV")
                 {
-                    var keys = entry.Keys.ToList();
-                    string currentHeader = string.Join(",", keys);
+                    string currentHeader = string.Join(",", entry.Keys.Select(k => FormatCsvValue(k)));
 
                     bool fileExists = File.Exists(settings.LogPath);
                     if (fileExists)
                     {
                         // Schema integrity: if the header on disk no longer matches the
                         // current column set, rotate the old file aside so we start fresh.
-                        string? existingHeader = null;
-                        try { existingHeader = File.ReadLines(settings.LogPath).FirstOrDefault(); }
-                        catch { /* treat as missing */ }
+                        if (!_headerCache.TryGetValue(settings.LogPath, out string? existingHeader))
+                        {
+                            try { existingHeader = File.ReadLines(settings.LogPath).FirstOrDefault(); }
+                            catch { existingHeader = null; /* treat as missing */ }
+                        }
 
                         if (existingHeader != currentHeader)
                         {
@@ -190,6 +224,7 @@ namespace HotCPU
                     {
                         File.AppendAllText(settings.LogPath, currentHeader + Environment.NewLine);
                     }
+                    _headerCache[settings.LogPath] = currentHeader;
 
                     foreach (var value in entry.Values)
                     {
@@ -218,7 +253,10 @@ namespace HotCPU
                     File.AppendAllText(settings.LogPath, sb.ToString());
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                DebugLog.Error("Logger", $"Cannot write sensor log to {settings.LogPath}", ex);
+            }
         }
 
         public void Dispose()

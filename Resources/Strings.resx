@@ -30,6 +30,9 @@
   <data name="SettingsForm_Tab_Logging" xml:space="preserve">
     <value>Logging</value>
   </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Save</value>
   </data>
@@ -173,6 +176,35 @@
   </data>
   <data name="SensorItem_Format" xml:space="preserve">
     <value>{0} ({1}&#xb0;C)</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Install PawnIO driver (for CPU temperature)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Downloading PawnIO driver...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Installing PawnIO driver...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU Benchmark...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Settings...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU sensor unavailable</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU couldn't read your CPU temperature. Install the free PawnIO driver to enable Ryzen/Intel readings.
+Right-click the tray icon to install it.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU is already running.
+Check your system tray.</value>
   </data>
 </root>
 

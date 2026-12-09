@@ -30,6 +30,9 @@
   <data name="SettingsForm_Tab_Logging" xml:space="preserve">
     <value>Günlük</value>
   </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Kaydet</value>
   </data>
@@ -173,6 +176,35 @@
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>PawnIO sürücüsünü yükle (CPU sıcaklığı için)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>PawnIO sürücüsü indiriliyor...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>PawnIO sürücüsü yükleniyor...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU Performans Testi...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Ayarlar...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Çıkış</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU sensörü kullanılamıyor</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU, CPU sıcaklığını okuyamadı. Ryzen/Intel okumalarını etkinleştirmek için ücretsiz PawnIO sürücüsünü yükleyin.
+Yüklemek için tepsi simgesine sağ tıklayın.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU zaten çalışıyor.
+Sistem tepsisini kontrol edin.</value>
   </data>
 </root>
 

@@ -1,14 +1,23 @@
 [package]
 name = "hotcpu-benchmark"
-version = "0.1.0"
+version = "1.0.10"
 edition = "2021"
+description = "HotCPU multi-threaded CPU ray-tracing benchmark with optional leaderboard upload"
+license = "MIT"
 
 [dependencies]
-eframe = "0.26.2" # egui framework
+eframe = "0.26.2"
 egui = "0.26.2"
 image = "0.24.9"
 rand = "0.9.2"
-rayon = "1.9.0"
+rayon = "1.10"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 sysinfo = "0.30.5"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+strip = true

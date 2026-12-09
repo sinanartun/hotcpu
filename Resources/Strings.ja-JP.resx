@@ -30,6 +30,9 @@
   <data name="SettingsForm_Tab_Logging" xml:space="preserve">
     <value>ログ</value>
   </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
   <data name="Common_Save" xml:space="preserve">
     <value>保存</value>
   </data>
@@ -170,6 +173,38 @@
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>PawnIO ドライバーをインストール (CPU 温度用)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>PawnIO ドライバーをダウンロード中...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>PawnIO ドライバーをインストール中...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU ベンチマーク...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>設定...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU センサーを利用できません</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU は CPU 温度を読み取れませんでした。Ryzen/Intel の読み取りを有効にするには、無料の PawnIO ドライバーをインストールしてください。
+トレイ アイコンを右クリックしてインストールします。</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU は既に実行中です。
+システム トレイを確認してください。</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>今すぐ HotCPU を再起動しますか?</value>
   </data>
 </root>
 

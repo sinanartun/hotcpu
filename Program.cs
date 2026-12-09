@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Globalization;
 using System.IO;
 using System.Threading;
@@ -11,6 +11,9 @@ namespace HotCPU
     internal static class Program
     {
         private static Mutex? _mutex;
+
+        /// <summary>Passed by the app when it relaunches itself (e.g. after a language change).</summary>
+        internal const string RestartedArg = "--restarted";
 
         [STAThread]
         static void Main(string[] args)
@@ -39,10 +42,26 @@ namespace HotCPU
                 _mutex = null;
             }
 
+            // After "Restart now" (language change) the old instance may still be
+            // shutting down and holding the mutex. Wait for it briefly instead of
+            // reporting "already running" and quitting.
+            if (!createdNew && _mutex != null && args != null && args.Contains(RestartedArg))
+            {
+                try
+                {
+                    createdNew = _mutex.WaitOne(TimeSpan.FromSeconds(15));
+                }
+                catch (AbandonedMutexException)
+                {
+                    // Previous instance exited without releasing: we own it now.
+                    createdNew = true;
+                }
+            }
+
             if (!createdNew)
             {
                 MessageBox.Show(
-                    "HotCPU is already running.\nCheck your system tray.",
+                    LocalizationService.GetString("App_AlreadyRunning"),
                     "HotCPU",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
@@ -77,7 +96,11 @@ namespace HotCPU
                     HandleException(ex, "Splash");
                 }
 
-                Application.Run(new TrayApplicationContext(settings));
+                // Dispose the context on every exit path (menu Exit, Application.Exit
+                // from Settings' restart, session end) so tray icons and the
+                // LHM / NvAPI handles are always released.
+                using var context = new TrayApplicationContext(settings);
+                Application.Run(context);
             }
             catch (Exception ex)
             {
@@ -112,28 +135,35 @@ namespace HotCPU
             {
                 var settings = AppSettings.Load();
                 using var tempService = new TemperatureService(settings);
-                // Force open momentarily to detect hardware
-                var computerField = typeof(TemperatureService)
-                    .GetField("_computer", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-                
-                if (computerField != null)
-                {
-                    var computer = (LibreHardwareMonitor.Hardware.Computer)computerField.GetValue(tempService)!;
-                    computer.Open();
-                }
+                // Opens LibreHardwareMonitor and takes one reading; the poll
+                // timer it starts is stopped again by Dispose.
+                tempService.Start();
+                tempService.Stop();
 
                 string report = tempService.GetFullHardwareReport();
-                string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "sensor_report.txt");
-                File.WriteAllText(path, report);
-                
-                // Show a dialog confirming generation
-                // MessageBox.Show($"Report generated at:\n{path}", "HotCPU Sensor Report", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                File.WriteAllText(Path.Combine(GetUserDataDirectory(), "sensor_report.txt"), report);
             }
             catch (Exception ex)
             {
-                // MessageBox.Show($"Failed to generate report: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "sensor_error.txt"), ex.ToString());
+                try
+                {
+                    File.WriteAllText(Path.Combine(GetUserDataDirectory(), "sensor_error.txt"), ex.ToString());
+                }
+                catch { /* nowhere left to report */ }
             }
+        }
+
+        /// <summary>
+        /// %LOCALAPPDATA%\HotCPU. The install folder is read-only under MSIX, so
+        /// anything the app writes goes here.
+        /// </summary>
+        private static string GetUserDataDirectory()
+        {
+            string dir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "HotCPU");
+            Directory.CreateDirectory(dir);
+            return dir;
         }
 
         private static void ApplyCulture(AppSettings settings)
@@ -165,11 +195,16 @@ namespace HotCPU
             {
                 // MSIX install directories are read-only for Store packages, so
                 // BaseDirectory writes always fail there. Prefer LocalAppData.
-                string dir = Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "HotCPU");
-                Directory.CreateDirectory(dir);
-                string path = Path.Combine(dir, "fatal_error.log");
+                string path = Path.Combine(GetUserDataDirectory(), "fatal_error.log");
+
+                // Rotate at ~1 MB so a crash loop can't grow the file forever.
+                if (File.Exists(path) && new FileInfo(path).Length > 1_048_576)
+                {
+                    string rotated = path + ".1";
+                    try { File.Delete(rotated); } catch { }
+                    try { File.Move(path, rotated); } catch { }
+                }
+
                 string message = $"[{DateTime.Now}] [{source}] Critical Error: {ex}\n\n";
                 File.AppendAllText(path, message);
                 DebugLog.Error("Fatal", $"{source}: {ex.Message}", ex);
@@ -194,16 +229,35 @@ namespace HotCPU
         public TrayApplicationContext(AppSettings settings)
         {
             _settings = settings;
+            TemperatureService? temperatureService = null;
+            LoggerService? loggerService = null;
             try
             {
-                _temperatureService = new TemperatureService(_settings);
-                _loggerService = new LoggerService(_temperatureService, _settings);
-                _trayIconManager = new TrayIconManager(_temperatureService, _loggerService, _settings, ExitApplication);
-                _temperatureService.Start();
+                temperatureService = new TemperatureService(_settings, HardwareCrashGuard.CreateDefault());
+                loggerService = new LoggerService(temperatureService, _settings);
+                _trayIconManager = new TrayIconManager(temperatureService, loggerService, _settings, ExitApplication);
+                _temperatureService = temperatureService;
+                _loggerService = loggerService;
+                // Opening LibreHardwareMonitor can take several seconds (driver
+                // and SMART probing). Doing it here, on the UI thread before the
+                // message loop runs, made Windows report HotCPU as not
+                // responding. The tray shows "--" until the first reading.
+                var service = _temperatureService;
+                Task.Run(() =>
+                {
+                    try { service.Start(); }
+                    catch (Exception ex) { DebugLog.Error("App", "Temperature service start failed", ex); }
+                });
             }
             catch (Exception ex)
             {
                 DebugLog.Error("App", "TrayApplicationContext init failed", ex);
+                // Release whatever was already created (NvAPI, LHM, timers)
+                // before rethrowing; Dispose is never called on a context
+                // whose constructor threw.
+                try { _trayIconManager?.Dispose(); } catch { }
+                try { loggerService?.Dispose(); } catch { }
+                try { temperatureService?.Dispose(); } catch { }
                 // Re-throw so Program.Main can show a user-visible error and log it.
                 // Leaving a half-constructed context running would only crash later.
                 throw;

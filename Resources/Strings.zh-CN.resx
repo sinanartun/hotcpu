@@ -30,6 +30,9 @@
   <data name="SettingsForm_Tab_Logging" xml:space="preserve">
     <value>日志</value>
   </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
   <data name="Common_Save" xml:space="preserve">
     <value>保存</value>
   </data>
@@ -170,6 +173,38 @@
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>安装 PawnIO 驱动（用于 CPU 温度）...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>正在下载 PawnIO 驱动...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>正在安装 PawnIO 驱动...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU 基准测试...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>设置...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU 传感器不可用</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU 无法读取 CPU 温度。请安装免费的 PawnIO 驱动以启用 Ryzen/Intel 读数。
+右键单击托盘图标进行安装。</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU 已在运行。
+请查看系统托盘。</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>要立即重新启动 HotCPU 吗？</value>
   </data>
 </root>
 

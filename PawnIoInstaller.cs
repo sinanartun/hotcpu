@@ -2,7 +2,9 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -73,6 +75,10 @@ namespace HotCPU
             CancellationToken cancellationToken = default)
         {
             string tempPath = Path.Combine(Path.GetTempPath(), $"HotCPU_PawnIO_setup_{Guid.NewGuid():N}.exe");
+            // Held open (deny-write) from verification until the installer has
+            // exited, so nothing can swap the file between the checks and the
+            // elevated launch.
+            FileStream? lockHandle = null;
 
             try
             {
@@ -114,21 +120,32 @@ namespace HotCPU
                     }
                 }
 
-                // 3. Verify SHA-256 against the GitHub release digest. If
-                // digest wasn't published for some reason, fall back to a
-                // size sanity check: it's still better than blind execution.
-                if (!string.IsNullOrEmpty(expectedSha256))
-                {
-                    var actual = ComputeSha256(tempPath);
-                    if (!string.Equals(actual, expectedSha256, StringComparison.OrdinalIgnoreCase))
-                        return new PawnIoInstallResult(PawnIoInstallOutcome.HashMismatch);
-                }
-                else if (expectedSize > 0)
-                {
-                    var actualSize = new FileInfo(tempPath).Length;
-                    if (actualSize != expectedSize)
-                        return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: "File size mismatch");
-                }
+                // 3. Lock the file against writes, then verify it. Everything
+                // below reads through this handle's sharing rules, and the
+                // handle stays open until the installer has exited.
+                lockHandle = new FileStream(tempPath, FileMode.Open, FileAccess.Read, FileShare.Read);
+
+                // 3a. SHA-256 against the GitHub release digest. A release
+                // without a published digest is refused: a size check alone
+                // is not enough for something we are about to run elevated.
+                if (string.IsNullOrEmpty(expectedSha256))
+                    return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: "The release did not publish a SHA-256 digest");
+
+                var actual = ComputeSha256(lockHandle);
+                if (!string.Equals(actual, expectedSha256, StringComparison.OrdinalIgnoreCase))
+                    return new PawnIoInstallResult(PawnIoInstallOutcome.HashMismatch);
+
+                if (expectedSize > 0 && lockHandle.Length != expectedSize)
+                    return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: "File size mismatch");
+
+                // 3b. The digest comes from the same API response as the URL,
+                // so it only proves the download is intact. Also require a
+                // valid Authenticode signature that chains to a trusted root,
+                // which a swapped or tampered release would not have.
+                if (!AuthenticodeVerifier.IsSignatureTrusted(tempPath, out var signer))
+                    return new PawnIoInstallResult(PawnIoInstallOutcome.HashMismatch, Detail: "The installer is not validly signed");
+
+                DebugLog.Info("PawnIO", $"Installer signature OK; signer = {signer}");
 
                 // 4. Launch the installer. UseShellExecute=true is what
                 // surfaces the UAC elevation prompt; the installer itself
@@ -191,6 +208,8 @@ namespace HotCPU
             }
             finally
             {
+                try { lockHandle?.Dispose(); } catch { /* ignore */ }
+
                 // Best-effort cleanup of the downloaded installer. If
                 // the process we spawned still has a handle on it, we
                 // leave the file for the OS to clean up from %TEMP%.
@@ -247,12 +266,114 @@ namespace HotCPU
             return default;
         }
 
-        private static string ComputeSha256(string path)
+        private static string ComputeSha256(Stream stream)
         {
+            stream.Position = 0;
             using var sha = SHA256.Create();
-            using var fs = File.OpenRead(path);
-            var hash = sha.ComputeHash(fs);
+            var hash = sha.ComputeHash(stream);
+            stream.Position = 0;
             return Convert.ToHexString(hash);
         }
+    }
+
+    /// <summary>
+    /// Minimal WinVerifyTrust wrapper: checks that a file carries a valid
+    /// Authenticode signature chaining to a trusted root (no UI, revocation
+    /// checked against the whole chain).
+    /// </summary>
+    internal static class AuthenticodeVerifier
+    {
+        public static bool IsSignatureTrusted(string path, out string? signerSubject)
+        {
+            signerSubject = null;
+            try
+            {
+                var fileInfo = new WINTRUST_FILE_INFO
+                {
+                    cbStruct = (uint)Marshal.SizeOf<WINTRUST_FILE_INFO>(),
+                    pcwszFilePath = path,
+                };
+
+                IntPtr pFile = Marshal.AllocHGlobal(Marshal.SizeOf<WINTRUST_FILE_INFO>());
+                try
+                {
+                    Marshal.StructureToPtr(fileInfo, pFile, false);
+                    var data = new WINTRUST_DATA
+                    {
+                        cbStruct = (uint)Marshal.SizeOf<WINTRUST_DATA>(),
+                        dwUIChoice = WTD_UI_NONE,
+                        fdwRevocationChecks = WTD_REVOKE_WHOLECHAIN,
+                        dwUnionChoice = WTD_CHOICE_FILE,
+                        pFile = pFile,
+                        dwStateAction = WTD_STATEACTION_VERIFY,
+                    };
+
+                    var action = WINTRUST_ACTION_GENERIC_VERIFY_V2;
+                    int result = WinVerifyTrust(IntPtr.Zero, ref action, ref data);
+
+                    data.dwStateAction = WTD_STATEACTION_CLOSE;
+                    WinVerifyTrust(IntPtr.Zero, ref action, ref data);
+
+                    if (result != 0) return false;
+                }
+                finally
+                {
+                    Marshal.DestroyStructure<WINTRUST_FILE_INFO>(pFile);
+                    Marshal.FreeHGlobal(pFile);
+                }
+
+                try
+                {
+#pragma warning disable SYSLIB0057 // only used to read the signer name for the log
+                    using var cert = new X509Certificate2(X509Certificate.CreateFromSignedFile(path));
+#pragma warning restore SYSLIB0057
+                    signerSubject = cert.Subject;
+                }
+                catch { /* signer name is informational only */ }
+
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static Guid WINTRUST_ACTION_GENERIC_VERIFY_V2 = new("00AAC56B-CD44-11d0-8CC2-00C04FC295EE");
+        private const uint WTD_UI_NONE = 2;
+        private const uint WTD_REVOKE_WHOLECHAIN = 1;
+        private const uint WTD_CHOICE_FILE = 1;
+        private const uint WTD_STATEACTION_VERIFY = 1;
+        private const uint WTD_STATEACTION_CLOSE = 2;
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct WINTRUST_FILE_INFO
+        {
+            public uint cbStruct;
+            [MarshalAs(UnmanagedType.LPWStr)] public string pcwszFilePath;
+            public IntPtr hFile;
+            public IntPtr pgKnownSubject;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct WINTRUST_DATA
+        {
+            public uint cbStruct;
+            public IntPtr pPolicyCallbackData;
+            public IntPtr pSIPClientData;
+            public uint dwUIChoice;
+            public uint fdwRevocationChecks;
+            public uint dwUnionChoice;
+            public IntPtr pFile;
+            public uint dwStateAction;
+            public IntPtr hWVTStateData;
+            public IntPtr pwszURLReference;
+            public uint dwProvFlags;
+            public uint dwUIContext;
+            public IntPtr pSignatureSettings;
+        }
+
+        [DllImport("wintrust.dll", ExactSpelling = true, SetLastError = false, CharSet = CharSet.Unicode)]
+        private static extern int WinVerifyTrust(IntPtr hwnd, ref Guid pgActionID, ref WINTRUST_DATA pWVTData);
     }
 }

@@ -30,6 +30,9 @@
   <data name="SettingsForm_Tab_Logging" xml:space="preserve">
     <value>लॉगिंग</value>
   </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
   <data name="Common_Save" xml:space="preserve">
     <value>सहेजें</value>
   </data>
@@ -170,6 +173,38 @@
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>PawnIO ड्राइवर इंस्टॉल करें (CPU तापमान के लिए)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>PawnIO ड्राइवर डाउनलोड हो रहा है...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>PawnIO ड्राइवर इंस्टॉल हो रहा है...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU बेंचमार्क...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>सेटिंग्स...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>बाहर निकलें</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU सेंसर उपलब्ध नहीं है</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU आपके CPU का तापमान नहीं पढ़ सका। Ryzen/Intel रीडिंग चालू करने के लिए मुफ़्त PawnIO ड्राइवर इंस्टॉल करें।
+इसे इंस्टॉल करने के लिए ट्रे आइकन पर राइट-क्लिक करें।</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU पहले से चल रहा है।
+अपना सिस्टम ट्रे देखें।</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>क्या आप HotCPU को अभी पुनः आरंभ करना चाहते हैं?</value>
   </data>
 </root>
 

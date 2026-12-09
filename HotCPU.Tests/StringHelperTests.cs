@@ -65,5 +65,19 @@ namespace HotCPU.Tests
             System.Array.Sort(names, (a, b) => StringHelper.ExtractNumber(a).CompareTo(StringHelper.ExtractNumber(b)));
             Assert.Equal(new[] { "Core #1", "Core #2", "Core #10" }, names);
         }
+
+        [Theory]
+        [InlineData(0f, "B/s")]
+        [InlineData(512f, "B/s")]
+        [InlineData(50_000f, "KB/s")]
+        [InlineData(12_000_000f, "MB/s")]
+        [InlineData(2_500_000_000f, "GB/s")]
+        [InlineData(-5f, "B/s")]
+        public void FormatBytesPerSecond_PicksDecimalUnitFromBytes(float bytes, string expectedUnit)
+        {
+            // LibreHardwareMonitor reports throughput in bytes/s; 50 000 B/s is
+            // 50 KB/s, not 50 MB/s.
+            Assert.EndsWith(" " + expectedUnit, StringHelper.FormatBytesPerSecond(bytes));
+        }
     }
 }

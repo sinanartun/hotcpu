@@ -30,6 +30,9 @@
   <data name="SettingsForm_Tab_Logging" xml:space="preserve">
     <value>السجلات</value>
   </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
   <data name="Common_Save" xml:space="preserve">
     <value>حفظ</value>
   </data>
@@ -170,6 +173,38 @@
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>تثبيت برنامج تشغيل PawnIO (لقراءة حرارة المعالج)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>جارٍ تنزيل برنامج تشغيل PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>جارٍ تثبيت برنامج تشغيل PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>اختبار أداء المعالج...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>الإعدادات...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>مستشعر المعالج غير متاح</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>تعذّر على HotCPU قراءة حرارة المعالج. ثبّت برنامج التشغيل المجاني PawnIO لتفعيل قراءات Ryzen/Intel.
+انقر بزر الماوس الأيمن على أيقونة شريط المهام لتثبيته.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU قيد التشغيل بالفعل.
+تحقق من شريط النظام.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>هل تريد إعادة تشغيل HotCPU الآن؟</value>
   </data>
 </root>
 

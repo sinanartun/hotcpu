@@ -27,7 +27,7 @@ namespace HotCPU
 
     public static class StartupManager
     {
-        // Must match the TaskId in <desktop:StartupTask TaskId="..."/> in Package.appxmanifest.
+        // Must match the TaskId in <desktop:StartupTask TaskId="..."/> in HotCPU.Package/Package.appxmanifest.
         internal const string StartupTaskId = "HotCPUStartup";
 
         // Cache the result since it never changes during runtime

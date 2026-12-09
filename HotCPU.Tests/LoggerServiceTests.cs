@@ -117,6 +117,29 @@ namespace HotCPU.Tests
         }
 
         [Fact]
+        public void BuildLogEntry_KeepsColumnWhenTrackedSensorBrieflyMissing()
+        {
+            // A sensor that drops out for one poll must keep its column (empty
+            // value) so the CSV header doesn't change and rotate the file.
+            var settings = new AppSettings();
+            settings.LogSensorIds.AddRange(new[] { "keep/a", "keep/b" });
+
+            var full = new HardwareTemps("CPU", "🔲", "Cpu");
+            full.Sensors.Add(new SensorTemp("KeepA", 40f, "Temperature", "°C", new float[0], "keep/a"));
+            full.Sensors.Add(new SensorTemp("KeepB", 50f, "Temperature", "°C", new float[0], "keep/b"));
+            var first = LoggerService.BuildLogEntry(new TemperatureReading(40f, "CPU", settings, new List<HardwareTemps> { full }), settings);
+
+            var partial = new HardwareTemps("CPU", "🔲", "Cpu");
+            partial.Sensors.Add(new SensorTemp("KeepA", 41f, "Temperature", "°C", new float[0], "keep/a"));
+            var second = LoggerService.BuildLogEntry(new TemperatureReading(41f, "CPU", settings, new List<HardwareTemps> { partial }), settings);
+
+            Assert.NotNull(first);
+            Assert.NotNull(second);
+            Assert.Equal(first!.Keys, second!.Keys);
+            Assert.Equal(string.Empty, second["KeepB (°C)"]);
+        }
+
+        [Fact]
         public void BuildLogEntry_AddsRequestedStats()
         {
             var hw = new HardwareTemps("CPU", "🔲", "Cpu");

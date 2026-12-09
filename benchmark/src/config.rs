@@ -1,0 +1,128 @@
+use std::env;
+use std::path::PathBuf;
+
+/// Runtime configuration from CLI args / environment.
+/// HotCPU launches the binary with these flags when the tray "Benchmark" item is used.
+#[derive(Debug, Clone)]
+pub struct Config {
+    pub headless: bool,
+    pub auto_start: bool,
+    pub auto_upload: bool,
+    pub auto_close: bool,
+    pub upload_url: String,
+    pub display_name: String,
+    pub output_path: PathBuf,
+    pub app_version: String,
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        Self {
+            headless: false,
+            auto_start: false,
+            auto_upload: false,
+            auto_close: false,
+            upload_url: String::new(),
+            display_name: String::new(),
+            output_path: crate::result::default_results_path(),
+            app_version: env!("CARGO_PKG_VERSION").to_string(),
+        }
+    }
+}
+
+impl Config {
+    pub fn from_args() -> Self {
+        let mut cfg = Config::default();
+        // Env overrides (useful for packaged HotCPU).
+        if let Ok(v) = env::var("HOTCPU_BENCHMARK_UPLOAD_URL") {
+            cfg.upload_url = v;
+        }
+        if let Ok(v) = env::var("HOTCPU_BENCHMARK_DISPLAY_NAME") {
+            cfg.display_name = v;
+        }
+        if let Ok(v) = env::var("HOTCPU_BENCHMARK_OUTPUT") {
+            cfg.output_path = PathBuf::from(v);
+        }
+        if let Ok(v) = env::var("HOTCPU_APP_VERSION") {
+            cfg.app_version = v;
+        }
+
+        let mut args = env::args().skip(1);
+        while let Some(arg) = args.next() {
+            match arg.as_str() {
+                "--headless" => cfg.headless = true,
+                "--auto-start" => cfg.auto_start = true,
+                "--auto-upload" => cfg.auto_upload = true,
+                "--auto-close" => cfg.auto_close = true,
+                "--upload-url" => {
+                    if let Some(v) = args.next() {
+                        cfg.upload_url = v;
+                    }
+                }
+                "--display-name" => {
+                    if let Some(v) = args.next() {
+                        cfg.display_name = v;
+                    }
+                }
+                "--output" | "-o" => {
+                    if let Some(v) = args.next() {
+                        cfg.output_path = PathBuf::from(v);
+                    }
+                }
+                "--app-version" => {
+                    if let Some(v) = args.next() {
+                        cfg.app_version = v;
+                    }
+                }
+                "--help" | "-h" => {
+                    print_help();
+                    std::process::exit(0);
+                }
+                other if other.starts_with("--upload-url=") => {
+                    cfg.upload_url = other.trim_start_matches("--upload-url=").to_string();
+                }
+                other if other.starts_with("--display-name=") => {
+                    cfg.display_name = other.trim_start_matches("--display-name=").to_string();
+                }
+                other if other.starts_with("--output=") => {
+                    cfg.output_path = PathBuf::from(other.trim_start_matches("--output="));
+                }
+                _ => {}
+            }
+        }
+
+        // Headless always auto-starts.
+        if cfg.headless {
+            cfg.auto_start = true;
+        }
+
+        cfg
+    }
+}
+
+fn print_help() {
+    println!(
+        "HotCPU Benchmark (Rust)
+
+USAGE:
+  hotcpu-benchmark [OPTIONS]
+
+OPTIONS:
+  --headless              Run without UI; print JSON to stdout and exit
+  --auto-start            Start the race immediately (GUI)
+  --auto-upload           Upload when finished if --upload-url is set
+  --auto-close            Close the window after a successful run (GUI)
+  --upload-url <URL>      Remote leaderboard endpoint (POST JSON)
+  --display-name <NAME>   Optional public name on the leaderboard
+  --output <PATH>         Where to write benchmark-last-result.json
+  --app-version <VER>     HotCPU app version string embedded in the payload
+  -h, --help              Show this help
+
+ENV:
+  HOTCPU_BENCHMARK_UPLOAD_URL
+  HOTCPU_BENCHMARK_DISPLAY_NAME
+  HOTCPU_BENCHMARK_OUTPUT
+  HOTCPU_APP_VERSION
+"
+    );
+}

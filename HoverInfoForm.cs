@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -37,7 +37,14 @@ namespace HotCPU
         private const int DismissAfterTicks = 12;     // -> 600ms grace window
         private const int AnchorGapPx = 4;            // vertical space between tray and form
         private const int MaxHeightPercent = 80;      // cap form height at this % of workarea
-        private const int ContentWidth = 560;
+        private const int BaseContentWidth = 560;
+
+        // Layout numbers are in 96-DPI pixels. The fonts are in points and
+        // already grow with the display scale, so the rows and columns have to
+        // grow with them, or text overlaps on 150%/200% screens.
+        private float DpiScale => DeviceDpi / 96f;
+        private int Px(float value) => (int)Math.Round(value * DpiScale);
+        private int ContentWidth => Px(BaseContentWidth);
 
         private readonly Font _fontBold;
         private readonly Font _fontNormal;
@@ -70,9 +77,9 @@ namespace HotCPU
             {
                 Text = "✕",
                 FlatStyle = FlatStyle.Flat,
-                Size = new Size(22, 22),
+                Size = new Size(Px(22), Px(22)),
                 Anchor = AnchorStyles.Top | AnchorStyles.Right,
-                Location = new Point(ContentWidth - 22, 2),
+                Location = new Point(ContentWidth - Px(22), Px(2)),
                 TabStop = false,
                 ForeColor = Color.Gainsboro,
                 BackColor = Color.Transparent,
@@ -86,7 +93,7 @@ namespace HotCPU
                 Dock = DockStyle.Fill,
                 AutoScroll = true,
                 BackColor = Color.FromArgb(24, 24, 24),
-                Padding = new Padding(0, 26, 0, 4), // leave room for close button
+                Padding = new Padding(0, Px(26), 0, Px(4)), // leave room for close button
             };
             _canvas = new ContentCanvas(this)
             {
@@ -161,9 +168,10 @@ namespace HotCPU
 
             var screen = Screen.FromControl(this);
             int maxH = (int)(screen.WorkingArea.Height * MaxHeightPercent / 100d);
-            int desired = Math.Min(contentHeight + 32 /* padding + close row */, maxH);
-            // Only resize width once; keep height flexible.
-            Width = ContentWidth + 2;
+            int desired = Math.Min(contentHeight + Px(32) /* padding + close row */, maxH);
+            // Never wider than the screen; keep height flexible.
+            Width = Math.Min(ContentWidth + 2, screen.WorkingArea.Width - 8);
+            _canvas.Width = Width - 2 - SystemInformation.VerticalScrollBarWidth;
             Height = desired;
         }
 
@@ -272,12 +280,12 @@ namespace HotCPU
 
         private int MeasureContentHeight(TemperatureReading reading)
         {
-            int height = 10;
-            const int rowHeight = 24;
-            const int headerHeight = 22;
+            int height = Px(10);
+            int rowHeight = Px(24);
+            int headerHeight = Px(22);
 
             if (reading.CpuStatus == CpuSensorStatus.DriverMissing)
-                height += 18 + 18 + 6;
+                height += Px(18 + 18 + 6);
 
             foreach (var hw in reading.AllTemps.Where(h => h.Sensors.Any()))
             {
@@ -285,10 +293,10 @@ namespace HotCPU
                 if (visibleSensors.Count == 0) continue;
                 height += headerHeight;
                 height += visibleSensors.Count * rowHeight;
-                height += 5;
+                height += Px(5);
             }
 
-            return Math.Max(height + 10, 80);
+            return Math.Max(height + Px(10), Px(80));
         }
 
         internal void RenderContent(Graphics g, Rectangle clip)
@@ -303,11 +311,12 @@ namespace HotCPU
 
             g.Clear(headerColor);
 
-            float y = 10;
-            float xName = 10;
-            float chartWidth = 220;
-            float xChart = _canvas.Width - chartWidth - 16;
-            float rowHeight = 24;
+            float k = DpiScale;
+            float y = 10 * k;
+            float xName = 10 * k;
+            float chartWidth = 220 * k;
+            float xChart = _canvas.Width - chartWidth - 16 * k;
+            float rowHeight = 24 * k;
 
             using var brushText = new SolidBrush(textColor);
             using var brushDim = new SolidBrush(dimTextColor);
@@ -319,11 +328,11 @@ namespace HotCPU
                 const string line1 = "⚠  CPU temperature unavailable";
                 const string line2 = "Install PawnIO to enable Ryzen / Intel sensors (right-click tray → Install PawnIO...)";
                 g.DrawString(line1, _fontBold, warnBrush, xName, y);
-                y += 18;
+                y += 18 * k;
                 g.DrawString(line2, _fontNormal, brushDim, xName, y);
-                y += 18;
-                g.DrawLine(penGrid, xName, y, _canvas.Width - 10, y);
-                y += 6;
+                y += 18 * k;
+                g.DrawLine(penGrid, xName, y, _canvas.Width - 10 * k, y);
+                y += 6 * k;
             }
 
             foreach (var hw in _currentReading.AllTemps.Where(h => h.Sensors.Any()))
@@ -333,12 +342,12 @@ namespace HotCPU
 
                 g.DrawString(hw.Icon, _fontEmoji, Brushes.Orange, xName, y);
                 var iconSize = g.MeasureString(hw.Icon, _fontEmoji);
-                float textX = xName + iconSize.Width - 5;
-                if (textX < xName + 18) textX = xName + 18;
+                float textX = xName + iconSize.Width - 5 * k;
+                if (textX < xName + 18 * k) textX = xName + 18 * k;
 
                 g.DrawString(hw.Name, _fontBold, Brushes.Orange, textX, y);
-                g.DrawLine(penGrid, xName, y + 18, _canvas.Width - 10, y + 18);
-                y += 22;
+                g.DrawLine(penGrid, xName, y + 18 * k, _canvas.Width - 10 * k, y + 18 * k);
+                y += 22 * k;
 
                 foreach (var sensor in visibleSensors)
                 {
@@ -348,7 +357,7 @@ namespace HotCPU
 
                     string finalValStr = FormatValue(sensor.Value, sensor.Unit);
                     var sizeVal = g.MeasureString(finalValStr, _fontBold);
-                    float valDrawX = xChart - 5 - sizeVal.Width;
+                    float valDrawX = xChart - 5 * k - sizeVal.Width;
 
                     g.DrawString(finalValStr, _fontBold, brushText, valDrawX, y);
 
@@ -392,11 +401,11 @@ namespace HotCPU
                         chartColor = _currentReading.Settings.GetWarmColorValue();
                     }
 
-                    DrawSparkline(g, xChart, y, chartWidth, rowHeight - 2, sensor.History, sensor.Temperature, chartColor, fixedMin, fixedMax, fillArea, lineThickness);
+                    DrawSparkline(g, xChart, y, chartWidth, rowHeight - 2 * k, sensor.History, sensor.Temperature, chartColor, fixedMin, fixedMax, fillArea, lineThickness);
 
                     y += rowHeight;
                 }
-                y += 5;
+                y += 5 * k;
             }
         }
 
@@ -577,12 +586,8 @@ namespace HotCPU
 
         private static string FormatValue(float value, string unit)
         {
-            if (unit == "KB/s")
-            {
-                if (value > 1024 * 1024) return $"{value / (1024 * 1024):F1} GB/s";
-                if (value > 1024) return $"{value / 1024:F1} MB/s";
-                return $"{value:F0} KB/s";
-            }
+            if (unit == "B/s")
+                return HotCPU.Helpers.StringHelper.FormatBytesPerSecond(value);
             if (unit == "MB")
             {
                 if (value > 1024) return $"{value / 1024:F1} GB";

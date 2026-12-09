@@ -1,12 +1,11 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Management;
+using System.Threading;
 using System.Timers;
 using System.Diagnostics;
 using LibreHardwareMonitor.Hardware;
-using NvAPIWrapper;
-using NvAPIWrapper.GPU;
 
 namespace HotCPU
 {
@@ -21,38 +20,40 @@ namespace HotCPU
         // common source of native AVs that only show up on some machines.
         private readonly object _computerLock = new();
         private volatile bool _disposed;
-        private bool _isNvApiInitialized;
+        private readonly HardwareCrashGuard? _crashGuard;
         private string _cachedCpuName = "CPU";
-        // WMI Circuit Breakers - disabled by default to prevent "Not supported" exceptions
-        // and ensure Windows Store compliance (Non-Admin). 
-        // We now rely on Performance Counters for motherboard thermal zones.
-        private bool _wmiThermalFailed = true;
-        private bool _wmiStorageFailed = true;
-        private bool _wmiCimFailed = true;
+        // Motherboard thermal zones come from Performance Counters (non-admin,
+        // Store-compliant). The old WMI fallbacks were permanently disabled and
+        // have been removed.
         private bool _autoReloadTried;
         private bool _computerOpen;
 
         public event Action<TemperatureReading>? TemperatureChanged;
         public TemperatureReading CurrentReading { get; private set; } = new(0, "Initializing...", null, new List<HardwareTemps>(), CpuSensorStatus.NotDetected);
 
-        public TemperatureService(AppSettings settings)
+        public TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard = null)
         {
             _settings = settings;
-            
-            // Only enable hardware types that provide temperature readings
-            // Network, Memory, PSU, Battery, Controller typically don't provide useful temps
+            _crashGuard = crashGuard;
+
+            // Hardware whose native libraries crashed HotCPU on an earlier run
+            // stays off (see HardwareCrashGuard).
+            bool gpu = crashGuard?.IsBlocked(HardwareCrashGuard.OpenWithoutGpu) != true;
+            bool extras = crashGuard?.IsBlocked(HardwareCrashGuard.OpenMinimal) != true;
+
             _computer = new Computer 
             { 
                 IsCpuEnabled = true,
-                IsGpuEnabled = true,
+                IsGpuEnabled = gpu && extras,
                 IsMotherboardEnabled = true,
-                IsStorageEnabled = true,
-                // Disabled to reduce memory footprint:
-                IsNetworkEnabled = true,
-                IsControllerEnabled = true,
-                IsMemoryEnabled = true,
-                IsPsuEnabled = true,
-                IsBatteryEnabled = true
+                IsStorageEnabled = extras,
+                // Also enabled because users can pin these sensors to the tray
+                // or log them (network throughput, RAM load, fans, battery):
+                IsNetworkEnabled = extras,
+                IsControllerEnabled = extras,
+                IsMemoryEnabled = extras,
+                IsPsuEnabled = extras,
+                IsBatteryEnabled = extras
             };
 
             // Initialize Performance Counters
@@ -65,20 +66,11 @@ namespace HotCPU
             }
             catch { /* Ignore permission errors */ }
 
-            // Try Initialize NvAPI. Failures are common on non-NVIDIA systems
-            // and on machines with broken/outdated drivers. Keep this isolated
-            // so a bad NvAPI never blocks the rest of the service from starting.
-            try
-            {
-                NVIDIA.Initialize();
-                _isNvApiInitialized = true;
-            }
-            catch 
-            {
-                // Likely no NVIDIA card or driver issues
-                _isNvApiInitialized = false;
-            }
-            
+            // NVIDIA GPUs are read through LibreHardwareMonitor only. The
+            // separate NvAPIWrapper path was removed: it duplicated the same
+            // sensors and its fixed-size array marshalling crashed the app
+            // with access violations on some drivers.
+
             _cachedCpuName = GetCpuNameFromWmi();
 
             _timer = new System.Timers.Timer(_settings.RefreshIntervalMs);
@@ -96,8 +88,7 @@ namespace HotCPU
                     if (_disposed) return;
                     try
                     {
-                        _computer.Open();
-                        _computerOpen = true;
+                        OpenComputer();
                     }
                     catch (Exception ex)
                     {
@@ -163,8 +154,7 @@ namespace HotCPU
 
                 try
                 {
-                    _computer.Open();
-                    _computerOpen = true;
+                    OpenComputer();
                     reading = UpdateTemperatureCore();
                 }
                 catch (Exception ex)
@@ -180,6 +170,21 @@ namespace HotCPU
             if (!_disposed)
             {
                 try { _timer.Start(); } catch { /* safe to ignore when disposed */ }
+            }
+        }
+
+        /// <summary>Opens LibreHardwareMonitor. Caller holds _computerLock.</summary>
+        private void OpenComputer()
+        {
+            _crashGuard?.Enter(HardwareCrashGuard.OpenStage);
+            try
+            {
+                _computer.Open();
+                _computerOpen = true;
+            }
+            finally
+            {
+                _crashGuard?.Exit();
             }
         }
 
@@ -273,8 +278,17 @@ namespace HotCPU
             var allHardwareTemps = new List<HardwareTemps>();
 
             // === LibreHardwareMonitor (Primary Source) ===
+            try
+            {
             foreach (var hardware in _computer.Hardware)
             {
+                string stage = hardware.HardwareType.ToString();
+                if (_crashGuard?.IsBlocked(stage) == true)
+                    continue;
+
+                // Recorded so a native crash inside this device's vendor
+                // library is known on the next start (see HardwareCrashGuard).
+                _crashGuard?.Enter(stage);
                 try
                 {
                     hardware.Update();
@@ -320,23 +334,10 @@ namespace HotCPU
                     mainCpuTemp = GetMainCpuTemp(hwTemps.Sensors);
                 }
             }
-
-            // === NvAPI (NVIDIA GPU Source) ===
-            if (_isNvApiInitialized)
+            }
+            finally
             {
-                try
-                {
-                    var nvidiaTemps = GetNvidiaTemperatures();
-                    if (nvidiaTemps.Sensors.Any())
-                        allHardwareTemps.Add(nvidiaTemps);
-                }
-                catch
-                {
-                    // One bad poll should not permanently disable NvAPI, but
-                    // repeated native failures are handled by the outer catch
-                    // around UpdateTemperature. If Unload is needed we do that
-                    // on Dispose only.
-                }
+                _crashGuard?.Exit();
             }
 
             // === Performance Counters (Non-Admin Fallback for Motherboard) ===
@@ -349,36 +350,6 @@ namespace HotCPU
                         allHardwareTemps.Add(perfTemps);
                 }
                 catch { }
-            }
-
-            // === WMI Temperature Sensors (Backup Source for Thermal Zones) ===
-            if (!_wmiThermalFailed)
-            {
-                var (wmiTemps, failed) = GetWmiTemperatures();
-                if (failed)
-                    _wmiThermalFailed = true;
-                else if (wmiTemps.Sensors.Any())
-                    allHardwareTemps.Add(wmiTemps);
-            }
-
-            // === WMI Storage Temperatures (Backup for Disks) ===
-            if (!_wmiStorageFailed)
-            {
-                var (diskTemps, failed) = GetStorageTemperaturesFromWmi();
-                if (failed)
-                    _wmiStorageFailed = true;
-                else if (diskTemps.Sensors.Any())
-                    allHardwareTemps.Add(diskTemps);
-            }
-
-            // === CIMv2 Thermal Zone Information (Standard User Friendly) ===
-            if (!_wmiCimFailed)
-            {
-                var (cimTemps, failed) = GetCimTemperatures();
-                if (failed)
-                    _wmiCimFailed = true;
-                else if (cimTemps.Sensors.Any())
-                    allHardwareTemps.Add(cimTemps);
             }
 
             // Classify the CPU-sensor state so the UI can be honest about
@@ -436,45 +407,6 @@ namespace HotCPU
         }
 
 
-
-        private HardwareTemps GetNvidiaTemperatures()
-        {
-            var nvTemps = new HardwareTemps("NVIDIA GPU (NvAPI)", "🎮", "GpuNvidia");
-
-            try
-            {
-                // if (!NVIDIA.IsAvailable) return nvTemps;
-
-                foreach (var gpu in PhysicalGPU.GetPhysicalGPUs())
-                {
-                    try
-                    {
-                        var name = HotCPU.Helpers.StringHelper.SimplifyHardwareName(gpu.FullName);
-                        // Thermal Sensors
-                        foreach (var sensor in gpu.ThermalInformation.ThermalSensors)
-                        {
-                            var temp = (float)sensor.CurrentTemperature;
-                            // Sanity check
-                            if (temp <= 0 || temp >= 200) continue;
-
-                            var rawSensName = sensor.Target.ToString();
-                            // "GPU", "Memory", "PowerSupply", "Board"
-                            
-                            var sensorName = HotCPU.Helpers.StringHelper.CleanSensorName(rawSensName, name);
-
-                            var id = $"NvAPI_{name}_{sensor.Target}";
-                            UpdateHistory(id, temp);
-
-                            nvTemps.Sensors.Add(new SensorTemp(sensorName, temp, "Temperature", "°C", GetHistory(id), id));
-                        }
-                    }
-                    catch { }
-                }
-            }
-            catch { }
-
-            return nvTemps;
-        }
 
         // History tracking
         private readonly Dictionary<string, Queue<float>> _sensorHistory = new();
@@ -591,8 +523,6 @@ namespace HotCPU
                         LogWeirdSensor("WEIRD LOAD %", sensor.Name, id, sensor.SensorType, val, hardware.Name);
                     }
 
-                    UpdateHistory(id, val);
-
                     var simplifiedName = HotCPU.Helpers.StringHelper.CleanSensorName(sensor.Name, hwTemps.Name);
                     var type = sensor.SensorType.ToString();
                     var unit = GetUnitForSensorType(sensor.SensorType);
@@ -622,6 +552,10 @@ namespace HotCPU
                         LogWeirdSensor("BLOCKED (extreme value)", sensor.Name, id, sensor.SensorType, val, hardware.Name);
                         continue;
                     }
+
+                    // Only accepted readings go into the history (sparklines,
+                    // "non-zero average" filter).
+                    UpdateHistory(id, val);
 
                     hwTemps.Sensors.Add(new SensorTemp(
                         simplifiedName, 
@@ -721,17 +655,15 @@ namespace HotCPU
                         }
                             
                         
-                        // Clean sensor name relative to SUBhardware name
-                        if (name.Contains("-"))
-                        {
-                            var parts = name.Split('-');
-                            if (parts.Length > 1) name = parts[1].Trim();
-                        }
+                        // Clean sensor name relative to SUBhardware name: drop the
+                        // "<SubHardware> - " prefix but keep the rest intact, even
+                        // if it contains dashes itself.
+                        int sep = name.IndexOf(" - ", StringComparison.Ordinal);
+                        if (sep >= 0 && sep + 3 < name.Length)
+                            name = name.Substring(sep + 3).Trim();
                         
                         var simplifiedSensor = HotCPU.Helpers.StringHelper.CleanSensorName(name, subHardware.Name);
 
-                        UpdateHistory(id, val);
-                        
                         var type = sensor.SensorType.ToString();
                         var unit = GetUnitForSensorType(sensor.SensorType);
 
@@ -760,6 +692,8 @@ namespace HotCPU
                             continue;
                         }
 
+                        UpdateHistory(id, val);
+
                         hwTemps.Sensors.Add(new SensorTemp(
                             simplifiedSensor, 
                             val,
@@ -773,202 +707,6 @@ namespace HotCPU
                 CollectSubHardware(subHardware, hwTemps);
             }
         }
-
-        /// <summary>
-        /// Tests if a WMI class is available and queryable without throwing exceptions.
-        /// This specifically tests the MoveNext() call which is where "Not supported" errors occur.
-        /// </summary>
-        private bool IsWmiClassAvailable(string wmiNamespace, string className)
-        {
-            try
-            {
-                // Use WHERE FALSE to check class validity without triggering expensive/unsupported enumeration
-                using var searcher = new ManagementObjectSearcher(
-                    wmiNamespace,
-                    $"SELECT * FROM {className} WHERE FALSE");
-                using var collection = searcher.Get();
-                using var enumerator = collection.GetEnumerator();
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-        private (HardwareTemps temps, bool failed) GetWmiTemperatures()
-        {
-            var wmiTemps = new HardwareTemps("Motherboard / ACPI", "🌡️", "WMI_ACPI");
-
-            // Check if the WMI class is available before trying to query it
-            if (!IsWmiClassAvailable(@"root\WMI", "MSAcpi_ThermalZoneTemperature"))
-            {
-                return (wmiTemps, failed: true);
-            }
-
-            try
-            {
-                // MSAcpi_ThermalZoneTemperature (Legacy Thermal Zones)
-                using var searcher = new ManagementObjectSearcher(
-                    @"root\WMI",
-                    "SELECT * FROM MSAcpi_ThermalZoneTemperature");
-
-                using var collection = searcher.Get();
-                
-                foreach (ManagementObject obj in collection)
-                {
-                    using (obj)
-                    {
-                        try
-                        {
-                            var tempKelvin = Convert.ToDouble(obj["CurrentTemperature"]) / 10.0;
-                            var tempCelsius = (float)(tempKelvin - 273.15);
-                            
-                            // Ignore invalid readings (absolute zero or absurdly high)
-                            if (tempCelsius < -50 || tempCelsius > 200) continue;
-
-                            var name = obj["InstanceName"]?.ToString() ?? "Thermal Zone";
-                            if (name.Contains("\\"))
-                                name = name.Split('\\').Last();
-                            
-                            var id = $"WMI_Process_{name}";
-                            UpdateHistory(id, tempCelsius);
-
-                            wmiTemps.Sensors.Add(new SensorTemp(name, tempCelsius, "Temperature", "°C", GetHistory(id), id));
-                        }
-                        catch { }
-                    }
-                }
-            }
-            catch
-            {
-                // Any error during enumeration - signal failure
-                return (wmiTemps, failed: true);
-            }
-
-            return (wmiTemps, failed: false);
-        }
-
-        private (HardwareTemps temps, bool failed) GetStorageTemperaturesFromWmi()
-        {
-            var diskTemps = new HardwareTemps("Storage (WMI)", "💾", "WMI_Storage");
-
-            try
-            {
-                // MSFT_PhysicalDisk (Modern Windows Storage API)
-                // Requires Windows 8/10/11
-                using var searcher = new ManagementObjectSearcher(
-                    @"root\Microsoft\Windows\Storage",
-                    "SELECT * FROM MSFT_PhysicalDisk");
-
-                using var collection = searcher.Get();
-                
-                // Wrap enumeration in try-catch because MoveNext() can throw ManagementException
-                try
-                {
-                    foreach (ManagementObject obj in collection)
-                    {
-                        using (obj)
-                        {
-                            try
-                            {
-                                var name = obj["FriendlyName"]?.ToString() ?? "Unknown Disk";
-                                var tempObj = obj["Temperature"]; // Usually in Celsius already for this API
-                                
-                                if (tempObj != null)
-                                {
-                                    var tempCelsius = Convert.ToSingle(tempObj);
-                                    var id = $"WMI_Disk_{name}";
-                                    UpdateHistory(id, tempCelsius);
-                                    
-                                    var simpleDisk = HotCPU.Helpers.StringHelper.SimplifyHardwareName(name);
-                                    
-                                    diskTemps.Sensors.Add(new SensorTemp(simpleDisk, tempCelsius, "Temperature", "°C", GetHistory(id), id));
-                                }
-                            }
-                            catch { }
-                        }
-                    }
-                }
-                catch (ManagementException)
-                {
-                    // WMI class not supported - signal failure
-                    return (diskTemps, failed: true);
-                }
-            }
-            catch
-            {
-                // Other errors - signal failure
-                return (diskTemps, failed: true);
-            }
-
-            return (diskTemps, failed: false);
-        }
-
-        private (HardwareTemps temps, bool failed) GetCimTemperatures()
-        {
-            var cimTemps = new HardwareTemps("Motherboard / ACPI (CIM)", "🌡️", "WMI_CIM");
-
-            try
-            {
-                // Win32_PerfFormattedData_Counters_ThermalZoneInformation
-                // Accessible to standard users usually
-                using var searcher = new ManagementObjectSearcher(
-                    @"root\CIMv2",
-                    "SELECT Name, Temperature FROM Win32_PerfFormattedData_Counters_ThermalZoneInformation WHERE Temperature > 0");
-
-                using var collection = searcher.Get();
-                
-                // Wrap enumeration in try-catch because MoveNext() can throw ManagementException
-                try
-                {
-                    foreach (ManagementObject obj in collection)
-                    {
-                        using (obj)
-                        {
-                            try
-                            {
-                                var tempKelvin = Convert.ToDouble(obj["Temperature"]);
-                                // Some implementations use raw Kelvin, others might be already Celsius or scaled
-                                // Standard WMI Thermal Zone is tenths of Kelvin usually, but PerfCounters can be different.
-                                // However, Win32_PerfFormattedData_Counters_ThermalZoneInformation often mirrors MSAcpi_ThermalZoneTemperature.
-                                // Let's assume K for safety if > 200, otherwise C.
-                                
-                                float tempCelsius = (float)tempKelvin; 
-                                
-                                // If it's huge, it's likely Kelvin
-                                if (tempCelsius > 200)
-                                    tempCelsius = (float)(tempKelvin - 273.15);
-                                    
-                                // Sanity check
-                                if (tempCelsius < -50 || tempCelsius > 200) continue;
-
-                                var name = obj["Name"]?.ToString() ?? "Thermal Zone";
-                                
-                                var id = $"WMI_CIM_{name}";
-                                UpdateHistory(id, tempCelsius);
-
-                                cimTemps.Sensors.Add(new SensorTemp(name, tempCelsius, "Temperature", "°C", GetHistory(id), id));
-                            }
-                            catch { }
-                        }
-                    }
-                }
-                catch (ManagementException)
-                {
-                    // WMI class not supported - signal failure
-                    return (cimTemps, failed: true);
-                }
-            }
-            catch
-            {
-                // Other errors - signal failure
-                return (cimTemps, failed: true);
-            }
-
-            return (cimTemps, failed: false);
-        }
-
 
         private string GetCpuNameFromWmi()
         {
@@ -1102,11 +840,47 @@ namespace HotCPU
             SensorType.Factor => "x",
             SensorType.Data => "GB",
             SensorType.SmallData => "MB",
-            SensorType.Throughput => "KB/s",
+            SensorType.Throughput => "B/s", // LHM reports bytes per second
             SensorType.TimeSpan => "s",
             SensorType.Energy => "mWh",
             _ => ""
         };
+
+        // Thermal-zone counters are expensive to create, so they are built once
+        // and reused; the instance list is refreshed once a minute.
+        private readonly Dictionary<string, PerformanceCounter> _thermalCounters = new();
+        private DateTime _thermalInstancesRefreshedUtc = DateTime.MinValue;
+        private static readonly TimeSpan ThermalInstanceRefreshInterval = TimeSpan.FromMinutes(1);
+
+        private void RefreshThermalCounters()
+        {
+            if (_thermalCategory == null) return;
+            if (DateTime.UtcNow - _thermalInstancesRefreshedUtc < ThermalInstanceRefreshInterval) return;
+            _thermalInstancesRefreshedUtc = DateTime.UtcNow;
+
+            var instanceNames = new HashSet<string>(_thermalCategory.GetInstanceNames());
+
+            foreach (var gone in _thermalCounters.Keys.Where(k => !instanceNames.Contains(k)).ToList())
+            {
+                try { _thermalCounters[gone].Dispose(); } catch { }
+                _thermalCounters.Remove(gone);
+            }
+
+            foreach (var instance in instanceNames)
+            {
+                if (_thermalCounters.ContainsKey(instance)) continue;
+                try
+                {
+                    var counter = new PerformanceCounter("Thermal Zone Information", "High Precision Temperature", instance, readOnly: true);
+                    counter.NextValue(); // prime: the first read of some counters is 0
+                    _thermalCounters[instance] = counter;
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"[HotCPU PERF] Cannot open counter for {instance}: {ex.Message}");
+                }
+            }
+        }
 
         private HardwareTemps GetPerformanceCounterTemperatures()
         {
@@ -1115,22 +889,16 @@ namespace HotCPU
             try
             {
                 if (_thermalCategory == null) return temps;
+                RefreshThermalCounters();
 
-                var instanceNames = _thermalCategory.GetInstanceNames();
-                System.Diagnostics.Debug.WriteLine($"[HotCPU PERF] Thermal Zone instances found: {instanceNames.Length}");
-                
-                foreach (var instance in instanceNames)
+                foreach (var (instance, counter) in _thermalCounters)
                 {
                     try
                     {
-                        // Some systems report duplicates or invalid names, handle gracefully
-                        using var counter = new PerformanceCounter("Thermal Zone Information", "High Precision Temperature", instance);
-                        counter.NextValue(); // First read is always 0
                         var rawValue = counter.NextValue();
-                        
+
                         // "High Precision Temperature" is typically in 1/10ths of Kelvin.
                         // Standard: 273.15 K = 0 C. So 3010 = 301.0 K = 27.85 C.
-                        
                         if (rawValue > 0)
                         {
                             float celsius = rawValue;
@@ -1148,7 +916,6 @@ namespace HotCPU
 
                             if (celsius > -50 && celsius < 200)
                             {
-                                System.Diagnostics.Debug.WriteLine($"[HotCPU PERF] Found Valid Temp: {instance} = {celsius}°C (Raw: {rawValue})");
                                 var id = $"Perf_TZ_{instance}";
                                 UpdateHistory(id, celsius);
                                 temps.Sensors.Add(new SensorTemp(instance, celsius, "Temperature", "°C", GetHistory(id), id));
@@ -1177,19 +944,41 @@ namespace HotCPU
             try { _timer.Elapsed -= OnTimerElapsed; } catch { }
             try { _timer.Dispose(); } catch { }
 
-            lock (_computerLock)
+            // Wait a little for a poll in progress, but never hang the UI
+            // thread on exit (or at Windows sign-out) behind a stuck driver
+            // call. If the lock is not free, the process is about to end and
+            // Windows releases the handles anyway.
+            bool locked = false;
+            try
             {
-                if (_computerOpen)
+                Monitor.TryEnter(_computerLock, TimeSpan.FromSeconds(2), ref locked);
+                if (locked)
                 {
-                    try { _computer.Close(); } catch { }
-                    _computerOpen = false;
+                    if (_computerOpen)
+                    {
+                        try { _computer.Close(); } catch { }
+                        _computerOpen = false;
+                    }
+
+                    foreach (var counter in _thermalCounters.Values)
+                    {
+                        try { counter.Dispose(); } catch { }
+                    }
+                    _thermalCounters.Clear();
+                }
+                else
+                {
+                    DebugLog.Warn("Temp", "Dispose: a sensor poll is still running; skipping hardware close");
                 }
             }
-
-            if (_isNvApiInitialized)
+            finally
             {
-                try { NVIDIA.Unload(); } catch { }
-                _isNvApiInitialized = false;
+                if (locked) Monitor.Exit(_computerLock);
+            }
+
+            if (locked)
+            {
+                try { _crashGuard?.Dispose(); } catch { }
             }
         }
     }

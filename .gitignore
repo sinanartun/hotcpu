@@ -131,3 +131,9 @@ dist/
 .DS_Store
 Thumbs.db
 .vs
+# Code-signing keys must never be committed (keep them outside the repo)
+*.pfx
+*.p12
+
+# Rust build output
+benchmark/target/

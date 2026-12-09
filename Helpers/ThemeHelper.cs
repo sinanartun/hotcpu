@@ -16,7 +16,44 @@ namespace HotCPU.Helpers
             return !GetSystemIsLightTheme();
         }
 
+        // Read on every tray icon render, so cache it and invalidate when Windows
+        // reports a personalization change.
+        private static bool? _cachedSystemIsLight;
+        private static bool _subscribed;
+        private static readonly object _cacheLock = new();
+
         private static bool GetSystemIsLightTheme()
+        {
+            lock (_cacheLock)
+            {
+                if (!_subscribed)
+                {
+                    _subscribed = true;
+                    try
+                    {
+                        SystemEvents.UserPreferenceChanged += (_, e) =>
+                        {
+                            if (e.Category == UserPreferenceCategory.General ||
+                                e.Category == UserPreferenceCategory.VisualStyle ||
+                                e.Category == UserPreferenceCategory.Color)
+                            {
+                                lock (_cacheLock) { _cachedSystemIsLight = null; }
+                            }
+                        };
+                    }
+                    catch { /* no message pump (tests): fall back to reading every time */ _subscribed = false; }
+                }
+
+                if (_cachedSystemIsLight is bool cached && _subscribed)
+                    return cached;
+
+                bool value = ReadSystemIsLightTheme();
+                _cachedSystemIsLight = value;
+                return value;
+            }
+        }
+
+        private static bool ReadSystemIsLightTheme()
         {
             try
             {
