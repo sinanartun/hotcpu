@@ -60,6 +60,10 @@ namespace HotCPU
         private ComboBox _cmbCurrency = null!;
         private ComboBox _cmbPsuEfficiency = null!;
         private NumericUpDown _numSystemOverhead = null!;
+        private Button _btnRefreshMonitors = null!;
+        private Panel _monitorListPanel = null!;
+        private readonly List<MonitorRow> _monitorRows = new();
+        private sealed record MonitorRow(Helpers.ConnectedMonitor Monitor, CheckBox Enabled, NumericUpDown Watts);
         private static readonly (string Label, int Percent)[] PsuEfficiencyPresets =
         {
             ("80+ Bronze (85%)",   85),
@@ -2258,6 +2262,200 @@ namespace HotCPU
             _cmbPsuEfficiency = CreateComboBox(page, x + 102, y, 196);
             foreach (var preset in PsuEfficiencyPresets)
                 _cmbPsuEfficiency.Items.Add(preset.Label);
+            y += 34;
+
+            // Monitors plug into the wall directly, so they are added on top of the PSU estimate.
+            // One row per connected monitor; rows are (re)built by RefreshMonitorRows.
+            AddLabel(page, "Monitors:", x, y + 4);
+            _btnRefreshMonitors = new Button
+            {
+                Text = "Refresh",
+                Location = new Point(x + 102, y),
+                Size = new Size(MonitorRefreshButtonWidth, 26),
+                Cursor = Cursors.Hand,
+            };
+            _btnRefreshMonitors.Click += (_, _) => RefreshMonitorRows(Helpers.MonitorInfoProvider.Refresh());
+            page.Controls.Add(_btnRefreshMonitors);
+            y += 32;
+
+            _monitorListPanel = new Panel
+            {
+                Location = new Point(x, y),
+                Size = new Size(520, 0),
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            };
+            page.Controls.Add(_monitorListPanel);
+        }
+
+        private const int MonitorRefreshButtonWidth = 80;
+
+        /// <summary>
+        /// Rebuilds the per-monitor rows for the connected monitors. Values being
+        /// edited are kept for monitors that are still connected; monitors seen
+        /// for the first time get a default entry (enabled, typical watts).
+        /// </summary>
+        private void RefreshMonitorRows(IReadOnlyList<Helpers.ConnectedMonitor> monitors)
+        {
+            var edited = _monitorRows.ToDictionary(
+                r => r.Monitor.Id,
+                r => (Enabled: r.Enabled.Checked, Watts: (int)r.Watts.Value),
+                StringComparer.OrdinalIgnoreCase);
+            _monitorRows.Clear();
+
+            EnsureMonitorEntries(monitors);
+            var saved = (_settings.Monitors ?? new List<MonitorPowerEntry>())
+                .GroupBy(m => m.Id, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+
+            // Controls created after the form's DPI scaling must be scaled by hand;
+            // the Refresh button's width tells how much the form was scaled.
+            float scale = _btnRefreshMonitors.Width / (float)MonitorRefreshButtonWidth;
+
+            var rows = new Panel
+            {
+                Location = Point.Empty,
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            };
+
+            var dimLabels = new List<Label>();
+            int y = 0;
+            if (monitors.Count == 0)
+            {
+                var none = new Label { Text = "No monitors detected", Location = new Point(0, y + 4), AutoSize = true };
+                rows.Controls.Add(none);
+                dimLabels.Add(none);
+                y += 28;
+            }
+
+            foreach (var monitor in monitors)
+            {
+                bool enabled = true;
+                int watts = Helpers.MonitorInfoProvider.GetDefaultWatts(monitor.Width, monitor.Height);
+                if (edited.TryGetValue(monitor.Id, out var e))
+                {
+                    enabled = e.Enabled;
+                    watts = e.Watts;
+                }
+                else if (saved.TryGetValue(monitor.Id, out var entry))
+                {
+                    enabled = entry.Enabled;
+                    watts = entry.Watts;
+                }
+
+                var chk = new CheckBox
+                {
+                    Text = monitor.Width > 0 && monitor.Height > 0
+                        ? $"{monitor.Name} ({monitor.Width}\u00D7{monitor.Height})"
+                        : monitor.Name,
+                    Location = new Point(0, y + 2),
+                    Size = new Size(292, 24),
+                    AutoEllipsis = true,
+                    Checked = enabled,
+                    UseVisualStyleBackColor = true,
+                };
+                rows.Controls.Add(chk);
+
+                var num = new NumericUpDown
+                {
+                    Location = new Point(300, y + 1),
+                    Width = 68,
+                    Minimum = 0,
+                    Maximum = 300,
+                    Increment = 5,
+                    Value = Math.Clamp(watts, 0, 300),
+                    Enabled = enabled,
+                };
+                rows.Controls.Add(num);
+                chk.CheckedChanged += (_, _) => num.Enabled = chk.Checked;
+
+                var unit = new Label { Text = "W", Location = new Point(374, y + 4), AutoSize = true };
+                rows.Controls.Add(unit);
+
+                _monitorRows.Add(new MonitorRow(monitor, chk, num));
+                y += 34;
+            }
+
+            var hint = new Label
+            {
+                Text = "~20-30 W for a 27\" LED monitor, 40-60 W for large / HDR displays.",
+                Location = new Point(0, y),
+                AutoSize = true,
+                MaximumSize = new Size(520, 0),
+            };
+            rows.Controls.Add(hint);
+            dimLabels.Add(hint);
+
+            WrapModernInputs(rows);
+            if (Math.Abs(scale - 1f) > 0.01f)
+                rows.Scale(new SizeF(scale, scale));
+
+            _monitorListPanel.SuspendLayout();
+            foreach (Control old in _monitorListPanel.Controls.Cast<Control>().ToList())
+            {
+                _monitorListPanel.Controls.Remove(old);
+                old.Dispose();
+            }
+            _monitorListPanel.Controls.Add(rows);
+            _monitorListPanel.ResumeLayout(true);
+
+            var theme = Helpers.ThemeHelper.GetTheme(_settings);
+            UpdateControlTheme(rows, theme.Surface, theme.Text, theme.Border);
+            foreach (var label in dimLabels)
+                label.ForeColor = theme.DimText;
+        }
+
+        /// <summary>
+        /// Adds a default entry (enabled, typical watts) for each connected monitor
+        /// that has none yet, so it is counted from now on.
+        /// </summary>
+        private void EnsureMonitorEntries(IReadOnlyList<Helpers.ConnectedMonitor> monitors)
+        {
+            var current = _settings.Monitors ?? new List<MonitorPowerEntry>();
+            var missing = monitors
+                .Where(m => !current.Any(e => string.Equals(e.Id, m.Id, StringComparison.OrdinalIgnoreCase)))
+                .ToList();
+            if (missing.Count == 0 && _settings.Monitors != null) return;
+
+            // Replace the list instead of mutating it: the power tracker reads it from another thread.
+            var updated = new List<MonitorPowerEntry>(current);
+            foreach (var m in missing)
+            {
+                updated.Add(new MonitorPowerEntry
+                {
+                    Id = m.Id,
+                    Name = m.Name,
+                    Enabled = true,
+                    Watts = Helpers.MonitorInfoProvider.GetDefaultWatts(m.Width, m.Height),
+                });
+            }
+            _settings.Monitors = updated;
+        }
+
+        private void ApplyMonitorRowsToSettings()
+        {
+            var updated = new List<MonitorPowerEntry>();
+            foreach (var entry in _settings.Monitors ?? new List<MonitorPowerEntry>())
+            {
+                updated.Add(new MonitorPowerEntry { Id = entry.Id, Name = entry.Name, Enabled = entry.Enabled, Watts = entry.Watts });
+            }
+
+            foreach (var row in _monitorRows)
+            {
+                var target = updated.FirstOrDefault(e => string.Equals(e.Id, row.Monitor.Id, StringComparison.OrdinalIgnoreCase));
+                if (target == null)
+                {
+                    target = new MonitorPowerEntry { Id = row.Monitor.Id };
+                    updated.Add(target);
+                }
+                target.Name = row.Monitor.Name;
+                target.Enabled = row.Enabled.Checked;
+                target.Watts = (int)row.Watts.Value;
+            }
+
+            // Disconnected monitors keep their entries; they are just not shown or counted.
+            _settings.Monitors = updated;
         }
 
         private void SelectClosestPsuEfficiencyPreset(int percent)
@@ -2292,6 +2490,7 @@ namespace HotCPU
                 _settings.PsuEfficiencyPercent = PsuEfficiencyPresets[psuIdx].Percent;
 
             _settings.BaseSystemOverheadWatts = (int)_numSystemOverhead.Value;
+            ApplyMonitorRowsToSettings();
         }
 
         private void BuildLoggingPanel(Panel page)
@@ -2741,6 +2940,8 @@ namespace HotCPU
             _cmbCurrency.SelectedIndex = curIdx >= 0 ? curIdx : 0;
             _numSystemOverhead.Value = Math.Clamp(_settings.BaseSystemOverheadWatts, (int)_numSystemOverhead.Minimum, (int)_numSystemOverhead.Maximum);
             SelectClosestPsuEfficiencyPreset(_settings.PsuEfficiencyPercent);
+            _monitorRows.Clear(); // reload from settings, not from edited rows
+            RefreshMonitorRows(Helpers.MonitorInfoProvider.Refresh());
             _chkWidgetTopMost.Checked = _settings.WidgetTopMost;
             _chkWidgetLocked.Checked = _settings.WidgetLocked;
             _chkWidgetAnimations.Checked = _settings.EnableWidgetAnimations;

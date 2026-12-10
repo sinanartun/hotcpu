@@ -11,11 +11,13 @@ namespace HotCPU
         double CpuWatts,
         double GpuWatts,
         double OverheadWatts,
+        double MonitorWatts,
         double PeakWallWatts,
         double AverageWallWatts,
         double SessionKwh,
         double SessionCost,
         double HourlyCost,
+        double DailyCost,
         TimeSpan SessionDuration,
         bool IsEstimated,
         int PsuEfficiencyPercent,
@@ -27,7 +29,8 @@ namespace HotCPU
     /// Integrates live system power draw into session energy (kWh) and estimated
     /// electricity cost. Uses a direct PSU power sensor when available; otherwise
     /// estimates wall draw from CPU Package + discrete GPU(s) + configurable base
-    /// system overhead divided by PSU efficiency.
+    /// system overhead divided by PSU efficiency. Optional monitor draw is added
+    /// on top of the wall figure, since displays plug into the wall directly.
     /// </summary>
     internal sealed class SessionPowerTracker
     {
@@ -35,6 +38,7 @@ namespace HotCPU
         private const double MaxSampleDeltaSeconds = 15.0;
 
         private readonly AppSettings _settings;
+        private readonly Func<IReadOnlyCollection<string>> _connectedMonitorIds;
         private readonly object _lock = new();
         private readonly Queue<float> _history = new();
 
@@ -45,12 +49,16 @@ namespace HotCPU
         private double _cpuWatts;
         private double _gpuWatts;
         private double _overheadWatts;
+        private double _monitorWatts;
         private double _peakWallWatts;
         private bool _isEstimated = true;
 
-        public SessionPowerTracker(AppSettings settings)
+        /// <param name="connectedMonitorIds">Ids of the monitors connected right now;
+        /// defaults to <see cref="Helpers.MonitorInfoProvider"/>. Injected by tests.</param>
+        public SessionPowerTracker(AppSettings settings, Func<IReadOnlyCollection<string>>? connectedMonitorIds = null)
         {
             _settings = settings ?? throw new ArgumentNullException(nameof(settings));
+            _connectedMonitorIds = connectedMonitorIds ?? Helpers.MonitorInfoProvider.GetConnectedIds;
         }
 
         public SessionPowerSnapshot RecordReading(TemperatureReading? reading, DateTime? utcNow = null)
@@ -59,11 +67,15 @@ namespace HotCPU
 
             lock (_lock)
             {
-                var sample = ExtractPowerSample(reading, _settings);
+                IReadOnlyCollection<string> connected;
+                try { connected = _connectedMonitorIds() ?? Array.Empty<string>(); }
+                catch { connected = Array.Empty<string>(); }
+                var sample = ExtractPowerSample(reading, _settings, connected);
                 _currentWallWatts = sample.WallWatts;
                 _cpuWatts = sample.CpuWatts;
                 _gpuWatts = sample.GpuWatts;
                 _overheadWatts = sample.OverheadWatts;
+                _monitorWatts = sample.MonitorWatts;
                 _isEstimated = sample.IsEstimated;
 
                 if (_currentWallWatts > _peakWallWatts)
@@ -120,17 +132,21 @@ namespace HotCPU
             double avgWatts = hours > 0.0001 ? (_sessionKwh * 1000.0) / hours : _currentWallWatts;
             double sessionCost = _sessionKwh * rate;
             double hourlyCost = (_currentWallWatts / 1000.0) * rate;
+            // Projected 24h cost if the session's average draw continues.
+            double dailyCost = (avgWatts / 1000.0) * 24.0 * rate;
 
             return new SessionPowerSnapshot(
                 CurrentWallWatts: _currentWallWatts,
                 CpuWatts: _cpuWatts,
                 GpuWatts: _gpuWatts,
                 OverheadWatts: _overheadWatts,
+                MonitorWatts: _monitorWatts,
                 PeakWallWatts: _peakWallWatts,
                 AverageWallWatts: avgWatts,
                 SessionKwh: _sessionKwh,
                 SessionCost: sessionCost,
                 HourlyCost: hourlyCost,
+                DailyCost: dailyCost,
                 SessionDuration: _sessionDuration,
                 IsEstimated: _isEstimated,
                 PsuEfficiencyPercent: eff,
@@ -144,15 +160,22 @@ namespace HotCPU
             double CpuWatts,
             double GpuWatts,
             double OverheadWatts,
+            double MonitorWatts,
             bool IsEstimated);
 
-        internal static PowerSample ExtractPowerSample(TemperatureReading? reading, AppSettings settings)
+        /// <param name="connectedMonitorIds">Monitors connected right now; null counts no monitors.</param>
+        internal static PowerSample ExtractPowerSample(
+            TemperatureReading? reading,
+            AppSettings settings,
+            IReadOnlyCollection<string>? connectedMonitorIds = null)
         {
             double overhead = Math.Clamp(settings.BaseSystemOverheadWatts, 0, 300);
             double efficiency = Math.Clamp(settings.PsuEfficiencyPercent, 60, 100) / 100.0;
+            // Monitors draw from the wall directly (not through the PC's PSU).
+            double monitors = ComputeMonitorWatts(settings, connectedMonitorIds);
 
             if (reading == null || reading.AllTemps == null || reading.AllTemps.Count == 0)
-                return new PowerSample(0, 0, 0, overhead, IsEstimated: true);
+                return new PowerSample(0, 0, 0, overhead, 0, IsEstimated: true);
 
             double cpuW = ExtractCpuWatts(reading.AllTemps);
             double gpuW = ExtractDiscreteGpuWatts(reading.AllTemps, hasCpuPower: cpuW > 0);
@@ -162,13 +185,38 @@ namespace HotCPU
             if (psuW.HasValue && psuW.Value > 0)
             {
                 double impliedOverhead = Math.Max(0, psuW.Value - cpuW - gpuW);
-                return new PowerSample(psuW.Value, cpuW, gpuW, impliedOverhead, IsEstimated: false);
+                return new PowerSample(psuW.Value + monitors, cpuW, gpuW, impliedOverhead, monitors, IsEstimated: false);
             }
 
             // 2. Estimate AC wall draw from DC component load + base system overhead.
             double dcTotal = cpuW + gpuW + overhead;
-            double wallW = dcTotal > 0 ? dcTotal / efficiency : 0;
-            return new PowerSample(wallW, cpuW, gpuW, overhead, IsEstimated: true);
+            if (dcTotal <= 0)
+                return new PowerSample(0, cpuW, gpuW, overhead, 0, IsEstimated: true);
+            double wallW = dcTotal / efficiency + monitors;
+            return new PowerSample(wallW, cpuW, gpuW, overhead, monitors, IsEstimated: true);
+        }
+
+        /// <summary>
+        /// Sum of the configured watts of monitors that are enabled and connected.
+        /// Monitors without a saved entry are not counted until Settings adds one.
+        /// </summary>
+        internal static double ComputeMonitorWatts(AppSettings settings, IReadOnlyCollection<string>? connectedMonitorIds)
+        {
+            // Settings replaces the list rather than mutating it, so this reference is a stable snapshot.
+            var entries = settings.Monitors;
+            if (entries == null || entries.Count == 0 || connectedMonitorIds == null || connectedMonitorIds.Count == 0)
+                return 0;
+
+            var connected = new HashSet<string>(connectedMonitorIds, StringComparer.OrdinalIgnoreCase);
+            var counted = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            double total = 0;
+            foreach (var m in entries)
+            {
+                if (m == null || !m.Enabled || string.IsNullOrEmpty(m.Id)) continue;
+                if (!connected.Contains(m.Id) || !counted.Add(m.Id)) continue;
+                total += Math.Clamp(m.Watts, 0, 300);
+            }
+            return total;
         }
 
         private static double? ExtractDirectPsuWatts(List<HardwareTemps> hardware)

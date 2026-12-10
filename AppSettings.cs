@@ -77,6 +77,11 @@ namespace HotCPU
         public string CurrencySymbol { get; set; } = "$";
         public int PsuEfficiencyPercent { get; set; } = 91;
         public int BaseSystemOverheadWatts { get; set; } = 40;
+        /// <summary>
+        /// Per-monitor draw, keyed by <see cref="Helpers.ConnectedMonitor.Id"/>.
+        /// Entries for monitors that are not connected are kept but not counted.
+        /// </summary>
+        public List<MonitorPowerEntry> Monitors { get; set; } = new();
         public bool WidgetTopMost { get; set; } = false;
         public bool WidgetLocked { get; set; } = false;
         public double WidgetOpacity { get; set; } = 0.94;
@@ -261,11 +266,43 @@ namespace HotCPU
 
             PsuEfficiencyPercent = Math.Clamp(PsuEfficiencyPercent, 60, 100);
             BaseSystemOverheadWatts = Math.Clamp(BaseSystemOverheadWatts, 0, 300);
+            Monitors = SanitizeMonitors(Monitors);
 
             // Thresholds must be strictly Warm < Hot < Critical, otherwise
             // TemperatureReading.Level skips levels and tray colors flicker.
             if (WarmThreshold >= HotThreshold) HotThreshold = WarmThreshold + 1;
             if (HotThreshold >= CriticalThreshold) CriticalThreshold = HotThreshold + 1;
         }
+
+        private static List<MonitorPowerEntry> SanitizeMonitors(List<MonitorPowerEntry>? monitors)
+        {
+            var result = new List<MonitorPowerEntry>();
+            if (monitors == null) return result;
+
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var m in monitors)
+            {
+                if (m == null || string.IsNullOrWhiteSpace(m.Id)) continue;
+                string id = m.Id.Trim();
+                if (!seen.Add(id)) continue;
+                result.Add(new MonitorPowerEntry
+                {
+                    Id = id,
+                    Name = (m.Name ?? string.Empty).Trim(),
+                    Enabled = m.Enabled,
+                    Watts = Math.Clamp(m.Watts, 0, 300),
+                });
+            }
+            return result;
+        }
+    }
+
+    /// <summary>User setting for one monitor's power draw (see <see cref="AppSettings.Monitors"/>).</summary>
+    internal sealed class MonitorPowerEntry
+    {
+        public string Id { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public bool Enabled { get; set; } = true;
+        public int Watts { get; set; }
     }
 }

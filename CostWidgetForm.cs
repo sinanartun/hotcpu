@@ -39,6 +39,7 @@ namespace HotCPU
         private readonly Font _fontLabel;
         private readonly Font _fontValue;
         private readonly Font _fontTileValue;
+        private readonly Font _fontTileValueCompact;
         private readonly Font _fontSmall;
 
         private readonly ContextMenuStrip _menu;
@@ -91,6 +92,7 @@ namespace HotCPU
             _fontLabel     = new Font("Segoe UI", 8.0f, FontStyle.Regular);
             _fontValue     = new Font("Segoe UI Semibold", 9.5f, FontStyle.Bold);
             _fontTileValue = new Font("Segoe UI Semibold", 10.5f, FontStyle.Bold);
+            _fontTileValueCompact = new Font("Segoe UI Semibold", 9f, FontStyle.Bold);
             _fontSmall     = new Font("Segoe UI", 7.5f, FontStyle.Regular);
 
             _menu = new ContextMenuStrip();
@@ -482,7 +484,7 @@ namespace HotCPU
             var pillTextSize = g.MeasureString(ratePill, _fontPill);
             float pillW = pillTextSize.Width + 14 * k;
             float pillH = 22 * k;
-            var pillRect = new RectangleF(Width - pad - pillW, y + 8 * k, pillW, pillH);
+            var pillRect = new RectangleF(Width - pad - pillW, y + 3 * k, pillW, pillH);
             using (var pillPath = CreateRoundedRect(pillRect, pillH / 2f))
             using (var pillFill = new SolidBrush(Color.FromArgb(theme.IsDark ? 48 : 30, theme.Accent)))
             using (var pillPen = new Pen(Color.FromArgb(theme.IsDark ? 120 : 90, theme.Accent), 1f))
@@ -494,6 +496,15 @@ namespace HotCPU
             using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
             {
                 g.DrawString(ratePill, _fontPill, pillBrush, pillRect, sf);
+            }
+
+            // Projected daily cost at the session's average draw, right-aligned under the pill.
+            string dailyText = $"≈ {SessionPowerTracker.FormatCost(_snapshot.DailyCost, _snapshot.CurrencySymbol)}/day";
+            var dailyRect = new RectangleF(pad, pillRect.Bottom + 2 * k, pillRect.Right - 2 * k - pad, 14 * k);
+            using (var dailyBrush = new SolidBrush(theme.DimText))
+            using (var sf = new StringFormat(StringFormatFlags.NoWrap) { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Near })
+            {
+                g.DrawString(dailyText, _fontSmall, dailyBrush, dailyRect, sf);
             }
 
             y += 42 * k;
@@ -535,13 +546,17 @@ namespace HotCPU
 
             y += 16 * k;
 
-            // 5. Three breakdown tiles: CPU / GPU / System
+            // 5. Breakdown tiles: CPU / GPU / System (+ Display: enabled, connected monitors)
+            bool showDisplay = _snapshot.MonitorWatts > 0;
+            int tileCount = showDisplay ? 4 : 3;
             float gap = 6 * k;
-            float tileW = (contentW - gap * 2) / 3f;
+            float tileW = (contentW - gap * (tileCount - 1)) / tileCount;
             float tileH = 44 * k;
             DrawBreakdownTile(g, new RectangleF(pad, y, tileW, tileH), "CPU", $"{Math.Round(_snapshot.CpuWatts):0} W", theme, k);
             DrawBreakdownTile(g, new RectangleF(pad + tileW + gap, y, tileW, tileH), "GPU", $"{Math.Round(_snapshot.GpuWatts):0} W", theme, k);
             DrawBreakdownTile(g, new RectangleF(pad + (tileW + gap) * 2, y, tileW, tileH), "System", $"{Math.Round(_snapshot.OverheadWatts):0} W", theme, k);
+            if (showDisplay)
+                DrawBreakdownTile(g, new RectangleF(pad + (tileW + gap) * 3, y, tileW, tileH), "Display", $"{Math.Round(_snapshot.MonitorWatts):0} W", theme, k);
 
             y += tileH + 10 * k;
 
@@ -593,7 +608,9 @@ namespace HotCPU
             using var lblBrush = new SolidBrush(theme.DimText);
             using var valBrush = new SolidBrush(theme.Text);
             g.DrawString(label, _fontSmall, lblBrush, rect.X + 8 * k, rect.Y + 5 * k);
-            g.DrawString(value, _fontTileValue, valBrush, rect.X + 8 * k, rect.Y + 19 * k);
+            // Narrow (4-tile) layouts fall back to a slightly smaller value font when "1000 W"-style text would clip.
+            var valueFont = g.MeasureString(value, _fontTileValue).Width > rect.Width - 10 * k ? _fontTileValueCompact : _fontTileValue;
+            g.DrawString(value, valueFont, valBrush, rect.X + 8 * k, rect.Y + 19 * k);
         }
 
         private static void DrawSparkline(Graphics g, RectangleF rect, float[] samples, Color accent, float k)
@@ -716,6 +733,7 @@ namespace HotCPU
                 _fontLabel.Dispose();
                 _fontValue.Dispose();
                 _fontTileValue.Dispose();
+                _fontTileValueCompact.Dispose();
                 _fontSmall.Dispose();
             }
             base.Dispose(disposing);
