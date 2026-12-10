@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Windows.Forms;
 using HotCPU.Localization;
@@ -12,8 +14,24 @@ namespace HotCPU
 {
     internal class SettingsForm : Form
     {
+        [DllImport("dwmapi.dll", PreserveSig = true)]
+        private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attr, ref int attrValue, int attrSize);
+
+        private const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
+        private const int DWMWA_CAPTION_COLOR = 35;
+        private const int DWMWA_TEXT_COLOR = 36;
+
         private readonly AppSettings _settings;
         private readonly Action _onSettingsChanged;
+
+        // Chrome & Navigation
+        private static readonly Font NavRegularFont = new Font("Segoe UI", 10.5f, FontStyle.Regular);
+        private static readonly Font NavBoldFont = new Font("Segoe UI Semibold", 10.5f, FontStyle.Bold);
+        private Panel _sidebarPanel = null!;
+        private Panel _bottomBar = null!;
+        private Label _brandTitleLabel = null!;
+        private Label _brandVersionLabel = null!;
+        private Button? _activeNavButton;
 
         // Content Panels
         private Panel _contentPanel = null!;
@@ -23,14 +41,56 @@ namespace HotCPU
         private Panel _panelTray = null!;
         private Panel _panelLogging = null!;
         private Panel _panelBenchmark = null!;
+        private Panel _panelWidgets = null!;
         
         // Nav Buttons
         private Button _btnGeneral = null!;
         private Button _btnColors = null!;
         private Button _btnSensors = null!;
         private Button _btnTray = null!;
+        private Button _btnWidgets = null!;
         private Button _btnLogging = null!;
         private Button _btnBenchmark = null!;
+
+        // Desktop Widget Controls
+        private CheckBox _chkShowCpuWidget = null!;
+        private CheckBox _chkShowGpuWidget = null!;
+        private CheckBox _chkShowCostWidget = null!;
+        private TextBox _txtElectricityRate = null!;
+        private ComboBox _cmbCurrency = null!;
+        private ComboBox _cmbPsuEfficiency = null!;
+        private NumericUpDown _numSystemOverhead = null!;
+        private static readonly (string Label, int Percent)[] PsuEfficiencyPresets =
+        {
+            ("80+ Bronze (85%)",   85),
+            ("80+ Silver (88%)",   88),
+            ("80+ Gold (89%)",     89),
+            ("80+ Platinum (91%)", 91),
+            ("80+ Titanium (93%)", 93),
+        };
+        private string _selectedWidgetStyleId = "Bento";
+        private CheckBox _chkWidgetTopMost = null!;
+        private CheckBox _chkWidgetLocked = null!;
+        private CheckBox _chkWidgetAnimations = null!;
+        private CheckBox _chkPauseInFullscreen = null!;
+        private ThemedSlider _widgetOpacityTrack = null!;
+        private Label _widgetOpacityValueLabel = null!;
+        private Button _btnResetWidgetPos = null!;
+        private Panel _styleGalleryBorder = null!;
+        private FlowLayoutPanel _styleGalleryFlow = null!;
+        private readonly Dictionary<string, Panel> _styleCards = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<string, Bitmap> _styleThumbnails = new(StringComparer.OrdinalIgnoreCase);
+        private Panel _themeGalleryBorder = null!;
+        private FlowLayoutPanel _themeGalleryFlow = null!;
+        private readonly Dictionary<string, Panel> _themeCards = new(StringComparer.OrdinalIgnoreCase);
+        private string _selectedThemeId = Helpers.ThemeHelper.AutoThemeId;
+        private DesktopWidgetForm? _previewWidget;
+
+        // Snapshot for live preview revert if the user cancels without saving
+        private readonly string _origThemeMode;
+        private readonly string _origWidgetStyle;
+        private readonly double _origWidgetOpacity;
+        private bool _saved;
 
         // Original Fields
         private CheckedListBox _sensorsCheckList = null!;
@@ -73,7 +133,6 @@ namespace HotCPU
         private List<string> _allFontFamilies = new();
         private Button _fontSizeMinusButton = null!;
         private Button _fontSizePlusButton = null!;
-        private ComboBox _themeCombo = null!;
         private Button _lightTextColorBtn = null!;
         private Button _darkTextColorBtn = null!;
         private CheckBox _useGradientCheck = null!;
@@ -102,6 +161,10 @@ namespace HotCPU
             _onSettingsChanged = onSettingsChanged;
             _availableHardware = availableHardware;
             _tempService = tempService;
+
+            _origThemeMode = settings.ThemeMode;
+            _origWidgetStyle = settings.WidgetStyle;
+            _origWidgetOpacity = settings.WidgetOpacity;
             
             // We can keep double buffering for smoothness, but no need for heavy composition if no bg image
             SetStyle(ControlStyles.DoubleBuffer | 
@@ -234,6 +297,37 @@ namespace HotCPU
             MessageBox.Show(this, message, "Start with Windows", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
+        protected override void OnHandleCreated(EventArgs e)
+        {
+            base.OnHandleCreated(e);
+            ApplyDwmTitleBar(Helpers.ThemeHelper.GetTheme(_settings));
+        }
+
+        private void ApplyDwmTitleBar(Helpers.AppTheme theme)
+        {
+            if (!IsHandleCreated) return;
+            try
+            {
+                int dark = theme.IsDark ? 1 : 0;
+                DwmSetWindowAttribute(Handle, DWMWA_USE_IMMERSIVE_DARK_MODE, ref dark, sizeof(int));
+
+                // COLORREF is 0x00BBGGRR
+                Color caption = theme.HasGradient ? theme.GradientStart!.Value : theme.NavBackground;
+                int captionRef = caption.R | (caption.G << 8) | (caption.B << 16);
+                DwmSetWindowAttribute(Handle, DWMWA_CAPTION_COLOR, ref captionRef, sizeof(int));
+
+                int textRef = theme.Text.R | (theme.Text.G << 8) | (theme.Text.B << 16);
+                DwmSetWindowAttribute(Handle, DWMWA_TEXT_COLOR, ref textRef, sizeof(int));
+            }
+            catch { /* Pre-Windows 11 or unsupported DWM attribute */ }
+        }
+
+        private static Color GetContrastTextColor(Color bg)
+        {
+            double luminance = (0.299 * bg.R) + (0.587 * bg.G) + (0.114 * bg.B);
+            return luminance > 155 ? Color.FromArgb(20, 20, 20) : Color.White;
+        }
+
         private void InitializeComponent()
         {
             Text = S("SettingsForm_Title");
@@ -243,66 +337,124 @@ namespace HotCPU
             // and the Save button could end up out of reach.
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            // Slightly wider so six top tabs fit without clipping.
-            ClientSize = new Size(640, 560);
-            // Resizable so it can always be made to fit a small or zoomed screen.
+            ClientSize = new Size(780, 580);
             FormBorderStyle = FormBorderStyle.Sizable;
-            MinimumSize = new Size(480, 400);
+            MinimumSize = new Size(640, 440);
             MaximizeBox = false;
             MinimizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
 
-            // Root table: nav | content | bottom bar — avoids Dock z-order overlap
-            // between tab content and Save/Cancel.
+            // Modern Windows 11 2-column layout: Left Sidebar | Content + Bottom Bar
             var root = new TableLayoutPanel
             {
                 Dock = DockStyle.Fill,
-                ColumnCount = 1,
-                RowCount = 3,
+                ColumnCount = 2,
+                RowCount = 2,
                 Padding = Padding.Empty,
                 Margin = Padding.Empty,
             };
-            root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 40f));   // nav
-            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));  // content
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 52f));  // buttons
+            root.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 196f)); // sidebar
+            root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));  // content
+            root.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));        // main area
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 58f));        // bottom bar
             Controls.Add(root);
 
-            // === Navigation Panel ===
+            // === Left Sidebar Navigation ===
+            _sidebarPanel = new Panel
+            {
+                Dock = DockStyle.Fill,
+                Padding = new Padding(10, 14, 10, 12),
+                Margin = Padding.Empty,
+            };
+            _sidebarPanel.Paint += (s, e) =>
+            {
+                var theme = Helpers.ThemeHelper.GetTheme(_settings);
+                using var pen = new Pen(theme.Border, 1f);
+                e.Graphics.DrawLine(pen, _sidebarPanel.Width - 1, 0, _sidebarPanel.Width - 1, _sidebarPanel.Height);
+            };
+            root.Controls.Add(_sidebarPanel, 0, 0);
+            root.SetRowSpan(_sidebarPanel, 2);
+
+            var brandPanel = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 52,
+                Padding = new Padding(8, 2, 4, 8),
+                BackColor = Color.Transparent,
+            };
+            _brandTitleLabel = new Label
+            {
+                Text = "HotCPU",
+                Font = new Font("Segoe UI Semibold", 13f, FontStyle.Bold),
+                AutoSize = true,
+                Location = new Point(8, 2),
+                BackColor = Color.Transparent,
+            };
+            string ver = typeof(SettingsForm).Assembly.GetName().Version?.ToString(3) ?? "1.0";
+            _brandVersionLabel = new Label
+            {
+                Text = $"v{ver}",
+                Font = new Font("Segoe UI", 8.25f, FontStyle.Regular),
+                AutoSize = true,
+                Location = new Point(9, 27),
+                BackColor = Color.Transparent,
+            };
+            brandPanel.Controls.Add(_brandTitleLabel);
+            brandPanel.Controls.Add(_brandVersionLabel);
+
             var navPanel = new FlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
-                // BackColor set by ApplyTheme
-                Padding = new Padding(5),
+                FlowDirection = FlowDirection.TopDown,
+                WrapContents = false,
+                Padding = new Padding(0, 6, 0, 0),
                 Margin = Padding.Empty,
+                BackColor = Color.Transparent,
             };
-            root.Controls.Add(navPanel, 0, 0);
+            _sidebarPanel.Controls.Add(navPanel);
+            _sidebarPanel.Controls.Add(brandPanel);
 
             // === Content Panel ===
             _contentPanel = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 BackColor = Color.Transparent,
-                Padding = new Padding(0),
+                Padding = new Padding(12, 8, 12, 8),
                 Margin = Padding.Empty,
             };
             _contentPanel.Paint += (s, e) =>
             {
-                bool isDark = Helpers.ThemeHelper.IsDarkMode(_settings);
-                Color overlayColor = isDark ? Color.FromArgb(40, 0, 0, 0) : Color.FromArgb(150, 255, 255, 255);
-                using var brush = new SolidBrush(overlayColor);
-                e.Graphics.FillRectangle(brush, _contentPanel.ClientRectangle);
+                var theme = Helpers.ThemeHelper.GetTheme(_settings);
+                var rect = _contentPanel.ClientRectangle;
+                if (rect.Width <= 0 || rect.Height <= 0) return;
+
+                if (theme.HasGradient)
+                {
+                    using var brush = new LinearGradientBrush(rect, theme.GradientStart!.Value, theme.GradientEnd!.Value, 135f);
+                    e.Graphics.FillRectangle(brush, rect);
+                }
+                else
+                {
+                    using var brush = new SolidBrush(theme.Background);
+                    e.Graphics.FillRectangle(brush, rect);
+                }
             };
-            root.Controls.Add(_contentPanel, 0, 1);
+            root.Controls.Add(_contentPanel, 1, 0);
 
             // === Bottom button bar ===
-            var bottomBar = new Panel
+            _bottomBar = new Panel
             {
                 Dock = DockStyle.Fill,
-                Padding = new Padding(12, 10, 12, 10),
+                Padding = new Padding(16, 12, 18, 12),
                 Margin = Padding.Empty,
             };
-            root.Controls.Add(bottomBar, 0, 2);
+            _bottomBar.Paint += (s, e) =>
+            {
+                var theme = Helpers.ThemeHelper.GetTheme(_settings);
+                using var pen = new Pen(theme.Border, 1f);
+                e.Graphics.DrawLine(pen, 0, 0, _bottomBar.Width, 0);
+            };
+            root.Controls.Add(_bottomBar, 1, 1);
 
             // Create Content Views
             _panelGeneral = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
@@ -317,25 +469,37 @@ namespace HotCPU
             _panelTray = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
             BuildTrayPanel(_panelTray);
 
+            _panelWidgets = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
+            BuildWidgetsPanel(_panelWidgets);
+
             _panelLogging = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
             BuildLoggingPanel(_panelLogging);
 
             _panelBenchmark = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
             BuildBenchmarkPanel(_panelBenchmark);
 
-            _btnGeneral = CreateNavButton("SettingsForm_Tab_General", navPanel, _panelGeneral);
-            _btnColors = CreateNavButton("SettingsForm_Tab_Colors", navPanel, _panelColors);
-            _btnSensors = CreateNavButton("SettingsForm_Tab_Sensors", navPanel, _panelSensors);
-            _btnTray = CreateNavButton("SettingsForm_Tab_Tray", navPanel, _panelTray);
-            _btnLogging = CreateNavButton("SettingsForm_Tab_Logging", navPanel, _panelLogging);
-            _btnBenchmark = CreateNavButton("SettingsForm_Tab_Benchmark", navPanel, _panelBenchmark);
+            // Replace clunky Win32 white-bordered inputs (TextBox, NumericUpDown,
+            // CheckedListBox) with sleek Fluent themed borders across all tabs.
+            WrapModernInputs(_panelGeneral);
+            WrapModernInputs(_panelColors);
+            WrapModernInputs(_panelSensors);
+            WrapModernInputs(_panelTray);
+            WrapModernInputs(_panelWidgets);
+            WrapModernInputs(_panelLogging);
+            WrapModernInputs(_panelBenchmark);
+
+            _btnGeneral   = CreateNavButton("SettingsForm_Tab_General",   "⚙",  navPanel, _panelGeneral);
+            _btnColors    = CreateNavButton("SettingsForm_Tab_Colors",    "🎨", navPanel, _panelColors);
+            _btnSensors   = CreateNavButton("SettingsForm_Tab_Sensors",   "📊", navPanel, _panelSensors);
+            _btnTray      = CreateNavButton("SettingsForm_Tab_Tray",      "🖥", navPanel, _panelTray);
+            _btnWidgets   = CreateNavButtonLiteral("Widgets",             "🧩", navPanel, _panelWidgets);
+            _btnLogging   = CreateNavButton("SettingsForm_Tab_Logging",   "📝", navPanel, _panelLogging);
+            _btnBenchmark = CreateNavButton("SettingsForm_Tab_Benchmark", "⚡", navPanel, _panelBenchmark);
 
             // Default View
             ShowPanel(_panelGeneral);
 
-            // Bottom Buttons (hosted in bottomBar so they never overlap tab
-            // content). A right-to-left flow keeps them right-aligned at any
-            // width, and AutoSize fits long translations.
+            // Bottom Buttons
             var buttonFlow = new FlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -345,26 +509,33 @@ namespace HotCPU
                 Padding = Padding.Empty,
                 BackColor = Color.Transparent,
             };
-            bottomBar.Controls.Add(buttonFlow);
+            _bottomBar.Controls.Add(buttonFlow);
 
             _saveButton = new Button
             {
                 Text = S("Common_Save"),
-                MinimumSize = new Size(80, 30),
+                MinimumSize = new Size(96, 32),
                 AutoSize = true,
+                Padding = new Padding(12, 0, 12, 0),
                 Margin = new Padding(10, 0, 0, 0),
-                UseVisualStyleBackColor = true
+                FlatStyle = FlatStyle.Flat,
+                Font = BoldUiFont,
+                Cursor = Cursors.Hand,
             };
+            _saveButton.FlatAppearance.BorderSize = 0;
             _saveButton.Click += SaveButton_Click;
             buttonFlow.Controls.Add(_saveButton);
 
             _cancelButton = new Button
             {
                 Text = S("Common_Cancel"),
-                MinimumSize = new Size(80, 30),
+                MinimumSize = new Size(90, 32),
                 AutoSize = true,
+                Padding = new Padding(10, 0, 10, 0),
                 Margin = new Padding(10, 0, 0, 0),
-                UseVisualStyleBackColor = true
+                FlatStyle = FlatStyle.Flat,
+                Font = RegularUiFont,
+                Cursor = Cursors.Hand,
             };
             _cancelButton.Click += (s, e) => Close();
             buttonFlow.Controls.Add(_cancelButton);
@@ -392,71 +563,134 @@ namespace HotCPU
             }
         }
 
-        private Button CreateNavButton(string resourceKey, Panel parent, Panel targetPanel)
+        private Button CreateNavButton(string resourceKey, string icon, Panel parent, Panel targetPanel)
+            => CreateNavButtonLiteral(S(resourceKey), icon, parent, targetPanel);
+
+        private Button CreateNavButtonLiteral(string label, string icon, Panel parent, Panel targetPanel)
         {
             var btn = new Button
             {
-                Text = S(resourceKey),
-                Size = new Size(90, 30),
+                Text = $"  {icon}   {label}",
+                Size = new Size(174, 40),
+                Font = NavRegularFont,
                 FlatStyle = FlatStyle.Flat,
-                // Colors set by ApplyTheme
+                TextAlign = ContentAlignment.MiddleLeft,
+                Padding = new Padding(6, 0, 4, 0),
                 Cursor = Cursors.Hand,
-                Margin = new Padding(5, 0, 5, 0)
+                Margin = new Padding(0, 2, 0, 2),
+                TabStop = false,
             };
             btn.FlatAppearance.BorderSize = 0;
+            btn.Paint += (s, e) =>
+            {
+                if (s is Button b && b == _activeNavButton)
+                {
+                    var theme = Helpers.ThemeHelper.GetTheme(_settings);
+                    using var pillBrush = new SolidBrush(theme.Accent);
+                    e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                    int barH = Math.Max(14, b.Height - 16);
+                    int barY = (b.Height - barH) / 2;
+                    e.Graphics.FillRectangle(pillBrush, 2, barY, 3, barH);
+                }
+            };
             btn.Click += (s, e) => ShowPanel(targetPanel);
             parent.Controls.Add(btn);
             return btn;
         }
 
+        private sealed record ThemeOption(string Id, string DisplayName)
+        {
+            public override string ToString() => DisplayName;
+        }
+
+        private string GetLocalizedThemeName(string themeId) => themeId switch
+        {
+            "Auto"  => S("SettingsForm_General_Theme_Auto"),
+            "Light" => S("SettingsForm_General_Theme_Light"),
+            "Dark"  => S("SettingsForm_General_Theme_Dark"),
+            _       => Helpers.ThemeHelper.GetDisplayLabel(themeId),
+        };
+
+        private void SelectThemeInCombo(string? themeId)
+        {
+            _selectedThemeId = string.IsNullOrWhiteSpace(themeId)
+                ? Helpers.ThemeHelper.AutoThemeId
+                : themeId.Trim();
+            foreach (var card in _themeCards.Values)
+                card.Invalidate();
+        }
+
+        private string GetSelectedThemeId() => _selectedThemeId;
+
+        internal void RefreshTheme()
+        {
+            if (IsDisposed) return;
+            _isLoadingSettings = true;
+            try
+            {
+                SelectThemeInCombo(_settings.ThemeMode);
+            }
+            finally
+            {
+                _isLoadingSettings = false;
+            }
+            ApplyTheme();
+        }
+
         private void ApplyTheme()
         {
-            bool isDark = Helpers.ThemeHelper.IsDarkMode(_settings);
-            Color bgColor = Helpers.ThemeHelper.GetBackgroundColor(isDark);
-            Color surfaceColor = Helpers.ThemeHelper.GetSurfaceColor(isDark);
-            Color textColor = Helpers.ThemeHelper.GetTextColor(isDark);
-            Color navColor = Helpers.ThemeHelper.GetNavBackgroundColor(isDark);
-            Color borderColor = Helpers.ThemeHelper.GetBorderColor(isDark);
+            var theme = Helpers.ThemeHelper.GetTheme(_settings);
+            Color bgColor = theme.Background;
+            Color surfaceColor = theme.Surface;
+            Color textColor = theme.Text;
+            Color navColor = theme.NavBackground;
+            Color borderColor = theme.Border;
+
+            ApplyDwmTitleBar(theme);
 
             BackColor = bgColor;
             ForeColor = textColor;
 
-            // Update Navigation Panel (may be nested under the root layout table)
-            foreach (var nav in FindAllControls<FlowLayoutPanel>(this))
-            {
-                // "Industrial" Header Background
-                nav.BackColor = isDark ? Color.FromArgb(45, 45, 45) : Color.FromArgb(230, 230, 230);
-            }
+            _sidebarPanel.BackColor = navColor;
+            _sidebarPanel.Invalidate();
+            _brandTitleLabel.ForeColor = theme.Accent;
+            _brandVersionLabel.ForeColor = theme.DimText;
 
-            // Sync Top Nav Buttons
+            _bottomBar.BackColor = theme.Header;
+            _bottomBar.Invalidate();
+
+            // Sync Left Sidebar Nav Buttons
             ResetNavButtons();
             if (_contentPanel.Controls.Contains(_panelGeneral)) HighlightButton(_btnGeneral);
             else if (_contentPanel.Controls.Contains(_panelColors)) HighlightButton(_btnColors);
             else if (_contentPanel.Controls.Contains(_panelSensors)) HighlightButton(_btnSensors);
             else if (_contentPanel.Controls.Contains(_panelTray)) HighlightButton(_btnTray);
+            else if (_contentPanel.Controls.Contains(_panelWidgets)) HighlightButton(_btnWidgets);
             else if (_contentPanel.Controls.Contains(_panelLogging)) HighlightButton(_btnLogging);
             else if (_contentPanel.Controls.Contains(_panelBenchmark)) HighlightButton(_btnBenchmark);
 
             // Update All Content Panels (visible and hidden)
-            _contentPanel.Invalidate(); // Redraw background
+            _contentPanel.Invalidate();
             UpdateControlTheme(_panelGeneral, surfaceColor, textColor, borderColor);
             UpdateControlTheme(_panelColors, surfaceColor, textColor, borderColor);
             UpdateControlTheme(_panelSensors, surfaceColor, textColor, borderColor);
             UpdateControlTheme(_panelTray, surfaceColor, textColor, borderColor);
+            UpdateControlTheme(_panelWidgets, surfaceColor, textColor, borderColor);
             UpdateControlTheme(_panelLogging, surfaceColor, textColor, borderColor);
             UpdateControlTheme(_panelBenchmark, surfaceColor, textColor, borderColor);
 
-            // Bottom Buttons
-            // Bottom Buttons
-            _saveButton.BackColor = isDark ? navColor : SystemColors.ButtonFace;
-            _saveButton.ForeColor = textColor;
+            // Primary Accent Save Button + Subtle Secondary Cancel Button
+            _saveButton.BackColor = theme.Accent;
+            _saveButton.ForeColor = GetContrastTextColor(theme.Accent);
             _saveButton.FlatStyle = FlatStyle.Flat;
-            _saveButton.FlatAppearance.BorderColor = borderColor;
+            _saveButton.FlatAppearance.BorderSize = 0;
+            _saveButton.FlatAppearance.MouseOverBackColor = ControlPaint.Light(theme.Accent, 0.12f);
 
-            _cancelButton.BackColor = isDark ? navColor : SystemColors.ButtonFace;
+            _cancelButton.BackColor = surfaceColor;
             _cancelButton.ForeColor = textColor;
             _cancelButton.FlatStyle = FlatStyle.Flat;
             _cancelButton.FlatAppearance.BorderColor = borderColor;
+            _cancelButton.FlatAppearance.MouseOverBackColor = theme.Selection;
 
             // Refresh Sensor Nav Buttons (restore active/inactive states)
             var activeCategory = _categoryLists.FirstOrDefault(x => x.Value.Visible).Key;
@@ -464,6 +698,45 @@ namespace HotCPU
             {
                 ShowSensorCategory(activeCategory);
             }
+
+            if (_themeGalleryBorder != null)
+                _themeGalleryBorder.BackColor = theme.Border;
+            if (_themeGalleryFlow != null)
+            {
+                _themeGalleryFlow.BackColor = theme.Header;
+                Helpers.ThemeHelper.ApplyScrollBarTheme(_themeGalleryFlow, theme.IsDark);
+            }
+            foreach (var card in _themeCards.Values)
+                card.Invalidate();
+
+            RefreshWidgetPreview();
+        }
+
+        private void RefreshWidgetPreview()
+        {
+            if (_styleGalleryFlow == null || _styleGalleryFlow.IsDisposed) return;
+            try
+            {
+                var theme = Helpers.ThemeHelper.GetTheme(_settings);
+                if (_styleGalleryBorder != null)
+                    _styleGalleryBorder.BackColor = theme.Border;
+                _styleGalleryFlow.BackColor = theme.Header;
+                Helpers.ThemeHelper.ApplyScrollBarTheme(_styleGalleryFlow, theme.IsDark);
+
+                _previewWidget ??= new DesktopWidgetForm(DesktopWidgetKind.Cpu, _settings);
+                var reading = _tempService?.CurrentReading;
+
+                foreach (var (style, id, _) in DesktopWidgetForm.StyleCatalog)
+                {
+                    if (_styleThumbnails.TryGetValue(id, out var oldBmp))
+                        oldBmp.Dispose();
+                    _styleThumbnails[id] = _previewWidget.RenderPreviewBitmapForStyle(style, reading);
+                }
+
+                foreach (var card in _styleCards.Values)
+                    card.Invalidate();
+            }
+            catch { /* preview is cosmetic */ }
         }
 
         private static IEnumerable<T> FindAllControls<T>(Control root) where T : Control
@@ -477,11 +750,170 @@ namespace HotCPU
             }
         }
 
+        private void WrapModernInputs(Control container)
+        {
+            // Snapshot children since we replace inputs with themed wrapper Panels.
+            var children = container.Controls.Cast<Control>().ToList();
+            foreach (var c in children)
+            {
+                if (c is Panel p && p.Tag as string is "ModernInputWrapper" or "ModernListWrapper")
+                    continue;
+
+                if (c is TextBox tb)
+                {
+                    int targetH = Math.Max(28, tb.Height + 6);
+                    var wrapper = new Panel
+                    {
+                        Tag = "ModernInputWrapper",
+                        Location = new Point(tb.Left, tb.Top - 2),
+                        Size = new Size(tb.Width, targetH),
+                        Anchor = tb.Anchor,
+                        Margin = tb.Margin,
+                        Cursor = Cursors.IBeam,
+                    };
+
+                    var tlp = container as TableLayoutPanel;
+                    TableLayoutPanelCellPosition cell = tlp != null ? tlp.GetPositionFromControl(tb) : default;
+                    int idx = container.Controls.GetChildIndex(tb);
+                    container.Controls.Remove(tb);
+
+                    tb.BorderStyle = BorderStyle.None;
+                    tb.Dock = DockStyle.None;
+                    tb.Width = Math.Max(20, wrapper.Width - 16);
+                    tb.Location = new Point(8, Math.Max(3, (wrapper.Height - tb.PreferredHeight) / 2));
+                    tb.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+
+                    wrapper.Controls.Add(tb);
+                    wrapper.Click += (_, _) => tb.Focus();
+                    tb.GotFocus += (_, _) => wrapper.Invalidate();
+                    tb.LostFocus += (_, _) => wrapper.Invalidate();
+                    wrapper.Resize += (_, _) =>
+                    {
+                        tb.Width = Math.Max(20, wrapper.Width - 16);
+                        tb.Top = Math.Max(3, (wrapper.Height - tb.PreferredHeight) / 2);
+                    };
+                    wrapper.Paint += (s, e) =>
+                    {
+                        var theme = Helpers.ThemeHelper.GetTheme(_settings);
+                        var r = wrapper.ClientRectangle;
+                        using var borderPen = new Pen(tb.Focused ? theme.Accent : theme.Border, 1f);
+                        e.Graphics.DrawRectangle(borderPen, 0, 0, r.Width - 1, r.Height - 1);
+                        if (tb.Focused)
+                        {
+                            using var accentBrush = new SolidBrush(theme.Accent);
+                            e.Graphics.FillRectangle(accentBrush, 1, r.Height - 2, r.Width - 2, 2);
+                        }
+                    };
+
+                    if (tlp != null)
+                    {
+                        tlp.Controls.Add(wrapper, cell.Column, cell.Row);
+                    }
+                    else
+                    {
+                        container.Controls.Add(wrapper);
+                        container.Controls.SetChildIndex(wrapper, idx);
+                    }
+                }
+                else if (c is NumericUpDown num)
+                {
+                    int targetH = Math.Max(28, num.Height + 6);
+                    var wrapper = new Panel
+                    {
+                        Tag = "ModernInputWrapper",
+                        Location = new Point(num.Left, num.Top - 2),
+                        Size = new Size(num.Width, targetH),
+                        Anchor = num.Anchor,
+                        Margin = num.Margin,
+                    };
+
+                    int idx = container.Controls.GetChildIndex(num);
+                    container.Controls.Remove(num);
+
+                    num.BorderStyle = BorderStyle.None;
+                    num.Dock = DockStyle.None;
+                    num.Width = Math.Max(36, wrapper.Width - 10);
+                    num.Location = new Point(5, Math.Max(3, (wrapper.Height - num.PreferredHeight) / 2));
+                    num.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+
+                    wrapper.Controls.Add(num);
+                    num.GotFocus += (_, _) => wrapper.Invalidate();
+                    num.LostFocus += (_, _) => wrapper.Invalidate();
+                    wrapper.Resize += (_, _) =>
+                    {
+                        num.Width = Math.Max(36, wrapper.Width - 10);
+                        num.Top = Math.Max(3, (wrapper.Height - num.PreferredHeight) / 2);
+                    };
+                    wrapper.Paint += (s, e) =>
+                    {
+                        var theme = Helpers.ThemeHelper.GetTheme(_settings);
+                        var r = wrapper.ClientRectangle;
+                        using var borderPen = new Pen(num.Focused ? theme.Accent : theme.Border, 1f);
+                        e.Graphics.DrawRectangle(borderPen, 0, 0, r.Width - 1, r.Height - 1);
+                        if (num.Focused)
+                        {
+                            using var accentBrush = new SolidBrush(theme.Accent);
+                            e.Graphics.FillRectangle(accentBrush, 1, r.Height - 2, r.Width - 2, 2);
+                        }
+                    };
+
+                    container.Controls.Add(wrapper);
+                    container.Controls.SetChildIndex(wrapper, idx);
+                }
+                else if (c is CheckedListBox clb)
+                {
+                    // Lists inside _sensorContentPanel are switched via clb.Visible;
+                    // _sensorContentPanel itself provides the 1px themed border.
+                    if (container == _sensorContentPanel)
+                    {
+                        clb.BorderStyle = BorderStyle.None;
+                        continue;
+                    }
+
+                    var wrapper = new Panel
+                    {
+                        Tag = "ModernListWrapper",
+                        Location = clb.Location,
+                        Size = clb.Size,
+                        Anchor = clb.Anchor,
+                        Dock = clb.Dock,
+                        Margin = clb.Margin,
+                        Padding = new Padding(1),
+                    };
+
+                    int idx = container.Controls.GetChildIndex(clb);
+                    container.Controls.Remove(clb);
+
+                    clb.BorderStyle = BorderStyle.None;
+                    clb.Dock = DockStyle.Fill;
+
+                    wrapper.Controls.Add(clb);
+                    container.Controls.Add(wrapper);
+                    container.Controls.SetChildIndex(wrapper, idx);
+                }
+                else if (c.HasChildren)
+                {
+                    WrapModernInputs(c);
+                }
+            }
+        }
+
         private void UpdateControlTheme(Control parent, Color surfaceColor, Color textColor, Color borderColor)
         {
             foreach (Control c in parent.Controls)
             {
-                if (c is Panel or TableLayoutPanel or FlowLayoutPanel)
+                if (c is Panel wp && wp.Tag as string == "ModernInputWrapper")
+                {
+                    wp.BackColor = surfaceColor;
+                    wp.Invalidate();
+                    UpdateControlTheme(wp, surfaceColor, textColor, borderColor);
+                }
+                else if (c is Panel lp && lp.Tag as string == "ModernListWrapper")
+                {
+                    lp.BackColor = borderColor;
+                    UpdateControlTheme(lp, surfaceColor, textColor, borderColor);
+                }
+                else if (c is Panel or TableLayoutPanel or FlowLayoutPanel)
                 {
                     UpdateControlTheme(c, surfaceColor, textColor, borderColor);
                 }
@@ -492,9 +924,14 @@ namespace HotCPU
                 }
                 else if (c is Button btn)
                 {
-                    // Skip Color buttons (they have their own specific colors)
+                    // Preserve color swatch BackColor, but keep its border themed.
                     if (IsColorButton(btn))
+                    {
+                        btn.FlatStyle = FlatStyle.Flat;
+                        btn.FlatAppearance.BorderSize = 1;
+                        btn.FlatAppearance.BorderColor = borderColor;
                         continue;
+                    }
 
                     // Small buttons (like +/-)
                     btn.BackColor = surfaceColor;
@@ -506,9 +943,15 @@ namespace HotCPU
                 {
                     c.BackColor = surfaceColor;
                     c.ForeColor = textColor;
-                    if (c is ListBox lb) 
-                    { 
-                        lb.BorderStyle = BorderStyle.FixedSingle; 
+                    if (c is ThemedComboBox tcb)
+                    {
+                        tcb.Invalidate();
+                    }
+                    else if (c is ListBox lb)
+                    {
+                        Helpers.ThemeHelper.ApplyScrollBarTheme(lb, Helpers.ThemeHelper.GetTheme(_settings).IsDark);
+                        if (lb is not CheckedListBox)
+                            lb.BorderStyle = BorderStyle.FixedSingle;
                     }
                 }
                 else if (c is GradientThresholdSlider slider)
@@ -516,13 +959,21 @@ namespace HotCPU
                     slider.BackColor = surfaceColor;
                     slider.ForeColor = textColor;
                 }
-                // TabControl case removed as we no longer use it
+                else if (c is ThemedSlider ts)
+                {
+                    ts.Invalidate();
+                }
             }
         }
 
         private bool IsColorButton(Button btn)
         {
-            return btn == _coolColorBtn || btn == _warmColorBtn || btn == _hotColorBtn || btn == _criticalColorBtn;
+            return btn == _coolColorBtn
+                || btn == _warmColorBtn
+                || btn == _hotColorBtn
+                || btn == _criticalColorBtn
+                || btn == _lightTextColorBtn
+                || btn == _darkTextColorBtn;
         }
 
         private System.Windows.Forms.Timer _repeatTimer = null!;
@@ -571,6 +1022,7 @@ namespace HotCPU
             else if (panel == _panelColors) HighlightButton(_btnColors);
             else if (panel == _panelSensors) HighlightButton(_btnSensors);
             else if (panel == _panelTray) HighlightButton(_btnTray);
+            else if (panel == _panelWidgets) HighlightButton(_btnWidgets);
             else if (panel == _panelLogging) HighlightButton(_btnLogging);
             else if (panel == _panelBenchmark) HighlightButton(_btnBenchmark);
 
@@ -581,43 +1033,28 @@ namespace HotCPU
 
         private void ResetNavButtons()
         {
-            bool isDark = Helpers.ThemeHelper.IsDarkMode(_settings);
-            
-            // "Industrial" Standard:
-            // Light: Header is Light Gray (#E6E6E6). Inactive tabs are same color. Text is DimGray.
-            // Dark: Header is Dark Gray (#2D2D2D). Inactive tabs are same. Text is LightGray.
-            
-            Color c = isDark ? Color.FromArgb(45, 45, 45) : Color.FromArgb(230, 230, 230);
-            Color text = isDark ? Color.LightGray : Color.DimGray;
+            var theme = Helpers.ThemeHelper.GetTheme(_settings);
+            _activeNavButton = null;
 
-            _btnGeneral.BackColor = c; _btnGeneral.ForeColor = text;
-            _btnColors.BackColor = c; _btnColors.ForeColor = text;
-            _btnSensors.BackColor = c; _btnSensors.ForeColor = text;
-            _btnTray.BackColor = c; _btnTray.ForeColor = text;
-            _btnLogging.BackColor = c; _btnLogging.ForeColor = text;
-            _btnBenchmark.BackColor = c; _btnBenchmark.ForeColor = text;
-            
-            // Reset Font to regular
-            _btnGeneral.Font = RegularUiFont;
-            _btnColors.Font = RegularUiFont;
-            _btnSensors.Font = RegularUiFont;
-            _btnTray.Font = RegularUiFont;
-            _btnLogging.Font = RegularUiFont;
-            _btnBenchmark.Font = RegularUiFont;
+            foreach (var btn in new[] { _btnGeneral, _btnColors, _btnSensors, _btnTray, _btnWidgets, _btnLogging, _btnBenchmark })
+            {
+                btn.BackColor = theme.NavBackground;
+                btn.ForeColor = theme.DimText;
+                btn.Font = NavRegularFont;
+                btn.FlatAppearance.MouseOverBackColor = theme.Surface;
+                btn.Invalidate();
+            }
         }
 
         private void HighlightButton(Button btn)
         {
-            bool isDark = Helpers.ThemeHelper.IsDarkMode(_settings);
-            // Active state: High contrast against the header
-            // Light: White background, Black text
-            // Dark: Slightly lighter than header/background? Or different shade? 
-            // Let's use darker than header for active in dark mode to look "pressed" or lighter to look "raised"?
-            // Standard approach: Active tab matches content background.
-            
-            btn.BackColor = isDark ? Helpers.ThemeHelper.GetBackgroundColor(true) : Color.White;
-            btn.ForeColor = isDark ? Color.White : Color.Black;
-            btn.Font = BoldUiFont;
+            var theme = Helpers.ThemeHelper.GetTheme(_settings);
+            _activeNavButton = btn;
+            btn.BackColor = theme.Surface;
+            btn.ForeColor = theme.Text;
+            btn.Font = NavBoldFont;
+            btn.FlatAppearance.MouseOverBackColor = theme.Surface;
+            btn.Invalidate();
         }
 
         private void BuildGeneralPanel(Panel page)
@@ -632,7 +1069,8 @@ namespace HotCPU
                 Location = new Point(170, y - 3),
                 Width = 110,
                 Text = "1.0",
-                TextAlign = HorizontalAlignment.Right
+                TextAlign = HorizontalAlignment.Right,
+                BorderStyle = BorderStyle.FixedSingle,
             };
             // Basic validation to allow only numbers and decimal point
             _refreshIntervalNum.KeyPress += (s, e) =>
@@ -767,32 +1205,147 @@ namespace HotCPU
             y += 40;
 
             AddLabel(page, S("SettingsForm_General_Theme"), x, y);
-            _themeCombo = CreateComboBox(page, 170, y - 3, 200);
-            _themeCombo.Items.AddRange(new object[]
+            y += 22;
+
+            // Visual 12-theme thumbnail gallery (matches the Widgets style gallery)
+            _themeGalleryBorder = new Panel
             {
-                S("SettingsForm_General_Theme_Auto"),
-                S("SettingsForm_General_Theme_Light"),
-                S("SettingsForm_General_Theme_Dark")
-            });
-            _themeCombo.SelectedIndexChanged += (s, e) => {
-                if (!_isLoadingSettings) {
-                    _settings.ThemeMode = _themeCombo.SelectedIndex switch {
-                        1 => "Light",
-                        2 => "Dark",
-                        _ => "Auto"
-                    };
-                    ApplyTheme();
+                Location = new Point(x, y),
+                Size = new Size(520, 148),
+                Padding = new Padding(1),
+            };
+            _themeGalleryFlow = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                AutoScroll = true,
+                HorizontalScroll = { Enabled = false, Visible = false },
+                FlowDirection = FlowDirection.LeftToRight,
+                WrapContents = true,
+                Padding = new Padding(6, 6, 4, 6),
+            };
+            _themeGalleryBorder.Controls.Add(_themeGalleryFlow);
+            page.Controls.Add(_themeGalleryBorder);
+
+            page.Resize += (_, _) =>
+            {
+                int availW = Math.Max(260, page.ClientSize.Width - (x * 2));
+                _themeGalleryBorder.Width = availW;
+                int innerW = availW - 2 - SystemInformation.VerticalScrollBarWidth - 16;
+                int cardW = Math.Clamp((innerW - (4 * 8)) / 4, 96, 148);
+                foreach (var card in _themeCards.Values)
+                {
+                    if (card.Width != cardW)
+                        card.Width = cardW;
                 }
             };
-            y += 30;
 
+            foreach (var themeId in Helpers.ThemeHelper.SelectableThemeIds)
+            {
+                var capturedId = themeId;
+                var capturedName = GetLocalizedThemeName(themeId);
+                bool hovered = false;
+
+                var card = new BufferedPanel
+                {
+                    Size = new Size(116, 60),
+                    Margin = new Padding(4),
+                    Cursor = Cursors.Hand,
+                    BackColor = Color.Transparent,
+                };
+                card.MouseEnter += (_, _) => { hovered = true; card.Invalidate(); };
+                card.MouseLeave += (_, _) => { hovered = false; card.Invalidate(); };
+                card.Click += (_, _) =>
+                {
+                    SelectThemeInCombo(capturedId);
+                    if (!_isLoadingSettings)
+                    {
+                        _settings.ThemeMode = capturedId;
+                        ApplyTheme();
+                        _onSettingsChanged();
+                    }
+                };
+                card.Paint += (s, e) =>
+                {
+                    var g = e.Graphics;
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+
+                    var activeTheme = Helpers.ThemeHelper.GetTheme(_settings);
+                    var previewTheme = Helpers.ThemeHelper.GetThemeById(capturedId);
+                    bool selected = string.Equals(_selectedThemeId, capturedId, StringComparison.OrdinalIgnoreCase);
+
+                    var r = new Rectangle(1, 1, card.Width - 3, card.Height - 3);
+                    var previewRect = new Rectangle(r.X, r.Y, r.Width, 34);
+                    var footerRect = new Rectangle(r.X, r.Y + 34, r.Width, r.Height - 34);
+
+                    // Top visual preview banner
+                    if (string.Equals(capturedId, Helpers.ThemeHelper.AutoThemeId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        // Split Light / Dark preview for Auto
+                        using var lightBr = new SolidBrush(Helpers.ThemeHelper.LightTheme.Header);
+                        using var darkBr = new SolidBrush(Helpers.ThemeHelper.DarkTheme.Header);
+                        g.FillRectangle(lightBr, previewRect.X, previewRect.Y, previewRect.Width / 2, previewRect.Height);
+                        g.FillRectangle(darkBr, previewRect.X + previewRect.Width / 2, previewRect.Y, previewRect.Width - (previewRect.Width / 2), previewRect.Height);
+                    }
+                    else if (previewTheme.HasGradient)
+                    {
+                        using var grad = new LinearGradientBrush(
+                            previewRect,
+                            previewTheme.GradientStart!.Value,
+                            previewTheme.GradientEnd!.Value,
+                            135f);
+                        g.FillRectangle(grad, previewRect);
+                    }
+                    else
+                    {
+                        using var bg = new SolidBrush(previewTheme.Header);
+                        g.FillRectangle(bg, previewRect);
+                    }
+
+                    // Mini palette accent dots inside the preview banner
+                    var dots = new[] { previewTheme.Accent, previewTheme.TempChart, previewTheme.LoadChart, previewTheme.ClockChart };
+                    int dotD = 8;
+                    int dotGap = 5;
+                    int totalDotW = dots.Length * dotD + (dots.Length - 1) * dotGap;
+                    int dx = previewRect.X + (previewRect.Width - totalDotW) / 2;
+                    int dy = previewRect.Y + (previewRect.Height - dotD) / 2;
+                    for (int i = 0; i < dots.Length; i++)
+                    {
+                        using var db = new SolidBrush(dots[i]);
+                        g.FillEllipse(db, dx + i * (dotD + dotGap), dy, dotD, dotD);
+                    }
+
+                    // Bottom label bar
+                    Color footBg = selected
+                        ? Color.FromArgb(activeTheme.IsDark ? 55 : 35, activeTheme.Accent)
+                        : (hovered ? activeTheme.Selection : activeTheme.Surface);
+                    using (var fb = new SolidBrush(footBg))
+                        g.FillRectangle(fb, footerRect);
+
+                    TextRenderer.DrawText(
+                        g,
+                        capturedName,
+                        selected ? BoldUiFont : RegularUiFont,
+                        footerRect,
+                        selected ? activeTheme.Accent : activeTheme.Text,
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+
+                    // Selection / border frame
+                    using var borderPen = new Pen(selected ? activeTheme.Accent : activeTheme.Border, selected ? 2f : 1f);
+                    g.DrawRectangle(borderPen, r);
+                };
+
+                _themeCards[capturedId] = card;
+                _themeGalleryFlow.Controls.Add(card);
+            }
+
+            y += 156;
+
+            // Compact side-by-side Tray Text Color swatches
             AddLabel(page, S("SettingsForm_General_TextColorLight"), x, y);
             _lightTextColorBtn = CreateColorButton(page, 170, y - 3, Color.Black);
-            y += 30;
-
-            AddLabel(page, S("SettingsForm_General_TextColorDark"), x, y);
-            _darkTextColorBtn = CreateColorButton(page, 170, y - 3, Color.White);
-            y += 30;
+            AddLabel(page, S("SettingsForm_General_TextColorDark"), 272, y);
+            _darkTextColorBtn = CreateColorButton(page, 422, y - 3, Color.White);
+            y += 34;
 
             AddLabel(page, S("SettingsForm_General_Language"), x, y);
             _languageCombo = CreateComboBox(page, 170, y - 3, 200);
@@ -832,9 +1385,9 @@ namespace HotCPU
 
         private void BuildBenchmarkPanel(Panel page)
         {
-            // Scrollable host prevents long last-result / path text from
-            // overlapping action buttons or the form's Save/Cancel bar.
-            var scroll = new Panel
+            // Double-buffered scrollable host + stack prevent flicker over
+            // gradient backgrounds when hovering buttons or typing in inputs.
+            var scroll = new BufferedPanel
             {
                 Dock = DockStyle.Fill,
                 AutoScroll = true,
@@ -843,9 +1396,7 @@ namespace HotCPU
             };
             page.Controls.Add(scroll);
 
-            // Stack with a TableLayoutPanel so multi-line labels grow without
-            // colliding with fixed-Y siblings (the previous absolute layout bug).
-            var stack = new TableLayoutPanel
+            var stack = new BufferedTableLayoutPanel
             {
                 ColumnCount = 1,
                 RowCount = 12,
@@ -1001,16 +1552,40 @@ namespace HotCPU
 
             scroll.Controls.Add(stack);
 
-            // Keep text boxes full width inside the scroll host.
+            // Keep text boxes full width inside the scroll host without
+            // triggering scrollbar resize oscillation or wrapper fights.
+            bool resizingFields = false;
+            int lastWidth = -1;
             void ResizeFields()
             {
+                if (resizingFields) return;
                 int w = Math.Max(200, scroll.ClientSize.Width - 40);
-                _benchmarkNameBox.Width = Math.Min(360, w);
-                _benchmarkUrlBox.Width = w;
-                _benchmarkLastResultLabel.Width = w;
-                _benchmarkLastResultLabel.MaximumSize = new Size(w, 110);
-                _benchmarkStatusLabel.MaximumSize = new Size(w, 0);
-                pathHint.MaximumSize = new Size(w, 0);
+                if (Math.Abs(w - lastWidth) < 2) return;
+
+                resizingFields = true;
+                lastWidth = w;
+                stack.SuspendLayout();
+                try
+                {
+                    Control nameTarget = (_benchmarkNameBox.Parent?.Tag as string == "ModernInputWrapper")
+                        ? _benchmarkNameBox.Parent
+                        : _benchmarkNameBox;
+                    Control urlTarget = (_benchmarkUrlBox.Parent?.Tag as string == "ModernInputWrapper")
+                        ? _benchmarkUrlBox.Parent
+                        : _benchmarkUrlBox;
+
+                    nameTarget.Width = Math.Min(360, w);
+                    urlTarget.Width = w;
+                    _benchmarkLastResultLabel.Width = w;
+                    _benchmarkLastResultLabel.MaximumSize = new Size(w, 110);
+                    _benchmarkStatusLabel.MaximumSize = new Size(w, 0);
+                    pathHint.MaximumSize = new Size(w, 0);
+                }
+                finally
+                {
+                    stack.ResumeLayout(true);
+                    resizingFields = false;
+                }
             }
             scroll.Resize += (_, _) => ResizeFields();
             ResizeFields();
@@ -1276,12 +1851,14 @@ namespace HotCPU
             };
             page.Controls.Add(_sensorNavPanel);
 
-            // 2. Content Container
+            // 2. Content Container (acts as the 1px themed border for category lists)
             _sensorContentPanel = new Panel
             {
+                Tag = "ModernListWrapper",
                 Location = new Point(10, 65),
                 Size = new Size(540, 340),
-                BorderStyle = BorderStyle.FixedSingle // Themed border
+                Padding = new Padding(1),
+                BorderStyle = BorderStyle.None,
             };
             page.Controls.Add(_sensorContentPanel);
 
@@ -1376,28 +1953,345 @@ namespace HotCPU
             };
             page.Controls.Add(label);
 
-            var chkSelectAll = new CheckBox 
-            { 
-                Text = S("SettingsForm_SelectAll"),
-                Location = new Point(10, 415), 
-                AutoSize = true,
-                UseVisualStyleBackColor = true
-            };
-            page.Controls.Add(chkSelectAll);
-
             _traySensorsCheckList = new CheckedListBox
             {
                 Location = new Point(10, 35),
-                Size = new Size(540, 370),
+                Size = new Size(540, 405),
                 CheckOnClick = true
             };
             page.Controls.Add(_traySensorsCheckList);
+        }
 
-            chkSelectAll.CheckedChanged += (s, e) =>
+        private void SelectWidgetStyle(string styleId, bool notifyLive)
+        {
+            _selectedWidgetStyleId = DesktopWidgetForm.ParseStyle(styleId).ToString();
+            foreach (var card in _styleCards.Values)
+                card.Invalidate();
+
+            if (notifyLive && !_isLoadingSettings)
             {
-                for (int i = 0; i < _traySensorsCheckList.Items.Count; i++)
-                    _traySensorsCheckList.SetItemChecked(i, chkSelectAll.Checked);
+                _settings.WidgetStyle = _selectedWidgetStyleId;
+                _onSettingsChanged();
+            }
+        }
+
+        private void BuildWidgetsPanel(Panel page)
+        {
+            page.AutoScroll = true;
+            int x = 16;
+            int y = 12;
+
+            var title = new Label
+            {
+                Text = "Desktop Widgets",
+                Font = BoldUiFont,
+                Location = new Point(x, y),
+                AutoSize = true,
             };
+            page.Controls.Add(title);
+
+            _chkShowCpuWidget = new CheckBox
+            {
+                Text = "CPU Widget",
+                Location = new Point(165, y - 1),
+                AutoSize = true,
+                UseVisualStyleBackColor = true,
+            };
+            page.Controls.Add(_chkShowCpuWidget);
+
+            _chkShowGpuWidget = new CheckBox
+            {
+                Text = "GPU Widget",
+                Location = new Point(275, y - 1),
+                AutoSize = true,
+                UseVisualStyleBackColor = true,
+            };
+            page.Controls.Add(_chkShowGpuWidget);
+
+            _chkShowCostWidget = new CheckBox
+            {
+                Text = "Session Cost",
+                Location = new Point(385, y - 1),
+                AutoSize = true,
+                UseVisualStyleBackColor = true,
+            };
+            page.Controls.Add(_chkShowCostWidget);
+            y += 26;
+
+            var styleHeading = new Label
+            {
+                Text = "Choose a Widget Style (click to preview live):",
+                Location = new Point(x, y),
+                AutoSize = true,
+            };
+            page.Controls.Add(styleHeading);
+            y += 20;
+
+            // Scrollable visual thumbnail gallery showing all 15 widget styles
+            _styleGalleryBorder = new Panel
+            {
+                Location = new Point(x, y),
+                Size = new Size(520, 192),
+                Padding = new Padding(1),
+            };
+            _styleGalleryFlow = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                AutoScroll = true,
+                HorizontalScroll = { Enabled = false, Visible = false },
+                FlowDirection = FlowDirection.LeftToRight,
+                WrapContents = true,
+                Padding = new Padding(6, 6, 4, 6),
+            };
+            _styleGalleryBorder.Controls.Add(_styleGalleryFlow);
+            page.Controls.Add(_styleGalleryBorder);
+
+            page.Resize += (_, _) =>
+            {
+                int availW = Math.Max(260, page.ClientSize.Width - (x * 2));
+                _styleGalleryBorder.Width = availW;
+
+                // Size 4 cards evenly across the available inner width (minus
+                // padding and vertical scrollbar) so there's no dead gap on the right.
+                int innerW = availW - 2 - SystemInformation.VerticalScrollBarWidth - 16;
+                int cardW = Math.Clamp((innerW - (4 * 8)) / 4, 104, 148);
+                foreach (var card in _styleCards.Values)
+                {
+                    if (card.Width != cardW)
+                        card.Width = cardW;
+                }
+            };
+
+            foreach (var (_, id, label) in DesktopWidgetForm.StyleCatalog)
+            {
+                var capturedId = id;
+                var capturedLabel = label;
+                bool hovered = false;
+
+                var card = new BufferedPanel
+                {
+                    Size = new Size(116, 100),
+                    Margin = new Padding(4),
+                    Cursor = Cursors.Hand,
+                    BackColor = Color.Transparent,
+                };
+                card.MouseEnter += (_, _) => { hovered = true; card.Invalidate(); };
+                card.MouseLeave += (_, _) => { hovered = false; card.Invalidate(); };
+                card.Click += (_, _) => SelectWidgetStyle(capturedId, notifyLive: true);
+                card.Paint += (s, e) =>
+                {
+                    var g = e.Graphics;
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+                    g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+
+                    var theme = Helpers.ThemeHelper.GetTheme(_settings);
+                    bool selected = string.Equals(_selectedWidgetStyleId, capturedId, StringComparison.OrdinalIgnoreCase);
+
+                    var r = new Rectangle(1, 1, card.Width - 3, card.Height - 3);
+                    Color bgCol = selected
+                        ? Color.FromArgb(theme.IsDark ? 55 : 35, theme.Accent)
+                        : (hovered ? theme.Selection : theme.Surface);
+                    using (var bg = new SolidBrush(bgCol))
+                        g.FillRectangle(bg, r);
+
+                    // Miniature widget thumbnail
+                    if (_styleThumbnails.TryGetValue(capturedId, out var thumb))
+                    {
+                        float availW = card.Width - 16;
+                        float availH = card.Height - 30;
+                        float scale = Math.Min(availW / thumb.Width, availH / thumb.Height);
+                        scale = Math.Min(scale, 1f);
+                        int dw = Math.Max(1, (int)Math.Round(thumb.Width * scale));
+                        int dh = Math.Max(1, (int)Math.Round(thumb.Height * scale));
+                        int dx = (card.Width - dw) / 2;
+                        int dy = 6 + (int)Math.Round((availH - dh) / 2f);
+                        g.DrawImage(thumb, new Rectangle(dx, dy, dw, dh));
+                    }
+
+                    // Style label at bottom
+                    var labelRect = new Rectangle(4, card.Height - 22, card.Width - 8, 18);
+                    TextRenderer.DrawText(
+                        g,
+                        capturedLabel,
+                        selected ? BoldUiFont : RegularUiFont,
+                        labelRect,
+                        selected ? theme.Accent : theme.Text,
+                        TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+
+                    // Selection / hover border
+                    using var borderPen = new Pen(selected ? theme.Accent : theme.Border, selected ? 2f : 1f);
+                    g.DrawRectangle(borderPen, r);
+                };
+
+                _styleCards[capturedId] = card;
+                _styleGalleryFlow.Controls.Add(card);
+            }
+
+            y += 202;
+
+            // Opacity + Reset Positions row
+            AddLabel(page, "Opacity:", x, y + 3);
+            _widgetOpacityTrack = new ThemedSlider(() => Helpers.ThemeHelper.GetTheme(_settings))
+            {
+                Location = new Point(84, y - 2),
+                Size = new Size(210, 28),
+                Minimum = 50,
+                Maximum = 100,
+                Value = 94,
+            };
+            _widgetOpacityValueLabel = new Label
+            {
+                Text = "94%",
+                Location = new Point(302, y + 3),
+                AutoSize = true,
+            };
+            _widgetOpacityTrack.ValueChanged += (_, _) =>
+            {
+                _widgetOpacityValueLabel.Text = $"{_widgetOpacityTrack.Value}%";
+                if (!_isLoadingSettings)
+                {
+                    _settings.WidgetOpacity = _widgetOpacityTrack.Value / 100.0;
+                    _onSettingsChanged();
+                }
+            };
+            page.Controls.Add(_widgetOpacityTrack);
+            page.Controls.Add(_widgetOpacityValueLabel);
+
+            _btnResetWidgetPos = new Button
+            {
+                Text = "Reset Positions",
+                Location = new Point(416, y - 2),
+                Size = new Size(140, 28),
+                Cursor = Cursors.Hand,
+            };
+            _btnResetWidgetPos.Click += (_, _) =>
+            {
+                _settings.CpuWidgetX = null;
+                _settings.CpuWidgetY = null;
+                _settings.GpuWidgetX = null;
+                _settings.GpuWidgetY = null;
+                _settings.CostWidgetX = null;
+                _settings.CostWidgetY = null;
+                _settings.Save();
+                _onSettingsChanged();
+            };
+            page.Controls.Add(_btnResetWidgetPos);
+            y += 34;
+
+            // Compact 2x2 behavior checkboxes
+            _chkWidgetTopMost = new CheckBox
+            {
+                Text = "Always on Top",
+                Location = new Point(x, y),
+                AutoSize = true,
+                UseVisualStyleBackColor = true,
+            };
+            page.Controls.Add(_chkWidgetTopMost);
+
+            _chkWidgetLocked = new CheckBox
+            {
+                Text = "Lock Widget Position",
+                Location = new Point(250, y),
+                AutoSize = true,
+                UseVisualStyleBackColor = true,
+            };
+            page.Controls.Add(_chkWidgetLocked);
+            y += 24;
+
+            _chkWidgetAnimations = new CheckBox
+            {
+                Text = "Smooth gauge && bar animations",
+                Location = new Point(x, y),
+                AutoSize = true,
+                UseVisualStyleBackColor = true,
+            };
+            page.Controls.Add(_chkWidgetAnimations);
+
+            _chkPauseInFullscreen = new CheckBox
+            {
+                Text = "Auto-hide in fullscreen apps / games",
+                Location = new Point(250, y),
+                AutoSize = true,
+                UseVisualStyleBackColor = true,
+            };
+            page.Controls.Add(_chkPauseInFullscreen);
+            y += 30;
+
+            // Session Cost / Power estimation settings
+            var costHeading = new Label
+            {
+                Text = "Session Cost Settings",
+                Font = BoldUiFont,
+                Location = new Point(x, y),
+                AutoSize = true,
+            };
+            page.Controls.Add(costHeading);
+            y += 24;
+
+            AddLabel(page, "Rate / kWh:", x, y + 4);
+            _txtElectricityRate = new TextBox
+            {
+                Location = new Point(x + 82, y + 1),
+                Width = 72,
+                Text = "0.15",
+            };
+            page.Controls.Add(_txtElectricityRate);
+
+            AddLabel(page, "Currency:", x + 170, y + 4);
+            _cmbCurrency = CreateComboBox(page, x + 236, y, 64);
+            _cmbCurrency.Items.AddRange(new object[] { "$", "€", "₺", "£" });
+
+            AddLabel(page, "System Overhead (W):", x + 314, y + 4);
+            _numSystemOverhead = new NumericUpDown
+            {
+                Location = new Point(x + 454, y + 1),
+                Width = 68,
+                Minimum = 0,
+                Maximum = 300,
+                Increment = 5,
+                Value = 40,
+            };
+            page.Controls.Add(_numSystemOverhead);
+            y += 34;
+
+            AddLabel(page, "PSU Efficiency:", x, y + 4);
+            _cmbPsuEfficiency = CreateComboBox(page, x + 102, y, 196);
+            foreach (var preset in PsuEfficiencyPresets)
+                _cmbPsuEfficiency.Items.Add(preset.Label);
+        }
+
+        private void SelectClosestPsuEfficiencyPreset(int percent)
+        {
+            int bestIdx = 3; // Default 80+ Platinum (91%)
+            int bestDiff = int.MaxValue;
+            for (int i = 0; i < PsuEfficiencyPresets.Length; i++)
+            {
+                int diff = Math.Abs(PsuEfficiencyPresets[i].Percent - percent);
+                if (diff < bestDiff)
+                {
+                    bestDiff = diff;
+                    bestIdx = i;
+                }
+            }
+            _cmbPsuEfficiency.SelectedIndex = bestIdx;
+        }
+
+        private void ApplyCostWidgetInputsToSettings()
+        {
+            string rawRate = (_txtElectricityRate.Text ?? string.Empty).Trim().Replace(',', '.');
+            if (double.TryParse(rawRate, NumberStyles.Float, CultureInfo.InvariantCulture, out double parsedRate) && parsedRate > 0)
+            {
+                _settings.ElectricityRatePerKwh = Math.Clamp(parsedRate, 0.0001, 1000.0);
+            }
+
+            if (_cmbCurrency.SelectedItem is string sym && !string.IsNullOrWhiteSpace(sym))
+                _settings.CurrencySymbol = sym.Trim();
+
+            int psuIdx = _cmbPsuEfficiency.SelectedIndex;
+            if (psuIdx >= 0 && psuIdx < PsuEfficiencyPresets.Length)
+                _settings.PsuEfficiencyPercent = PsuEfficiencyPresets[psuIdx].Percent;
+
+            _settings.BaseSystemOverheadWatts = (int)_numSystemOverhead.Value;
         }
 
         private void BuildLoggingPanel(Panel page)
@@ -1505,14 +2399,73 @@ namespace HotCPU
             page.Controls.Add(label);
         }
 
+        private sealed class ThemedComboBox : ComboBox
+        {
+            private readonly Func<Helpers.AppTheme> _getTheme;
+            private const int WM_PAINT = 0x000F;
+
+            public ThemedComboBox(Func<Helpers.AppTheme> getTheme)
+            {
+                _getTheme = getTheme;
+            }
+
+            protected override void WndProc(ref Message m)
+            {
+                base.WndProc(ref m);
+                if (m.Msg == WM_PAINT)
+                {
+                    var theme = _getTheme();
+                    using var g = Graphics.FromHwnd(Handle);
+                    g.SmoothingMode = SmoothingMode.AntiAlias;
+
+                    int dropW = SystemInformation.VerticalScrollBarWidth + 2;
+                    var arrowRect = new Rectangle(Width - dropW - 1, 1, dropW, Height - 2);
+                    using (var bg = new SolidBrush(theme.Surface))
+                        g.FillRectangle(bg, arrowRect);
+
+                    // Overpaint any bright Win32 inner border frame
+                    using (var innerPen = new Pen(theme.Surface, 2f))
+                        g.DrawRectangle(innerPen, 1, 1, Width - 3, Height - 3);
+
+                    // Crisp 1px themed border (+ accent underline when focused)
+                    Color borderColor = Focused ? theme.Accent : theme.Border;
+                    using (var borderPen = new Pen(borderColor, 1f))
+                        g.DrawRectangle(borderPen, 0, 0, Width - 1, Height - 1);
+
+                    if (Focused)
+                    {
+                        using var accentBrush = new SolidBrush(theme.Accent);
+                        g.FillRectangle(accentBrush, 1, Height - 2, Width - 2, 2);
+                    }
+
+                    // Crisp modern chevron
+                    float cx = arrowRect.X + (arrowRect.Width / 2f);
+                    float cy = Height / 2f;
+                    using var chevPen = new Pen(Focused ? theme.Accent : theme.DimText, 1.5f)
+                    {
+                        StartCap = LineCap.Round,
+                        EndCap = LineCap.Round,
+                        LineJoin = LineJoin.Round,
+                    };
+                    g.DrawLines(chevPen, new[]
+                    {
+                        new PointF(cx - 3.5f, cy - 1.5f),
+                        new PointF(cx, cy + 2f),
+                        new PointF(cx + 3.5f, cy - 1.5f),
+                    });
+                }
+            }
+        }
+
         private ComboBox CreateComboBox(Panel parent, int x, int y, int width)
         {
-            var cmb = new ComboBox
+            var cmb = new ThemedComboBox(() => Helpers.ThemeHelper.GetTheme(_settings))
             {
                 Location = new Point(x, y),
                 Width = width,
                 DropDownStyle = ComboBoxStyle.DropDownList,
-                DrawMode = DrawMode.OwnerDrawFixed // Enable custom drawing for dark mode
+                FlatStyle = FlatStyle.Flat,
+                DrawMode = DrawMode.OwnerDrawFixed // Enable custom drawing for all themes
             };
             cmb.DrawItem += OnDrawComboItem; // Handler for painting
             parent.Controls.Add(cmb);
@@ -1524,24 +2477,22 @@ namespace HotCPU
             if (sender is not ComboBox cmb) return;
             if (e.Index < 0) return;
 
-            bool isDark = Helpers.ThemeHelper.IsDarkMode(_settings);
-            Color backColor = isDark ? Helpers.ThemeHelper.GetSurfaceColor(true) : SystemColors.Window;
-            Color textColor = isDark ? Helpers.ThemeHelper.GetTextColor(true) : SystemColors.WindowText;
-            
-            // Draw Background
+            var theme = Helpers.ThemeHelper.GetTheme(_settings);
+            Color backColor = theme.Surface;
+            Color textColor = theme.Text;
+
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
             {
-                // Hover/Selection color
-                backColor = isDark ? Helpers.ThemeHelper.GetSelectionColor(true) : SystemColors.Highlight;
-                textColor = isDark ? Color.White : SystemColors.HighlightText;
+                backColor = theme.Selection;
+                textColor = theme.Text;
             }
 
             using (var brush = new SolidBrush(backColor))
                 e.Graphics.FillRectangle(brush, e.Bounds);
 
-            // Draw Text
             string text = cmb.Items[e.Index]?.ToString() ?? "";
-            TextRenderer.DrawText(e.Graphics, text, cmb.Font, e.Bounds, textColor, TextFormatFlags.Left | TextFormatFlags.VerticalCenter);
+            var textBounds = new Rectangle(e.Bounds.X + 4, e.Bounds.Y, Math.Max(1, e.Bounds.Width - 4), e.Bounds.Height);
+            TextRenderer.DrawText(e.Graphics, text, cmb.Font, textBounds, textColor, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
 
         private NumericUpDown CreateNumericUpDown(Panel page, int x, int y, int min, int max)
@@ -1558,8 +2509,14 @@ namespace HotCPU
         {
             var btn = new Button
             {
-                Location = new Point(x, y), Size = new Size(80, 24), BackColor = defaultColor, FlatStyle = FlatStyle.Standard, Text = ""
+                Location = new Point(x, y),
+                Size = new Size(80, 26),
+                BackColor = defaultColor,
+                FlatStyle = FlatStyle.Flat,
+                Cursor = Cursors.Hand,
+                Text = "",
             };
+            btn.FlatAppearance.BorderSize = 1;
             btn.Click += (s, e) =>
             {
                 using var dialog = new ColorDialog { Color = btn.BackColor };
@@ -1652,12 +2609,17 @@ namespace HotCPU
             else
                 _settings.FontSize = 14;
 
-            _settings.ThemeMode = _themeCombo.SelectedIndex switch
-            {
-                1 => "Light",
-                2 => "Dark",
-                _ => "Auto"
-            };
+            _settings.ThemeMode = GetSelectedThemeId();
+            _settings.ShowCpuWidget = _chkShowCpuWidget.Checked;
+            _settings.ShowGpuWidget = _chkShowGpuWidget.Checked;
+            _settings.ShowCostWidget = _chkShowCostWidget.Checked;
+            ApplyCostWidgetInputsToSettings();
+            _settings.WidgetTopMost = _chkWidgetTopMost.Checked;
+            _settings.WidgetLocked = _chkWidgetLocked.Checked;
+            _settings.EnableWidgetAnimations = _chkWidgetAnimations.Checked;
+            _settings.PauseWidgetsInFullscreen = _chkPauseInFullscreen.Checked;
+            _settings.WidgetOpacity = _widgetOpacityTrack.Value / 100.0;
+            _settings.WidgetStyle = _selectedWidgetStyleId;
             _settings.SetLightTextColor(_lightTextColorBtn.BackColor);
             _settings.SetDarkTextColor(_darkTextColorBtn.BackColor);
             if (_languageCombo.SelectedItem is LanguageOption selectedLanguage)
@@ -1737,12 +2699,7 @@ namespace HotCPU
             var fontIndex = Array.IndexOf(FontSizes, _settings.FontSize);
             _fontSizeCombo.SelectedIndex = fontIndex >= 0 ? fontIndex : Array.IndexOf(FontSizes, 14);
 
-            _themeCombo.SelectedIndex = _settings.ThemeMode?.ToLowerInvariant() switch
-            {
-                "light" => 1,
-                "dark" => 2,
-                _ => 0
-            };
+            SelectThemeInCombo(_settings.ThemeMode);
             _lightTextColorBtn.BackColor = _settings.GetLightTextColorValue();
             _darkTextColorBtn.BackColor = _settings.GetDarkTextColorValue();
 
@@ -1774,6 +2731,24 @@ namespace HotCPU
             _showTrayTempCheck.Checked = _settings.ShowTrayIconTemperature;
             _benchmarkNameBox.Text = _settings.BenchmarkDisplayName ?? "";
             _benchmarkUrlBox.Text = _settings.BenchmarkUploadUrl ?? "";
+
+            // Desktop Widgets
+            _chkShowCpuWidget.Checked = _settings.ShowCpuWidget;
+            _chkShowGpuWidget.Checked = _settings.ShowGpuWidget;
+            _chkShowCostWidget.Checked = _settings.ShowCostWidget;
+            _txtElectricityRate.Text = _settings.ElectricityRatePerKwh.ToString("0.####", CultureInfo.InvariantCulture);
+            int curIdx = _cmbCurrency.Items.IndexOf(_settings.CurrencySymbol);
+            _cmbCurrency.SelectedIndex = curIdx >= 0 ? curIdx : 0;
+            _numSystemOverhead.Value = Math.Clamp(_settings.BaseSystemOverheadWatts, (int)_numSystemOverhead.Minimum, (int)_numSystemOverhead.Maximum);
+            SelectClosestPsuEfficiencyPreset(_settings.PsuEfficiencyPercent);
+            _chkWidgetTopMost.Checked = _settings.WidgetTopMost;
+            _chkWidgetLocked.Checked = _settings.WidgetLocked;
+            _chkWidgetAnimations.Checked = _settings.EnableWidgetAnimations;
+            _chkPauseInFullscreen.Checked = _settings.PauseWidgetsInFullscreen;
+            int opacityPct = (int)Math.Round(Math.Clamp(_settings.WidgetOpacity, 0.5, 1.0) * 100.0);
+            _widgetOpacityTrack.Value = Math.Clamp(opacityPct, 50, 100);
+            _widgetOpacityValueLabel.Text = $"{_widgetOpacityTrack.Value}%";
+            SelectWidgetStyle(_settings.WidgetStyle, notifyLive: false);
 
             // Colors
             _useGradientCheck.Checked = _settings.UseGradientColors;
@@ -2028,12 +3003,17 @@ namespace HotCPU
             if (_fontFamilyCombo.SelectedItem != null)
                 _settings.TrayFontFamily = _fontFamilyCombo.SelectedItem.ToString() ?? "Segoe UI";
 
-            _settings.ThemeMode = _themeCombo.SelectedIndex switch
-            {
-                1 => "Light",
-                2 => "Dark",
-                _ => "Auto"
-            };
+            _settings.ThemeMode = GetSelectedThemeId();
+            _settings.ShowCpuWidget = _chkShowCpuWidget.Checked;
+            _settings.ShowGpuWidget = _chkShowGpuWidget.Checked;
+            _settings.ShowCostWidget = _chkShowCostWidget.Checked;
+            ApplyCostWidgetInputsToSettings();
+            _settings.WidgetTopMost = _chkWidgetTopMost.Checked;
+            _settings.WidgetLocked = _chkWidgetLocked.Checked;
+            _settings.EnableWidgetAnimations = _chkWidgetAnimations.Checked;
+            _settings.PauseWidgetsInFullscreen = _chkPauseInFullscreen.Checked;
+            _settings.WidgetOpacity = _widgetOpacityTrack.Value / 100.0;
+            _settings.WidgetStyle = _selectedWidgetStyleId;
             _settings.SetLightTextColor(_lightTextColorBtn.BackColor);
             _settings.SetDarkTextColor(_darkTextColorBtn.BackColor);
 
@@ -2122,6 +3102,7 @@ namespace HotCPU
             _settings.LogSensorIds = logIds;
 
             _settings.Save();
+            _saved = true;
             _onSettingsChanged();
             Close();
         }
@@ -2175,14 +3156,14 @@ namespace HotCPU
 
             string fontName = cmb.Items[e.Index]?.ToString() ?? "";
             
-            bool isDark = Helpers.ThemeHelper.IsDarkMode(_settings);
-            Color mbBack = isDark ? Helpers.ThemeHelper.GetSurfaceColor(true) : SystemColors.Window;
-            Color mbText = isDark ? Helpers.ThemeHelper.GetTextColor(true) : SystemColors.WindowText;
+            var theme = Helpers.ThemeHelper.GetTheme(_settings);
+            Color mbBack = theme.Surface;
+            Color mbText = theme.Text;
 
             if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
             {
-                mbBack = isDark ? Helpers.ThemeHelper.GetSelectionColor(true) : SystemColors.Highlight;
-                mbText = isDark ? Color.White : SystemColors.HighlightText;
+                mbBack = theme.Selection;
+                mbText = theme.Text;
             }
 
             using (var brush = new SolidBrush(mbBack))
@@ -2237,6 +3218,10 @@ namespace HotCPU
             base.Dispose(disposing); // controls first, then the fonts they used
             if (disposing)
             {
+                foreach (var bmp in _styleThumbnails.Values)
+                    bmp.Dispose();
+                _styleThumbnails.Clear();
+                _previewWidget?.Dispose();
                 _regularUiFont?.Dispose();
                 _boldUiFont?.Dispose();
             }
@@ -2247,6 +3232,21 @@ namespace HotCPU
             base.OnFormClosed(e);
             _refreshTimer?.Stop();
             _refreshTimer?.Dispose();
+
+            // If user cancelled / closed without saving, revert live previews.
+            if (!_saved)
+            {
+                bool changed = !string.Equals(_settings.ThemeMode, _origThemeMode, StringComparison.OrdinalIgnoreCase)
+                            || !string.Equals(_settings.WidgetStyle, _origWidgetStyle, StringComparison.OrdinalIgnoreCase)
+                            || Math.Abs(_settings.WidgetOpacity - _origWidgetOpacity) > 0.001;
+                if (changed)
+                {
+                    _settings.ThemeMode = _origThemeMode;
+                    _settings.WidgetStyle = _origWidgetStyle;
+                    _settings.WidgetOpacity = _origWidgetOpacity;
+                    _onSettingsChanged();
+                }
+            }
         }
 
         protected override CreateParams CreateParams
@@ -2470,12 +3470,178 @@ namespace HotCPU
             }
         }
 
+        private sealed class ThemedSlider : Control
+        {
+            private readonly Func<Helpers.AppTheme> _getTheme;
+            private int _minimum = 0;
+            private int _maximum = 100;
+            private int _value = 50;
+            private bool _dragging;
+            private bool _hovered;
+
+            public event EventHandler? ValueChanged;
+
+            public int Minimum
+            {
+                get => _minimum;
+                set { _minimum = value; Invalidate(); }
+            }
+
+            public int Maximum
+            {
+                get => _maximum;
+                set { _maximum = value; Invalidate(); }
+            }
+
+            public int Value
+            {
+                get => _value;
+                set
+                {
+                    int clamped = Math.Clamp(value, _minimum, _maximum);
+                    if (clamped == _value) return;
+                    _value = clamped;
+                    Invalidate();
+                    ValueChanged?.Invoke(this, EventArgs.Empty);
+                }
+            }
+
+            public ThemedSlider(Func<Helpers.AppTheme> getTheme)
+            {
+                _getTheme = getTheme;
+                SetStyle(
+                    ControlStyles.AllPaintingInWmPaint |
+                    ControlStyles.UserPaint |
+                    ControlStyles.OptimizedDoubleBuffer |
+                    ControlStyles.SupportsTransparentBackColor |
+                    ControlStyles.ResizeRedraw,
+                    true);
+                BackColor = Color.Transparent;
+                Cursor = Cursors.Hand;
+            }
+
+            private void UpdateFromMouseX(int x)
+            {
+                int pad = 9;
+                int trackW = Math.Max(1, Width - pad * 2);
+                float ratio = Math.Clamp((float)(x - pad) / trackW, 0f, 1f);
+                Value = _minimum + (int)Math.Round(ratio * (_maximum - _minimum));
+            }
+
+            protected override void OnMouseDown(MouseEventArgs e)
+            {
+                base.OnMouseDown(e);
+                if (e.Button == MouseButtons.Left)
+                {
+                    _dragging = true;
+                    UpdateFromMouseX(e.X);
+                }
+            }
+
+            protected override void OnMouseMove(MouseEventArgs e)
+            {
+                base.OnMouseMove(e);
+                if (_dragging) UpdateFromMouseX(e.X);
+            }
+
+            protected override void OnMouseUp(MouseEventArgs e)
+            {
+                base.OnMouseUp(e);
+                _dragging = false;
+                Invalidate();
+            }
+
+            protected override void OnMouseEnter(EventArgs e)
+            {
+                base.OnMouseEnter(e);
+                _hovered = true;
+                Invalidate();
+            }
+
+            protected override void OnMouseLeave(EventArgs e)
+            {
+                base.OnMouseLeave(e);
+                _hovered = false;
+                Invalidate();
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                var g = e.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                var theme = _getTheme();
+
+                float pad = 9f;
+                float trackW = Math.Max(1f, Width - pad * 2);
+                float trackH = 5f;
+                float cy = Height / 2f;
+                float trackY = cy - trackH / 2f;
+
+                float ratio = _maximum > _minimum
+                    ? (float)(_value - _minimum) / (_maximum - _minimum)
+                    : 0f;
+                float thumbX = pad + ratio * trackW;
+
+                // Unfilled track
+                using (var trackPath = CreatePill(new RectangleF(pad, trackY, trackW, trackH)))
+                using (var trackBrush = new SolidBrush(theme.IsDark ? Color.FromArgb(65, 255, 255, 255) : Color.FromArgb(45, 0, 0, 0)))
+                    g.FillPath(trackBrush, trackPath);
+
+                // Active filled track
+                float fillW = Math.Max(trackH, thumbX - pad);
+                using (var fillPath = CreatePill(new RectangleF(pad, trackY, Math.Min(trackW, fillW), trackH)))
+                using (var fillBrush = new SolidBrush(theme.Accent))
+                    g.FillPath(fillBrush, fillPath);
+
+                // Thumb with subtle hover/drag expansion
+                float r = (_dragging || _hovered) ? 8f : 7f;
+                using (var outerBrush = new SolidBrush(theme.Accent))
+                    g.FillEllipse(outerBrush, thumbX - r, cy - r, r * 2, r * 2);
+
+                float innerR = r * 0.48f;
+                using (var innerBrush = new SolidBrush(theme.IsDark ? Color.White : theme.Surface))
+                    g.FillEllipse(innerBrush, thumbX - innerR, cy - innerR, innerR * 2, innerR * 2);
+            }
+
+            private static GraphicsPath CreatePill(RectangleF rect)
+            {
+                float d = Math.Min(rect.Height, rect.Width);
+                var p = new GraphicsPath();
+                p.AddArc(rect.X, rect.Y, d, d, 90, 180);
+                p.AddArc(rect.Right - d, rect.Y, d, d, 270, 180);
+                p.CloseFigure();
+                return p;
+            }
+        }
+
         private class BufferedPanel : Panel
         {
             public BufferedPanel()
             {
                 SetStyle(ControlStyles.DoubleBuffer | 
                          ControlStyles.UserPaint | 
+                         ControlStyles.AllPaintingInWmPaint |
+                         ControlStyles.ResizeRedraw, true);
+                UpdateStyles();
+            }
+
+            protected override void WndProc(ref Message m)
+            {
+                if (m.Msg == 0x0014) // WM_ERASEBKGND
+                {
+                    m.Result = (IntPtr)1;
+                    return;
+                }
+                base.WndProc(ref m);
+            }
+        }
+
+        private class BufferedTableLayoutPanel : TableLayoutPanel
+        {
+            public BufferedTableLayoutPanel()
+            {
+                SetStyle(ControlStyles.DoubleBuffer |
+                         ControlStyles.UserPaint |
                          ControlStyles.AllPaintingInWmPaint |
                          ControlStyles.ResizeRedraw, true);
                 UpdateStyles();

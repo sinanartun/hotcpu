@@ -206,6 +206,28 @@
   <data name="SettingsForm_General_RestartNow" xml:space="preserve">
     <value>क्या आप HotCPU को अभी पुनः आरंभ करना चाहते हैं?</value>
   </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>व्यवस्थापक के रूप में पुनः आरंभ करें (CPU तापमान के लिए)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  व्यवस्थापक अधिकार आवश्यक हैं</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO केवल व्यवस्थापकों को पहुँच देता है (ट्रे आइकन पर राइट-क्लिक करें → व्यवस्थापक के रूप में पुनः आरंभ करें)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU तापमान उपलब्ध नहीं है</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Ryzen / Intel सेंसर चालू करने के लिए PawnIO इंस्टॉल करें (ट्रे आइकन पर राइट-क्लिक करें → PawnIO इंस्टॉल करें...)</value>
+  </data>
+  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
+    <value>PawnIO इंस्टॉल है और चल रहा है।
+
+PawnIO हार्डवेयर पहुँच को व्यवस्थापक प्रक्रियाओं तक सीमित करता है, इसलिए CPU तापमान पढ़ने के लिए HotCPU को व्यवस्थापक के रूप में पुनः आरंभ करना होगा।
+
+क्या HotCPU को अभी व्यवस्थापक के रूप में पुनः आरंभ करें?</value>
+  </data>
 </root>
 
 

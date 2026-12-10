@@ -26,6 +26,7 @@ namespace HotCPU
         // Store-compliant). The old WMI fallbacks were permanently disabled and
         // have been removed.
         private bool _autoReloadTried;
+        private bool _driverMissingLogged;
         private bool _computerOpen;
 
         public event Action<TemperatureReading>? TemperatureChanged;
@@ -131,7 +132,9 @@ namespace HotCPU
         /// newly installed drivers (notably PawnIO) start producing data
         /// without requiring a full app restart.
         /// </summary>
-        public void Reload()
+        public void Reload() => ReloadInternal(resetAutoReload: true);
+
+        private void ReloadInternal(bool resetAutoReload)
         {
             if (_disposed) return;
 
@@ -142,9 +145,11 @@ namespace HotCPU
             {
                 if (_disposed) return;
 
-                // Reset the auto-reload latch so a subsequent DriverMissing
-                // state can retry exactly once again after this reload.
-                _autoReloadTried = false;
+                // Only reset the auto-reload latch for explicit/manual reloads.
+                // Auto-reloads must stay latched so a persistent DriverMissing
+                // state cannot loop if OpenComputer fails.
+                if (resetAutoReload)
+                    _autoReloadTried = false;
 
                 if (_computerOpen)
                 {
@@ -246,7 +251,7 @@ namespace HotCPU
                 // while already inside it, and so we never hold _computerLock.
                 System.Threading.Tasks.Task.Run(() =>
                 {
-                    try { Reload(); } catch { /* best-effort */ }
+                    try { ReloadInternal(resetAutoReload: false); } catch { /* best-effort */ }
                 });
             }
         }
@@ -366,25 +371,37 @@ namespace HotCPU
                 // Real reading - reset the auto-reload latch so a later
                 // uninstall/reinstall cycle can re-trigger it.
                 _autoReloadTried = false;
+                _driverMissingLogged = false;
                 status = CpuSensorStatus.Available;
             }
             else if (hasCpuHardware)
             {
                 // LHM detected the CPU but every temperature sensor was 0.
-                // This is the classic "PawnIO driver not installed" signature
-                // on AMD Ryzen; on Intel it can also mean missing ring-0 access.
+                // This is the classic "PawnIO driver missing / stopped /
+                // restricted" signature on AMD Ryzen; on Intel it can also
+                // mean missing ring-0 access.
                 //
-                // If PawnIO is actually installed, LHM simply missed it on
-                // the Computer.Open() call (usually because HotCPU started
-                // before the driver did). Trigger a one-shot auto-reload;
-                // the next tick will typically flip us into Available.
-                if (CpuDriverHelper.IsPawnIoInstalled() && !_autoReloadTried)
+                // If PawnIO is actually installed, running, and accessible,
+                // LHM may have missed it on Computer.Open() (e.g. HotCPU
+                // started before the driver did). Trigger a one-shot
+                // auto-reload; otherwise don't waste a Close/Open cycle.
+                var driverState = CpuDriverHelper.GetPawnIoDriverState();
+                bool isAdmin = CpuDriverHelper.IsRunningAsAdministrator();
+                if (!_driverMissingLogged)
+                {
+                    _driverMissingLogged = true;
+                    DebugLog.Warn("Temp", $"CPU temperature unavailable ({_cachedCpuName}); PawnIO state={driverState}, isAdmin={isAdmin}");
+                }
+
+                if (driverState == PawnIoDriverState.Ready && !_autoReloadTried)
                 {
                     _autoReloadTried = true;
                     scheduleReload = true;
                 }
 
-                status = CpuSensorStatus.DriverMissing;
+                status = (driverState == PawnIoDriverState.AccessDenied && !isAdmin)
+                    ? CpuSensorStatus.ElevationRequired
+                    : CpuSensorStatus.DriverMissing;
                 cpuName = HotCPU.Helpers.StringHelper.SimplifyHardwareName(_cachedCpuName);
                 mainCpuTemp = null;
             }
@@ -1060,9 +1077,10 @@ namespace HotCPU
                     ? $"{CpuName}: {RoundedTemperature}°C"
                     : CpuStatus switch
                     {
-                        CpuSensorStatus.DriverMissing => $"{CpuName}: sensor unavailable (PawnIO driver missing)",
-                        CpuSensorStatus.NotDetected   => "CPU not detected",
-                        _                             => $"{CpuName}: --",
+                        CpuSensorStatus.DriverMissing     => $"{CpuName}: no sensor (PawnIO required)",
+                        CpuSensorStatus.ElevationRequired => $"{CpuName}: requires Administrator (PawnIO)",
+                        CpuSensorStatus.NotDetected       => "CPU not detected",
+                        _                                 => $"{CpuName}: --",
                     };
 
                 var parts = new List<string> { cpuPart };

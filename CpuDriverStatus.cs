@@ -1,6 +1,9 @@
 using System;
 using System.IO;
+using System.Runtime.InteropServices;
+using System.Security.Principal;
 using Microsoft.Win32;
+using Microsoft.Win32.SafeHandles;
 
 namespace HotCPU
 {
@@ -20,62 +23,116 @@ namespace HotCPU
         /// </summary>
         DriverMissing,
 
+        /// <summary>
+        /// PawnIO is installed and running, but the driver's device ACL
+        /// restricts access to Administrators/SYSTEM and HotCPU is currently
+        /// running without elevation.
+        /// </summary>
+        ElevationRequired,
+
         /// <summary>No CPU hardware was detected by LibreHardwareMonitor at all.</summary>
         NotDetected,
     }
 
     /// <summary>
-    /// PawnIO driver detection. LibreHardwareMonitor 0.9.5 uses PawnIO to read
-    /// AMD Zen temperature / power registers in a non-admin process. The NuGet
-    /// package does NOT install the driver - it must be deployed separately.
+    /// Detailed state of the PawnIO kernel driver on this machine.
+    /// </summary>
+    internal enum PawnIoDriverState
+    {
+        /// <summary>PawnIO is not installed (or missing the Uninstall entry that LHM checks).</summary>
+        NotInstalled,
+
+        /// <summary>A PawnIO service/install entry exists, but the driver is stopped (\\.\PawnIO unavailable).</summary>
+        NotRunning,
+
+        /// <summary>The PawnIO device exists, but access was denied (installed in restricted mode).</summary>
+        AccessDenied,
+
+        /// <summary>PawnIO is installed, running, and its device handle can be opened by this process.</summary>
+        Ready,
+    }
+
+    /// <summary>
+    /// PawnIO driver detection. LibreHardwareMonitor 0.9.5+ uses PawnIO to read
+    /// AMD Zen / Intel temperature and power registers in a non-admin process.
+    /// The NuGet package does NOT install the driver - it must be deployed separately.
     /// </summary>
     internal static class CpuDriverHelper
     {
-        /// <summary>Official PawnIO download page.</summary>
-        public const string PawnIoReleasesUrl = "https://github.com/namazso/PawnIO/releases";
+        /// <summary>Official PawnIO installer releases page.</summary>
+        public const string PawnIoReleasesUrl = "https://github.com/namazso/PawnIO.Setup/releases";
+
+        private const int ErrorSuccess = 0;
+        private const int ErrorAccessDenied = 5;
 
         /// <summary>
-        /// Returns true when the PawnIO kernel service is registered on this
-        /// system. We check the same registry locations LibreHardwareMonitor
-        /// itself uses, so that "installed" from HotCPU's perspective always
-        /// matches LHM's internal <c>PawnIo.IsInstalled</c> check.
-        /// Falls back to the Service Control Manager key and a well-known
-        /// file-system path when the Uninstall hive is unreachable.
+        /// Returns true when PawnIO has its standard Uninstall registration
+        /// (<c>DisplayVersion</c>), matching LibreHardwareMonitor's own
+        /// <c>PawnIo.IsInstalled</c> check.
+        ///
+        /// Deliberately does NOT return true for a bare/stopped SCM service key
+        /// (e.g. a DEMAND_START DriverStore entry with no Uninstall key): LHM
+        /// treats that as not installed, and returning true here previously
+        /// trapped users in an "already installed" dead end.
         /// </summary>
         public static bool IsPawnIoInstalled()
         {
-            // 1. LHM v0.9.5 PawnIo.cs static ctor reads DisplayVersion from
-            //    HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\PawnIO
-            //    (and falls back to the Registry64 view of the same path).
-            //    This is the authoritative "is PawnIO installed?" signal.
-            if (HasDisplayVersion(RegistryView.Default)) return true;
-            if (HasDisplayVersion(RegistryView.Registry64)) return true;
-            if (HasDisplayVersion(RegistryView.Registry32)) return true;
+            return HasDisplayVersion(RegistryView.Default)
+                || HasDisplayVersion(RegistryView.Registry64)
+                || HasDisplayVersion(RegistryView.Registry32);
+        }
 
-            // 2. SCM service key - a registered (even stopped) service still
-            //    means the driver files are present.
+        /// <summary>
+        /// Returns true when the current process is running with Administrator
+        /// privileges (elevated UAC token).
+        /// </summary>
+        public static bool IsRunningAsAdministrator()
+        {
             try
             {
-                using var key = Registry.LocalMachine.OpenSubKey(
-                    @"SYSTEM\CurrentControlSet\Services\PawnIO",
-                    writable: false);
-                if (key != null) return true;
+                using var identity = WindowsIdentity.GetCurrent();
+                var principal = new WindowsPrincipal(identity);
+                return principal.IsInRole(WindowsBuiltInRole.Administrator);
             }
-            catch { /* registry access denied */ }
-
-            // 3. Raw filesystem fallback for sandboxed environments.
-            try
+            catch
             {
-                var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
-                if (!string.IsNullOrEmpty(programFiles))
-                {
-                    var sysPath = Path.Combine(programFiles, "PawnIO", "PawnIO.sys");
-                    if (File.Exists(sysPath)) return true;
-                }
+                return false;
             }
-            catch { /* sandbox / access denied */ }
+        }
 
-            return false;
+        /// <summary>
+        /// Returns true only when PawnIO is properly installed, running, and
+        /// accessible to this process.
+        /// </summary>
+        public static bool IsPawnIoReady() => GetPawnIoDriverState() == PawnIoDriverState.Ready;
+
+        /// <summary>
+        /// Probes both the registry and the <c>\\.\PawnIO</c> device object to
+        /// distinguish between "not installed", "stopped/demand-start",
+        /// "restricted (access denied)", and "ready".
+        /// </summary>
+        public static PawnIoDriverState GetPawnIoDriverState()
+        {
+            bool hasUninstall = IsPawnIoInstalled();
+            bool hasServiceOrFile = HasServiceKey() || HasDriverFile();
+            int deviceError = ProbePawnIoDevice();
+            return ClassifyDriverState(hasUninstall, hasServiceOrFile, deviceError);
+        }
+
+        internal static PawnIoDriverState ClassifyDriverState(
+            bool hasUninstallEntry,
+            bool hasServiceOrFile,
+            int deviceOpenError)
+        {
+            if (deviceOpenError == ErrorAccessDenied)
+                return PawnIoDriverState.AccessDenied;
+
+            if (deviceOpenError == ErrorSuccess)
+                return hasUninstallEntry ? PawnIoDriverState.Ready : PawnIoDriverState.NotInstalled;
+
+            return (hasUninstallEntry || hasServiceOrFile)
+                ? PawnIoDriverState.NotRunning
+                : PawnIoDriverState.NotInstalled;
         }
 
         private static bool HasDisplayVersion(RegistryView view)
@@ -92,5 +149,79 @@ namespace HotCPU
                 return false;
             }
         }
+
+        private static bool HasServiceKey()
+        {
+            try
+            {
+                using var key = Registry.LocalMachine.OpenSubKey(
+                    @"SYSTEM\CurrentControlSet\Services\PawnIO",
+                    writable: false);
+                return key != null;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static bool HasDriverFile()
+        {
+            try
+            {
+                var programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+                if (!string.IsNullOrEmpty(programFiles))
+                {
+                    var sysPath = Path.Combine(programFiles, "PawnIO", "PawnIO.sys");
+                    return File.Exists(sysPath);
+                }
+            }
+            catch
+            {
+                /* sandbox / access denied */
+            }
+            return false;
+        }
+
+        private static int ProbePawnIoDevice()
+        {
+            const uint GenericRead = 0x80000000;
+            const uint GenericWrite = 0x40000000;
+            const uint FileShareRead = 0x00000001;
+            const uint FileShareWrite = 0x00000002;
+            const uint OpenExisting = 3;
+            const uint FileAttributeNormal = 0x80;
+
+            try
+            {
+                using SafeFileHandle handle = CreateFileW(
+                    @"\\.\PawnIO",
+                    GenericRead | GenericWrite,
+                    FileShareRead | FileShareWrite,
+                    IntPtr.Zero,
+                    OpenExisting,
+                    FileAttributeNormal,
+                    IntPtr.Zero);
+
+                if (!handle.IsInvalid)
+                    return ErrorSuccess;
+
+                return Marshal.GetLastWin32Error();
+            }
+            catch
+            {
+                return -1;
+            }
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        private static extern SafeFileHandle CreateFileW(
+            string lpFileName,
+            uint dwDesiredAccess,
+            uint dwShareMode,
+            IntPtr lpSecurityAttributes,
+            uint dwCreationDisposition,
+            uint dwFlagsAndAttributes,
+            IntPtr hTemplateFile);
     }
 }

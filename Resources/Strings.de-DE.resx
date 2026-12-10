@@ -206,6 +206,28 @@ Sehen Sie im Infobereich der Taskleiste nach.</value>
   <data name="SettingsForm_General_RestartNow" xml:space="preserve">
     <value>Möchten Sie HotCPU jetzt neu starten?</value>
   </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Als Administrator neu starten (für CPU-Temperatur)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Administratorrechte erforderlich</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO erlaubt den Zugriff nur für Administratoren (Rechtsklick auf das Tray-Symbol → Als Administrator neu starten)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU-Temperatur nicht verfügbar</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Installieren Sie PawnIO, um Ryzen-/Intel-Sensoren zu aktivieren (Rechtsklick auf das Tray-Symbol → PawnIO installieren...)</value>
+  </data>
+  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
+    <value>PawnIO ist installiert und läuft.
+
+Da PawnIO den Hardwarezugriff auf Administratorprozesse beschränkt, muss HotCPU als Administrator neu gestartet werden, um die CPU-Temperatur zu lesen.
+
+HotCPU jetzt als Administrator neu starten?</value>
+  </data>
 </root>
 
 

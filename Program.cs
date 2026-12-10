@@ -15,6 +15,9 @@ namespace HotCPU
         /// <summary>Passed by the app when it relaunches itself (e.g. after a language change).</summary>
         internal const string RestartedArg = "--restarted";
 
+        /// <summary>Suppresses startup auto-elevation (prevents elevation loops and allows manual non-admin launch).</summary>
+        internal const string NoElevateArg = "--no-elevate";
+
         [STAThread]
         static void Main(string[] args)
         {
@@ -85,6 +88,12 @@ namespace HotCPU
 
             try
             {
+                // If PawnIO is installed & running but requires Administrator
+                // access, prompt UAC right at startup before showing the splash
+                // or tray icon. Falls back gracefully if the user cancels UAC.
+                if (TryAutoElevateAtStartup(args, settings))
+                    return;
+
                 ApplicationConfiguration.Initialize();
                 try
                 {
@@ -126,6 +135,91 @@ namespace HotCPU
                     }
                 }
                 catch { /* ignore */ }
+            }
+        }
+
+        internal static bool ShouldAutoElevateAtStartup(
+            string[]? args,
+            bool isAdmin,
+            PawnIoDriverState driverState,
+            bool autoElevateEnabled = true,
+            bool launchedAtLogon = false)
+        {
+            if (isAdmin) return false;
+            if (driverState != PawnIoDriverState.AccessDenied) return false;
+            if (args != null && args.Contains(NoElevateArg)) return false;
+            // The user declined before: don't nag on every launch.
+            if (!autoElevateEnabled) return false;
+            // Never put a UAC prompt in front of the user at logon. The tray
+            // menu still offers "Restart as Administrator".
+            if (launchedAtLogon) return false;
+            return true;
+        }
+
+        /// <summary>
+        /// True when Windows started this packaged app through its startup task
+        /// (at sign-in). Returns false when unpackaged or on any API failure.
+        /// </summary>
+        private static bool IsLaunchedByStartupTask()
+        {
+            try
+            {
+                var activation = Windows.ApplicationModel.AppInstance.GetActivatedEventArgs();
+                return activation?.Kind == Windows.ApplicationModel.Activation.ActivationKind.StartupTask;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private static bool TryAutoElevateAtStartup(string[]? args, AppSettings settings)
+        {
+            bool isAdmin = CpuDriverHelper.IsRunningAsAdministrator();
+            if (isAdmin) return false;
+            var driverState = CpuDriverHelper.GetPawnIoDriverState();
+            if (driverState != PawnIoDriverState.AccessDenied) return false;
+
+            if (!ShouldAutoElevateAtStartup(args, isAdmin, driverState,
+                    settings.AutoElevateAtStartup, IsLaunchedByStartupTask()))
+                return false;
+
+            try
+            {
+                var exe = Environment.ProcessPath;
+                if (string.IsNullOrEmpty(exe))
+                    exe = Application.ExecutablePath;
+
+                var psi = new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = exe,
+                    Arguments = $"{RestartedArg} {NoElevateArg}",
+                    UseShellExecute = true,
+                    Verb = "runas",
+                };
+
+                DebugLog.Info("App", "Auto-elevating at startup because PawnIO requires Administrator access");
+                var proc = System.Diagnostics.Process.Start(psi);
+                return proc != null;
+            }
+            catch (System.ComponentModel.Win32Exception ex) when (unchecked((uint)ex.NativeErrorCode) == 0x800704C7u || ex.NativeErrorCode == 1223)
+            {
+                DebugLog.Info("App", "Startup auto-elevation cancelled by user; continuing without admin and not asking again");
+                try
+                {
+                    settings.AutoElevateAtStartup = false;
+                    settings.Save();
+                }
+                catch (Exception saveEx)
+                {
+                    DebugLog.Error("App", "Could not save AutoElevateAtStartup", saveEx);
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Error("App", "Startup auto-elevation failed; continuing without admin", ex);
+                return false;
             }
         }
 

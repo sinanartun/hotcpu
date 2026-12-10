@@ -206,6 +206,28 @@
   <data name="SettingsForm_General_RestartNow" xml:space="preserve">
     <value>지금 HotCPU를 다시 시작하시겠습니까?</value>
   </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>관리자 권한으로 다시 시작 (CPU 온도용)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  관리자 권한이 필요합니다</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO는 관리자만 접근할 수 있습니다 (트레이 아이콘 우클릭 → 관리자 권한으로 다시 시작)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU 온도를 사용할 수 없습니다</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Ryzen / Intel 센서를 사용하려면 PawnIO를 설치하세요 (트레이 아이콘 우클릭 → PawnIO 설치...)</value>
+  </data>
+  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
+    <value>PawnIO가 설치되어 실행 중입니다.
+
+PawnIO는 하드웨어 접근을 관리자 프로세스로 제한하므로, CPU 온도를 읽으려면 HotCPU를 관리자 권한으로 다시 시작해야 합니다.
+
+지금 HotCPU를 관리자 권한으로 다시 시작할까요?</value>
+  </data>
 </root>
 
 

@@ -51,18 +51,12 @@ namespace HotCPU
         private const long MaxInstallerBytes = 32L * 1024 * 1024;
 
         // PawnIO.Setup is NOT a classic NSIS installer - it exposes its own
-        // argument parser. "-install" runs the install action; "-silent"
-        // suppresses all UI; "-unrestricted" installs the edition that
-        // allows non-administrator processes (like HotCPU running as
-        // asInvoker) to issue LoadBinary ioctls on \\.\PawnIO.
-        //
-        // Without -unrestricted, LibreHardwareMonitorLib opens the device
-        // handle fine but its LoadBinary call silently returns
-        // ACCESS_DENIED, so Tctl/Tdie/CCD temps and package power all read 0.
-        // (Running with "/S" returns "Unknown argument: /S".)
+        // argument parser: "-install" runs the install action and "-silent"
+        // suppresses all UI. (Do NOT pass "-unrestricted": that installs the
+        // developer edition which disables module signature checks and still
+        // restricts \\.\PawnIO to Administrators/SYSTEM.)
         private const string InstallArg = "-install";
         private const string SilentArg = "-silent";
-        private const string UnrestrictedArg = "-unrestricted";
 
         /// <summary>
         /// Download and launch the PawnIO installer. Returns an outcome the
@@ -159,10 +153,7 @@ namespace HotCPU
                 // Always pass -install so the setup binary actually runs the
                 // install action instead of bouncing into its interactive
                 // launcher. -silent additionally suppresses the setup UI.
-                // -unrestricted exposes the driver to non-admin callers,
-                // without it HotCPU (asInvoker) can't make LHM talk to the
-                // PawnIO driver.
-                var parts = new System.Collections.Generic.List<string> { InstallArg, UnrestrictedArg };
+                var parts = new System.Collections.Generic.List<string> { InstallArg };
                 if (silent) parts.Add(SilentArg);
                 psi.Arguments = string.Join(' ', parts);
 
@@ -187,13 +178,15 @@ namespace HotCPU
                 // Anything else means the installer rejected the request.
                 const int ErrorSuccessRebootRequired = 3010;
                 int exit = proc.ExitCode;
+                DebugLog.Info("PawnIO", $"Installer exited with code {exit} (0x{exit:X}); state={CpuDriverHelper.GetPawnIoDriverState()}");
                 if (exit != 0 && exit != ErrorSuccessRebootRequired)
                     return new PawnIoInstallResult(PawnIoInstallOutcome.InstallerFailed, ExitCode: exit);
 
+                if (exit == ErrorSuccessRebootRequired)
+                    return new PawnIoInstallResult(PawnIoInstallOutcome.Installed, ExitCode: exit);
+
                 // Re-check driver registration. If the installer succeeded
-                // synchronously this will flip us to Installed; if a reboot
-                // is pending we still report success so the caller can
-                // prompt the user appropriately.
+                // synchronously this will flip us to Installed.
                 return CpuDriverHelper.IsPawnIoInstalled()
                     ? new PawnIoInstallResult(PawnIoInstallOutcome.Installed, ExitCode: exit)
                     : new PawnIoInstallResult(PawnIoInstallOutcome.InstallerFailed, ExitCode: exit, Detail: "Installer exited 0 but PawnIO still not detected");
@@ -258,9 +251,10 @@ namespace HotCPU
                     return (url, sha, size);
                 }
             }
-            catch
+            catch (Exception ex)
             {
                 // Network / JSON error - caller treats as NotAvailable.
+                DebugLog.Error("PawnIO", "Failed to resolve latest PawnIO.Setup release", ex);
             }
 
             return default;

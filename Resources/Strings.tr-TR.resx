@@ -206,6 +206,28 @@ Yüklemek için tepsi simgesine sağ tıklayın.</value>
     <value>HotCPU zaten çalışıyor.
 Sistem tepsisini kontrol edin.</value>
   </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Yönetici olarak yeniden başlat (CPU sıcaklığı için)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Yönetici yetkisi gerekli</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO erişimi yöneticilerle sınırlıyor (tepsi simgesine sağ tıklayın → Yönetici olarak yeniden başlat)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU sıcaklığı kullanılamıyor</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Ryzen / Intel sensörleri için PawnIO'yu yükleyin (tepsi simgesine sağ tıklayın → PawnIO sürücüsünü yükle...)</value>
+  </data>
+  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
+    <value>PawnIO yüklendi ve çalışıyor.
+
+PawnIO donanım erişimini yönetici işlemleriyle sınırladığı için, CPU sıcaklığını okuyabilmek adına HotCPU'nun yönetici olarak yeniden başlatılması gerekiyor.
+
+HotCPU şimdi yönetici olarak yeniden başlatılsın mı?</value>
+  </data>
 </root>
 
 

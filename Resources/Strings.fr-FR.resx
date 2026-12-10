@@ -206,6 +206,28 @@ Vérifiez la zone de notification.</value>
   <data name="SettingsForm_General_RestartNow" xml:space="preserve">
     <value>Voulez-vous redémarrer HotCPU maintenant ?</value>
   </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Redémarrer en tant qu'administrateur (pour la température du CPU)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Droits d'administrateur requis</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO limite l'accès aux administrateurs (clic droit sur l'icône → Redémarrer en tant qu'administrateur)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  Température du CPU indisponible</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Installez PawnIO pour activer les capteurs Ryzen / Intel (clic droit sur l'icône → Installer PawnIO...)</value>
+  </data>
+  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
+    <value>PawnIO est installé et en cours d'exécution.
+
+Comme PawnIO limite l'accès au matériel aux processus administrateur, HotCPU doit redémarrer en tant qu'administrateur pour lire la température du CPU.
+
+Redémarrer HotCPU en tant qu'administrateur maintenant ?</value>
+  </data>
 </root>
 
 

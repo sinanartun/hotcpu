@@ -58,7 +58,7 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 - Settings and the sensor window now scale correctly on high-resolution (150%/200%) screens, and Save is always visible
 - CPU temperature is no longer guessed from other sensors; it shows "--" until a real CPU sensor is available
 - New CPU benchmark tab: a multi-threaded ray-tracing test scored relative to a Raspberry Pi 5
-- Ryzen and Intel temperatures now work without admin rights through the optional PawnIO driver, which HotCPU can download and install for you after verifying its checksum and digital signature
+- Ryzen and Intel temperatures are read through the optional PawnIO driver, which HotCPU can download and install for you after verifying its checksum and digital signature. PawnIO only allows Administrator access, so HotCPU offers to restart as Administrator to read the CPU temperature; if you decline, it won't ask again at startup
 - Translation updates for all 12 languages
 
 ## Bu sürümde yenilikler (Türkçe)
@@ -68,7 +68,7 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 - Ayarlar ve sensör penceresi yüksek çözünürlüklü (%150/%200) ekranlarda doğru ölçekleniyor, Kaydet düğmesi her zaman görünüyor
 - CPU sıcaklığı artık başka sensörlerden tahmin edilmiyor; gerçek CPU sensörü yoksa "--" gösteriliyor
 - Yeni CPU benchmark sekmesi: Raspberry Pi 5'e göre puanlanan çok çekirdekli ışın izleme testi
-- Ryzen ve Intel sıcaklıkları isteğe bağlı PawnIO sürücüsüyle yönetici yetkisi olmadan okunuyor; HotCPU sürücüyü sağlama toplamını ve dijital imzasını doğruladıktan sonra indirip kurabiliyor
+- Ryzen ve Intel sıcaklıkları isteğe bağlı PawnIO sürücüsüyle okunuyor; HotCPU sürücüyü sağlama toplamını ve dijital imzasını doğruladıktan sonra indirip kurabiliyor. PawnIO yalnızca yönetici erişimine izin verdiği için HotCPU, CPU sıcaklığını okumak üzere yönetici olarak yeniden başlatmayı öneriyor; reddederseniz açılışta tekrar sormuyor
 - 12 dilin tamamında çeviri güncellemeleri
 
 ---
@@ -77,7 +77,7 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 
 HotCPU is a Win32 (Desktop Bridge) tray app that reads hardware sensors through LibreHardwareMonitorLib.
 
-Dependency disclosure (policy 10.2.4): on AMD Ryzen and some Intel CPUs, CPU temperature can only be read through the third-party PawnIO kernel driver (https://github.com/namazso/PawnIO.Setup). The driver is NOT bundled in the package. The app works without it (it shows GPU and other sensors, and "--" for CPU). Only when the user explicitly clicks "Install PawnIO driver" in the tray menu does the app download the official signed installer from the PawnIO GitHub release, verify its SHA-256 and Authenticode signature, and launch it with a Windows UAC prompt. The dependency is disclosed at the beginning of the Store description.
+Dependency disclosure (policy 10.2.4): on AMD Ryzen and some Intel CPUs, CPU temperature can only be read through the third-party PawnIO kernel driver (https://github.com/namazso/PawnIO.Setup). The driver is NOT bundled in the package. The app works without it (it shows GPU and other sensors, and "--" for CPU). Only when the user explicitly clicks "Install PawnIO driver" in the tray menu does the app download the official signed installer from the PawnIO GitHub release, verify its SHA-256 and Authenticode signature, and launch it with a Windows UAC prompt. PawnIO is installed in its default (restricted) mode, which only allows Administrator processes, so the app offers to restart itself as Administrator; it never prompts at sign-in, and it stops prompting at startup once the user declines. The dependency is disclosed at the beginning of the Store description.
 
 How to test: right-click the tray icon to open Settings, the hover window and the CPU benchmark. No account or sign-in is required.
 

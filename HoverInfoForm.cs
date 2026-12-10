@@ -49,13 +49,19 @@ namespace HotCPU
         private readonly Font _fontBold;
         private readonly Font _fontNormal;
         private readonly Font _fontEmoji;
+        private readonly Font _fontChip;
 
         // Inner canvas holds the drawn content. An AutoScroll container means
         // tall readings scroll inside the form instead of being clipped at
         // screen edges (which the previous version did).
+        private readonly Panel _headerBar;
         private readonly Panel _scrollHost;
         private readonly ContentCanvas _canvas;
         private readonly Button _closeButton;
+        private readonly Button _themeButton;
+
+        /// <summary>Raised when the user switches the theme directly from the popup chip.</summary>
+        public event Action? ThemeChanged;
 
         public HoverInfoForm()
         {
@@ -71,29 +77,71 @@ namespace HotCPU
             _fontBold = new Font("Segoe UI", 9f, FontStyle.Bold);
             _fontNormal = new Font("Segoe UI", 9f, FontStyle.Regular);
             _fontEmoji = new Font("Segoe UI Emoji", 9f);
+            _fontChip = new Font("Segoe UI", 8.5f, FontStyle.Regular);
 
-            // Close chip (top-right) so users always have an obvious way out.
+            // Dedicated top header bar so the scroll area (and its vertical
+            // scrollbar) starts cleanly below the theme/close buttons with zero overlap.
+            int headerHeight = Px(32);
+            _headerBar = new Panel
+            {
+                Dock = DockStyle.Top,
+                Width = ContentWidth,
+                Height = headerHeight,
+                BackColor = Color.FromArgb(24, 24, 24),
+            };
+            _headerBar.Paint += HeaderBar_Paint;
+
+            // Close chip (top-right inside header bar).
+            int closeSize = Px(24);
             _closeButton = new Button
             {
                 Text = "✕",
+                Font = _fontNormal,
                 FlatStyle = FlatStyle.Flat,
-                Size = new Size(Px(22), Px(22)),
+                Size = new Size(closeSize, closeSize),
+                Padding = Padding.Empty,
                 Anchor = AnchorStyles.Top | AnchorStyles.Right,
-                Location = new Point(ContentWidth - Px(22), Px(2)),
+                Location = new Point(_headerBar.Width - closeSize - Px(4), (headerHeight - closeSize) / 2),
                 TabStop = false,
                 ForeColor = Color.Gainsboro,
-                BackColor = Color.Transparent,
+                BackColor = Color.FromArgb(24, 24, 24),
                 Cursor = Cursors.Hand,
+                TextAlign = ContentAlignment.MiddleCenter,
                 FlatAppearance = { BorderSize = 0 },
             };
             _closeButton.Click += (_, _) => HideWindow();
+
+            // Quick theme-switcher chip right next to the close button so users
+            // can cycle themes live while viewing the sensor charts.
+            int themeBtnWidth = Px(104);
+            int themeBtnHeight = Px(24);
+            _themeButton = new Button
+            {
+                Text = "◐ Auto",
+                Font = _fontChip,
+                FlatStyle = FlatStyle.Flat,
+                Size = new Size(themeBtnWidth, themeBtnHeight),
+                Padding = Padding.Empty,
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                Location = new Point(_closeButton.Left - themeBtnWidth - Px(6), (headerHeight - themeBtnHeight) / 2),
+                TabStop = false,
+                ForeColor = Color.Gainsboro,
+                BackColor = Color.FromArgb(45, 45, 45),
+                Cursor = Cursors.Hand,
+                TextAlign = ContentAlignment.MiddleCenter,
+                FlatAppearance = { BorderSize = 1 },
+            };
+            _themeButton.Click += (_, _) => CycleTheme();
+
+            _headerBar.Controls.Add(_themeButton);
+            _headerBar.Controls.Add(_closeButton);
 
             _scrollHost = new Panel
             {
                 Dock = DockStyle.Fill,
                 AutoScroll = true,
                 BackColor = Color.FromArgb(24, 24, 24),
-                Padding = new Padding(0, Px(26), 0, Px(4)), // leave room for close button
+                Padding = new Padding(0, 0, 0, Px(4)),
             };
             _canvas = new ContentCanvas(this)
             {
@@ -102,9 +150,10 @@ namespace HotCPU
                 BackColor = Color.FromArgb(24, 24, 24),
             };
             _scrollHost.Controls.Add(_canvas);
+            // Add Fill control first, then Top control so WinForms docks _scrollHost
+            // strictly below _headerBar.
             Controls.Add(_scrollHost);
-            Controls.Add(_closeButton);
-            _closeButton.BringToFront();
+            Controls.Add(_headerBar);
 
             _dismissTimer = new System.Windows.Forms.Timer { Interval = DismissTickInterval };
             _dismissTimer.Tick += DismissTimer_Tick;
@@ -115,19 +164,66 @@ namespace HotCPU
             };
 
             // Re-enter events reset the grace timer.
-            _scrollHost.MouseEnter += (_, _) => _ticksOutside = 0;
-            _canvas.MouseEnter     += (_, _) => _ticksOutside = 0;
+            _headerBar.MouseEnter   += (_, _) => _ticksOutside = 0;
+            _scrollHost.MouseEnter  += (_, _) => _ticksOutside = 0;
+            _canvas.MouseEnter      += (_, _) => _ticksOutside = 0;
             _closeButton.MouseEnter += (_, _) => _ticksOutside = 0;
+            _themeButton.MouseEnter += (_, _) => _ticksOutside = 0;
+        }
+
+        private void CycleTheme()
+        {
+            var settings = _currentReading?.Settings;
+            if (settings == null) return;
+
+            settings.ThemeMode = Helpers.ThemeHelper.GetNextThemeId(settings.ThemeMode);
+            settings.Save();
+            ApplyTheme();
+            _canvas.Invalidate();
+            ThemeChanged?.Invoke();
+        }
+
+        private void HeaderBar_Paint(object? sender, PaintEventArgs e)
+        {
+            if (_currentReading?.Settings == null) return;
+            var theme = Helpers.ThemeHelper.GetTheme(_currentReading.Settings);
+            var rect = _headerBar.ClientRectangle;
+            if (rect.Width <= 0 || rect.Height <= 0) return;
+
+            if (theme.HasGradient)
+            {
+                using var brush = new LinearGradientBrush(
+                    rect,
+                    theme.GradientStart!.Value,
+                    theme.GradientEnd!.Value,
+                    LinearGradientMode.Horizontal);
+                e.Graphics.FillRectangle(brush, rect);
+            }
+            else
+            {
+                e.Graphics.Clear(theme.Header);
+            }
         }
 
         private void ApplyTheme()
         {
             if (_currentReading?.Settings == null) return;
-            bool isDark = Helpers.ThemeHelper.IsDarkMode(_currentReading.Settings);
-            BackColor = Helpers.ThemeHelper.GetBackgroundColor(isDark);
-            _scrollHost.BackColor = Helpers.ThemeHelper.GetHeaderColor(isDark);
-            _canvas.BackColor = Helpers.ThemeHelper.GetHeaderColor(isDark);
-            _closeButton.ForeColor = Helpers.ThemeHelper.GetTextColor(isDark);
+            var theme = Helpers.ThemeHelper.GetTheme(_currentReading.Settings);
+            BackColor = theme.Border;
+            _headerBar.BackColor = theme.HasGradient ? theme.GradientStart!.Value : theme.Header;
+            _scrollHost.BackColor = theme.HasGradient ? theme.GradientEnd!.Value : theme.Header;
+            Helpers.ThemeHelper.ApplyScrollBarTheme(_scrollHost, theme.IsDark);
+            _canvas.BackColor = theme.HasGradient ? theme.GradientEnd!.Value : theme.Header;
+            _closeButton.ForeColor = theme.Text;
+            _closeButton.BackColor = theme.HasGradient ? theme.GradientEnd!.Value : theme.Header;
+            _closeButton.FlatAppearance.MouseOverBackColor = theme.Surface;
+
+            _themeButton.Text = $"◐ {Helpers.ThemeHelper.GetDisplayLabel(_currentReading.Settings.ThemeMode)}";
+            _themeButton.ForeColor = theme.Text;
+            _themeButton.BackColor = theme.Surface;
+            _themeButton.FlatAppearance.BorderColor = theme.Border;
+            _themeButton.FlatAppearance.MouseOverBackColor = theme.Selection;
+            _headerBar.Invalidate();
         }
 
         public void UpdateData(TemperatureReading reading)
@@ -168,7 +264,7 @@ namespace HotCPU
 
             var screen = Screen.FromControl(this);
             int maxH = (int)(screen.WorkingArea.Height * MaxHeightPercent / 100d);
-            int desired = Math.Min(contentHeight + Px(32) /* padding + close row */, maxH);
+            int desired = Math.Min(contentHeight + Px(36) /* padding + header bar */, maxH);
             // Never wider than the screen; keep height flexible.
             Width = Math.Min(ContentWidth + 2, screen.WorkingArea.Width - 8);
             _canvas.Width = Width - 2 - SystemInformation.VerticalScrollBarWidth;
@@ -284,7 +380,7 @@ namespace HotCPU
             int rowHeight = Px(24);
             int headerHeight = Px(22);
 
-            if (reading.CpuStatus == CpuSensorStatus.DriverMissing)
+            if (reading.CpuStatus is CpuSensorStatus.DriverMissing or CpuSensorStatus.ElevationRequired)
                 height += Px(18 + 18 + 6);
 
             foreach (var hw in reading.AllTemps.Where(h => h.Sensors.Any()))
@@ -303,13 +399,26 @@ namespace HotCPU
         {
             if (_currentReading?.Settings == null) return;
 
-            bool isDark = Helpers.ThemeHelper.IsDarkMode(_currentReading.Settings);
-            Color headerColor = Helpers.ThemeHelper.GetHeaderColor(isDark);
-            Color textColor = Helpers.ThemeHelper.GetTextColor(isDark);
-            Color dimTextColor = Helpers.ThemeHelper.GetDimTextColor(isDark);
-            Color gridColor = Helpers.ThemeHelper.GetBorderColor(isDark);
+            var theme = Helpers.ThemeHelper.GetTheme(_currentReading.Settings);
+            Color headerColor = theme.Header;
+            Color textColor = theme.Text;
+            Color dimTextColor = theme.DimText;
+            Color gridColor = theme.Border;
 
-            g.Clear(headerColor);
+            if (theme.HasGradient && _canvas.Width > 0 && _canvas.Height > 0)
+            {
+                var bgRect = new Rectangle(0, 0, _canvas.Width, _canvas.Height);
+                using var grad = new LinearGradientBrush(
+                    bgRect,
+                    theme.GradientStart!.Value,
+                    theme.GradientEnd!.Value,
+                    135f);
+                g.FillRectangle(grad, bgRect);
+            }
+            else
+            {
+                g.Clear(headerColor);
+            }
 
             float k = DpiScale;
             float y = 10 * k;
@@ -320,13 +429,18 @@ namespace HotCPU
 
             using var brushText = new SolidBrush(textColor);
             using var brushDim = new SolidBrush(dimTextColor);
+            using var brushAccent = new SolidBrush(theme.Accent);
             using var penGrid = new Pen(gridColor, 1f);
 
-            if (_currentReading.CpuStatus == CpuSensorStatus.DriverMissing)
+            if (_currentReading.CpuStatus is CpuSensorStatus.DriverMissing or CpuSensorStatus.ElevationRequired)
             {
-                using var warnBrush = new SolidBrush(Color.FromArgb(0xFF, 0xA5, 0x00));
-                const string line1 = "⚠  CPU temperature unavailable";
-                const string line2 = "Install PawnIO to enable Ryzen / Intel sensors (right-click tray → Install PawnIO...)";
+                using var warnBrush = new SolidBrush(theme.WarningText);
+                string line1 = _currentReading.CpuStatus == CpuSensorStatus.ElevationRequired
+                    ? HotCPU.Localization.LocalizationService.GetString("Hover_AdminRequired_Title")
+                    : HotCPU.Localization.LocalizationService.GetString("Hover_CpuUnavailable_Title");
+                string line2 = _currentReading.CpuStatus == CpuSensorStatus.ElevationRequired
+                    ? HotCPU.Localization.LocalizationService.GetString("Hover_AdminRequired_Hint")
+                    : HotCPU.Localization.LocalizationService.GetString("Hover_CpuUnavailable_Hint");
                 g.DrawString(line1, _fontBold, warnBrush, xName, y);
                 y += 18 * k;
                 g.DrawString(line2, _fontNormal, brushDim, xName, y);
@@ -340,12 +454,12 @@ namespace HotCPU
                 var visibleSensors = GetSortedSensors(hw.Sensors);
                 if (visibleSensors.Count == 0) continue;
 
-                g.DrawString(hw.Icon, _fontEmoji, Brushes.Orange, xName, y);
+                g.DrawString(hw.Icon, _fontEmoji, brushAccent, xName, y);
                 var iconSize = g.MeasureString(hw.Icon, _fontEmoji);
                 float textX = xName + iconSize.Width - 5 * k;
                 if (textX < xName + 18 * k) textX = xName + 18 * k;
 
-                g.DrawString(hw.Name, _fontBold, Brushes.Orange, textX, y);
+                g.DrawString(hw.Name, _fontBold, brushAccent, textX, y);
                 g.DrawLine(penGrid, xName, y + 18 * k, _canvas.Width - 10 * k, y + 18 * k);
                 y += 22 * k;
 
@@ -361,8 +475,8 @@ namespace HotCPU
 
                     g.DrawString(finalValStr, _fontBold, brushText, valDrawX, y);
 
-                    // Chart style per unit (kept in parity with the prior build).
-                    Color chartColor = Color.DeepSkyBlue;
+                    // Chart style per unit driven by the active AppTheme palette.
+                    Color chartColor = theme.ClockChart;
                     float? fixedMin = null;
                     float? fixedMax = null;
                     bool fillArea = false;
@@ -370,35 +484,35 @@ namespace HotCPU
 
                     if (sensor.Unit == "°C")
                     {
-                        chartColor = Color.OrangeRed;
+                        chartColor = theme.TempChart;
                         lineThickness = 2.5f;
                         fixedMin = 30f;
                         fixedMax = 100f;
                     }
                     else if (sensor.Unit == "%")
                     {
-                        chartColor = Color.Lime;
+                        chartColor = theme.LoadChart;
                         fillArea = true;
                         fixedMin = 0f;
                         fixedMax = 100f;
                     }
                     else if (sensor.Unit == "W")
                     {
-                        chartColor = Color.Yellow;
+                        chartColor = theme.PowerChart;
                         fixedMin = 0f;
                         float tdp = _currentReading.Settings.CpuTdp > 0 ? _currentReading.Settings.CpuTdp : 125f;
                         fixedMax = tdp * 1.2f;
                     }
                     else if (sensor.Unit == "MHz")
                     {
-                        chartColor = Color.DeepSkyBlue;
+                        chartColor = theme.ClockChart;
                         fixedMin = _currentReading.Settings.CpuBaseClock;
                         fixedMax = _currentReading.Settings.CpuBoostClock;
                         if (fixedMin >= fixedMax) { fixedMin = 0; fixedMax = 5000; }
                     }
                     else
                     {
-                        chartColor = _currentReading.Settings.GetWarmColorValue();
+                        chartColor = theme.OtherChart;
                     }
 
                     DrawSparkline(g, xChart, y, chartWidth, rowHeight - 2 * k, sensor.History, sensor.Temperature, chartColor, fixedMin, fixedMax, fillArea, lineThickness);
@@ -433,6 +547,7 @@ namespace HotCPU
                 _fontBold?.Dispose();
                 _fontNormal?.Dispose();
                 _fontEmoji?.Dispose();
+                _fontChip?.Dispose();
                 _dismissTimer?.Dispose();
             }
             base.Dispose(disposing);
@@ -481,12 +596,18 @@ namespace HotCPU
         {
             if (history == null || history.Length < 2) return;
 
-            bool isDark = _currentReading?.Settings != null && Helpers.ThemeHelper.IsDarkMode(_currentReading.Settings);
-            Color gridColor = isDark ? Color.FromArgb(60, 60, 60) : Color.FromArgb(200, 200, 200);
-            Color chartBg = isDark ? Color.FromArgb(30, 30, 30) : Color.FromArgb(245, 245, 245);
+            var theme = Helpers.ThemeHelper.GetTheme(_currentReading?.Settings);
+            Color gridColor = theme.ChartGrid;
+            Color chartBg = theme.ChartBackground;
 
             using (var bgBrush = new SolidBrush(chartBg))
                 g.FillRectangle(bgBrush, x, y, w, h);
+
+            if (theme.HasGradient)
+            {
+                using var rimPen = new Pen(Color.FromArgb(48, 255, 255, 255), 1f);
+                g.DrawRectangle(rimPen, x, y, w, h);
+            }
 
             using (var penGrid = new Pen(gridColor, 1f) { DashStyle = DashStyle.Dot })
             {

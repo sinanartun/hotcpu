@@ -206,6 +206,28 @@
   <data name="SettingsForm_General_RestartNow" xml:space="preserve">
     <value>هل تريد إعادة تشغيل HotCPU الآن؟</value>
   </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>إعادة التشغيل كمسؤول (لقراءة حرارة المعالج)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  يلزم امتلاك صلاحيات المسؤول</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>يقصر PawnIO الوصول على المسؤولين (انقر بزر الماوس الأيمن على أيقونة شريط المهام ← إعادة التشغيل كمسؤول)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  حرارة المعالج غير متاحة</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>ثبّت PawnIO لتفعيل مستشعرات Ryzen / Intel (انقر بزر الماوس الأيمن على أيقونة شريط المهام ← تثبيت PawnIO...)</value>
+  </data>
+  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
+    <value>تم تثبيت PawnIO وهو يعمل.
+
+لأن PawnIO يقصر الوصول إلى العتاد على عمليات المسؤول، يجب إعادة تشغيل HotCPU كمسؤول لقراءة حرارة المعالج.
+
+هل تريد إعادة تشغيل HotCPU كمسؤول الآن؟</value>
+  </data>
 </root>
 
 

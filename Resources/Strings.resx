@@ -206,6 +206,28 @@ Right-click the tray icon to install it.</value>
     <value>HotCPU is already running.
 Check your system tray.</value>
   </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Restart as Administrator (for CPU temperature)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Administrator rights required</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO restricts access to Administrators (right-click tray → Restart as Administrator)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU temperature unavailable</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Install PawnIO to enable Ryzen / Intel sensors (right-click tray → Install PawnIO...)</value>
+  </data>
+  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
+    <value>PawnIO is installed and running.
+
+Because PawnIO restricts hardware access to Administrator processes, HotCPU needs to restart as Administrator to read your CPU temperature.
+
+Restart HotCPU as Administrator now?</value>
+  </data>
 </root>
 
 

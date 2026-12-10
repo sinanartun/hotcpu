@@ -32,11 +32,98 @@ namespace HotCPU
             }
         }
 
+        /// <summary>
+        /// Renders a crisp amber warning triangle ("!") tray icon for states
+        /// that require user action (such as restarting as Administrator).
+        /// </summary>
+        public static Icon CreateWarningIcon()
+        {
+            var sizes = GetPreferredIconSizes();
+            var bitmaps = new List<Bitmap>(sizes.Count);
+            try
+            {
+                foreach (var size in sizes)
+                {
+                    bitmaps.Add(RenderWarningBitmap(size));
+                }
+                return CreateIconFromBitmaps(bitmaps);
+            }
+            finally
+            {
+                foreach (var bmp in bitmaps)
+                    bmp.Dispose();
+            }
+        }
+
+        internal static Bitmap RenderWarningBitmap(int iconSize)
+        {
+            var bmp = new Bitmap(iconSize, iconSize, PixelFormat.Format32bppArgb);
+            TrySetBitmapDpi(bmp);
+
+            using var g = Graphics.FromImage(bmp);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            g.Clear(Color.Transparent);
+
+            float s = iconSize;
+            float margin = Math.Max(1f, s * 0.08f);
+            float topY = margin;
+            float bottomY = s - margin;
+            float leftX = margin;
+            float rightX = s - margin;
+            float midX = s * 0.5f;
+
+            // Filled amber warning triangle with rounded corners via LineJoin.Round.
+            var triangle = new[]
+            {
+                new PointF(midX, topY + s * 0.04f),
+                new PointF(rightX - s * 0.02f, bottomY - s * 0.04f),
+                new PointF(leftX + s * 0.02f, bottomY - s * 0.04f),
+            };
+
+            Color fillColor = Color.FromArgb(255, 255, 185, 0);   // Windows Fluent amber
+            Color strokeColor = Color.FromArgb(255, 210, 130, 0); // Subtle darker rim for light taskbars
+            Color markColor = Color.FromArgb(255, 28, 28, 28);    // High-contrast dark exclamation mark
+
+            using (var fillBrush = new SolidBrush(fillColor))
+            using (var borderPen = new Pen(strokeColor, Math.Max(1f, s * 0.07f)) { LineJoin = LineJoin.Round })
+            {
+                g.FillPolygon(fillBrush, triangle);
+                g.DrawPolygon(borderPen, triangle);
+            }
+
+            // Exclamation stem
+            float stemWidth = Math.Max(1.6f, s * 0.13f);
+            float stemTop = s * 0.34f;
+            float stemBottom = s * 0.65f;
+            using (var markPen = new Pen(markColor, stemWidth) { StartCap = LineCap.Round, EndCap = LineCap.Round })
+            {
+                g.DrawLine(markPen, midX, stemTop, midX, stemBottom);
+            }
+
+            // Exclamation dot
+            float dotDiameter = Math.Max(1.8f, s * 0.14f);
+            float dotCenterY = s * 0.78f;
+            using (var markBrush = new SolidBrush(markColor))
+            {
+                g.FillEllipse(
+                    markBrush,
+                    midX - dotDiameter * 0.5f,
+                    dotCenterY - dotDiameter * 0.5f,
+                    dotDiameter,
+                    dotDiameter);
+            }
+
+            return bmp;
+        }
+
         private static readonly Dictionary<(float, string, FontStyle), Font> _fontCache = new();
 
         private static Font GetFont(float sizePx, string fontFamily, FontStyle style)
         {
             var key = (sizePx, fontFamily, style);
+            lock (_fontCache)
+            {
             if (_fontCache.TryGetValue(key, out var cachedFont))
                 return cachedFont;
 
@@ -58,6 +145,7 @@ namespace HotCPU
 
             _fontCache[key] = font;
             return font;
+            }
         }
 
         private static Color GetTextColor(float value, TemperatureLevel level, AppSettings settings, bool forceDefaultTextColor)
@@ -105,7 +193,7 @@ namespace HotCPU
                 (int)(from.B + (to.B - from.B) * t));
         }
 
-        private static Bitmap RenderIconBitmap(int iconSize, string text, float value, TemperatureLevel level, AppSettings settings, bool forceDefaultTextColor, bool renderBadge)
+        internal static Bitmap RenderIconBitmap(int iconSize, string text, float value, TemperatureLevel level, AppSettings settings, bool forceDefaultTextColor, bool renderBadge)
         {
             float scale = iconSize / 16f;
             var bmp = new Bitmap(iconSize, iconSize, PixelFormat.Format32bppArgb);
@@ -191,11 +279,15 @@ namespace HotCPU
                     textSize = TextRenderer.MeasureText(g, line1, valueFont, new Size(int.MaxValue, int.MaxValue), measureFlags);
                     unitSize = TextRenderer.MeasureText(g, line2, unitFont, new Size(int.MaxValue, int.MaxValue), measureFlags);
 
-                    int guard = 12;
-                    // Slightly reduce available width to ensure no clipping
-                    int available = Math.Max(1, iconSize - 1); 
-                    while ((Math.Max(textSize.Width, unitSize.Width) + (paddingX * 2) > available
-                            || (textSize.Height + unitSize.Height + lineGap + (paddingY * 2) > available))
+                    int guard = 64;
+                    // DPI-aware horizontal margin so bold/antialiased glyphs
+                    // (e.g. "69", "88") don't clip at the bitmap edge.
+                    int horizontalMargin = Math.Max(2, (int)Math.Ceiling(2f * scale));
+                    int verticalMargin = Math.Max(1, (int)Math.Ceiling(scale));
+                    int availableWidth = Math.Max(1, iconSize - horizontalMargin);
+                    int availableHeight = Math.Max(1, iconSize - verticalMargin);
+                    while ((Math.Max(textSize.Width, unitSize.Width) + (paddingX * 2) > availableWidth
+                            || (textSize.Height + unitSize.Height + lineGap + (paddingY * 2) > availableHeight))
                            && guard-- > 0)
                     {
                         fitValueSize -= Math.Max(1f, scale);
@@ -214,10 +306,12 @@ namespace HotCPU
                 {
                     textSize = TextRenderer.MeasureText(g, text, font, new Size(int.MaxValue, int.MaxValue), measureFlags);
 
-                    // If it doesn't fit, scale down a bit.
+                    // Keep the full requested font size whenever it fits within
+                    // iconSize; DrawSingleLineCenteredByInk then centers the exact
+                    // inked glyph bounds so bold overhang never clips.
                     float fitFontSize = fontSize;
                     int guard = 12;
-                    int available = Math.Max(1, iconSize - 1); // Safety margin
+                    int available = Math.Max(1, iconSize);
                     while ((textSize.Width + (paddingX * 2) > available || textSize.Height + (paddingY * 2) > available) && guard-- > 0)
                     {
                         fitFontSize -= Math.Max(0.5f, scale * 0.5f);
@@ -267,15 +361,141 @@ namespace HotCPU
                 }
                 else
                 {
-                    var drawFlags = flags | TextFormatFlags.VerticalCenter;
-                    if (renderBadge)
-                        TextRenderer.DrawText(g, text, font, textRect, textColor, badgeBack, drawFlags);
-                    else
-                        TextRenderer.DrawText(g, text, font, textRect, textColor, drawFlags);
+                    // Render onto a slightly larger scratch bitmap and crop to the
+                    // exact inked glyph bounds so GDI's bold right-side overhang
+                    // never clips against the icon edge and we don't have to shrink
+                    // the font unnecessarily.
+                    DrawSingleLineCenteredByInk(
+                        g,
+                        iconSize,
+                        text,
+                        font,
+                        settings,
+                        textColor,
+                        badgeBack,
+                        renderBadge,
+                        flags | TextFormatFlags.VerticalCenter,
+                        yOffset);
                 }
             }
 
             return bmp;
+        }
+
+        private static void DrawSingleLineCenteredByInk(
+            Graphics targetGraphics,
+            int iconSize,
+            string text,
+            Font initialFont,
+            AppSettings settings,
+            Color textColor,
+            Color badgeBack,
+            bool renderBadge,
+            TextFormatFlags drawFlags,
+            int yOffset)
+        {
+            int pad = Math.Max(8, iconSize / 2);
+            int scratchSize = iconSize + (pad * 2);
+            var scratchRect = new Rectangle(0, 0, scratchSize, scratchSize);
+
+            Font currentFont = initialFont;
+            float currentSize = initialFont.Size;
+
+            for (int attempt = 0; attempt < 16; attempt++)
+            {
+                using var scratch = new Bitmap(scratchSize, scratchSize, PixelFormat.Format32bppArgb);
+                TrySetBitmapDpi(scratch);
+
+                using (var sg = Graphics.FromImage(scratch))
+                {
+                    sg.Clear(Color.Transparent);
+                    if (renderBadge)
+                        TextRenderer.DrawText(sg, text, currentFont, scratchRect, textColor, badgeBack, drawFlags);
+                    else
+                        TextRenderer.DrawText(sg, text, currentFont, scratchRect, textColor, drawFlags);
+                }
+
+                if (!TryGetInkedBounds(scratch, out var ink))
+                    return;
+
+                // If the actual inked pixels fit inside iconSize (or we're at the
+                // minimum font size), blit them pixel-centered into the target.
+                if ((ink.Width <= iconSize && ink.Height <= iconSize) || currentSize <= 6f || attempt == 15)
+                {
+                    Rectangle destRect;
+                    if (ink.Width <= iconSize && ink.Height <= iconSize)
+                    {
+                        int destX = (iconSize - ink.Width) / 2;
+                        int destY = (iconSize - ink.Height) / 2 + yOffset;
+                        destY = Math.Clamp(destY, 0, Math.Max(0, iconSize - ink.Height));
+                        destRect = new Rectangle(destX, destY, ink.Width, ink.Height);
+                        targetGraphics.InterpolationMode = InterpolationMode.NearestNeighbor;
+                    }
+                    else
+                    {
+                        float fitScale = Math.Min((float)iconSize / ink.Width, (float)iconSize / ink.Height);
+                        int w = Math.Max(1, (int)Math.Floor(ink.Width * fitScale));
+                        int h = Math.Max(1, (int)Math.Floor(ink.Height * fitScale));
+                        destRect = new Rectangle((iconSize - w) / 2, (iconSize - h) / 2, w, h);
+                        targetGraphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                    }
+
+                    targetGraphics.DrawImage(scratch, destRect, ink, GraphicsUnit.Pixel);
+                    return;
+                }
+
+                // Bare minimum shrink only when the inked pixels actually exceed iconSize.
+                currentSize = Math.Max(6f, currentSize - 0.5f);
+                currentFont = GetFont(currentSize, settings.TrayFontFamily, (FontStyle)settings.TrayFontStyle);
+            }
+        }
+
+        internal static bool TryGetInkedBounds(Bitmap bmp, out Rectangle bounds)
+        {
+            var rect = new Rectangle(0, 0, bmp.Width, bmp.Height);
+            var data = bmp.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+            try
+            {
+                int width = data.Width;
+                int height = data.Height;
+                int stride = data.Stride;
+                byte[] pixels = new byte[stride * height];
+                Marshal.Copy(data.Scan0, pixels, 0, pixels.Length);
+
+                int minX = width;
+                int minY = height;
+                int maxX = -1;
+                int maxY = -1;
+
+                for (int y = 0; y < height; y++)
+                {
+                    int row = y * stride;
+                    for (int x = 0; x < width; x++)
+                    {
+                        byte alpha = pixels[row + (x * 4) + 3];
+                        if (alpha > 8)
+                        {
+                            if (x < minX) minX = x;
+                            if (x > maxX) maxX = x;
+                            if (y < minY) minY = y;
+                            if (y > maxY) maxY = y;
+                        }
+                    }
+                }
+
+                if (maxX < minX || maxY < minY)
+                {
+                    bounds = Rectangle.Empty;
+                    return false;
+                }
+
+                bounds = Rectangle.FromLTRB(minX, minY, maxX + 1, maxY + 1);
+                return true;
+            }
+            finally
+            {
+                bmp.UnlockBits(data);
+            }
         }
 
         private static Icon CreateIconFromBitmaps(List<Bitmap> bitmaps)

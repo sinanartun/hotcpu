@@ -61,6 +61,36 @@ namespace HotCPU
         public int CpuBaseClock { get; set; } = 3500; // MHz
         public int CpuBoostClock { get; set; } = 5500; // MHz
 
+        // Desktop Gadget / Widget Settings
+        public bool ShowCpuWidget { get; set; } = false;
+        // Widget positions are null until the user drags a widget. Negative
+        // values are valid (monitors left of / above the primary display).
+        public int? CpuWidgetX { get; set; }
+        public int? CpuWidgetY { get; set; }
+        public bool ShowGpuWidget { get; set; } = false;
+        public int? GpuWidgetX { get; set; }
+        public int? GpuWidgetY { get; set; }
+        public bool ShowCostWidget { get; set; } = false;
+        public int? CostWidgetX { get; set; }
+        public int? CostWidgetY { get; set; }
+        public double ElectricityRatePerKwh { get; set; } = 0.15;
+        public string CurrencySymbol { get; set; } = "$";
+        public int PsuEfficiencyPercent { get; set; } = 91;
+        public int BaseSystemOverheadWatts { get; set; } = 40;
+        public bool WidgetTopMost { get; set; } = false;
+        public bool WidgetLocked { get; set; } = false;
+        public double WidgetOpacity { get; set; } = 0.94;
+        public string WidgetStyle { get; set; } = "Bento"; // Bento, Compact, Gauge, Minimal, Terminal, Editorial
+        public bool EnableWidgetAnimations { get; set; } = true;
+        public bool PauseWidgetsInFullscreen { get; set; } = true;
+
+        /// <summary>
+        /// Ask for Administrator rights at startup when PawnIO is in restricted
+        /// mode. Turned off when the user declines the UAC prompt, so it isn't
+        /// shown on every launch; "Restart as Administrator" turns it back on.
+        /// </summary>
+        public bool AutoElevateAtStartup { get; set; } = true;
+
         public System.Drawing.Color GetCoolColorValue() => System.Drawing.Color.FromArgb(CoolColor);
         public System.Drawing.Color GetWarmColorValue() => System.Drawing.Color.FromArgb(WarmColor);
         public System.Drawing.Color GetHotColorValue() => System.Drawing.Color.FromArgb(HotColor);
@@ -205,6 +235,32 @@ namespace HotCPU
 
             if (FontSize < 6) FontSize = 6;
             if (FontSize > 72) FontSize = 72;
+
+            // Older builds stored (-1, -1) for "no saved position".
+            if (CpuWidgetX == -1 && CpuWidgetY == -1) { CpuWidgetX = null; CpuWidgetY = null; }
+            if (GpuWidgetX == -1 && GpuWidgetY == -1) { GpuWidgetX = null; GpuWidgetY = null; }
+            if (CostWidgetX == -1 && CostWidgetY == -1) { CostWidgetX = null; CostWidgetY = null; }
+
+            if (double.IsNaN(WidgetOpacity) || double.IsInfinity(WidgetOpacity))
+                WidgetOpacity = 0.94;
+            WidgetOpacity = Math.Clamp(WidgetOpacity, 0.5, 1.0);
+            if (string.IsNullOrWhiteSpace(WidgetStyle)) WidgetStyle = "Bento";
+
+            if (double.IsNaN(ElectricityRatePerKwh) || double.IsInfinity(ElectricityRatePerKwh) || ElectricityRatePerKwh <= 0)
+                ElectricityRatePerKwh = 0.15;
+            ElectricityRatePerKwh = Math.Clamp(ElectricityRatePerKwh, 0.0001, 1000.0);
+
+            if (string.IsNullOrWhiteSpace(CurrencySymbol))
+                CurrencySymbol = "$";
+            else
+            {
+                CurrencySymbol = CurrencySymbol.Trim();
+                if (CurrencySymbol.Length > 4)
+                    CurrencySymbol = CurrencySymbol.Substring(0, 4);
+            }
+
+            PsuEfficiencyPercent = Math.Clamp(PsuEfficiencyPercent, 60, 100);
+            BaseSystemOverheadWatts = Math.Clamp(BaseSystemOverheadWatts, 0, 300);
 
             // Thresholds must be strictly Warm < Hot < Critical, otherwise
             // TemperatureReading.Level skips levels and tray colors flicker.

@@ -21,6 +21,19 @@ namespace HotCPU
         private bool _disposed;
 
         private readonly HoverInfoForm _hoverForm = new HoverInfoForm();
+
+        // Hidden control whose window handle is created on the UI thread in the
+        // constructor. Used to marshal sensor updates from the timer thread.
+        // (A ContextMenuStrip has no handle until it is first opened, so its
+        // InvokeRequired returns false on any thread before that.)
+        private readonly Control _uiInvoker = new Control();
+        private readonly SessionPowerTracker _powerTracker;
+        private DesktopWidgetForm? _cpuWidget;
+        private DesktopWidgetForm? _gpuWidget;
+        private CostWidgetForm? _costWidget;
+        private ToolStripMenuItem? _cpuWidgetMenuItem;
+        private ToolStripMenuItem? _gpuWidgetMenuItem;
+        private ToolStripMenuItem? _costWidgetMenuItem;
         private bool _driverWarningShown;
         private ToolStripMenuItem? _driverStatusItem;
 
@@ -30,15 +43,145 @@ namespace HotCPU
             _loggerService = loggerService;
             _settings = settings;
             _exitAction = exitAction;
+            _powerTracker = new SessionPowerTracker(settings);
+            _ = _uiInvoker.Handle; // force handle creation on the UI thread
 
             DebugLog.Info("Tray", $"TrayIconManager ctor; log path = {DebugLog.LogPath}");
 
             _contextMenu = CreateContextMenu();
 
+            _hoverForm.ThemeChanged += OnThemeChangedFromChild;
+
             _temperatureService.TemperatureChanged += OnTemperatureChanged;
             
             // Initial update
+            if (_temperatureService.CurrentReading != null)
+                _powerTracker.RecordReading(_temperatureService.CurrentReading);
             UpdateTrayIcons();
+
+            // Restore any desktop widgets that were enabled on the previous run.
+            if (_settings.ShowCpuWidget) SetWidgetVisible(DesktopWidgetKind.Cpu, true, persist: false);
+            if (_settings.ShowGpuWidget) SetWidgetVisible(DesktopWidgetKind.Gpu, true, persist: false);
+            if (_settings.ShowCostWidget) SetCostWidgetVisible(true, persist: false);
+        }
+
+        private void OnThemeChangedFromChild()
+        {
+            Helpers.ThemeHelper.ApplyMenuTheme(_contextMenu, _settings);
+            UpdateTrayIcons();
+            _cpuWidget?.RefreshTheme();
+            _gpuWidget?.RefreshTheme();
+            _costWidget?.RefreshTheme();
+            if (_currentSettingsForm != null && !_currentSettingsForm.IsDisposed)
+                _currentSettingsForm.RefreshTheme();
+        }
+
+        private void SetWidgetVisible(DesktopWidgetKind kind, bool visible, bool persist = true)
+        {
+            if (persist)
+            {
+                if (kind == DesktopWidgetKind.Cpu) _settings.ShowCpuWidget = visible;
+                else _settings.ShowGpuWidget = visible;
+                _settings.Save();
+            }
+
+            ref DesktopWidgetForm? slot = ref (kind == DesktopWidgetKind.Cpu ? ref _cpuWidget : ref _gpuWidget);
+            if (visible)
+            {
+                if (slot == null || slot.IsDisposed)
+                {
+                    var widget = new DesktopWidgetForm(kind, _settings);
+                    widget.ThemeChanged += OnThemeChangedFromChild;
+                    widget.WidgetOptionsChanged += () =>
+                    {
+                        _cpuWidget?.SyncOptionsFromSettings();
+                        _gpuWidget?.SyncOptionsFromSettings();
+                        _costWidget?.SyncOptionsFromSettings();
+                    };
+                    widget.HiddenByUser += hiddenKind =>
+                    {
+                        if (hiddenKind == DesktopWidgetKind.Cpu && _cpuWidgetMenuItem != null)
+                            _cpuWidgetMenuItem.Checked = false;
+                        if (hiddenKind == DesktopWidgetKind.Gpu && _gpuWidgetMenuItem != null)
+                            _gpuWidgetMenuItem.Checked = false;
+                    };
+                    slot = widget;
+                }
+
+                var reading = _temperatureService.CurrentReading;
+                if (reading != null) slot.UpdateData(reading);
+                slot.RefreshTheme();
+                // Don't pop a widget over a fullscreen game/video; it appears
+                // when the fullscreen app closes.
+                if (!slot.IsFullscreenSuspended && IsFullscreenPauseActive())
+                    slot.SetFullscreenSuspended(true);
+                if (!slot.Visible && !slot.IsFullscreenSuspended) slot.Show();
+            }
+            else
+            {
+                slot?.Hide();
+            }
+
+            if (kind == DesktopWidgetKind.Cpu && _cpuWidgetMenuItem != null)
+                _cpuWidgetMenuItem.Checked = visible;
+            if (kind == DesktopWidgetKind.Gpu && _gpuWidgetMenuItem != null)
+                _gpuWidgetMenuItem.Checked = visible;
+        }
+
+        private void SetCostWidgetVisible(bool visible, bool persist = true)
+        {
+            if (persist)
+            {
+                _settings.ShowCostWidget = visible;
+                _settings.Save();
+            }
+
+            if (visible)
+            {
+                if (_costWidget == null || _costWidget.IsDisposed)
+                {
+                    var widget = new CostWidgetForm(_settings, _powerTracker);
+                    widget.ThemeChanged += OnThemeChangedFromChild;
+                    widget.WidgetOptionsChanged += () =>
+                    {
+                        _cpuWidget?.SyncOptionsFromSettings();
+                        _gpuWidget?.SyncOptionsFromSettings();
+                        _costWidget?.SyncOptionsFromSettings();
+                    };
+                    widget.HiddenByUser += () =>
+                    {
+                        if (_costWidgetMenuItem != null)
+                            _costWidgetMenuItem.Checked = false;
+                    };
+                    _costWidget = widget;
+                }
+
+                _costWidget.UpdateSnapshot(_powerTracker.GetSnapshot());
+                _costWidget.RefreshTheme();
+                if (!_costWidget.IsFullscreenSuspended && IsFullscreenPauseActive())
+                    _costWidget.SetFullscreenSuspended(true);
+                if (!_costWidget.Visible && !_costWidget.IsFullscreenSuspended) _costWidget.Show();
+            }
+            else
+            {
+                _costWidget?.Hide();
+            }
+
+            if (_costWidgetMenuItem != null)
+                _costWidgetMenuItem.Checked = visible;
+        }
+
+        private bool IsFullscreenPauseActive()
+        {
+            try
+            {
+                return _settings.PauseWidgetsInFullscreen
+                    && Helpers.FullscreenDetector.IsFullscreenAppActive();
+            }
+            catch
+            {
+                return false;
+            }
         }
 
         private static string S(string key) => HotCPU.Localization.LocalizationService.GetString(key);
@@ -128,13 +271,50 @@ namespace HotCPU
                 }
             };
 
+            var widgetsMenu = new ToolStripMenuItem("Desktop Widgets");
+            _cpuWidgetMenuItem = new ToolStripMenuItem("CPU Widget")
+            {
+                CheckOnClick = true,
+                Checked = _settings.ShowCpuWidget,
+            };
+            _cpuWidgetMenuItem.Click += (_, _) =>
+            {
+                SetWidgetVisible(DesktopWidgetKind.Cpu, _cpuWidgetMenuItem.Checked);
+            };
+
+            _gpuWidgetMenuItem = new ToolStripMenuItem("GPU Widget")
+            {
+                CheckOnClick = true,
+                Checked = _settings.ShowGpuWidget,
+            };
+            _gpuWidgetMenuItem.Click += (_, _) =>
+            {
+                SetWidgetVisible(DesktopWidgetKind.Gpu, _gpuWidgetMenuItem.Checked);
+            };
+
+            _costWidgetMenuItem = new ToolStripMenuItem("Session Cost Widget")
+            {
+                CheckOnClick = true,
+                Checked = _settings.ShowCostWidget,
+            };
+            _costWidgetMenuItem.Click += (_, _) =>
+            {
+                SetCostWidgetVisible(_costWidgetMenuItem.Checked);
+            };
+
+            widgetsMenu.DropDownItems.Add(_cpuWidgetMenuItem);
+            widgetsMenu.DropDownItems.Add(_gpuWidgetMenuItem);
+            widgetsMenu.DropDownItems.Add(_costWidgetMenuItem);
+
             menu.Items.Add(_driverStatusItem);
             menu.Items.Add(new ToolStripSeparator { Visible = false, Name = "DriverSeparator" });
+            menu.Items.Add(widgetsMenu);
             menu.Items.Add(benchmarkItem);
             menu.Items.Add(settingsItem);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(exitItem);
 
+            Helpers.ThemeHelper.ApplyMenuTheme(menu, _settings);
             return menu;
         }
 
@@ -173,48 +353,126 @@ namespace HotCPU
             }
         }
 
+        private void RestartApplication(bool asAdmin = false)
+        {
+            try
+            {
+                var exe = Environment.ProcessPath;
+                if (string.IsNullOrEmpty(exe))
+                    exe = Application.ExecutablePath;
+                var psi = new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = exe,
+                    Arguments = asAdmin ? $"{Program.RestartedArg} {Program.NoElevateArg}" : Program.RestartedArg,
+                    UseShellExecute = true,
+                };
+                if (asAdmin)
+                    psi.Verb = "runas";
+
+                System.Diagnostics.Process.Start(psi);
+
+                if (asAdmin && !_settings.AutoElevateAtStartup)
+                {
+                    // The user chose admin mode again: allow the startup prompt
+                    // on later manual launches (never at logon).
+                    _settings.AutoElevateAtStartup = true;
+                    try { _settings.Save(); } catch (Exception saveEx) { DebugLog.Error("Tray", "Save AutoElevateAtStartup failed", saveEx); }
+                }
+            }
+            catch (System.ComponentModel.Win32Exception ex) when (asAdmin && (unchecked((uint)ex.NativeErrorCode) == 0x800704C7u || ex.NativeErrorCode == 1223))
+            {
+                // User cancelled the UAC elevation prompt - keep the current instance running.
+                DebugLog.Info("Tray", "Restart as Administrator cancelled by user");
+                return;
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Error("Tray", $"Restart (asAdmin={asAdmin}) failed", ex);
+                return;
+            }
+            _exitAction();
+        }
+
         private async void PromptInstallPawnIo()
         {
             if (_driverInstallInProgress) return;
 
-            // If PawnIO is already installed, don't redownload the setup.
-            // Instead, re-open LibreHardwareMonitor so the driver that's
-            // sitting right there gets picked up. The common cause of hitting
-            // this path is: HotCPU started before PawnIO was installed, so
-            // LHM never saw it. A Reload() after install is all we need.
-            if (CpuDriverHelper.IsPawnIoInstalled())
-            {
-                MessageBox.Show(
-                    "PawnIO is already installed on this system. HotCPU will reconnect to it now.\n\n" +
-                    "If the CPU temperature still doesn't appear, wait a moment and open this menu again - the driver service may need a few seconds to settle after a fresh install.",
-                    "PawnIO already installed",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+            var driverState = CpuDriverHelper.GetPawnIoDriverState();
+            bool isAdmin = CpuDriverHelper.IsRunningAsAdministrator();
+            DebugLog.Info("PawnIO", $"PromptInstallPawnIo invoked; driverState={driverState}, isAdmin={isAdmin}");
 
-                await ReloadInBackgroundAsync();
-                _driverWarningShown = false;
+            if (driverState == PawnIoDriverState.AccessDenied && !isAdmin)
+            {
+                // PawnIO is already installed and running, but its device ACL
+                // restricts \\.\PawnIO to Administrators/SYSTEM. Restart elevated.
+                RestartApplication(asAdmin: true);
                 return;
             }
 
-            var choice = MessageBox.Show(
-                "HotCPU will download the official PawnIO driver (PawnIO_setup.exe, ~3 MB) from github.com/namazso/PawnIO.Setup and install it silently.\n\n" +
-                "HotCPU checks the download's SHA-256 and its digital signature before running it. Windows will ask you once to approve the driver installation - no wizard windows to click through.\n\n" +
-                "Important: HotCPU runs without admin rights, so it installs PawnIO in its \"unrestricted\" mode. In this mode any program on this PC, not only HotCPU, can use the PawnIO driver to read low-level hardware registers. " +
-                "If you don't want that, choose No to open the PawnIO download page and install it yourself.\n\n" +
-                "Continue?",
-                "Install PawnIO driver",
-                MessageBoxButtons.YesNoCancel,
-                MessageBoxIcon.Information,
-                MessageBoxDefaultButton.Button1);
+            bool skipConfirm = false;
 
-            if (choice == DialogResult.Cancel) return;
-
-            if (choice == DialogResult.No)
+            if (driverState == PawnIoDriverState.Ready)
             {
-                // Offer the manual link as a fallback so users can audit
-                // the binary themselves before installing.
-                OpenPawnIoReleases();
-                return;
+                // PawnIO is installed and \\.\PawnIO opened cleanly. First try
+                // reloading LHM in case the driver finished starting after HotCPU.
+                await ReloadInBackgroundAsync();
+                if (_temperatureService.CurrentReading.HasCpuTemperature)
+                {
+                    _driverWarningShown = false;
+                    return;
+                }
+
+                // Still no CPU temperature even though \\.\PawnIO opened: LHM
+                // may have cached PawnIo.IsInstalled=false before the driver was
+                // installed, or the driver needs a fresh install.
+                var readyChoice = MessageBox.Show(
+                    "PawnIO appears to be installed, but HotCPU still cannot read your CPU temperature.\n\n" +
+                    "Choose Yes to restart HotCPU now, No to reinstall PawnIO, or Cancel to close.",
+                    "PawnIO driver not responding",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Information,
+                    MessageBoxDefaultButton.Button1);
+
+                if (readyChoice == DialogResult.Cancel) return;
+                if (readyChoice == DialogResult.Yes)
+                {
+                    RestartApplication(asAdmin: false);
+                    return;
+                }
+
+                // User chose No -> proceed to download and reinstall.
+                skipConfirm = true;
+            }
+
+            if (!skipConfirm)
+            {
+                string statePrefix = driverState switch
+                {
+                    PawnIoDriverState.NotRunning =>
+                        "A PawnIO driver entry was found on this PC, but the driver service is not running (stopped or incomplete install).\n\n",
+                    _ => string.Empty
+                };
+
+                var choice = MessageBox.Show(
+                    statePrefix +
+                    "HotCPU will download the official PawnIO driver (PawnIO_setup.exe, ~3 MB) from github.com/namazso/PawnIO.Setup and install it silently.\n\n" +
+                    "HotCPU checks the download's SHA-256 and its digital signature before running it. Windows will ask you once to approve the driver installation - no wizard windows to click through.\n\n" +
+                    "Choose No to open the PawnIO download page and install it yourself.\n\n" +
+                    "Continue?",
+                    "Install PawnIO driver",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Information,
+                    MessageBoxDefaultButton.Button1);
+
+                if (choice == DialogResult.Cancel) return;
+
+                if (choice == DialogResult.No)
+                {
+                    // Offer the manual link as a fallback so users can audit
+                    // the binary themselves before installing.
+                    OpenPawnIoReleases();
+                    return;
+                }
             }
 
             _driverInstallInProgress = true;
@@ -239,9 +497,8 @@ namespace HotCPU
             PawnIoInstallResult result;
             try
             {
-                // Silent install: pass /S to NSIS so the setup wizard never
-                // appears. The UAC prompt for driver installation still
-                // surfaces because it's enforced by Windows, not the installer.
+                // Silent install: passes "-install -silent" to PawnIO_setup.exe.
+                // The UAC prompt still surfaces because it's enforced by Windows.
                 result = await PawnIoInstaller.DownloadAndRunAsync(silent: true, progress);
             }
             finally
@@ -257,20 +514,67 @@ namespace HotCPU
             switch (result.Outcome)
             {
                 case PawnIoInstallOutcome.Installed:
+                    const int ErrorSuccessRebootRequired = 3010;
+                    _driverWarningShown = false;
+
+                    if (result.ExitCode == ErrorSuccessRebootRequired)
+                    {
+                        MessageBox.Show(
+                            "PawnIO was installed, but Windows requires a reboot to finish activating the driver.\n\n" +
+                            "CPU temperatures will appear automatically after you restart Windows.",
+                            "HotCPU",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+                        break;
+                    }
+
+                    var postInstallState = CpuDriverHelper.GetPawnIoDriverState();
+                    if (postInstallState == PawnIoDriverState.AccessDenied && !CpuDriverHelper.IsRunningAsAdministrator())
+                    {
+                        var elevate = MessageBox.Show(
+                            S("Tray_Dialog_RestartAsAdminAfterInstall"),
+                            "HotCPU",
+                            MessageBoxButtons.YesNo,
+                            MessageBoxIcon.Information,
+                            MessageBoxDefaultButton.Button1);
+
+                        if (elevate == DialogResult.Yes)
+                        {
+                            RestartApplication(asAdmin: true);
+                        }
+                        break;
+                    }
+
                     // Re-open LHM so the freshly-registered driver is picked
-                    // up immediately. Without this, the tray keeps showing
-                    // dashes until the user restarts the app.
+                    // up immediately.
                     await ReloadInBackgroundAsync();
 
-                    MessageBox.Show(
-                        "PawnIO is installed. HotCPU will start reading your CPU temperature on the next refresh. " +
-                        "Restart HotCPU if the tray still shows dashes.",
-                        "HotCPU",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    // Reset the one-shot warning so if the user uninstalls
-                    // later we can prompt again.
-                    _driverWarningShown = false;
+                    if (_temperatureService.CurrentReading.HasCpuTemperature)
+                    {
+                        MessageBox.Show(
+                            "PawnIO is installed and CPU temperature readings are now active.",
+                            "HotCPU",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+                    }
+                    else
+                    {
+                        // LibreHardwareMonitor caches PawnIo.IsInstalled in a
+                        // static constructor on startup; restarting HotCPU
+                        // lets it re-evaluate the newly installed driver.
+                        var restart = MessageBox.Show(
+                            "PawnIO is installed, but HotCPU needs to restart to activate the driver.\n\n" +
+                            "Restart HotCPU now?",
+                            "HotCPU",
+                            MessageBoxButtons.YesNo,
+                            MessageBoxIcon.Information,
+                            MessageBoxDefaultButton.Button1);
+
+                        if (restart == DialogResult.Yes)
+                        {
+                            RestartApplication(asAdmin: false);
+                        }
+                    }
                     break;
 
                 case PawnIoInstallOutcome.UserCancelled:
@@ -346,20 +650,33 @@ namespace HotCPU
         {
             _temperatureService.UpdateInterval(_settings.RefreshIntervalMs);
             _loggerService.UpdateSettings();
+            Helpers.ThemeHelper.ApplyMenuTheme(_contextMenu, _settings);
             UpdateTrayIcons();
+            SetWidgetVisible(DesktopWidgetKind.Cpu, _settings.ShowCpuWidget, persist: false);
+            SetWidgetVisible(DesktopWidgetKind.Gpu, _settings.ShowGpuWidget, persist: false);
+            SetCostWidgetVisible(_settings.ShowCostWidget, persist: false);
+            if (!_settings.PauseWidgetsInFullscreen)
+            {
+                _cpuWidget?.SetFullscreenSuspended(false);
+                _gpuWidget?.SetFullscreenSuspended(false);
+                _costWidget?.SetFullscreenSuspended(false);
+            }
+            _cpuWidget?.SyncOptionsFromSettings();
+            _gpuWidget?.SyncOptionsFromSettings();
+            _costWidget?.SyncOptionsFromSettings();
         }
 
         private void OnTemperatureChanged(TemperatureReading reading)
         {
             if (_disposed || _contextMenu.IsDisposed) return;
 
-            if (_contextMenu.InvokeRequired)
+            if (_uiInvoker.InvokeRequired)
             {
                 try 
                 {
                     // BeginInvoke: never block the temperature poller on the UI
                     // thread (avoids deadlocks with Reload/service locks).
-                    _contextMenu.BeginInvoke(() => OnTemperatureChanged(reading));
+                    _uiInvoker.BeginInvoke(() => OnTemperatureChanged(reading));
                 }
                 catch (ObjectDisposedException) { }
                 catch (InvalidOperationException) { }
@@ -368,6 +685,7 @@ namespace HotCPU
 
             try
             {
+                _powerTracker.RecordReading(reading);
                 UpdateTrayIcons();
             }
             catch (Exception ex)
@@ -543,13 +861,20 @@ namespace HotCPU
                     if (!string.IsNullOrEmpty(prefix))
                         text = prefix + text;
 
-                    notifyIcon.Icon = TrayIconGenerator.CreateIcon(
-                        text,
-                        temp, 
-                        level, 
-                        _settings,
-                        suppressColorChange,
-                        renderBadge);
+                    if (id == "DEFAULT_CPU" && reading.CpuStatus == CpuSensorStatus.ElevationRequired)
+                    {
+                        notifyIcon.Icon = TrayIconGenerator.CreateWarningIcon();
+                    }
+                    else
+                    {
+                        notifyIcon.Icon = TrayIconGenerator.CreateIcon(
+                            text,
+                            temp,
+                            level,
+                            _settings,
+                            suppressColorChange,
+                            renderBadge);
+                    }
                     oldIcon?.Dispose();
 
                     // NotifyIcon.Text is limited to 63 characters on older
@@ -563,9 +888,32 @@ namespace HotCPU
                 catch { }
             }
 
-            // Link HoverForm update if visible
+            // Link HoverForm & Desktop Widgets update if visible.
+            // Automatically suspend widget animations and hide widgets while a
+            // fullscreen game/video/presentation is active.
             if (_hoverForm.Visible)
                  _hoverForm.UpdateData(reading);
+
+            bool hasActiveWidgets = (_cpuWidget != null && !_cpuWidget.IsDisposed && _settings.ShowCpuWidget)
+                                 || (_gpuWidget != null && !_gpuWidget.IsDisposed && _settings.ShowGpuWidget)
+                                 || (_costWidget != null && !_costWidget.IsDisposed && _settings.ShowCostWidget);
+            if (hasActiveWidgets)
+            {
+                bool suspendForFullscreen = IsFullscreenPauseActive();
+                _cpuWidget?.SetFullscreenSuspended(suspendForFullscreen);
+                _gpuWidget?.SetFullscreenSuspended(suspendForFullscreen);
+                _costWidget?.SetFullscreenSuspended(suspendForFullscreen);
+
+                if (!suspendForFullscreen)
+                {
+                    if (_cpuWidget != null && !_cpuWidget.IsDisposed && _cpuWidget.Visible)
+                        _cpuWidget.UpdateData(reading);
+                    if (_gpuWidget != null && !_gpuWidget.IsDisposed && _gpuWidget.Visible)
+                        _gpuWidget.UpdateData(reading);
+                    if (_costWidget != null && !_costWidget.IsDisposed && _costWidget.Visible)
+                        _costWidget.UpdateSnapshot(_powerTracker.GetSnapshot());
+                }
+            }
         }
 
         private static string TruncateTooltip(string text)
@@ -579,20 +927,26 @@ namespace HotCPU
 
         private void UpdateDriverStatusMenu(TemperatureReading reading)
         {
-            bool needsDriver = reading.CpuStatus == CpuSensorStatus.DriverMissing;
+            bool needsAction = reading.CpuStatus is CpuSensorStatus.DriverMissing or CpuSensorStatus.ElevationRequired;
 
             if (_driverStatusItem != null)
             {
-                _driverStatusItem.Visible = needsDriver;
+                _driverStatusItem.Visible = needsAction;
+                if (needsAction && !_driverInstallInProgress)
+                {
+                    _driverStatusItem.Text = reading.CpuStatus == CpuSensorStatus.ElevationRequired
+                        ? S("Tray_Menu_RestartAsAdmin")
+                        : S("Tray_Menu_InstallPawnIo");
+                }
             }
 
             // Toggle the separator that sits right after the status item.
             if (_contextMenu.Items["DriverSeparator"] is ToolStripSeparator sep)
             {
-                sep.Visible = needsDriver;
+                sep.Visible = needsAction;
             }
 
-            if (needsDriver && !_driverWarningShown)
+            if (needsAction && !_driverWarningShown)
             {
                 _driverWarningShown = true;
                 ShowDriverMissingBalloon();
@@ -644,6 +998,10 @@ namespace HotCPU
             
             _contextMenu.Dispose();
             _hoverForm.Dispose();
+            _cpuWidget?.Dispose();
+            _gpuWidget?.Dispose();
+            _costWidget?.Dispose();
+            _uiInvoker.Dispose();
         }
 
         private static bool IsUploadSensor(SensorTemp sensor)
