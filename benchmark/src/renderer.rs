@@ -9,7 +9,6 @@ use crate::workloads::{
     STAGE_RAYTRACE_SECS, STAGE_SINGLE_CORE_SECS,
 };
 
-use rand::seq::SliceRandom;
 use rand::Rng;
 use rayon::prelude::*;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -17,8 +16,7 @@ use std::sync::mpsc::Sender;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-const MAX_DEPTH: i32 = 10;
-const TILE_SIZE: u32 = 32;
+const MAX_DEPTH: i32 = 8;
 
 fn checker_albedo(even: Vec3, odd: Vec3, scale: f64, p: Vec3) -> Vec3 {
     let s = if scale.abs() < 1e-9 { 1.0 } else { scale };
@@ -37,104 +35,95 @@ fn schlick(cosine: f64, ref_idx: f64) -> f64 {
     r0 + (1.0 - r0) * (1.0 - cosine).powi(5)
 }
 
-/// Deep cosmic dusk sky with a subtle warm amber horizon glow and starlight zenith.
+/// Deep midnight cosmic studio backdrop with soft studio reflection bands and horizon glow.
 fn sky_color(direction: Vec3, elapsed_secs: f64) -> Vec3 {
     let unit = direction.unit_vector();
-    let t = (0.5 * (unit.y + 1.0)).clamp(0.0, 1.0);
-    let smooth = t * t * (3.0 - 2.0 * t);
+    let elev = unit.y.clamp(0.0, 1.0);
+    let smooth = elev.powf(0.65);
 
-    // Subtle hue shift along the horizon over the 15-second race
-    let shift = 0.5 + 0.5 * (elapsed_secs * 0.45).sin();
+    let shift = 0.5 + 0.5 * (elapsed_secs * 0.40).sin();
     let horizon = Vec3::new(
-        0.95 * (1.0 - shift * 0.35) + 0.25 * shift,
-        0.48 * (1.0 - shift * 0.2) + 0.52 * shift,
-        0.30 * (1.0 - shift * 0.2) + 0.78 * shift,
+        0.16 * (1.0 - shift * 0.35) + 0.06 * shift,
+        0.11 * (1.0 - shift * 0.20) + 0.16 * shift,
+        0.22 * (1.0 - shift * 0.15) + 0.30 * shift,
     );
-    let mid = Vec3::new(0.16, 0.22, 0.44);
-    let zenith = Vec3::new(0.04, 0.06, 0.14);
+    let mid = Vec3::new(0.045, 0.075, 0.165);
+    let zenith = Vec3::new(0.014, 0.022, 0.055);
 
-    if smooth < 0.45 {
-        let u = smooth / 0.45;
+    let mut col = if smooth < 0.38 {
+        let u = smooth / 0.38;
         horizon * (1.0 - u) + mid * u
     } else {
-        let u = (smooth - 0.45) / 0.55;
+        let u = (smooth - 0.38) / 0.62;
         mid * (1.0 - u) + zenith * u
-    }
+    };
+
+    // Subtle overhead studio softbox strips for crisp chrome/glass reflections
+    let key_dir = Vec3::new(0.55, 0.72, 0.42).unit_vector();
+    let key_spec = Vec3::dot(&unit, &key_dir).max(0.0).powf(28.0);
+    col = col + Vec3::new(1.15, 0.96, 0.78) * key_spec;
+
+    let rim_dir = Vec3::new(-0.65, 0.52, -0.55).unit_vector();
+    let rim_spec = Vec3::dot(&unit, &rim_dir).max(0.0).powf(20.0);
+    col = col + Vec3::new(0.28, 0.72, 1.05) * rim_spec;
+
+    col
 }
 
-fn scatter(
-    mat: Material,
-    r_in: &Ray,
+fn clamp_hdr(c: Vec3, max_val: f64) -> Vec3 {
+    Vec3::new(c.x.min(max_val), c.y.min(max_val), c.z.min(max_val))
+}
+
+/// Noise-free analytic direct illumination from studio key/rim lights and orbiting neon orbs,
+/// with real ray-traced contact shadows for the key light.
+fn shade_direct(
     rec: &HitRecord,
-    rng: &mut impl Rng,
-) -> Option<(Ray, Vec3)> {
-    match mat {
-        Material::Lambertian { albedo } => {
-            let mut scatter_dir = rec.normal + Vec3::random_unit_vector(rng);
-            if scatter_dir.near_zero() {
-                scatter_dir = rec.normal;
-            }
-            Some((Ray::new(rec.p, scatter_dir), albedo))
+    view_dir: Vec3,
+    albedo: Vec3,
+    shininess: f64,
+    spec_strength: f64,
+    scene: &Scene,
+) -> Vec3 {
+    let mut sum = albedo * Vec3::new(0.10, 0.13, 0.20); // subtle studio ambient
+
+    for light in &scene.lights {
+        let to_light = light.position - rec.p;
+        let dist2 = to_light.length_squared();
+        let dist = dist2.sqrt();
+        if dist < 1e-4 {
+            continue;
         }
-        Material::GlossyGrid {
-            even,
-            odd,
-            scale,
-            fuzz,
-        } => {
-            let albedo = checker_albedo(even, odd, scale, rec.p);
-            // 55% glossy reflection, 45% soft diffuse bounce for rich obsidian studio floor
-            if rng.random::<f64>() < 0.55 {
-                let reflected = Vec3::reflect(r_in.direction.unit_vector(), rec.normal);
-                let scattered = Ray::new(
-                    rec.p,
-                    reflected + Vec3::random_unit_vector(rng) * fuzz.clamp(0.0, 1.0),
-                );
-                if Vec3::dot(&scattered.direction, &rec.normal) > 0.0 {
-                    Some((scattered, albedo * 1.15))
-                } else {
-                    None
+        let l_dir = to_light / dist;
+        let ndotl = Vec3::dot(&rec.normal, &l_dir).max(0.0);
+        if ndotl <= 0.0 {
+            continue;
+        }
+
+        // Ray-traced shadow check for primary key light
+        if light.cast_shadow {
+            let shadow_ray = Ray::new(rec.p + rec.normal * 0.002, l_dir);
+            if let Some(occ) = scene.hit(&shadow_ray, 0.002, dist - 0.05) {
+                if !matches!(occ.material, Material::DiffuseLight { .. }) {
+                    continue;
                 }
-            } else {
-                let mut scatter_dir = rec.normal + Vec3::random_unit_vector(rng);
-                if scatter_dir.near_zero() {
-                    scatter_dir = rec.normal;
-                }
-                Some((Ray::new(rec.p, scatter_dir), albedo))
             }
         }
-        Material::Metal { albedo, fuzz } => {
-            let reflected = Vec3::reflect(r_in.direction.unit_vector(), rec.normal);
-            let scattered = Ray::new(
-                rec.p,
-                reflected + Vec3::random_unit_vector(rng) * fuzz.clamp(0.0, 1.0),
-            );
-            if Vec3::dot(&scattered.direction, &rec.normal) > 0.0 {
-                Some((scattered, albedo))
-            } else {
-                None
-            }
-        }
-        Material::Dielectric { ir } => {
-            let attenuation = Vec3::ones();
-            let refraction_ratio = if rec.front_face { 1.0 / ir } else { ir };
 
-            let unit_dir = r_in.direction.unit_vector();
-            let cos_theta = Vec3::dot(&(-unit_dir), &rec.normal).min(1.0);
-            let sin_theta = (1.0 - cos_theta * cos_theta).sqrt();
+        let atten = 1.0 / (1.0 + 0.09 * dist + 0.065 * dist2);
+        let radiance = light.color * atten;
 
-            let cannot_refract = refraction_ratio * sin_theta > 1.0;
-            let direction =
-                if cannot_refract || schlick(cos_theta, refraction_ratio) > rng.random::<f64>() {
-                    Vec3::reflect(unit_dir, rec.normal)
-                } else {
-                    Vec3::refract(unit_dir, rec.normal, refraction_ratio)
-                };
+        // Diffuse term
+        let diffuse = albedo * radiance * ndotl;
 
-            Some((Ray::new(rec.p, direction), attenuation))
-        }
-        Material::DiffuseLight { .. } => None,
+        // Blinn-Phong crisp specular term
+        let half_vec = (l_dir + view_dir).unit_vector();
+        let ndoth = Vec3::dot(&rec.normal, &half_vec).max(0.0);
+        let spec = radiance * (ndoth.powf(shininess) * spec_strength);
+
+        sum = sum + diffuse + spec;
     }
+
+    sum
 }
 
 fn ray_color(r: &Ray, scene: &Scene, depth: i32, elapsed_secs: f64, rng: &mut impl Rng) -> Vec3 {
@@ -143,14 +132,95 @@ fn ray_color(r: &Ray, scene: &Scene, depth: i32, elapsed_secs: f64, rng: &mut im
     }
 
     if let Some(rec) = scene.hit(r, 0.001, f64::INFINITY) {
-        if let Material::DiffuseLight { emit } = rec.material {
-            return emit;
-        }
+        let unit_dir = r.direction.unit_vector();
+        let view_dir = -unit_dir;
 
-        if let Some((scattered, attenuation)) = scatter(rec.material, r, &rec, rng) {
-            return attenuation * ray_color(&scattered, scene, depth - 1, elapsed_secs, rng);
+        match rec.material {
+            Material::DiffuseLight { emit } => {
+                // Smooth Fresnel core-to-rim plasma glow instead of a flat solid circle
+                let facing = Vec3::dot(&view_dir, &rec.normal).clamp(0.0, 1.0);
+                let core = facing.powf(1.6);
+                let col = emit * (0.45 + 0.85 * core) + Vec3::ones() * (core.powf(3.0) * 0.9);
+                return if depth < MAX_DEPTH {
+                    clamp_hdr(col, 2.6)
+                } else {
+                    col
+                };
+            }
+            Material::GlossyGrid {
+                even,
+                odd,
+                scale,
+                fuzz,
+            } => {
+                let albedo = checker_albedo(even, odd, scale, rec.p);
+                let direct = shade_direct(&rec, view_dir, albedo, 48.0, 0.35, scene);
+
+                // Clean Fresnel-weighted mirror reflection on the obsidian studio floor
+                let cos_theta = Vec3::dot(&view_dir, &rec.normal).clamp(0.0, 1.0);
+                let refl_weight = 0.24 + 0.56 * (1.0 - cos_theta).powi(4);
+
+                let reflected = Vec3::reflect(unit_dir, rec.normal);
+                let scattered_dir =
+                    (reflected + Vec3::random_unit_vector(rng) * fuzz.clamp(0.0, 0.15))
+                        .unit_vector();
+                let refl_col = if Vec3::dot(&scattered_dir, &rec.normal) > 0.0 {
+                    let bounce = ray_color(
+                        &Ray::new(rec.p + rec.normal * 0.002, scattered_dir),
+                        scene,
+                        depth - 1,
+                        elapsed_secs,
+                        rng,
+                    );
+                    clamp_hdr(bounce, 2.5)
+                } else {
+                    Vec3::zero()
+                };
+
+                return direct * (1.0 - refl_weight * 0.45) + refl_col * refl_weight;
+            }
+            Material::Lambertian { albedo } => {
+                let direct = shade_direct(&rec, view_dir, albedo, 24.0, 0.15, scene);
+                return direct;
+            }
+            Material::Metal { albedo, fuzz } => {
+                let reflected = Vec3::reflect(unit_dir, rec.normal);
+                let scattered = Ray::new(
+                    rec.p + rec.normal * 0.002,
+                    reflected + Vec3::random_unit_vector(rng) * fuzz.clamp(0.0, 1.0),
+                );
+                let direct_spec = shade_direct(&rec, view_dir, albedo * 0.08, 96.0, 0.65, scene);
+                if Vec3::dot(&scattered.direction, &rec.normal) > 0.0 {
+                    let bounce =
+                        ray_color(&scattered, scene, depth - 1, elapsed_secs, rng);
+                    return direct_spec + albedo * clamp_hdr(bounce, 2.8);
+                }
+                return direct_spec;
+            }
+            Material::Dielectric { ir } => {
+                let refraction_ratio = if rec.front_face { 1.0 / ir } else { ir };
+                let cos_theta = Vec3::dot(&view_dir, &rec.normal).min(1.0);
+                let sin_theta = (1.0 - cos_theta * cos_theta).sqrt();
+
+                let cannot_refract = refraction_ratio * sin_theta > 1.0;
+                let direction = if cannot_refract
+                    || schlick(cos_theta, refraction_ratio) > rng.random::<f64>()
+                {
+                    Vec3::reflect(unit_dir, rec.normal)
+                } else {
+                    Vec3::refract(unit_dir, rec.normal, refraction_ratio)
+                };
+
+                let bounce = ray_color(
+                    &Ray::new(rec.p, direction),
+                    scene,
+                    depth - 1,
+                    elapsed_secs,
+                    rng,
+                );
+                return clamp_hdr(bounce, 3.0);
+            }
         }
-        return Vec3::zero();
     }
 
     sky_color(r.direction, elapsed_secs)
@@ -230,16 +300,11 @@ pub enum RenderMessage {
         stage: BenchmarkStage,
         score: f64,
     },
-    Tile {
-        x: u32,
-        y: u32,
-        width: u32,
-        height: u32,
+    /// Double-buffered complete frame (eliminates square tile tearing on animated spheres).
+    Frame {
         data: Vec<u8>,
-    },
-    /// Emitted whenever a full animated 3D frame completes during Stage 1.
-    FrameCompleted {
         frame_index: u32,
+        pixels_rendered: u64,
     },
     /// Unified 4-stage suite finished.
     Done {
@@ -267,45 +332,32 @@ pub fn render(tx: Sender<RenderMessage>, _initial_scene: &Scene) {
     let stop = Arc::new(AtomicBool::new(false));
     let pixels_total = Arc::new(AtomicU64::new(0));
 
-    let mut base_tiles = Vec::new();
-    for y in (0..IMAGE_HEIGHT).step_by(TILE_SIZE as usize) {
-        for x in (0..IMAGE_WIDTH).step_by(TILE_SIZE as usize) {
-            base_tiles.push((x, y));
-        }
-    }
-
     let mut frame_index: u32 = 0;
+    let row_stride = (IMAGE_WIDTH * 3) as usize;
 
     while Instant::now() < ray_deadline && !stop.load(Ordering::Relaxed) {
         let elapsed_secs = ray_start.elapsed().as_secs_f64();
         let frame_scene = Scene::for_time(elapsed_secs);
         let camera = Camera::orbit(elapsed_secs);
 
-        let mut tiles = base_tiles.clone();
-        let mut rng = rand::rng();
-        tiles.shuffle(&mut rng);
-
+        let mut frame_buf = vec![0u8; (IMAGE_WIDTH * IMAGE_HEIGHT * 3) as usize];
         let stop_flag = Arc::clone(&stop);
         let pixels_counter = Arc::clone(&pixels_total);
-        let tx_tiles = tx.clone();
+        let completed_rows = AtomicU64::new(0);
 
-        tiles.into_par_iter().for_each(|(tile_x, tile_y)| {
-            if Instant::now() >= ray_deadline || stop_flag.load(Ordering::Relaxed) {
-                return;
-            }
+        frame_buf
+            .par_chunks_mut(row_stride)
+            .enumerate()
+            .for_each(|(y_coord, row_slice)| {
+                if Instant::now() >= ray_deadline || stop_flag.load(Ordering::Relaxed) {
+                    return;
+                }
 
-            let tile_w = std::cmp::min(TILE_SIZE, IMAGE_WIDTH - tile_x);
-            let tile_h = std::cmp::min(TILE_SIZE, IMAGE_HEIGHT - tile_y);
-            let mut tile_data = Vec::with_capacity((tile_w * tile_h * 3) as usize);
-            let mut rng = rand::rng();
+                let y_inverted = IMAGE_HEIGHT - 1 - y_coord as u32;
+                let mut rng = rand::rng();
+                let scale = 1.0 / SAMPLES_PER_PIXEL as f64;
 
-            for y_offset in 0..tile_h {
-                let y_coord = tile_y + y_offset;
-                let y_inverted = IMAGE_HEIGHT - 1 - y_coord;
-
-                for x_offset in 0..tile_w {
-                    let x_coord = tile_x + x_offset;
-
+                for x_coord in 0..IMAGE_WIDTH {
                     let mut pixel_color = Vec3::zero();
                     for _ in 0..SAMPLES_PER_PIXEL {
                         let s = (x_coord as f64 + rng.random::<f64>()) / (IMAGE_WIDTH - 1) as f64;
@@ -317,27 +369,25 @@ pub fn render(tx: Sender<RenderMessage>, _initial_scene: &Scene) {
                             + ray_color(&r, &frame_scene, MAX_DEPTH, elapsed_secs, &mut rng);
                     }
 
-                    let scale = 1.0 / SAMPLES_PER_PIXEL as f64;
-                    tile_data.push(to_srgb_byte(pixel_color.x * scale));
-                    tile_data.push(to_srgb_byte(pixel_color.y * scale));
-                    tile_data.push(to_srgb_byte(pixel_color.z * scale));
+                    let idx = (x_coord * 3) as usize;
+                    row_slice[idx] = to_srgb_byte(pixel_color.x * scale);
+                    row_slice[idx + 1] = to_srgb_byte(pixel_color.y * scale);
+                    row_slice[idx + 2] = to_srgb_byte(pixel_color.z * scale);
                 }
-            }
 
-            let px = (tile_w * tile_h) as u64;
-            pixels_counter.fetch_add(px, Ordering::Relaxed);
-
-            let _ = tx_tiles.send(RenderMessage::Tile {
-                x: tile_x,
-                y: tile_y,
-                width: tile_w,
-                height: tile_h,
-                data: tile_data,
+                pixels_counter.fetch_add(IMAGE_WIDTH as u64, Ordering::Relaxed);
+                completed_rows.fetch_add(1, Ordering::Relaxed);
             });
-        });
 
-        frame_index = frame_index.saturating_add(1);
-        let _ = tx.send(RenderMessage::FrameCompleted { frame_index });
+        // Only swap onto screen when all rows of the frame completed (zero tearing!)
+        if completed_rows.load(Ordering::Relaxed) == IMAGE_HEIGHT as u64 {
+            frame_index = frame_index.saturating_add(1);
+            let _ = tx.send(RenderMessage::Frame {
+                data: frame_buf,
+                frame_index,
+                pixels_rendered: pixels_total.load(Ordering::Relaxed),
+            });
+        }
     }
 
     stop.store(true, Ordering::Relaxed);

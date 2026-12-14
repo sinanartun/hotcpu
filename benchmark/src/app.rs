@@ -330,41 +330,21 @@ impl HotCpuApp {
                     self.stage_fraction = 1.0;
                     updated = true;
                 }
-                RenderMessage::Tile {
-                    x,
-                    y,
-                    width,
-                    height,
+                RenderMessage::Frame {
                     data,
+                    frame_index,
+                    pixels_rendered,
                 } => {
-                    let img_width = self.displayed_image.width();
-                    let img_height = self.displayed_image.height();
-                    self.pixels_processed = self
-                        .pixels_processed
-                        .saturating_add((width * height) as u64);
-
-                    for dy in 0..height as usize {
-                        let curr_y = y as usize + dy;
-                        if curr_y >= img_height {
-                            break;
-                        }
-                        for dx in 0..width as usize {
-                            let curr_x = x as usize + dx;
-                            if curr_x >= img_width {
-                                break;
-                            }
-                            let src_offset = (dy * width as usize + dx) * 3;
-                            let r = data[src_offset];
-                            let g = data[src_offset + 1];
-                            let b = data[src_offset + 2];
-                            let dest_idx = curr_y * img_width + curr_x;
-                            self.displayed_image.pixels[dest_idx] = Color32::from_rgb(r, g, b);
-                        }
-                    }
-                    updated = true;
-                }
-                RenderMessage::FrameCompleted { frame_index } => {
                     self.frames_completed = frame_index;
+                    self.pixels_processed = pixels_rendered;
+                    for (px, rgb) in self
+                        .displayed_image
+                        .pixels
+                        .iter_mut()
+                        .zip(data.chunks_exact(3))
+                    {
+                        *px = Color32::from_rgb(rgb[0], rgb[1], rgb[2]);
+                    }
                     updated = true;
                 }
                 RenderMessage::Done {

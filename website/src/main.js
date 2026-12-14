@@ -102,7 +102,7 @@ const escapeHtml = (str) =>
 async function loadLeaderboardPreview() {
   if (!lbBody) return;
   try {
-    const res = await fetch('/api/benchmarks?limit=5');
+    const res = await fetch('https://hotcpu.github.rocks/api/benchmarks?limit=5');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const rows = Array.isArray(data) ? data : (data.entries || data.results || []);
@@ -131,7 +131,7 @@ async function loadLeaderboardPreview() {
   } catch {
     lbBody.innerHTML = `
       <div class="lb-loading">
-        Live scores are published at <a href="/leaderboard" style="color:var(--primary-color);text-decoration:underline;">hotcpu.github.rocks/leaderboard</a>
+        Live scores are published at <a href="https://hotcpu.github.rocks/leaderboard" style="color:var(--primary-color);text-decoration:underline;">hotcpu.github.rocks/leaderboard</a>
       </div>
     `;
   }

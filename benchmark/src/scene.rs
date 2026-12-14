@@ -238,14 +238,23 @@ impl Hitable for Sphere {
 
 // --- Scene -----------------------------------------------------------------
 
+#[derive(Clone, Copy, Debug)]
+pub struct PointLight {
+    pub position: Vec3,
+    pub color: Vec3,
+    pub cast_shadow: bool,
+}
+
 pub struct Scene {
     pub objects: Vec<Box<dyn Hitable>>,
+    pub lights: Vec<PointLight>,
 }
 
 impl Scene {
     pub fn new() -> Self {
         Self {
             objects: Vec::new(),
+            lights: Vec::new(),
         }
     }
 
@@ -278,36 +287,30 @@ impl Scene {
     pub fn for_time(t: f64) -> Self {
         let mut scene = Scene::new();
 
-        // --- Polished dark obsidian reflective grid floor ---
+        // --- Polished dark obsidian reflective studio floor ---
         scene.add(Box::new(Sphere {
             center: Vec3::new(0.0, -1000.0, 0.0),
             radius: 1000.0,
             material: Material::GlossyGrid {
-                even: Vec3::new(0.14, 0.17, 0.24),
-                odd: Vec3::new(0.24, 0.30, 0.42),
-                scale: 0.75,
-                fuzz: 0.10,
+                even: Vec3::new(0.045, 0.060, 0.095),
+                odd: Vec3::new(0.095, 0.125, 0.195),
+                scale: 0.70,
+                fuzz: 0.025,
             },
         }));
 
-        // --- Overhead warm studio softbox light (moves gently with time) ---
-        let key_angle = t * 0.35;
-        scene.add(Box::new(Sphere {
-            center: Vec3::new(5.5 * key_angle.cos(), 8.5, 5.5 * key_angle.sin()),
-            radius: 2.0,
-            material: Material::DiffuseLight {
-                emit: Vec3::new(9.0, 7.6, 5.8),
-            },
-        }));
-
-        // --- Cool cyan rim light on the opposite side ---
-        scene.add(Box::new(Sphere {
-            center: Vec3::new(-6.5 * key_angle.cos(), 5.5, -6.5 * key_angle.sin()),
-            radius: 1.5,
-            material: Material::DiffuseLight {
-                emit: Vec3::new(2.2, 5.5, 8.5),
-            },
-        }));
+        // --- Studio Key & Rim analytic lights (no giant white ball in the sky!) ---
+        let key_angle = 0.65 + t * 0.25;
+        scene.lights.push(PointLight {
+            position: Vec3::new(7.5 * key_angle.cos(), 9.0, 7.5 * key_angle.sin()),
+            color: Vec3::new(26.0, 22.0, 17.5),
+            cast_shadow: true,
+        });
+        scene.lights.push(PointLight {
+            position: Vec3::new(-8.0 * key_angle.cos(), 5.5, -8.0 * key_angle.sin()),
+            color: Vec3::new(6.0, 14.0, 22.0),
+            cast_shadow: false,
+        });
 
         // --- Centerpiece: floating mirror-chrome "HotCPU Core" orb ---
         let core_bob = 1.45 + 0.18 * (t * 1.4).sin();
@@ -316,11 +319,11 @@ impl Scene {
             radius: 1.35,
             material: Material::Metal {
                 albedo: Vec3::new(0.95, 0.96, 0.99),
-                fuzz: 0.01,
+                fuzz: 0.008,
             },
         }));
 
-        // --- Inner Orbit (3 hero satellites: Crystal Glass, Brushed Gold, Glowing Ember) ---
+        // --- Inner Orbit (3 hero satellites: Crystal Glass, Brushed Gold, Sapphire Metal) ---
         let inner_r = 3.1;
         let inner_base = t * 0.85;
 
@@ -354,7 +357,7 @@ impl Scene {
             radius: 0.85,
             material: Material::Metal {
                 albedo: Vec3::new(0.98, 0.76, 0.34),
-                fuzz: 0.06,
+                fuzz: 0.03,
             },
         }));
 
@@ -370,7 +373,7 @@ impl Scene {
             radius: 0.85,
             material: Material::Metal {
                 albedo: Vec3::new(0.24, 0.78, 0.98),
-                fuzz: 0.05,
+                fuzz: 0.025,
             },
         }));
 
@@ -385,13 +388,19 @@ impl Scene {
             let x = ring_radius * angle.cos();
             let z = ring_radius * angle.sin();
             let y = 0.55 + 0.28 * (wave * 0.5 + 0.5);
+            let pos = Vec3::new(x, y, z);
 
             let material = match i % 4 {
                 0 => {
-                    // Glowing amber / ember energy orb
-                    let pulse = 0.8 + 0.35 * (t * 2.6 + frac * 6.0).sin();
+                    // Glowing amber / ember energy orb + real point light
+                    let pulse = 0.85 + 0.25 * (t * 2.6 + frac * 6.0).sin();
+                    scene.lights.push(PointLight {
+                        position: pos,
+                        color: Vec3::new(2.8 * pulse, 1.35 * pulse, 0.45 * pulse),
+                        cast_shadow: false,
+                    });
                     Material::DiffuseLight {
-                        emit: Vec3::new(4.2 * pulse, 2.0 * pulse, 0.7 * pulse),
+                        emit: Vec3::new(2.8 * pulse, 1.35 * pulse, 0.42 * pulse),
                     }
                 }
                 1 => {
@@ -399,23 +408,28 @@ impl Scene {
                     Material::Dielectric { ir: 1.5 }
                 }
                 2 => {
-                    // Glowing cyan / aurora plasma orb
-                    let pulse = 0.8 + 0.35 * (t * 2.6 + frac * 6.0 + 1.5).sin();
+                    // Glowing cyan / aurora plasma orb + real point light
+                    let pulse = 0.85 + 0.25 * (t * 2.6 + frac * 6.0 + 1.5).sin();
+                    scene.lights.push(PointLight {
+                        position: pos,
+                        color: Vec3::new(0.35 * pulse, 2.0 * pulse, 3.0 * pulse),
+                        cast_shadow: false,
+                    });
                     Material::DiffuseLight {
-                        emit: Vec3::new(0.6 * pulse, 3.2 * pulse, 4.8 * pulse),
+                        emit: Vec3::new(0.35 * pulse, 2.1 * pulse, 3.2 * pulse),
                     }
                 }
                 _ => {
                     // Anodized magenta / violet metal
                     Material::Metal {
                         albedo: Vec3::new(0.85, 0.34, 0.78).clamp01(),
-                        fuzz: 0.08,
+                        fuzz: 0.035,
                     }
                 }
             };
 
             scene.add(Box::new(Sphere {
-                center: Vec3::new(x, y, z),
+                center: pos,
                 radius: 0.36,
                 material,
             }));
