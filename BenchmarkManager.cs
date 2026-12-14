@@ -1,19 +1,46 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Windows.Forms;
 
 namespace HotCPU
 {
     /// <summary>
-    /// Locates and launches the Rust HotCPU benchmark executable, passing
-    /// upload URL / display name / version so results can later go to a remote site.
+    /// Locates, launches, and tracks the Rust HotCPU benchmark executable.
+    /// While a benchmark is active, captures live CPU temperature &amp; power
+    /// peaks from <see cref="TemperatureService"/>, persists run history, and
+    /// notifies UI listeners automatically when the race finishes.
     /// </summary>
     internal static class BenchmarkManager
     {
         private const string BenchmarkDirName = "benchmark";
         private const string BenchmarkExeName = "hotcpu-benchmark.exe";
+
+        private static readonly object _runLock = new();
+        private static Process? _activeProcess;
+
+        /// <summary>True while a benchmark process launched by HotCPU is still running.</summary>
+        public static bool IsRunning
+        {
+            get
+            {
+                lock (_runLock)
+                {
+                    if (_activeProcess == null) return false;
+                    try { return !_activeProcess.HasExited; }
+                    catch { return false; }
+                }
+            }
+        }
+
+        /// <summary>Raised when a benchmark starts (true) or finishes (false).</summary>
+        public static event Action<bool>? RunStateChanged;
+
+        /// <summary>Raised after the benchmark process exits and any new result has been recorded.</summary>
+        public static event Action<BenchmarkRunEntry?>? RunCompleted;
 
         public static bool IsAvailable() => !string.IsNullOrEmpty(FindBenchmarkExecutable());
 
@@ -57,10 +84,42 @@ namespace HotCPU
         }
 
         /// <summary>
-        /// Launch the Rust GUI benchmark. Returns false if the binary is missing.
+        /// Loads run history and ensures the latest <c>benchmark-last-result.json</c>
+        /// (even if run externally) is reflected at the top of the list.
         /// </summary>
-        public static bool RunBenchmark(AppSettings settings)
+        public static List<BenchmarkRunEntry> SyncAndLoadHistory()
         {
+            var last = BenchmarkHistoryStore.TryLoadLastResult(LastResultsPath);
+            if (last != null)
+            {
+                return BenchmarkHistoryStore.RecordRun(new BenchmarkRunEntry(last));
+            }
+            return BenchmarkHistoryStore.LoadHistory();
+        }
+
+        /// <summary>
+        /// Launch the Rust GUI benchmark. Returns false if the binary is missing
+        /// or a benchmark is already running.
+        /// </summary>
+        public static bool RunBenchmark(AppSettings settings, TemperatureService? temperatureService = null)
+        {
+            lock (_runLock)
+            {
+                if (_activeProcess != null)
+                {
+                    try
+                    {
+                        if (!_activeProcess.HasExited)
+                        {
+                            DebugLog.Info("Benchmark", "Benchmark already running; ignoring duplicate launch.");
+                            return false;
+                        }
+                    }
+                    catch { /* disposed/exited */ }
+                    _activeProcess = null;
+                }
+            }
+
             try
             {
                 string? benchmarkPath = FindBenchmarkExecutable();
@@ -78,21 +137,75 @@ namespace HotCPU
                     return false;
                 }
 
+                DateTime previousWriteUtc = File.Exists(LastResultsPath)
+                    ? File.GetLastWriteTimeUtc(LastResultsPath)
+                    : DateTime.MinValue;
+
                 var psi = new ProcessStartInfo
                 {
                     FileName = benchmarkPath,
                     WorkingDirectory = Path.GetDirectoryName(benchmarkPath) ?? AppContext.BaseDirectory,
-                    // Direct CreateProcess so ArgumentList does the Windows
-                    // command-line escaping; the GUI still gets the user's desktop.
                     UseShellExecute = false,
+                    CreateNoWindow = true,
                 };
-                // ArgumentList escapes each value correctly, so a display name
-                // with quotes or trailing backslashes can't inject extra flags.
                 foreach (var arg in BuildArgList(settings))
                     psi.ArgumentList.Add(arg);
 
                 DebugLog.Info("Benchmark", $"Starting {benchmarkPath} {BuildArgs(settings)}");
-                Process.Start(psi);
+                var process = Process.Start(psi);
+                if (process == null)
+                    return false;
+
+                var thermalRecorder = new BenchmarkThermalRecorder();
+                Action<TemperatureReading>? tempHandler = null;
+                if (temperatureService != null)
+                {
+                    thermalRecorder.Record(temperatureService.CurrentReading);
+                    tempHandler = r => thermalRecorder.Record(r);
+                    temperatureService.TemperatureChanged += tempHandler;
+                }
+
+                lock (_runLock)
+                {
+                    _activeProcess = process;
+                }
+
+                process.EnableRaisingEvents = true;
+                process.Exited += (_, _) =>
+                {
+                    if (temperatureService != null && tempHandler != null)
+                        temperatureService.TemperatureChanged -= tempHandler;
+
+                    lock (_runLock)
+                    {
+                        if (ReferenceEquals(_activeProcess, process))
+                            _activeProcess = null;
+                    }
+                    try { process.Dispose(); } catch { }
+
+                    BenchmarkRunEntry? completedEntry = null;
+                    try
+                    {
+                        if (File.Exists(LastResultsPath) && File.GetLastWriteTimeUtc(LastResultsPath) > previousWriteUtc)
+                        {
+                            var result = BenchmarkHistoryStore.TryLoadLastResult(LastResultsPath);
+                            if (result != null)
+                            {
+                                completedEntry = new BenchmarkRunEntry(result, thermalRecorder.BuildSnapshot());
+                                BenchmarkHistoryStore.RecordRun(completedEntry);
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        DebugLog.Error("Benchmark", "Failed to process completed benchmark result", ex);
+                    }
+
+                    try { RunStateChanged?.Invoke(false); } catch { }
+                    try { RunCompleted?.Invoke(completedEntry); } catch { }
+                };
+
+                try { RunStateChanged?.Invoke(true); } catch { }
                 return true;
             }
             catch (Exception ex)
@@ -112,27 +225,20 @@ namespace HotCPU
             string.Join(' ', BuildArgList(settings).Select(Quote));
 
         /// <summary>The benchmark's arguments, one value per element (unquoted).</summary>
-        internal static System.Collections.Generic.List<string> BuildArgList(AppSettings settings)
+        internal static List<string> BuildArgList(AppSettings settings)
         {
-            // Results land in %LOCALAPPDATA%\HotCPU\ so MSIX can write them.
-            string output = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "HotCPU",
-                "benchmark-last-result.json");
-
+            string output = LastResultsPath;
             string version = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "0.0.0";
-            var parts = new System.Collections.Generic.List<string>
+            string uploadUrl = BenchmarkLeaderboardClient.ResolveApiUrl(settings);
+            string machineId = HardwareIdentity.GetMachineHardwareId();
+
+            var parts = new List<string>
             {
                 "--app-version", version,
                 "--output", output,
+                "--upload-url", uploadUrl,
+                "--machine-id", machineId,
             };
-
-            string uploadUrl = (settings.BenchmarkUploadUrl ?? string.Empty).Trim();
-            if (!string.IsNullOrEmpty(uploadUrl))
-            {
-                parts.Add("--upload-url");
-                parts.Add(uploadUrl);
-            }
 
             string displayName = (settings.BenchmarkDisplayName ?? string.Empty).Trim();
             if (!string.IsNullOrEmpty(displayName))
@@ -147,7 +253,6 @@ namespace HotCPU
         private static string Quote(string value)
         {
             if (string.IsNullOrEmpty(value)) return "\"\"";
-            // Escape embedded quotes for Windows command line.
             return "\"" + value.Replace("\"", "\\\"") + "\"";
         }
     }

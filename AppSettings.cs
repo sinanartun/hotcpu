@@ -29,7 +29,6 @@ namespace HotCPU
         public string ThemeMode { get; set; } = "Auto"; // Auto, Light, Dark
         public int LightTextColor { get; set; } = unchecked((int)0xFF000000); // Black
         public int DarkTextColor { get; set; } = unchecked((int)0xFFFFFFFF); // White
-        public List<string> HiddenSensorIds { get; set; } = new();
         public List<string> TraySensorIds { get; set; } = new();
         public string? Language { get; set; }
 
@@ -73,6 +72,12 @@ namespace HotCPU
         public bool ShowCostWidget { get; set; } = false;
         public int? CostWidgetX { get; set; }
         public int? CostWidgetY { get; set; }
+        public bool ShowRamWidget { get; set; } = false;
+        public int? RamWidgetX { get; set; }
+        public int? RamWidgetY { get; set; }
+        public bool ShowNetworkWidget { get; set; } = false;
+        public int? NetworkWidgetX { get; set; }
+        public int? NetworkWidgetY { get; set; }
         public double ElectricityRatePerKwh { get; set; } = 0.15;
         public string CurrencySymbol { get; set; } = "$";
         public int PsuEfficiencyPercent { get; set; } = 91;
@@ -198,7 +203,6 @@ namespace HotCPU
             // Null collections can appear when JSON explicitly stores "null" or when
             // a future migration drops a property. Default to empty so callers can
             // safely iterate/mutate.
-            HiddenSensorIds ??= new List<string>();
             TraySensorIds ??= new List<string>();
             LogSensorIds ??= new List<string>();
 

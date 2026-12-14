@@ -35,7 +35,6 @@ namespace HotCPU.Tests
         public void HiddenSensors_ShouldBeEmptyByDefault()
         {
             var settings = new AppSettings();
-            Assert.Empty(settings.HiddenSensorIds);
             Assert.Empty(settings.TraySensorIds);
         }
 
@@ -115,13 +114,11 @@ namespace HotCPU.Tests
         {
             var settings = new AppSettings();
             // Simulate collections dropped by a hand-edited JSON file.
-            settings.HiddenSensorIds = null!;
             settings.TraySensorIds = null!;
             settings.LogSensorIds = null!;
 
             settings.Sanitize();
 
-            Assert.NotNull(settings.HiddenSensorIds);
             Assert.NotNull(settings.TraySensorIds);
             Assert.NotNull(settings.LogSensorIds);
         }
@@ -181,14 +178,12 @@ namespace HotCPU.Tests
             var path = Path.Combine(Path.GetTempPath(), $"hotcpu_test_null_lists_{System.Guid.NewGuid():N}.json");
             try
             {
-                File.WriteAllText(path, @"{ ""HiddenSensorIds"": null, ""TraySensorIds"": null, ""LogSensorIds"": null }");
+                File.WriteAllText(path, @"{ ""TraySensorIds"": null, ""LogSensorIds"": null }");
                 var settings = AppSettings.Load(path);
 
-                Assert.NotNull(settings.HiddenSensorIds);
                 Assert.NotNull(settings.TraySensorIds);
                 Assert.NotNull(settings.LogSensorIds);
                 // Safe to mutate after load.
-                settings.HiddenSensorIds.Add("x");
                 settings.TraySensorIds.Add("y");
                 settings.LogSensorIds.Add("z");
             }
@@ -213,7 +208,6 @@ namespace HotCPU.Tests
                     Language = "fr-FR",
                 };
                 original.TraySensorIds.Add("cpu-package");
-                original.HiddenSensorIds.Add("/nic/0/load/0");
                 original.Save(path);
 
                 var loaded = AppSettings.Load(path);
@@ -224,7 +218,6 @@ namespace HotCPU.Tests
                 Assert.Equal(85, loaded.CriticalThreshold);
                 Assert.Equal("fr-FR", loaded.Language);
                 Assert.Contains("cpu-package", loaded.TraySensorIds);
-                Assert.Contains("/nic/0/load/0", loaded.HiddenSensorIds);
             }
             finally
             {

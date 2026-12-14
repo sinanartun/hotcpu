@@ -69,5 +69,56 @@ namespace HotCPU.Tests
 
             Assert.Equal(ThemeHelper.ConcreteThemes.Count, accents.Count);
         }
+
+        [Fact]
+        public void AllConcreteThemes_MeetMinimumTextAndDimTextContrast()
+        {
+            var failures = new List<string>();
+            foreach (var t in ThemeHelper.ConcreteThemes)
+            {
+                void Check(string pair, System.Drawing.Color fg, System.Drawing.Color bg, double min)
+                {
+                    double ratio = ThemeHelper.GetContrastRatio(fg, bg);
+                    if (ratio < min)
+                        failures.Add($"{t.Id}: {pair} = {ratio:0.00}:1 (< {min:0.0}:1)");
+                }
+
+                Check("Text/Background", t.Text, t.Background, 4.5);
+                Check("Text/Surface", t.Text, t.Surface, 4.5);
+                Check("Text/Header", t.Text, t.Header, 4.5);
+                Check("Text/NavBackground", t.Text, t.NavBackground, 4.5);
+                Check("Text/Selection", t.Text, t.Selection, 4.5);
+                Check("DimText/Background", t.DimText, t.Background, 4.0);
+                Check("DimText/Surface", t.DimText, t.Surface, 3.8);
+                Check("DimText/NavBackground", t.DimText, t.NavBackground, 4.0);
+                Check("Accent/Background", t.Accent, t.Background, 3.0);
+                Check("Accent/Surface", t.Accent, t.Surface, 3.0);
+                Check("WarningText/Surface", t.WarningText, t.Surface, 3.8);
+            }
+
+            Assert.True(failures.Count == 0, string.Join("\n", failures));
+        }
+
+        [Fact]
+        public void GetReadableBadgeColors_AlwaysAchievesHighContrast()
+        {
+            var testAccents = new[]
+            {
+                System.Drawing.Color.FromArgb(74, 222, 128),
+                System.Drawing.Color.FromArgb(56, 189, 248),
+                System.Drawing.Color.FromArgb(255, 184, 77),
+                System.Drawing.Color.FromArgb(248, 113, 113),
+            };
+
+            foreach (var theme in ThemeHelper.ConcreteThemes)
+            {
+                foreach (var accent in testAccents)
+                {
+                    var (fill, _, text) = ThemeHelper.GetReadableBadgeColors(accent, theme);
+                    double ratio = ThemeHelper.GetContrastRatio(text, fill);
+                    Assert.True(ratio >= 4.5, $"{theme.Id} badge contrast too low: {ratio:0.00}:1");
+                }
+            }
+        }
     }
 }

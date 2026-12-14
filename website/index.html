@@ -3,26 +3,29 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/AppIcon.png" />
+  <link rel="icon" type="image/png" href="/AppIcon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="HotCPU - Lightweight CPU & Hardware Temperature Monitor for Windows" />
-  <title>HotCPU - Keep Your System Cool</title>
+  <meta name="description" content="HotCPU — Real-time Windows hardware telemetry, 5 customizable desktop widgets in 15 styles & 12 themes, and a 4-stage Rust CPU benchmark scored in Apollo Moon Computers." />
+  <title>HotCPU — Desktop Telemetry Widgets &amp; CPU Benchmark</title>
 </head>
 
 <body>
   <div id="app">
     <header>
       <nav>
-        <div class="logo">
+        <a href="#" class="logo">
           <img src="/LogoLight256.png" alt="HotCPU Logo" id="app-logo" />
           <span>HotCPU</span>
-        </div>
+        </a>
         <div class="nav-links">
+          <a href="#widgets">Widgets</a>
+          <a href="#benchmark">Benchmark</a>
           <a href="#features">Features</a>
+          <a href="/leaderboard" class="nav-pill">Leaderboard</a>
           <a href="#download">Download</a>
           <a href="https://github.com/sinanartun/hotcpu" target="_blank" rel="noopener">GitHub</a>
-          <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode">
-            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+          <button id="theme-toggle" class="theme-btn" aria-label="Toggle Dark Mode" title="Toggle Dark/Light Mode">
+            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
               <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -34,7 +37,7 @@
               <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
-            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
@@ -44,64 +47,309 @@
     </header>
 
     <main>
+      <!-- HERO -->
       <section class="hero">
         <div class="hero-content">
-          <h1>Monitor Your PC's Heartbeat</h1>
-          <p>A lightweight, non-intrusive system tray utility for real-time hardware temperature monitoring.</p>
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Windows 10 &amp; 11 &middot; .NET 8 + Rust &middot; Open Source
+          </div>
+          <h1>Real-Time Telemetry, Desktop Widgets &amp; CPU Benchmarking</h1>
+          <p>
+            Keep an eye on your PC without the clutter. HotCPU combines live system tray temperatures,
+            5 customizable desktop widgets across 15 layout styles &amp; 12 themes, and a 4-stage Rust CPU benchmark
+            with a global leaderboard.
+          </p>
           <div class="cta-group">
-            <a href="#download" class="btn primary">Download Now</a>
-            <a href="#features" class="btn secondary">Learn More</a>
+            <a href="#download" class="btn primary">Download for Windows</a>
+            <a href="/leaderboard" class="btn secondary">Live Leaderboard &rarr;</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>5</strong>
+              <span>Desktop Widgets</span>
+            </div>
+            <div class="hero-stat">
+              <strong>15</strong>
+              <span>Widget Styles</span>
+            </div>
+            <div class="hero-stat">
+              <strong>12</strong>
+              <span>Curated Themes</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4-Stage</strong>
+              <span>Rust Benchmark</span>
+            </div>
           </div>
         </div>
-        <div class="hero-image">
-          <img src="/LogoLight256.png" alt="HotCPU Interface Preview" class="floating-icon" id="hero-logo" />
+
+        <!-- INTERACTIVE LIVE WIDGET PREVIEW -->
+        <div class="hero-preview">
+          <div class="preview-toolbar">
+            <div class="toolbar-group" role="group" aria-label="Widget Style">
+              <button class="chip active" data-style="bento">Bento</button>
+              <button class="chip" data-style="minimal">Minimal HUD</button>
+              <button class="chip" data-style="terminal">Terminal</button>
+            </div>
+            <div class="toolbar-group" role="group" aria-label="Widget Theme">
+              <button class="swatch active" data-wtheme="cyberpunk" title="Cyberpunk" style="--sw:#ff2e93"></button>
+              <button class="swatch" data-wtheme="aurora" title="Aurora" style="--sw:#22d3ee"></button>
+              <button class="swatch" data-wtheme="nord" title="Nord" style="--sw:#88c0d0"></button>
+              <button class="swatch" data-wtheme="dracula" title="Dracula" style="--sw:#bd93f9"></button>
+              <button class="swatch" data-wtheme="light" title="Light" style="--sw:#e2e8f0"></button>
+            </div>
+          </div>
+
+          <div class="widget-stage" id="widget-stage" data-style="bento" data-wtheme="cyberpunk">
+            <!-- CPU Widget -->
+            <div class="w-card">
+              <div class="w-head">
+                <span class="w-title">CPU</span>
+                <span class="w-badge" id="sim-cpu-clock">5.55 GHz</span>
+              </div>
+              <div class="w-hero"><span id="sim-cpu-temp">64</span>&deg;C</div>
+              <div class="w-sub">Load <strong id="sim-cpu-load">24%</strong> &middot; <span id="sim-cpu-watt">88 W</span></div>
+              <div class="w-bar"><div class="w-fill" id="sim-cpu-bar" style="width:24%"></div></div>
+            </div>
+
+            <!-- GPU Widget -->
+            <div class="w-card">
+              <div class="w-head">
+                <span class="w-title">GPU</span>
+                <span class="w-badge" id="sim-gpu-clock">2.48 GHz</span>
+              </div>
+              <div class="w-hero"><span id="sim-gpu-temp">53</span>&deg;C</div>
+              <div class="w-sub">Load <strong id="sim-gpu-load">31%</strong> &middot; <span id="sim-gpu-watt">112 W</span></div>
+              <div class="w-bar"><div class="w-fill w-fill-alt" id="sim-gpu-bar" style="width:31%"></div></div>
+            </div>
+
+            <!-- RAM Widget -->
+            <div class="w-card">
+              <div class="w-head">
+                <span class="w-title">RAM</span>
+                <span class="w-badge">24.8/64 GB</span>
+              </div>
+              <div class="w-hero"><span id="sim-ram-pct">39</span>%</div>
+              <div class="w-sub">In Use <strong>24.8 GB</strong> &middot; Free 39.2 GB</div>
+              <div class="w-bar"><div class="w-fill" id="sim-ram-bar" style="width:39%"></div></div>
+            </div>
+
+            <!-- Network Widget -->
+            <div class="w-card">
+              <div class="w-head">
+                <span class="w-title">NETWORK</span>
+                <span class="w-badge w-badge-up" id="sim-net-up">&uarr; 1.84 MB/s</span>
+              </div>
+              <div class="w-hero w-hero-sm" id="sim-net-down">&darr; 14.2 MB/s</div>
+              <div class="w-sub">Session &darr; 2.41 GB &middot; &uarr; 318 MB</div>
+              <div class="w-bar"><div class="w-fill w-fill-net" id="sim-net-bar" style="width:48%"></div></div>
+            </div>
+
+            <!-- Session Cost Widget -->
+            <div class="w-card w-card-wide">
+              <div class="w-head">
+                <span class="w-title">SESSION COST</span>
+                <span class="w-badge w-badge-cost" id="sim-cost-wall">242 W</span>
+              </div>
+              <div class="w-cost-row">
+                <div class="w-hero" id="sim-cost-val">$0.048</div>
+                <div class="w-cost-meta">
+                  <span>0.321 kWh &middot; 80+ Platinum (91%)</span>
+                  <span>$0.036/h &middot; 01:19:42</span>
+                </div>
+              </div>
+              <div class="w-bar"><div class="w-fill w-fill-cost" style="width:41%"></div></div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section id="features" class="features">
-        <h2>Why HotCPU?</h2>
-        <div class="feature-grid">
-          <div class="feature-card">
-            <div class="icon">🚀</div>
-            <h3>Lightweight</h3>
-            <p>Runs quietly in your system tray with minimal resource usage.</p>
+      <!-- WIDGETS SECTION -->
+      <section id="widgets" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">DESKTOP WIDGET SUITE</span>
+            <h2>5 Live Widgets. 15 Layout Styles. 12 Themes.</h2>
+            <p>
+              Pin any combination of widgets to your desktop, switch styles on the fly, and automatically
+              hide everything the moment you launch a fullscreen game or video.
+            </p>
           </div>
-          <div class="feature-card">
-            <div class="icon">🌡️</div>
-            <h3>Comprehensive</h3>
-            <p>Tracks CPU, GPU, Storage, Motherboard, and more.</p>
+
+          <div class="widget-list-grid">
+            <div class="info-card">
+              <h3>CPU &amp; GPU Widgets</h3>
+              <p>Live temperature, core load, clock speed, package power draw, and smooth 60 FPS animated gauges with instant crisp numeric readouts.</p>
+            </div>
+            <div class="info-card">
+              <h3>RAM Widget</h3>
+              <p>Physical memory usage percentage, used vs. available GB breakdown, and live memory trend sparkline — excluding virtual pagefile noise.</p>
+            </div>
+            <div class="info-card">
+              <h3>Network Widget</h3>
+              <p>Real-time download (&darr;) and upload (&uarr;) throughput, peak speed, dual-series live traffic graph, and per-session transfer totals with virtual adapter filtering.</p>
+            </div>
+            <div class="info-card">
+              <h3>Session Cost Widget</h3>
+              <p>Estimates wall power draw from CPU + GPU + base overhead divided by your PSU efficiency (80+ Bronze to Titanium) plus connected monitors, calculating live kWh and cost.</p>
+            </div>
           </div>
-          <div class="feature-card">
-            <div class="icon">🎨</div>
-            <h3>Visual Alerts</h3>
-            <p>Tray icon changes color based on temperature levels.</p>
-          </div>
-          <div class="feature-card">
-            <div class="icon">⚡</div>
-            <h3>Modern Tech</h3>
-            <p>Built with .NET 8 for performance and reliability.</p>
+
+          <div class="style-pills">
+            <span>Bento Card</span>
+            <span>Radial Gauge</span>
+            <span>Dual Cockpit</span>
+            <span>Ring Matrix</span>
+            <span>Analog Needle</span>
+            <span>Histogram Card</span>
+            <span>Stacked Bars</span>
+            <span>Retro Dot</span>
+            <span>Swiss Editorial</span>
+            <span>Sci-Fi HUD</span>
+            <span>Terminal</span>
+            <span>Wide Banner</span>
+            <span>Vertical Pillar</span>
+            <span>Compact Strip</span>
+            <span>Minimal HUD</span>
           </div>
         </div>
       </section>
 
+      <!-- BENCHMARK SECTION -->
+      <section id="benchmark" class="section section-alt">
+        <div class="container">
+          <div class="benchmark-layout">
+            <div class="benchmark-copy">
+              <span class="kicker">NATIVE RUST ENGINE</span>
+              <h2>4-Stage Unified CPU Benchmark</h2>
+              <p>
+                Built in pure Rust for zero overhead, HotCPU runs a timed 20-second multi-workload suite
+                and scores your processor in <strong>Apollo Moon Computers (kApollo)</strong> — where
+                <code>1.0k</code> equals 1,000 1969 Apollo Guidance Computers working together.
+              </p>
+
+              <div class="stage-list">
+                <div class="stage-item">
+                  <span class="stage-num">01</span>
+                  <div>
+                    <strong>3D Ray-Trace (8s)</strong>
+                    <p>Multi-core animated path tracing with real-time live render preview.</p>
+                  </div>
+                </div>
+                <div class="stage-item">
+                  <span class="stage-num">02</span>
+                  <div>
+                    <strong>Single-Core IPC (4s)</strong>
+                    <p>Measures single-thread latency, branch prediction, and boost clock efficiency.</p>
+                  </div>
+                </div>
+                <div class="stage-item">
+                  <span class="stage-num">03</span>
+                  <div>
+                    <strong>AI Matrix GEMM (4s)</strong>
+                    <p>FP32 SIMD matrix multiplication throughput across all logical threads.</p>
+                  </div>
+                </div>
+                <div class="stage-item">
+                  <span class="stage-num">04</span>
+                  <div>
+                    <strong>Integer &amp; Cache (4s)</strong>
+                    <p>LZ-style compression, hashing, and L1/L2/L3 memory cache bandwidth.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- LIVE LEADERBOARD PREVIEW -->
+            <div class="lb-card">
+              <div class="lb-head">
+                <div>
+                  <h3>Global Leaderboard</h3>
+                  <p>Top verified scores on <strong>hotcpu.github.rocks</strong></p>
+                </div>
+                <a href="/leaderboard" class="btn secondary small-btn">Full Table &rarr;</a>
+              </div>
+              <div id="lb-preview-body" class="lb-rows">
+                <div class="lb-loading">Loading live scores...</div>
+              </div>
+              <div class="lb-foot">
+                <span>Hardware-verified &middot; Best + Last score tracked per PC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES SECTION -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">BUILT FOR DAILY USE</span>
+            <h2>Why HotCPU?</h2>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h3>System Tray Temperatures</h3>
+              <p>Live temperature numbers directly in your Windows taskbar with color-coded Cool, Warm, Hot, and Critical thresholds.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Fullscreen Game Auto-Pause</h3>
+              <p>Detects fullscreen games, movies, and presentations automatically — hiding widgets and pausing animations for zero frame-time impact.</p>
+            </div>
+            <div class="feature-card">
+              <h3>12 WCAG-Audited Themes</h3>
+              <p>From Cyberpunk, Aurora, Nord, and Dracula to clean Light &amp; Dark modes — every badge and label is contrast-checked for readability.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Multi-Monitor Smart</h3>
+              <p>Per-monitor power estimation in Session Cost and multi-monitor coordinate clamping so widgets never get lost off-screen.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Zero-Bloat Architecture</h3>
+              <p>Fast .NET 8 desktop shell paired with a native Rust benchmark engine and automatic PawnIO driver setup for accurate CPU sensors.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Open Source &amp; Privacy-First</h3>
+              <p>100% MIT licensed. Telemetry stays local on your PC; leaderboard uploads are strictly opt-in and only store a one-way hardware hash.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOWNLOAD SECTION -->
       <section id="download" class="download">
         <div class="download-card">
-          <h2>Get HotCPU Today</h2>
-          <p>Compatible with Windows 10 and 11</p>
+          <span class="kicker">FREE &amp; OPEN SOURCE</span>
+          <h2>Get HotCPU for Windows</h2>
+          <p>Compatible with Windows 10 and Windows 11 (x64)</p>
           <div class="release-info">
-            <span>Latest Version: 1.0.0</span>
+            <span id="release-version">Latest Release</span>
+            <span>MIT License</span>
+            <span>.NET 8 + Rust</span>
           </div>
-          <a href="https://github.com/sinanartun/hotcpu/releases/latest" class="btn primary large">
-            Download Installer
-          </a>
-          <p class="small">Free and Open Source</p>
+          <div class="cta-group center">
+            <a href="https://github.com/sinanartun/hotcpu/releases/latest" class="btn primary large" target="_blank" rel="noopener">
+              Download from GitHub Releases
+            </a>
+            <a href="/leaderboard" class="btn secondary large">
+              Explore Leaderboard
+            </a>
+          </div>
+          <p class="small">No ads. No background tracking. Source code available on GitHub.</p>
         </div>
       </section>
     </main>
 
     <footer>
-      <p>&copy; 2024 HotCPU Team. Licensed under MIT.</p>
-      <p><a href="/privacy.html">Privacy Policy</a></p>
+      <div class="footer-inner">
+        <p>&copy; 2026 HotCPU. Licensed under MIT.</p>
+        <div class="footer-links">
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="https://github.com/sinanartun/hotcpu" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
     </footer>
   </div>
   <script type="module" src="/src/main.js"></script>

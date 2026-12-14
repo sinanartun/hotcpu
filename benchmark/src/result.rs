@@ -5,28 +5,34 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use sysinfo::{MemoryRefreshKind, RefreshKind, System};
 
 /// Schema version for remote leaderboard compatibility.
-pub const SCHEMA_VERSION: u32 = 3;
+pub const SCHEMA_VERSION: u32 = 4;
 
-/// Timed multi-threaded ray-trace. Score is relative to a Raspberry Pi 5.
-pub const BENCHMARK_KIND: &str = "cpu-raytrace-mt-v3";
-pub const BENCHMARK_DURATION_SECS: u64 = 15;
+/// Unified 4-stage CPU benchmark suite (Ray-Trace + Single-Core + AI Matrix + Integer/Cache).
+pub const BENCHMARK_KIND: &str = "cpu-unified-v4";
+pub const BENCHMARK_DURATION_SECS: u64 = crate::workloads::TOTAL_SUITE_SECS;
 pub const IMAGE_WIDTH: u32 = 800;
 pub const IMAGE_HEIGHT: u32 = 600;
 pub const SAMPLES_PER_PIXEL: i32 = 10;
 
-/// Human label for the baseline device.
-pub const BASELINE_DEVICE: &str = "Raspberry Pi 5";
+/// Sub-scores for each stage of the unified benchmark suite (all in kApollo).
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SubScores {
+    pub raytrace: f64,
+    pub single_core: f64,
+    pub ai_matrix: f64,
+    pub integer_cache: f64,
+}
 
-/// Ray samples a Raspberry Pi 5 (4× Cortex-A76 @ ~2.4 GHz) is expected to
-/// complete in [`BENCHMARK_DURATION_SECS`] seconds of this exact workload.
+/// Human label for the baseline device (1969 NASA Apollo Guidance Computer, public domain).
+pub const BASELINE_DEVICE: &str = "Apollo Moon Computer";
+
+/// Ray samples equivalent to 1,000 Apollo Moon Computers (1969 AGC) working
+/// together for [`BENCHMARK_DURATION_SECS`] seconds of this workload.
 ///
-/// **Score definition:** `1.0` = one Raspberry Pi 5 of compute power.
-/// Example: score `42.5` means “about 42.5× a Raspberry Pi 5”.
-///
-/// Calibration note: estimate from multi-core throughput of this ray-tracer
-/// (FP-heavy, scales with logical CPUs). Re-measure on real Pi 5 hardware when
-/// available and bump [`SCHEMA_VERSION`] if the constant changes.
-pub const RASPBERRY_PI5_SAMPLES_15S: u64 = 2_500_000;
+/// **Score definition:** `1.0` = `1,000` Apollo Moon Computers (`1k Apollo`).
+/// Example: score `316.2` means "about 316.2k (316,200) Apollo Moon Computers".
+pub const APOLLO_KILO_SAMPLES_15S: u64 = 2_500_000;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -62,6 +68,8 @@ pub struct BenchmarkResult {
     pub machine_id_hash: String,
     pub started_at_utc: String,
     pub finished_at_utc: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sub_scores: Option<SubScores>,
 }
 
 impl BenchmarkResult {
@@ -69,6 +77,26 @@ impl BenchmarkResult {
         duration: Duration,
         pixels_rendered: u64,
         samples_rendered: u64,
+        display_name: Option<String>,
+        app_version: &str,
+        started_at_utc: String,
+    ) -> Self {
+        Self::from_suite_run(
+            duration,
+            pixels_rendered,
+            samples_rendered,
+            None,
+            display_name,
+            app_version,
+            started_at_utc,
+        )
+    }
+
+    pub fn from_suite_run(
+        duration: Duration,
+        pixels_rendered: u64,
+        samples_rendered: u64,
+        sub_scores: Option<SubScores>,
         display_name: Option<String>,
         app_version: &str,
         started_at_utc: String,
@@ -98,7 +126,10 @@ impl BenchmarkResult {
 
         let duration_ms = duration.as_millis() as u64;
         let duration_secs = duration.as_secs_f64();
-        let score = compute_score(samples_rendered);
+        let score = match &sub_scores {
+            Some(sub) => compute_unified_score(sub),
+            None => compute_score(samples_rendered),
+        };
 
         let finished_at_utc = utc_now_rfc3339();
         let machine_id_hash = machine_id_hash();
@@ -108,9 +139,9 @@ impl BenchmarkResult {
             benchmark_kind: BENCHMARK_KIND.to_string(),
             app_version: app_version.to_string(),
             score,
-            score_unit: "RPi5".into(),
+            score_unit: "kApollo".into(),
             baseline_device: BASELINE_DEVICE.into(),
-            baseline_samples: RASPBERRY_PI5_SAMPLES_15S,
+            baseline_samples: APOLLO_KILO_SAMPLES_15S,
             duration_ms,
             duration_secs,
             target_duration_secs: BENCHMARK_DURATION_SECS,
@@ -130,12 +161,13 @@ impl BenchmarkResult {
             machine_id_hash,
             started_at_utc,
             finished_at_utc,
+            sub_scores,
         }
     }
 
-    /// e.g. `76.5 × Raspberry Pi 5`
+    /// e.g. `316.2k × Apollo Moon Computers`
     pub fn score_label(&self) -> String {
-        format_raspberry_score(self.score)
+        format_apollo_score(self.score)
     }
 
     /// Plain-language sentence for the results screen.
@@ -148,9 +180,9 @@ impl BenchmarkResult {
         power_tier(self.score)
     }
 
-    /// Score number only, trimmed for display (76.5 not 76.50).
+    /// Score display with unit suffix, e.g. `316.2k`.
     pub fn score_display(&self) -> String {
-        format_score_number(self.score)
+        format!("{}k", format_score_number(self.score))
     }
 
     pub fn to_pretty_json(&self) -> Result<String, serde_json::Error> {
@@ -170,14 +202,31 @@ impl BenchmarkResult {
     }
 }
 
-/// Relative Raspberry Power: `samples / Pi5_baseline_samples`.
-/// `1.0` = one Raspberry Pi 5. Rounded to 2 decimal places.
-pub fn compute_score(samples_rendered: u64) -> f64 {
-    if samples_rendered == 0 || RASPBERRY_PI5_SAMPLES_15S == 0 {
+/// Weighted geometric mean across all 4 benchmark stages (SPEC / Geekbench style)
+/// so no single workload can artificially dominate the unified score.
+pub fn compute_unified_score(sub: &SubScores) -> f64 {
+    let r = sub.raytrace.max(0.01);
+    let s = sub.single_core.max(0.01);
+    let a = sub.ai_matrix.max(0.01);
+    let i = sub.integer_cache.max(0.01);
+    let geom = r.powf(0.35) * s.powf(0.25) * a.powf(0.20) * i.powf(0.20);
+    (geom * 100.0).round() / 100.0
+}
+
+pub fn round_score(raw: f64) -> f64 {
+    if !raw.is_finite() || raw <= 0.0 {
         return 0.0;
     }
-    let raw = samples_rendered as f64 / RASPBERRY_PI5_SAMPLES_15S as f64;
-    // Keep two decimals for a stable, human-readable leaderboard value.
+    (raw * 100.0).round() / 100.0
+}
+
+/// Relative Apollo Power: `samples / APOLLO_KILO_SAMPLES_15S`.
+/// `1.0` = 1,000 Apollo Moon Computers (1969 AGC). Rounded to 2 decimal places.
+pub fn compute_score(samples_rendered: u64) -> f64 {
+    if samples_rendered == 0 || APOLLO_KILO_SAMPLES_15S == 0 {
+        return 0.0;
+    }
+    let raw = samples_rendered as f64 / APOLLO_KILO_SAMPLES_15S as f64;
     (raw * 100.0).round() / 100.0
 }
 
@@ -185,7 +234,6 @@ pub fn format_score_number(score: f64) -> String {
     if score <= 0.0 {
         return "0".into();
     }
-    // Drop trailing zeros: 12.00 → 12, 12.50 → 12.5, 12.34 → 12.34
     if (score - score.round()).abs() < 0.001 {
         format!("{:.0}", score)
     } else if (score * 10.0 - (score * 10.0).round()).abs() < 0.001 {
@@ -195,8 +243,8 @@ pub fn format_score_number(score: f64) -> String {
     }
 }
 
-pub fn format_raspberry_score(score: f64) -> String {
-    format!("{} × {BASELINE_DEVICE}", format_score_number(score))
+pub fn format_apollo_score(score: f64) -> String {
+    format!("{}k × {BASELINE_DEVICE}s", format_score_number(score))
 }
 
 /// Everyday language: what the number means for a non-technical user.
@@ -205,35 +253,19 @@ pub fn format_power_summary(score: f64) -> String {
     if score <= 0.0 {
         return "No measurable work was completed in this run.".into();
     }
-    if score < 0.85 {
-        format!(
-            "Your computer is a bit slower than one {BASELINE_DEVICE} on this test (about {n}×)."
-        )
-    } else if (score - 1.0).abs() < 0.15 {
-        format!("Your computer is about as powerful as one {BASELINE_DEVICE}.")
-    } else if score < 2.0 {
-        format!(
-            "Your computer is roughly as powerful as {n} {BASELINE_DEVICE} boards working together."
-        )
-    } else {
-        format!(
-            "Your computer has the power of about {n} Raspberry Pi 5 boards working together on this test."
-        )
-    }
+    format!(
+        "Your computer has the power of about {n}k {BASELINE_DEVICE}s (1969 Apollo Guidance Computers) working together."
+    )
 }
 
 pub fn power_tier(score: f64) -> &'static str {
-    if score < 0.5 {
-        "Light device"
-    } else if score < 1.5 {
-        "About 1× Raspberry Pi 5"
-    } else if score < 5.0 {
-        "A few Pi 5s"
-    } else if score < 15.0 {
-        "Mini-cluster of Pi 5s"
-    } else if score < 40.0 {
-        "Typical desktop PC"
-    } else if score < 80.0 {
+    if score < 1.5 {
+        "Compact device"
+    } else if score < 8.0 {
+        "Everyday laptop"
+    } else if score < 25.0 {
+        "Mainstream desktop"
+    } else if score < 60.0 {
         "High-end desktop"
     } else if score < 150.0 {
         "Workstation class"
@@ -312,36 +344,35 @@ mod tests {
     use super::*;
 
     #[test]
-    fn one_pi_equals_score_one() {
-        assert!((compute_score(RASPBERRY_PI5_SAMPLES_15S) - 1.0).abs() < 0.001);
+    fn one_kilo_apollo_equals_score_one() {
+        assert!((compute_score(APOLLO_KILO_SAMPLES_15S) - 1.0).abs() < 0.001);
     }
 
     #[test]
     fn score_scales_linearly_with_work() {
-        let half = compute_score(RASPBERRY_PI5_SAMPLES_15S / 2);
-        let double = compute_score(RASPBERRY_PI5_SAMPLES_15S * 2);
+        let half = compute_score(APOLLO_KILO_SAMPLES_15S / 2);
+        let double = compute_score(APOLLO_KILO_SAMPLES_15S * 2);
         assert!((half - 0.5).abs() < 0.02);
         assert!((double - 2.0).abs() < 0.02);
     }
 
     #[test]
-    fn high_end_desktop_is_many_pis() {
-        // ~191M samples ≈ previous 9950X3D 15s run → ~76 × RPi5
+    fn high_end_desktop_is_many_apollos() {
         let score = compute_score(191_000_000);
         assert!(score > 50.0 && score < 120.0, "score was {score}");
     }
 
     #[test]
     fn label_is_human_readable() {
-        assert_eq!(format_raspberry_score(1.0), "1 × Raspberry Pi 5");
-        assert_eq!(format_raspberry_score(12.5), "12.5 × Raspberry Pi 5");
-        assert_eq!(format_raspberry_score(76.54), "76.54 × Raspberry Pi 5");
+        assert_eq!(format_apollo_score(1.0), "1k × Apollo Moon Computers");
+        assert_eq!(format_apollo_score(12.5), "12.5k × Apollo Moon Computers");
+        assert_eq!(format_apollo_score(76.54), "76.54k × Apollo Moon Computers");
     }
 
     #[test]
-    fn power_summary_mentions_raspberry() {
+    fn power_summary_mentions_apollo() {
         let s = format_power_summary(42.0);
-        assert!(s.contains("42"));
-        assert!(s.to_lowercase().contains("raspberry") || s.contains("Pi 5"));
+        assert!(s.contains("42k"));
+        assert!(s.to_lowercase().contains("apollo"));
     }
 }

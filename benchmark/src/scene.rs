@@ -46,7 +46,7 @@ impl Vec3 {
     pub fn cross(u: &Vec3, v: &Vec3) -> Self {
         Self::new(
             u.y * v.z - u.z * v.y,
-            u.z * v.x - u.x * v.y,
+            u.z * v.x - u.x * v.z,
             u.x * v.y - u.y * v.x,
         )
     }
@@ -81,7 +81,6 @@ impl Vec3 {
         r_out_perp + r_out_parallel
     }
 
-    /// Soft clamp helpers used by the palette.
     pub fn clamp01(self) -> Self {
         Self::new(
             self.x.clamp(0.0, 1.0),
@@ -159,15 +158,16 @@ pub enum Material {
     Lambertian { albedo: Vec3 },
     /// Reflective metal. `fuzz` in 0..=1 (0 = mirror).
     Metal { albedo: Vec3, fuzz: f64 },
-    /// Glass / water. `ir` = index of refraction (glass ≈ 1.5).
+    /// Glass / crystal. `ir` = index of refraction (glass ≈ 1.5).
     Dielectric { ir: f64 },
-    /// Checkerboard diffuse (even / odd cell colors).
-    Checker {
+    /// Glossy reflective studio grid floor (blends mirror reflection with dark tiles).
+    GlossyGrid {
         even: Vec3,
         odd: Vec3,
         scale: f64,
+        fuzz: f64,
     },
-    /// Self-illuminating surface (used as a soft key light).
+    /// Self-illuminating neon/studio light orb.
     DiffuseLight { emit: Vec3 },
 }
 
@@ -267,151 +267,156 @@ impl Scene {
         hit_record
     }
 
-    /// Deterministic “showcase” scene — same image on every machine.
-    /// Curated composition: glass + chrome heroes, warm/cool matte accents,
-    /// checker floor, soft key light, and a jewel ring for color.
+    /// Static default snapshot (t = 0).
     pub fn random_scene() -> Self {
-        // Kept the method name so call sites stay stable; content is fixed.
+        Self::for_time(0.0)
+    }
+
+    /// Dynamic, animated "HotCPU Neon Obsidian Studio" scene at elapsed time `t` (seconds).
+    /// Orbiting crystal, chrome, and glowing neon energy spheres reflect off a dark
+    /// polished obsidian floor while pulsing smoothly throughout the 15-second benchmark.
+    pub fn for_time(t: f64) -> Self {
         let mut scene = Scene::new();
 
-        // --- Floor: large checkerboard (slate + soft teal) ---
+        // --- Polished dark obsidian reflective grid floor ---
         scene.add(Box::new(Sphere {
             center: Vec3::new(0.0, -1000.0, 0.0),
             radius: 1000.0,
-            material: Material::Checker {
-                even: Vec3::new(0.12, 0.14, 0.18),
-                odd: Vec3::new(0.22, 0.38, 0.42),
-                scale: 0.35,
+            material: Material::GlossyGrid {
+                even: Vec3::new(0.14, 0.17, 0.24),
+                odd: Vec3::new(0.24, 0.30, 0.42),
+                scale: 0.75,
+                fuzz: 0.10,
             },
         }));
 
-        // --- Soft key light (warm sun) ---
+        // --- Overhead warm studio softbox light (moves gently with time) ---
+        let key_angle = t * 0.35;
         scene.add(Box::new(Sphere {
-            center: Vec3::new(6.0, 8.0, -4.0),
-            radius: 2.2,
+            center: Vec3::new(5.5 * key_angle.cos(), 8.5, 5.5 * key_angle.sin()),
+            radius: 2.0,
             material: Material::DiffuseLight {
-                emit: Vec3::new(8.0, 7.2, 5.5),
+                emit: Vec3::new(9.0, 7.6, 5.8),
             },
         }));
-        // Cool fill light opposite side (dimmer)
+
+        // --- Cool cyan rim light on the opposite side ---
         scene.add(Box::new(Sphere {
-            center: Vec3::new(-7.0, 5.5, 3.0),
-            radius: 1.4,
+            center: Vec3::new(-6.5 * key_angle.cos(), 5.5, -6.5 * key_angle.sin()),
+            radius: 1.5,
             material: Material::DiffuseLight {
-                emit: Vec3::new(2.0, 2.6, 4.0),
+                emit: Vec3::new(2.2, 5.5, 8.5),
             },
         }));
 
-        // --- Hero spheres (classic three-ball composition) ---
-        // Large glass orb — front-left
+        // --- Centerpiece: floating mirror-chrome "HotCPU Core" orb ---
+        let core_bob = 1.45 + 0.18 * (t * 1.4).sin();
         scene.add(Box::new(Sphere {
-            center: Vec3::new(-2.1, 1.15, 0.4),
-            radius: 1.15,
-            material: Material::Dielectric { ir: 1.5 },
-        }));
-        // Nested glass bubble for extra refraction interest
-        scene.add(Box::new(Sphere {
-            center: Vec3::new(-2.1, 1.15, 0.4),
-            radius: -1.05,
-            material: Material::Dielectric { ir: 1.5 },
-        }));
-
-        // Mirror chrome — center-back
-        scene.add(Box::new(Sphere {
-            center: Vec3::new(0.15, 1.35, -1.6),
+            center: Vec3::new(0.0, core_bob, 0.0),
             radius: 1.35,
             material: Material::Metal {
-                albedo: Vec3::new(0.92, 0.93, 0.96),
-                fuzz: 0.0,
+                albedo: Vec3::new(0.95, 0.96, 0.99),
+                fuzz: 0.01,
             },
         }));
 
-        // Warm matte coral — right
+        // --- Inner Orbit (3 hero satellites: Crystal Glass, Brushed Gold, Glowing Ember) ---
+        let inner_r = 3.1;
+        let inner_base = t * 0.85;
+
+        // 1. Hollow crystal glass orb (refracts the scene and neon lights)
+        let g_ang = inner_base;
+        let g_pos = Vec3::new(
+            inner_r * g_ang.cos(),
+            1.05 + 0.22 * (t * 1.8).sin(),
+            inner_r * g_ang.sin(),
+        );
         scene.add(Box::new(Sphere {
-            center: Vec3::new(2.35, 1.0, 0.55),
-            radius: 1.0,
-            material: Material::Lambertian {
-                albedo: Vec3::new(0.92, 0.42, 0.28),
-            },
+            center: g_pos,
+            radius: 0.95,
+            material: Material::Dielectric { ir: 1.5 },
+        }));
+        scene.add(Box::new(Sphere {
+            center: g_pos,
+            radius: -0.86,
+            material: Material::Dielectric { ir: 1.5 },
         }));
 
-        // Soft cyan matte behind glass for color bounce
+        // 2. Warm brushed gold sphere
+        let m_ang = inner_base + std::f64::consts::TAU / 3.0;
+        let m_pos = Vec3::new(
+            inner_r * m_ang.cos(),
+            0.95 + 0.18 * (t * 1.8 + 2.1).sin(),
+            inner_r * m_ang.sin(),
+        );
         scene.add(Box::new(Sphere {
-            center: Vec3::new(-3.6, 0.55, -1.8),
-            radius: 0.55,
-            material: Material::Lambertian {
-                albedo: Vec3::new(0.15, 0.65, 0.75),
-            },
-        }));
-
-        // Gold-ish metal accent
-        scene.add(Box::new(Sphere {
-            center: Vec3::new(3.4, 0.45, -1.4),
-            radius: 0.45,
+            center: m_pos,
+            radius: 0.85,
             material: Material::Metal {
-                albedo: Vec3::new(0.95, 0.78, 0.35),
-                fuzz: 0.08,
+                albedo: Vec3::new(0.98, 0.76, 0.34),
+                fuzz: 0.06,
             },
         }));
 
-        // --- Jewel ring of small spheres (HotCPU cyan → magenta gradient) ---
-        let ring_count = 14;
-        let ring_radius = 4.6;
+        // 3. Electric sapphire-cyan metallic sphere
+        let c_ang = inner_base + 2.0 * std::f64::consts::TAU / 3.0;
+        let c_pos = Vec3::new(
+            inner_r * c_ang.cos(),
+            0.95 + 0.18 * (t * 1.8 + 4.2).sin(),
+            inner_r * c_ang.sin(),
+        );
+        scene.add(Box::new(Sphere {
+            center: c_pos,
+            radius: 0.85,
+            material: Material::Metal {
+                albedo: Vec3::new(0.24, 0.78, 0.98),
+                fuzz: 0.05,
+            },
+        }));
+
+        // --- Outer Kinetic Ring: 12 orbiting jewel + glowing neon plasma spheres ---
+        let ring_count = 12;
+        let ring_radius = 5.4;
+        let ring_spin = -t * 0.45;
         for i in 0..ring_count {
-            let t = i as f64 / ring_count as f64;
-            let angle = t * std::f64::consts::TAU;
+            let frac = i as f64 / ring_count as f64;
+            let angle = ring_spin + frac * std::f64::consts::TAU;
+            let wave = (angle * 3.0 + t * 2.2).sin();
             let x = ring_radius * angle.cos();
-            let z = ring_radius * angle.sin() - 0.4;
-            let y = 0.32 + 0.08 * (angle * 2.0).sin();
+            let z = ring_radius * angle.sin();
+            let y = 0.55 + 0.28 * (wave * 0.5 + 0.5);
 
-            // Smooth palette: cyan → violet → coral
-            let albedo = if t < 0.5 {
-                let u = t * 2.0;
-                Vec3::new(0.15 + 0.45 * u, 0.75 - 0.25 * u, 0.9 - 0.1 * u)
-            } else {
-                let u = (t - 0.5) * 2.0;
-                Vec3::new(0.6 + 0.35 * u, 0.5 - 0.15 * u, 0.8 - 0.45 * u)
-            };
-
-            let material = if i % 3 == 0 {
-                Material::Dielectric { ir: 1.5 }
-            } else if i % 3 == 1 {
-                Material::Metal {
-                    albedo: albedo.clamp01(),
-                    fuzz: 0.05,
+            let material = match i % 4 {
+                0 => {
+                    // Glowing amber / ember energy orb
+                    let pulse = 0.8 + 0.35 * (t * 2.6 + frac * 6.0).sin();
+                    Material::DiffuseLight {
+                        emit: Vec3::new(4.2 * pulse, 2.0 * pulse, 0.7 * pulse),
+                    }
                 }
-            } else {
-                Material::Lambertian {
-                    albedo: albedo.clamp01(),
+                1 => {
+                    // Crystal glass bead
+                    Material::Dielectric { ir: 1.5 }
+                }
+                2 => {
+                    // Glowing cyan / aurora plasma orb
+                    let pulse = 0.8 + 0.35 * (t * 2.6 + frac * 6.0 + 1.5).sin();
+                    Material::DiffuseLight {
+                        emit: Vec3::new(0.6 * pulse, 3.2 * pulse, 4.8 * pulse),
+                    }
+                }
+                _ => {
+                    // Anodized magenta / violet metal
+                    Material::Metal {
+                        albedo: Vec3::new(0.85, 0.34, 0.78).clamp01(),
+                        fuzz: 0.08,
+                    }
                 }
             };
 
             scene.add(Box::new(Sphere {
                 center: Vec3::new(x, y, z),
-                radius: 0.32,
-                material,
-            }));
-        }
-
-        // A few mid-size decorative spheres for depth / reflections
-        let accents = [
-            (Vec3::new(-1.2, 0.28, 2.4), 0.28, Material::Metal {
-                albedo: Vec3::new(0.7, 0.85, 0.95),
-                fuzz: 0.15,
-            }),
-            (Vec3::new(1.5, 0.22, 2.1), 0.22, Material::Dielectric { ir: 1.5 }),
-            (Vec3::new(0.4, 0.18, 2.6), 0.18, Material::Lambertian {
-                albedo: Vec3::new(0.55, 0.25, 0.7),
-            }),
-            (Vec3::new(-4.2, 0.7, 1.2), 0.7, Material::Metal {
-                albedo: Vec3::new(0.85, 0.85, 0.9),
-                fuzz: 0.02,
-            }),
-        ];
-        for (center, radius, material) in accents {
-            scene.add(Box::new(Sphere {
-                center,
-                radius,
+                radius: 0.36,
                 material,
             }));
         }

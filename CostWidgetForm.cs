@@ -46,6 +46,7 @@ namespace HotCPU
         private readonly ToolStripMenuItem _topMostItem;
         private readonly ToolStripMenuItem _lockItem;
         private readonly Dictionary<string, ToolStripMenuItem> _themeItems = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<DesktopWidgetStyle, ToolStripMenuItem> _styleItems = new();
 
         private readonly System.Windows.Forms.Timer _animTimer;
         // Visual-only animated value for the power progress bar; text stays crisp.
@@ -159,8 +160,30 @@ namespace HotCPU
                 HiddenByUser?.Invoke();
             };
 
+            var styleMenu = new ToolStripMenuItem("Widget Style");
+            var currentStyle = DesktopWidgetForm.ParseStyle(_settings.WidgetStyle);
+            foreach (var (style, id, label) in DesktopWidgetForm.StyleCatalog)
+            {
+                var capturedStyle = style;
+                var capturedId = id;
+                var item = new ToolStripMenuItem(label)
+                {
+                    Checked = capturedStyle == currentStyle,
+                };
+                item.Click += (_, _) =>
+                {
+                    _settings.WidgetStyle = capturedId;
+                    _settings.Save();
+                    ApplyStyleSize();
+                    WidgetOptionsChanged?.Invoke();
+                };
+                _styleItems[capturedStyle] = item;
+                styleMenu.DropDownItems.Add(item);
+            }
+
             _menu.Items.Add(resetItem);
             _menu.Items.Add(new ToolStripSeparator());
+            _menu.Items.Add(styleMenu);
             _menu.Items.Add(themeMenu);
             _menu.Items.Add(new ToolStripSeparator());
             _menu.Items.Add(_topMostItem);
@@ -188,6 +211,7 @@ namespace HotCPU
                 if (!_dragging) Cursor = Cursors.Default;
             };
 
+            ApplyStyleSize();
             ApplyRoundedRegion();
             RestorePosition();
         }
@@ -213,6 +237,23 @@ namespace HotCPU
             return new RectangleF(Width - size - 6 * k, 6 * k, size, size);
         }
 
+        private void ApplyStyleSize()
+        {
+            var style = DesktopWidgetForm.ParseStyle(_settings.WidgetStyle);
+            foreach (var (s, item) in _styleItems)
+                item.Checked = s == style;
+
+            var baseSize = MetricWidgetStyleRenderer.GetBaseSize(style, new Size(BaseWidth, BaseHeight));
+            var target = new Size(Px(baseSize.Width), Px(baseSize.Height));
+            if (Size != target)
+            {
+                Size = target;
+                ApplyRoundedRegion();
+                Location = ClampToWorkingArea(Location);
+            }
+            Invalidate();
+        }
+
         public void SyncOptionsFromSettings()
         {
             if (IsDisposed) return;
@@ -220,6 +261,7 @@ namespace HotCPU
             Opacity = _settings.WidgetOpacity;
             _topMostItem.Checked = _settings.WidgetTopMost;
             _lockItem.Checked = _settings.WidgetLocked;
+            ApplyStyleSize();
             if (_settings.CostWidgetX is null || _settings.CostWidgetY is null)
                 RestorePosition();
             _snapshot = _tracker.GetSnapshot();
@@ -418,6 +460,38 @@ namespace HotCPU
 
             var theme = ThemeHelper.GetTheme(_settings);
             float k = DpiScale;
+
+            var style = DesktopWidgetForm.ParseStyle(_settings.WidgetStyle);
+            if (style != DesktopWidgetStyle.Bento)
+            {
+                float powerPct = _displayPowerBar ?? (float)Math.Clamp(_snapshot.CurrentWallWatts / 600.0 * 100.0, 0, 100);
+                double totalPc = Math.Max(1.0, _snapshot.CurrentWallWatts);
+                float gpuSharePct = (float)Math.Clamp((_snapshot.GpuWatts / totalPc) * 100.0, 0, 100);
+                string cur = _snapshot.CurrencySymbol;
+                string costStr = $"{cur}{_snapshot.SessionCost.ToString(_snapshot.SessionCost < 0.10 ? "0.000" : "0.00", CultureInfo.InvariantCulture)}";
+                string wallStr = $"{Math.Round(_snapshot.CurrentWallWatts):0} W";
+                string kwhStr = $"{_snapshot.SessionKwh.ToString("0.000", CultureInfo.InvariantCulture)} kWh";
+                string perHourStr = $"{cur}{_snapshot.HourlyCost.ToString("0.00", CultureInfo.InvariantCulture)}/h";
+                var data = new MetricWidgetData(
+                    Title: "COST",
+                    Subtitle: $"{wallStr} · {_snapshot.SessionDuration:hh\\:mm\\:ss}",
+                    HeroValue: costStr,
+                    BadgeText: wallStr,
+                    AccentColor: theme.PowerChart,
+                    SecondaryColor: theme.Accent,
+                    PrimaryPercent: powerPct,
+                    SecondaryPercent: gpuSharePct,
+                    Stat1Label: "WALL",
+                    Stat1Value: wallStr,
+                    Stat2Label: "ENERGY",
+                    Stat2Value: kwhStr,
+                    Stat3Label: "RATE",
+                    Stat3Value: perHourStr,
+                    PrimaryHistory: _snapshot.WallPowerHistory);
+                MetricWidgetStyleRenderer.Paint(g, style, theme, data, ClientRectangle, k, GetMenuButtonRect(), _menuHovered);
+                return;
+            }
+
             var fullRect = new RectangleF(0, 0, Width, Height);
 
             // 1. Background gradient
@@ -485,14 +559,15 @@ namespace HotCPU
             float pillW = pillTextSize.Width + 14 * k;
             float pillH = 22 * k;
             var pillRect = new RectangleF(Width - pad - pillW, y + 3 * k, pillW, pillH);
-            using (var pillPath = CreateRoundedRect(pillRect, pillH / 2f))
-            using (var pillFill = new SolidBrush(Color.FromArgb(theme.IsDark ? 48 : 30, theme.Accent)))
-            using (var pillPen = new Pen(Color.FromArgb(theme.IsDark ? 120 : 90, theme.Accent), 1f))
+            var (pillBgCol, pillBorderCol, pillTextCol) = ThemeHelper.GetReadableBadgeColors(theme.Accent, theme, bgTop);
+            using (var pillPath = CreateRoundedRect(pillRect, 4 * k))
+            using (var pillFill = new SolidBrush(pillBgCol))
+            using (var pillPen = new Pen(pillBorderCol, 1f))
             {
                 g.FillPath(pillFill, pillPath);
                 g.DrawPath(pillPen, pillPath);
             }
-            using (var pillBrush = new SolidBrush(theme.Accent))
+            using (var pillBrush = new SolidBrush(pillTextCol))
             using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
             {
                 g.DrawString(ratePill, _fontPill, pillBrush, pillRect, sf);

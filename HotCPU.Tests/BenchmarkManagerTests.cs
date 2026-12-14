@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
 using Xunit;
 
 namespace HotCPU.Tests
@@ -5,7 +8,7 @@ namespace HotCPU.Tests
     public class BenchmarkManagerTests
     {
         [Fact]
-        public void BuildArgs_IncludesAppVersionAndOutput()
+        public void BuildArgs_IncludesAppVersionOutputDefaultUrlAndMachineId()
         {
             var settings = new AppSettings
             {
@@ -18,12 +21,14 @@ namespace HotCPU.Tests
             Assert.Contains("--app-version", args);
             Assert.Contains("--output", args);
             Assert.Contains("benchmark-last-result.json", args);
-            Assert.DoesNotContain("--upload-url", args);
+            Assert.Contains("--upload-url", args);
+            Assert.Contains("https://hotcpu.github.rocks/api/benchmarks", args);
+            Assert.Contains("--machine-id", args);
             Assert.DoesNotContain("--display-name", args);
         }
 
         [Fact]
-        public void BuildArgs_IncludesUploadUrlAndDisplayNameWhenSet()
+        public void BuildArgs_AlwaysUsesFixedLeaderboardUrl_EvenIfCustomUrlSet()
         {
             var settings = new AppSettings
             {
@@ -34,7 +39,8 @@ namespace HotCPU.Tests
             string args = BenchmarkManager.BuildArgs(settings);
 
             Assert.Contains("--upload-url", args);
-            Assert.Contains("https://example.com/api/bench", args);
+            Assert.Contains("https://hotcpu.github.rocks/api/benchmarks", args);
+            Assert.DoesNotContain("https://example.com/api/bench", args);
             Assert.Contains("--display-name", args);
             Assert.Contains("Tester", args);
         }
@@ -42,8 +48,6 @@ namespace HotCPU.Tests
         [Fact]
         public void BuildArgList_KeepsHostileDisplayNameAsOneValue()
         {
-            // A name ending in a backslash or containing quotes used to break the
-            // hand-built quoting and could inject e.g. --upload-url.
             const string hostile = "x\\\" --upload-url \"https://evil.example\\";
             var settings = new AppSettings
             {
@@ -53,10 +57,135 @@ namespace HotCPU.Tests
 
             var args = BenchmarkManager.BuildArgList(settings);
 
-            Assert.DoesNotContain("--upload-url", args);
+            Assert.DoesNotContain("https://evil.example\\", args);
             int idx = args.IndexOf("--display-name");
             Assert.True(idx >= 0);
             Assert.Equal(hostile.Trim(), args[idx + 1]);
+        }
+
+        [Fact]
+        public void TryLoadLastResult_ParsesRustCamelCaseJson()
+        {
+            string tempFile = Path.Combine(Path.GetTempPath(), $"hotcpu-bench-test-{Guid.NewGuid():N}.json");
+            try
+            {
+                File.WriteAllText(tempFile, """
+                {
+                  "schemaVersion": 3,
+                  "benchmarkKind": "cpu-raytrace-mt-v3",
+                  "appVersion": "1.0.10",
+                  "score": 145.92,
+                  "scoreUnit": "kApollo",
+                  "baselineDevice": "Apollo Moon Computer",
+                  "durationSecs": 15.0,
+                  "samples": 364800000,
+                  "physicalCores": 16,
+                  "logicalProcessors": 32,
+                  "cpuName": "AMD Ryzen 9 9950X3D",
+                  "finishedAtUtc": "2026-12-10T11:26:48Z"
+                }
+                """);
+
+                var res = BenchmarkHistoryStore.TryLoadLastResult(tempFile);
+                Assert.NotNull(res);
+                Assert.Equal(145.92, res!.Score, 2);
+                Assert.Equal("AMD Ryzen 9 9950X3D", res.CpuName);
+                Assert.Equal(16, res.PhysicalCores);
+                Assert.Equal(32, res.LogicalProcessors);
+                Assert.Equal("Workstation Class", res.GetPowerTier());
+            }
+            finally
+            {
+                try { File.Delete(tempFile); } catch { }
+            }
+        }
+
+        [Fact]
+        public void ThermalRecorder_ComputesPeakAndAverageTempAndPower()
+        {
+            var recorder = new BenchmarkThermalRecorder();
+
+            static TemperatureReading Reading(float temp, float power)
+            {
+                var cpu = new HardwareTemps("AMD Ryzen 9 9950X3D", "🔲", "Cpu");
+                cpu.Sensors.Add(new SensorTemp("Package", power, "Power", "W", new[] { power }, "/cpu/pwr"));
+                return new TemperatureReading(temp, "AMD Ryzen 9 9950X3D", null, new List<HardwareTemps> { cpu }, CpuSensorStatus.Available);
+            }
+
+            recorder.Record(Reading(70f, 120f));
+            recorder.Record(Reading(80f, 140f));
+
+            var snap = recorder.BuildSnapshot();
+            Assert.NotNull(snap);
+            Assert.Equal(80.0, snap!.PeakCpuTempC, 1);
+            Assert.Equal(75.0, snap.AvgCpuTempC, 1);
+            Assert.Equal(140.0, snap.PeakCpuPowerW, 1);
+            Assert.Equal(130.0, snap.AvgCpuPowerW, 1);
+            Assert.Equal(2, snap.SampleCount);
+        }
+
+        [Fact]
+        public void HistoryStore_DeduplicatesPreservesThermalsAndTracksBestScore()
+        {
+            string tempHistory = Path.Combine(Path.GetTempPath(), $"hotcpu-bench-hist-{Guid.NewGuid():N}.json");
+            try
+            {
+                var r1 = new BenchmarkResult
+                {
+                    Score = 140.0,
+                    Samples = 350_000_000,
+                    FinishedAtUtc = "2026-12-10T10:00:00Z",
+                    CpuName = "AMD Ryzen 9 9950X3D",
+                };
+                var thermals = new BenchmarkThermalSnapshot(79.5, 75.0, 138.0, 130.0, 15);
+                BenchmarkHistoryStore.RecordRun(new BenchmarkRunEntry(r1, thermals), tempHistory);
+
+                // Re-recording the same run without thermals must deduplicate and keep existing thermals.
+                var afterDup = BenchmarkHistoryStore.RecordRun(new BenchmarkRunEntry(r1, null), tempHistory);
+                Assert.Single(afterDup);
+                Assert.NotNull(afterDup[0].Thermals);
+                Assert.Equal(79.5, afterDup[0].Thermals!.PeakCpuTempC, 1);
+
+                var r2 = new BenchmarkResult
+                {
+                    Score = 147.0,
+                    Samples = 367_500_000,
+                    FinishedAtUtc = "2026-12-10T11:00:00Z",
+                    CpuName = "AMD Ryzen 9 9950X3D",
+                };
+                var afterSecond = BenchmarkHistoryStore.RecordRun(new BenchmarkRunEntry(r2, null), tempHistory);
+                Assert.Equal(2, afterSecond.Count);
+                Assert.Equal(147.0, afterSecond[0].Result.Score, 1);
+                Assert.Equal(147.0, BenchmarkHistoryStore.GetBestScore(afterSecond)!.Value, 1);
+                Assert.Equal("+5.0%", BenchmarkHistoryStore.FormatDeltaPercent(147.0, 140.0));
+            }
+            finally
+            {
+                try { File.Delete(tempHistory); } catch { }
+            }
+        }
+
+        [Fact]
+        public void HardwareIdentity_ProducesStableUniqueSha256Hash()
+        {
+            string h1 = HardwareIdentity.ComputeStableHash("BFEBFBFF000B0671", "MB-111", "UUID-AAA");
+            string h2 = HardwareIdentity.ComputeStableHash("bfebfbff000b0671", "mb-111", "uuid-aaa");
+            string h3 = HardwareIdentity.ComputeStableHash("BFEBFBFF000B0671", "MB-222", "UUID-BBB");
+
+            Assert.Equal(64, h1.Length);
+            Assert.Equal(h1, h2);       // Case-insensitive deterministic hash
+            Assert.NotEqual(h1, h3);    // Same CPU model on different PCs never collide
+        }
+
+        [Fact]
+        public void LeaderboardClient_ResolvesDefaultUrls()
+        {
+            var empty = new AppSettings { BenchmarkUploadUrl = "" };
+            string api = BenchmarkLeaderboardClient.ResolveApiUrl(empty);
+            Assert.Equal("https://hotcpu.github.rocks/api/benchmarks", api);
+
+            string lookup = BenchmarkLeaderboardClient.ResolveMachineLookupUrl(api, "abc12345");
+            Assert.Equal("https://hotcpu.github.rocks/api/machines/abc12345", lookup);
         }
     }
 }

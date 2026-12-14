@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hotcpu-leaderboard",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-14",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hotcpu-benchmarks",
+      "database_id": "3f25a39e-b5ff-4cb6-bc1c-2147bb392125"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "hotcpu.github.rocks",
+      "custom_domain": true
+    }
+  ]
+}

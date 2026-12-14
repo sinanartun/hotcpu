@@ -20,20 +20,23 @@ namespace HotCPU
         private readonly ContextMenuStrip _contextMenu;
         private bool _disposed;
 
-        private readonly HoverInfoForm _hoverForm = new HoverInfoForm();
-
         // Hidden control whose window handle is created on the UI thread in the
         // constructor. Used to marshal sensor updates from the timer thread.
         // (A ContextMenuStrip has no handle until it is first opened, so its
         // InvokeRequired returns false on any thread before that.)
         private readonly Control _uiInvoker = new Control();
         private readonly SessionPowerTracker _powerTracker;
+        private readonly SessionSystemMetricsTracker _systemMetricsTracker = new();
         private DesktopWidgetForm? _cpuWidget;
         private DesktopWidgetForm? _gpuWidget;
         private CostWidgetForm? _costWidget;
+        private RamWidgetForm? _ramWidget;
+        private NetworkWidgetForm? _networkWidget;
         private ToolStripMenuItem? _cpuWidgetMenuItem;
         private ToolStripMenuItem? _gpuWidgetMenuItem;
         private ToolStripMenuItem? _costWidgetMenuItem;
+        private ToolStripMenuItem? _ramWidgetMenuItem;
+        private ToolStripMenuItem? _networkWidgetMenuItem;
         private bool _driverWarningShown;
         private ToolStripMenuItem? _driverStatusItem;
 
@@ -50,19 +53,22 @@ namespace HotCPU
 
             _contextMenu = CreateContextMenu();
 
-            _hoverForm.ThemeChanged += OnThemeChangedFromChild;
-
             _temperatureService.TemperatureChanged += OnTemperatureChanged;
             
             // Initial update
             if (_temperatureService.CurrentReading != null)
+            {
                 _powerTracker.RecordReading(_temperatureService.CurrentReading);
+                _systemMetricsTracker.RecordReading(_temperatureService.CurrentReading);
+            }
             UpdateTrayIcons();
 
             // Restore any desktop widgets that were enabled on the previous run.
             if (_settings.ShowCpuWidget) SetWidgetVisible(DesktopWidgetKind.Cpu, true, persist: false);
             if (_settings.ShowGpuWidget) SetWidgetVisible(DesktopWidgetKind.Gpu, true, persist: false);
             if (_settings.ShowCostWidget) SetCostWidgetVisible(true, persist: false);
+            if (_settings.ShowRamWidget) SetRamWidgetVisible(true, persist: false);
+            if (_settings.ShowNetworkWidget) SetNetworkWidgetVisible(true, persist: false);
         }
 
         private void OnThemeChangedFromChild()
@@ -72,6 +78,8 @@ namespace HotCPU
             _cpuWidget?.RefreshTheme();
             _gpuWidget?.RefreshTheme();
             _costWidget?.RefreshTheme();
+            _ramWidget?.RefreshTheme();
+            _networkWidget?.RefreshTheme();
             if (_currentSettingsForm != null && !_currentSettingsForm.IsDisposed)
                 _currentSettingsForm.RefreshTheme();
         }
@@ -92,12 +100,7 @@ namespace HotCPU
                 {
                     var widget = new DesktopWidgetForm(kind, _settings);
                     widget.ThemeChanged += OnThemeChangedFromChild;
-                    widget.WidgetOptionsChanged += () =>
-                    {
-                        _cpuWidget?.SyncOptionsFromSettings();
-                        _gpuWidget?.SyncOptionsFromSettings();
-                        _costWidget?.SyncOptionsFromSettings();
-                    };
+                    widget.WidgetOptionsChanged += SyncAllWidgetOptions;
                     widget.HiddenByUser += hiddenKind =>
                     {
                         if (hiddenKind == DesktopWidgetKind.Cpu && _cpuWidgetMenuItem != null)
@@ -142,12 +145,7 @@ namespace HotCPU
                 {
                     var widget = new CostWidgetForm(_settings, _powerTracker);
                     widget.ThemeChanged += OnThemeChangedFromChild;
-                    widget.WidgetOptionsChanged += () =>
-                    {
-                        _cpuWidget?.SyncOptionsFromSettings();
-                        _gpuWidget?.SyncOptionsFromSettings();
-                        _costWidget?.SyncOptionsFromSettings();
-                    };
+                    widget.WidgetOptionsChanged += SyncAllWidgetOptions;
                     widget.HiddenByUser += () =>
                     {
                         if (_costWidgetMenuItem != null)
@@ -169,6 +167,91 @@ namespace HotCPU
 
             if (_costWidgetMenuItem != null)
                 _costWidgetMenuItem.Checked = visible;
+        }
+
+        private void SyncAllWidgetOptions()
+        {
+            _cpuWidget?.SyncOptionsFromSettings();
+            _gpuWidget?.SyncOptionsFromSettings();
+            _costWidget?.SyncOptionsFromSettings();
+            _ramWidget?.SyncOptionsFromSettings();
+            _networkWidget?.SyncOptionsFromSettings();
+        }
+
+        private void SetRamWidgetVisible(bool visible, bool persist = true)
+        {
+            if (persist)
+            {
+                _settings.ShowRamWidget = visible;
+                _settings.Save();
+            }
+
+            if (visible)
+            {
+                if (_ramWidget == null || _ramWidget.IsDisposed)
+                {
+                    var widget = new RamWidgetForm(_settings);
+                    widget.ThemeChanged += OnThemeChangedFromChild;
+                    widget.WidgetOptionsChanged += SyncAllWidgetOptions;
+                    widget.HiddenByUser += () =>
+                    {
+                        if (_ramWidgetMenuItem != null)
+                            _ramWidgetMenuItem.Checked = false;
+                    };
+                    _ramWidget = widget;
+                }
+
+                _ramWidget.UpdateSnapshot(_systemMetricsTracker.GetRamSnapshot());
+                _ramWidget.RefreshTheme();
+                if (!_ramWidget.IsFullscreenSuspended && IsFullscreenPauseActive())
+                    _ramWidget.SetFullscreenSuspended(true);
+                if (!_ramWidget.Visible && !_ramWidget.IsFullscreenSuspended) _ramWidget.Show();
+            }
+            else
+            {
+                _ramWidget?.Hide();
+            }
+
+            if (_ramWidgetMenuItem != null)
+                _ramWidgetMenuItem.Checked = visible;
+        }
+
+        private void SetNetworkWidgetVisible(bool visible, bool persist = true)
+        {
+            if (persist)
+            {
+                _settings.ShowNetworkWidget = visible;
+                _settings.Save();
+            }
+
+            if (visible)
+            {
+                if (_networkWidget == null || _networkWidget.IsDisposed)
+                {
+                    var widget = new NetworkWidgetForm(_settings, _systemMetricsTracker);
+                    widget.ThemeChanged += OnThemeChangedFromChild;
+                    widget.WidgetOptionsChanged += SyncAllWidgetOptions;
+                    widget.HiddenByUser += () =>
+                    {
+                        if (_networkWidgetMenuItem != null)
+                            _networkWidgetMenuItem.Checked = false;
+                    };
+                    _networkWidget = widget;
+                }
+
+                _networkWidget.UpdateSnapshot(_systemMetricsTracker.GetNetworkSnapshot());
+                _networkWidget.RefreshTheme();
+                if (!_networkWidget.IsFullscreenSuspended && IsFullscreenPauseActive())
+                    _networkWidget.SetFullscreenSuspended(true);
+                if (!_networkWidget.Visible && !_networkWidget.IsFullscreenSuspended) _networkWidget.Show();
+            }
+            else
+            {
+                _networkWidget?.Hide();
+            }
+
+            if (_networkWidgetMenuItem != null)
+                _networkWidgetMenuItem.Checked = visible;
         }
 
         private bool IsFullscreenPauseActive()
@@ -194,14 +277,7 @@ namespace HotCPU
                 return;
             }
 
-            var reading = _temperatureService.CurrentReading;
-            if (reading != null)
-            {
-                _hoverForm.UpdateData(reading);
-                var cursor = Cursor.Position;
-                var iconRect = new Rectangle(cursor.X - 12, cursor.Y - 12, 24, 24);
-                _hoverForm.Toggle(iconRect);
-            }
+            ShowSettings();
         }
 
         private void OnNotifyIconDoubleClick(object? sender, EventArgs e)
@@ -214,13 +290,6 @@ namespace HotCPU
         {
             var menu = new ContextMenuStrip();
 
-            // When the context menu is about to show, hide the pinned hover
-            // panel so it can't overlap the menu and swallow clicks.
-            menu.Opening += (_, _) =>
-            {
-                DebugLog.Info("Menu", "Opening - hiding hover panel");
-                try { _hoverForm.HideWindow(); } catch (Exception ex) { DebugLog.Error("Menu", "hover hide failed", ex); }
-            };
             menu.Opened += (_, _) => DebugLog.Info("Menu", "Opened");
             menu.Closed += (_, e) => DebugLog.Info("Menu", $"Closed reason={e.CloseReason}");
             menu.ItemClicked += (_, e) => DebugLog.Info("Menu", $"ItemClicked raw: {e.ClickedItem?.Text}");
@@ -241,7 +310,7 @@ namespace HotCPU
                 DebugLog.Info("Menu", "Benchmark clicked");
                 try
                 {
-                    BenchmarkManager.RunBenchmark(_settings);
+                    BenchmarkManager.RunBenchmark(_settings, _temperatureService);
                 }
                 catch (Exception ex)
                 {
@@ -302,9 +371,31 @@ namespace HotCPU
                 SetCostWidgetVisible(_costWidgetMenuItem.Checked);
             };
 
+            _ramWidgetMenuItem = new ToolStripMenuItem("RAM Widget")
+            {
+                CheckOnClick = true,
+                Checked = _settings.ShowRamWidget,
+            };
+            _ramWidgetMenuItem.Click += (_, _) =>
+            {
+                SetRamWidgetVisible(_ramWidgetMenuItem.Checked);
+            };
+
+            _networkWidgetMenuItem = new ToolStripMenuItem("Network Widget")
+            {
+                CheckOnClick = true,
+                Checked = _settings.ShowNetworkWidget,
+            };
+            _networkWidgetMenuItem.Click += (_, _) =>
+            {
+                SetNetworkWidgetVisible(_networkWidgetMenuItem.Checked);
+            };
+
             widgetsMenu.DropDownItems.Add(_cpuWidgetMenuItem);
             widgetsMenu.DropDownItems.Add(_gpuWidgetMenuItem);
             widgetsMenu.DropDownItems.Add(_costWidgetMenuItem);
+            widgetsMenu.DropDownItems.Add(_ramWidgetMenuItem);
+            widgetsMenu.DropDownItems.Add(_networkWidgetMenuItem);
 
             menu.Items.Add(_driverStatusItem);
             menu.Items.Add(new ToolStripSeparator { Visible = false, Name = "DriverSeparator" });
@@ -655,15 +746,17 @@ namespace HotCPU
             SetWidgetVisible(DesktopWidgetKind.Cpu, _settings.ShowCpuWidget, persist: false);
             SetWidgetVisible(DesktopWidgetKind.Gpu, _settings.ShowGpuWidget, persist: false);
             SetCostWidgetVisible(_settings.ShowCostWidget, persist: false);
+            SetRamWidgetVisible(_settings.ShowRamWidget, persist: false);
+            SetNetworkWidgetVisible(_settings.ShowNetworkWidget, persist: false);
             if (!_settings.PauseWidgetsInFullscreen)
             {
                 _cpuWidget?.SetFullscreenSuspended(false);
                 _gpuWidget?.SetFullscreenSuspended(false);
                 _costWidget?.SetFullscreenSuspended(false);
+                _ramWidget?.SetFullscreenSuspended(false);
+                _networkWidget?.SetFullscreenSuspended(false);
             }
-            _cpuWidget?.SyncOptionsFromSettings();
-            _gpuWidget?.SyncOptionsFromSettings();
-            _costWidget?.SyncOptionsFromSettings();
+            SyncAllWidgetOptions();
         }
 
         private void OnTemperatureChanged(TemperatureReading reading)
@@ -686,6 +779,7 @@ namespace HotCPU
             try
             {
                 _powerTracker.RecordReading(reading);
+                _systemMetricsTracker.RecordReading(reading);
                 UpdateTrayIcons();
             }
             catch (Exception ex)
@@ -888,21 +982,21 @@ namespace HotCPU
                 catch { }
             }
 
-            // Link HoverForm & Desktop Widgets update if visible.
             // Automatically suspend widget animations and hide widgets while a
             // fullscreen game/video/presentation is active.
-            if (_hoverForm.Visible)
-                 _hoverForm.UpdateData(reading);
-
             bool hasActiveWidgets = (_cpuWidget != null && !_cpuWidget.IsDisposed && _settings.ShowCpuWidget)
                                  || (_gpuWidget != null && !_gpuWidget.IsDisposed && _settings.ShowGpuWidget)
-                                 || (_costWidget != null && !_costWidget.IsDisposed && _settings.ShowCostWidget);
+                                 || (_costWidget != null && !_costWidget.IsDisposed && _settings.ShowCostWidget)
+                                 || (_ramWidget != null && !_ramWidget.IsDisposed && _settings.ShowRamWidget)
+                                 || (_networkWidget != null && !_networkWidget.IsDisposed && _settings.ShowNetworkWidget);
             if (hasActiveWidgets)
             {
                 bool suspendForFullscreen = IsFullscreenPauseActive();
                 _cpuWidget?.SetFullscreenSuspended(suspendForFullscreen);
                 _gpuWidget?.SetFullscreenSuspended(suspendForFullscreen);
                 _costWidget?.SetFullscreenSuspended(suspendForFullscreen);
+                _ramWidget?.SetFullscreenSuspended(suspendForFullscreen);
+                _networkWidget?.SetFullscreenSuspended(suspendForFullscreen);
 
                 if (!suspendForFullscreen)
                 {
@@ -912,6 +1006,10 @@ namespace HotCPU
                         _gpuWidget.UpdateData(reading);
                     if (_costWidget != null && !_costWidget.IsDisposed && _costWidget.Visible)
                         _costWidget.UpdateSnapshot(_powerTracker.GetSnapshot());
+                    if (_ramWidget != null && !_ramWidget.IsDisposed && _ramWidget.Visible)
+                        _ramWidget.UpdateSnapshot(_systemMetricsTracker.GetRamSnapshot());
+                    if (_networkWidget != null && !_networkWidget.IsDisposed && _networkWidget.Visible)
+                        _networkWidget.UpdateSnapshot(_systemMetricsTracker.GetNetworkSnapshot());
                 }
             }
         }
@@ -997,10 +1095,11 @@ namespace HotCPU
             _notifyIcons.Clear();
             
             _contextMenu.Dispose();
-            _hoverForm.Dispose();
             _cpuWidget?.Dispose();
             _gpuWidget?.Dispose();
             _costWidget?.Dispose();
+            _ramWidget?.Dispose();
+            _networkWidget?.Dispose();
             _uiInvoker.Dispose();
         }
 

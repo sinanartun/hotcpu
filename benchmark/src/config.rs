@@ -11,9 +11,12 @@ pub struct Config {
     pub auto_close: bool,
     pub upload_url: String,
     pub display_name: String,
+    pub machine_id: Option<String>,
     pub output_path: PathBuf,
     pub app_version: String,
 }
+
+pub const DEFAULT_UPLOAD_URL: &str = "https://hotcpu.github.rocks/api/benchmarks";
 
 impl Default for Config {
     fn default() -> Self {
@@ -22,8 +25,9 @@ impl Default for Config {
             auto_start: false,
             auto_upload: false,
             auto_close: false,
-            upload_url: String::new(),
+            upload_url: DEFAULT_UPLOAD_URL.to_string(),
             display_name: String::new(),
+            machine_id: None,
             output_path: crate::result::default_results_path(),
             app_version: env!("CARGO_PKG_VERSION").to_string(),
         }
@@ -64,6 +68,14 @@ impl Config {
                         cfg.display_name = v;
                     }
                 }
+                "--machine-id" => {
+                    if let Some(v) = args.next() {
+                        let t = v.trim();
+                        if !t.is_empty() {
+                            cfg.machine_id = Some(t.to_string());
+                        }
+                    }
+                }
                 "--output" | "-o" => {
                     if let Some(v) = args.next() {
                         cfg.output_path = PathBuf::from(v);
@@ -83,6 +95,12 @@ impl Config {
                 }
                 other if other.starts_with("--display-name=") => {
                     cfg.display_name = other.trim_start_matches("--display-name=").to_string();
+                }
+                other if other.starts_with("--machine-id=") => {
+                    let t = other.trim_start_matches("--machine-id=").trim();
+                    if !t.is_empty() {
+                        cfg.machine_id = Some(t.to_string());
+                    }
                 }
                 other if other.starts_with("--output=") => {
                     cfg.output_path = PathBuf::from(other.trim_start_matches("--output="));

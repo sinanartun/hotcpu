@@ -9,8 +9,8 @@ using Microsoft.Win32;
 namespace HotCPU.Helpers
 {
     /// <summary>
-    /// Complete color palette for a HotCPU UI theme (HoverInfoForm, SettingsForm,
-    /// and sparkline charts).
+    /// Complete color palette for a HotCPU UI theme (SettingsForm, DesktopWidgetForm,
+    /// CostWidgetForm, and sparkline charts).
     /// </summary>
     internal sealed record AppTheme(
         string Id,
@@ -98,7 +98,7 @@ namespace HotCPU.Helpers
             Text: Color.FromArgb(236, 239, 244),
             DimText: Color.FromArgb(184, 194, 210),
             Border: Color.FromArgb(76, 86, 106),
-            Selection: Color.FromArgb(94, 129, 172),
+            Selection: Color.FromArgb(62, 88, 122),
             Accent: Color.FromArgb(136, 192, 208),
             WarningText: Color.FromArgb(235, 203, 139),
             ChartBackground: Color.FromArgb(46, 52, 64),
@@ -142,7 +142,7 @@ namespace HotCPU.Helpers
             Text: Color.FromArgb(248, 248, 242),
             DimText: Color.FromArgb(176, 184, 214),
             Border: Color.FromArgb(68, 71, 90),
-            Selection: Color.FromArgb(98, 114, 164),
+            Selection: Color.FromArgb(74, 86, 128),
             Accent: Color.FromArgb(189, 147, 249),
             WarningText: Color.FromArgb(255, 184, 108),
             ChartBackground: Color.FromArgb(40, 42, 54),
@@ -383,8 +383,7 @@ namespace HotCPU.Helpers
         }
 
         /// <summary>
-        /// Returns the next theme ID in the cycle (used by the quick switcher
-        /// button in HoverInfoForm).
+        /// Returns the next theme ID in the cycle.
         /// </summary>
         public static string GetNextThemeId(string? currentId)
         {
@@ -400,6 +399,87 @@ namespace HotCPU.Helpers
         }
 
         public static bool IsDarkMode(AppSettings settings) => GetTheme(settings).IsDark;
+
+        /// <summary>
+        /// Computes WCAG 2.1 relative luminance (0 = black, 1 = white).
+        /// </summary>
+        public static double GetRelativeLuminance(Color c)
+        {
+            static double Channel(byte b)
+            {
+                double v = b / 255.0;
+                return v <= 0.03928 ? v / 12.92 : Math.Pow((v + 0.055) / 1.055, 2.4);
+            }
+            return (0.2126 * Channel(c.R)) + (0.7152 * Channel(c.G)) + (0.0722 * Channel(c.B));
+        }
+
+        /// <summary>
+        /// Computes WCAG 2.1 contrast ratio between two opaque colors (1.0 .. 21.0).
+        /// </summary>
+        public static double GetContrastRatio(Color a, Color b)
+        {
+            double l1 = GetRelativeLuminance(a);
+            double l2 = GetRelativeLuminance(b);
+            double lighter = Math.Max(l1, l2);
+            double darker = Math.Min(l1, l2);
+            return (lighter + 0.05) / (darker + 0.05);
+        }
+
+        /// <summary>
+        /// Alpha-blends a translucent foreground color onto an opaque background.
+        /// </summary>
+        public static Color CompositeOver(Color fg, Color bg)
+        {
+            if (fg.A >= 255) return fg;
+            double a = fg.A / 255.0;
+            return Color.FromArgb(
+                255,
+                (int)Math.Round(fg.R * a + bg.R * (1.0 - a)),
+                (int)Math.Round(fg.G * a + bg.G * (1.0 - a)),
+                (int)Math.Round(fg.B * a + bg.B * (1.0 - a)));
+        }
+
+        /// <summary>
+        /// Lightens (on dark surfaces) or darkens (on light surfaces) <paramref name="fg"/>
+        /// until it meets <paramref name="minRatio"/> contrast against <paramref name="bg"/>.
+        /// </summary>
+        public static Color EnsureContrast(Color fg, Color bg, double minRatio = 4.5)
+        {
+            Color opaqueFg = Color.FromArgb(255, fg.R, fg.G, fg.B);
+            if (GetContrastRatio(opaqueFg, bg) >= minRatio)
+                return opaqueFg;
+
+            bool bgIsDark = GetRelativeLuminance(bg) < 0.45;
+            Color target = bgIsDark ? Color.White : Color.FromArgb(16, 18, 24);
+
+            for (int step = 1; step <= 20; step++)
+            {
+                double t = step / 20.0;
+                Color candidate = Color.FromArgb(
+                    255,
+                    (int)Math.Round(opaqueFg.R + (target.R - opaqueFg.R) * t),
+                    (int)Math.Round(opaqueFg.G + (target.G - opaqueFg.G) * t),
+                    (int)Math.Round(opaqueFg.B + (target.B - opaqueFg.B) * t));
+                if (GetContrastRatio(candidate, bg) >= minRatio)
+                    return candidate;
+            }
+            return target;
+        }
+
+        /// <summary>
+        /// Returns a guaranteed-legible (Fill, Border, Text) triplet for status pills
+        /// and badges on top of <paramref name="surface"/>.
+        /// </summary>
+        public static (Color Fill, Color Border, Color Text) GetReadableBadgeColors(Color accent, AppTheme theme, Color? surface = null)
+        {
+            Color baseBg = surface ?? theme.Surface;
+            int fillAlpha = theme.IsDark ? 34 : 26;
+            int borderAlpha = theme.IsDark ? 120 : 105;
+            Color fill = CompositeOver(Color.FromArgb(fillAlpha, accent), baseBg);
+            Color border = CompositeOver(Color.FromArgb(borderAlpha, accent), baseBg);
+            Color text = EnsureContrast(accent, fill, minRatio: 5.0);
+            return (fill, border, text);
+        }
 
         // Read on every tray icon render, so cache it and invalidate when Windows
         // reports a personalization change.

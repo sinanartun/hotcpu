@@ -1,0 +1,351 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace HotCPU
+{
+    internal sealed record BenchmarkSubScores
+    {
+        [JsonPropertyName("raytrace")] public double Raytrace { get; init; }
+        [JsonPropertyName("singleCore")] public double SingleCore { get; init; }
+        [JsonPropertyName("aiMatrix")] public double AiMatrix { get; init; }
+        [JsonPropertyName("integerCache")] public double IntegerCache { get; init; }
+    }
+
+    /// <summary>
+    /// Typed representation of the JSON payload written by <c>hotcpu-benchmark.exe</c>.
+    /// </summary>
+    internal sealed record BenchmarkResult
+    {
+        [JsonPropertyName("schemaVersion")] public int SchemaVersion { get; init; }
+        [JsonPropertyName("benchmarkKind")] public string BenchmarkKind { get; init; } = "";
+        [JsonPropertyName("appVersion")] public string AppVersion { get; init; } = "";
+        [JsonPropertyName("score")] public double Score { get; init; }
+        [JsonPropertyName("scoreUnit")] public string ScoreUnit { get; init; } = "kApollo";
+        [JsonPropertyName("baselineDevice")] public string BaselineDevice { get; init; } = "Apollo Moon Computer";
+        [JsonPropertyName("baselineSamples")] public long BaselineSamples { get; init; }
+        [JsonPropertyName("durationMs")] public long DurationMs { get; init; }
+        [JsonPropertyName("durationSecs")] public double DurationSecs { get; init; }
+        [JsonPropertyName("targetDurationSecs")] public long TargetDurationSecs { get; init; }
+        [JsonPropertyName("pixels")] public long Pixels { get; init; }
+        [JsonPropertyName("samples")] public long Samples { get; init; }
+        [JsonPropertyName("samplesPerPixel")] public int SamplesPerPixel { get; init; }
+        [JsonPropertyName("logicalProcessors")] public int LogicalProcessors { get; init; }
+        [JsonPropertyName("physicalCores")] public int PhysicalCores { get; init; }
+        [JsonPropertyName("totalMemoryMb")] public long TotalMemoryMb { get; init; }
+        [JsonPropertyName("cpuName")] public string CpuName { get; init; } = "";
+        [JsonPropertyName("cpuVendor")] public string CpuVendor { get; init; } = "";
+        [JsonPropertyName("cpuFrequencyMhz")] public long CpuFrequencyMhz { get; init; }
+        [JsonPropertyName("osName")] public string OsName { get; init; } = "";
+        [JsonPropertyName("osVersion")] public string OsVersion { get; init; } = "";
+        [JsonPropertyName("arch")] public string Arch { get; init; } = "";
+        [JsonPropertyName("displayName")] public string? DisplayName { get; init; }
+        [JsonPropertyName("machineIdHash")] public string MachineIdHash { get; init; } = "";
+        [JsonPropertyName("startedAtUtc")] public string StartedAtUtc { get; init; } = "";
+        [JsonPropertyName("finishedAtUtc")] public string FinishedAtUtc { get; init; } = "";
+        [JsonPropertyName("subScores")] public BenchmarkSubScores? SubScores { get; init; }
+
+        public string BaselineName => "Apollo Moon Computer";
+
+        public string FormatScore() => Score switch
+        {
+            < 10.0 => $"{Score.ToString("0.00", CultureInfo.InvariantCulture)}k",
+            _ => $"{Score.ToString("0.0", CultureInfo.InvariantCulture)}k",
+        };
+
+        public string GetPowerTier() => Score switch
+        {
+            < 1.5 => "Compact Device",
+            < 8.0 => "Everyday Laptop",
+            < 25.0 => "Mainstream Desktop",
+            < 60.0 => "High-End Desktop",
+            < 150.0 => "Workstation Class",
+            _ => "Extreme Multi-Core",
+        };
+
+        public string GetHeadlineSummary()
+        {
+            return $"About {FormatScore()} {BaselineName}s (1969 AGC) of compute power.";
+        }
+
+        public string FormatClipboardSummary(BenchmarkThermalSnapshot? thermals = null)
+        {
+            var lines = new List<string>
+            {
+                $"HotCPU Benchmark — {FormatScore()} × {BaselineName}s ({GetPowerTier()})",
+                $"CPU: {CpuName} ({PhysicalCores}C/{LogicalProcessors}T)",
+                $"Duration: {DurationSecs.ToString("0.0", CultureInfo.InvariantCulture)}s · Samples: {Samples:N0}",
+            };
+
+            if (SubScores != null)
+            {
+                lines.Add(
+                    $"Stages: Ray-Trace {SubScores.Raytrace:0.0}k · Single-Core {SubScores.SingleCore:0.0}k · " +
+                    $"AI Matrix {SubScores.AiMatrix:0.0}k · Int/Cache {SubScores.IntegerCache:0.0}k");
+            }
+
+            if (thermals != null && thermals.SampleCount > 0)
+            {
+                string thermalLine = $"Thermals: Peak {thermals.PeakCpuTempC:0.0}°C (Avg {thermals.AvgCpuTempC:0.0}°C)";
+                if (thermals.PeakCpuPowerW > 0)
+                    thermalLine += $" · Peak CPU Power {thermals.PeakCpuPowerW:0.0} W";
+                lines.Add(thermalLine);
+            }
+
+            if (!string.IsNullOrWhiteSpace(FinishedAtUtc))
+                lines.Add($"Finished: {FinishedAtUtc}");
+
+            return string.Join(Environment.NewLine, lines);
+        }
+    }
+
+    /// <summary>
+    /// Thermal and CPU power telemetry captured by HotCPU while a benchmark run was active.
+    /// </summary>
+    internal sealed record BenchmarkThermalSnapshot(
+        double PeakCpuTempC,
+        double AvgCpuTempC,
+        double PeakCpuPowerW,
+        double AvgCpuPowerW,
+        int SampleCount);
+
+    /// <summary>
+    /// A persisted benchmark run combining the Rust engine's result with HotCPU's
+    /// live thermal/power snapshot recorded during the run.
+    /// </summary>
+    internal sealed record BenchmarkRunEntry(
+        BenchmarkResult Result,
+        BenchmarkThermalSnapshot? Thermals = null);
+
+    /// <summary>
+    /// Accumulates live CPU temperature and package power readings while a benchmark is running.
+    /// </summary>
+    internal sealed class BenchmarkThermalRecorder
+    {
+        private readonly object _lock = new();
+        private double _peakTemp;
+        private double _sumTemp;
+        private int _tempSamples;
+        private double _peakPower;
+        private double _sumPower;
+        private int _powerSamples;
+
+        public void Record(TemperatureReading? reading)
+        {
+            if (reading == null) return;
+
+            double cpuPower = 0;
+            if (reading.AllTemps != null)
+            {
+                var cpu = reading.AllTemps.FirstOrDefault(h =>
+                    h.Type.Equals("Cpu", StringComparison.OrdinalIgnoreCase));
+                if (cpu != null)
+                {
+                    var pwr = cpu.Sensors
+                        .Where(s => s.Type.Equals("Power", StringComparison.OrdinalIgnoreCase)
+                                    && !float.IsNaN(s.Value) && !float.IsInfinity(s.Value)
+                                    && s.Value > 0 && s.Value < 2000f)
+                        .ToList();
+                    var preferred = pwr.FirstOrDefault(s =>
+                                        s.Name.Contains("Package", StringComparison.OrdinalIgnoreCase) ||
+                                        s.Name.Contains("Total", StringComparison.OrdinalIgnoreCase) ||
+                                        s.Name.Contains("PPT", StringComparison.OrdinalIgnoreCase))
+                                    ?? pwr.OrderByDescending(s => s.Value).FirstOrDefault();
+                    if (preferred != null)
+                        cpuPower = preferred.Value;
+                }
+            }
+
+            lock (_lock)
+            {
+                if (reading.HasCpuTemperature && reading.Temperature > 0 && reading.Temperature < 150f)
+                {
+                    double t = reading.Temperature;
+                    if (t > _peakTemp) _peakTemp = t;
+                    _sumTemp += t;
+                    _tempSamples++;
+                }
+
+                if (cpuPower > 0)
+                {
+                    if (cpuPower > _peakPower) _peakPower = cpuPower;
+                    _sumPower += cpuPower;
+                    _powerSamples++;
+                }
+            }
+        }
+
+        public BenchmarkThermalSnapshot? BuildSnapshot()
+        {
+            lock (_lock)
+            {
+                if (_tempSamples == 0 && _powerSamples == 0)
+                    return null;
+
+                double avgTemp = _tempSamples > 0 ? _sumTemp / _tempSamples : 0;
+                double avgPower = _powerSamples > 0 ? _sumPower / _powerSamples : 0;
+                return new BenchmarkThermalSnapshot(
+                    PeakCpuTempC: Math.Round(_peakTemp, 1),
+                    AvgCpuTempC: Math.Round(avgTemp, 1),
+                    PeakCpuPowerW: Math.Round(_peakPower, 1),
+                    AvgCpuPowerW: Math.Round(avgPower, 1),
+                    SampleCount: Math.Max(_tempSamples, _powerSamples));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Atomic JSON store for recent benchmark runs (up to 20 entries, newest first).
+    /// </summary>
+    internal static class BenchmarkHistoryStore
+    {
+        public const int MaxEntries = 20;
+
+        private static readonly JsonSerializerOptions JsonOptions = new()
+        {
+            PropertyNameCaseInsensitive = true,
+            WriteIndented = true,
+        };
+
+        public static string DefaultHistoryPath => Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "HotCPU",
+            "benchmark-history.json");
+
+        public static BenchmarkResult? TryLoadLastResult(string path)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
+                    return null;
+                string json = File.ReadAllText(path);
+                if (string.IsNullOrWhiteSpace(json))
+                    return null;
+                return JsonSerializer.Deserialize<BenchmarkResult>(json, JsonOptions);
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Error("Benchmark", $"Failed to parse benchmark result at {path}", ex);
+                return null;
+            }
+        }
+
+        public static List<BenchmarkRunEntry> LoadHistory(string? path = null)
+        {
+            string target = path ?? DefaultHistoryPath;
+            try
+            {
+                if (!File.Exists(target))
+                    return new List<BenchmarkRunEntry>();
+                string json = File.ReadAllText(target);
+                if (string.IsNullOrWhiteSpace(json))
+                    return new List<BenchmarkRunEntry>();
+                var list = JsonSerializer.Deserialize<List<BenchmarkRunEntry>>(json, JsonOptions);
+                return list?.Where(e => e?.Result != null).Take(MaxEntries).ToList()
+                       ?? new List<BenchmarkRunEntry>();
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Error("Benchmark", $"Failed to load benchmark history at {target}", ex);
+                return new List<BenchmarkRunEntry>();
+            }
+        }
+
+        public static List<BenchmarkRunEntry> RecordRun(BenchmarkRunEntry entry, string? path = null)
+        {
+            string target = path ?? DefaultHistoryPath;
+            var history = LoadHistory(target);
+
+            // Deduplicate by FinishedAtUtc + Samples so refreshing the same result file
+            // never creates duplicate history entries.
+            int existingIdx = history.FindIndex(h =>
+                string.Equals(h.Result.FinishedAtUtc, entry.Result.FinishedAtUtc, StringComparison.OrdinalIgnoreCase) &&
+                h.Result.Samples == entry.Result.Samples);
+
+            if (existingIdx >= 0)
+            {
+                // Preserve thermal telemetry if the existing entry had it and the new one doesn't.
+                var mergedThermals = entry.Thermals ?? history[existingIdx].Thermals;
+                history[existingIdx] = new BenchmarkRunEntry(entry.Result, mergedThermals);
+            }
+            else
+            {
+                history.Insert(0, entry);
+            }
+
+            if (history.Count > MaxEntries)
+                history.RemoveRange(MaxEntries, history.Count - MaxEntries);
+
+            SaveHistory(history, target);
+            return history;
+        }
+
+        public static void ClearHistory(string? path = null)
+        {
+            string target = path ?? DefaultHistoryPath;
+            try
+            {
+                if (File.Exists(target))
+                    File.Delete(target);
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Error("Benchmark", $"Failed to clear benchmark history at {target}", ex);
+            }
+        }
+
+        public static double? GetBestScore(IReadOnlyList<BenchmarkRunEntry> history)
+        {
+            if (history == null || history.Count == 0) return null;
+            return history.Max(h => h.Result.Score);
+        }
+
+        public static string? FormatDeltaPercent(double currentScore, double referenceScore)
+        {
+            if (referenceScore <= 0.0001 || currentScore <= 0) return null;
+            double pct = ((currentScore - referenceScore) / referenceScore) * 100.0;
+            if (Math.Abs(pct) < 0.05) return "±0.0%";
+            string sign = pct > 0 ? "+" : "";
+            return $"{sign}{pct.ToString("0.0", CultureInfo.InvariantCulture)}%";
+        }
+
+        private static void SaveHistory(List<BenchmarkRunEntry> history, string target)
+        {
+            try
+            {
+                string? dir = Path.GetDirectoryName(target);
+                if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+                    Directory.CreateDirectory(dir);
+
+                string json = JsonSerializer.Serialize(history, JsonOptions);
+                string tmp = target + ".tmp";
+                File.WriteAllText(tmp, json);
+
+                if (File.Exists(target))
+                {
+                    try
+                    {
+                        File.Replace(tmp, target, destinationBackupFileName: null);
+                    }
+                    catch
+                    {
+                        File.Copy(tmp, target, overwrite: true);
+                        try { File.Delete(tmp); } catch { }
+                    }
+                }
+                else
+                {
+                    File.Move(tmp, target);
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Error("Benchmark", $"Failed to save benchmark history to {target}", ex);
+            }
+        }
+    }
+}

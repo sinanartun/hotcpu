@@ -37,7 +37,6 @@ namespace HotCPU
         private Panel _contentPanel = null!;
         private Panel _panelGeneral = null!;
         private Panel _panelColors = null!;
-        private Panel _panelSensors = null!;
         private Panel _panelTray = null!;
         private Panel _panelLogging = null!;
         private Panel _panelBenchmark = null!;
@@ -46,7 +45,6 @@ namespace HotCPU
         // Nav Buttons
         private Button _btnGeneral = null!;
         private Button _btnColors = null!;
-        private Button _btnSensors = null!;
         private Button _btnTray = null!;
         private Button _btnWidgets = null!;
         private Button _btnLogging = null!;
@@ -56,6 +54,8 @@ namespace HotCPU
         private CheckBox _chkShowCpuWidget = null!;
         private CheckBox _chkShowGpuWidget = null!;
         private CheckBox _chkShowCostWidget = null!;
+        private CheckBox _chkShowRamWidget = null!;
+        private CheckBox _chkShowNetworkWidget = null!;
         private TextBox _txtElectricityRate = null!;
         private ComboBox _cmbCurrency = null!;
         private ComboBox _cmbPsuEfficiency = null!;
@@ -97,15 +97,8 @@ namespace HotCPU
         private bool _saved;
 
         // Original Fields
-        private CheckedListBox _sensorsCheckList = null!;
         private CheckedListBox _traySensorsCheckList = null!;
         private readonly List<HardwareTemps> _availableHardware;
-        
-        // Category tab controls (sensor visibility)
-        private FlowLayoutPanel? _sensorNavPanel;
-        private Panel? _sensorContentPanel;
-        private Dictionary<string, Button> _categoryButtons = new();
-        private Dictionary<string, CheckedListBox> _categoryLists = new();
 
         // Logging Controls
         private Button _btnBrowseLog = null!;
@@ -125,13 +118,7 @@ namespace HotCPU
         private NumericUpDown _criticalThresholdNum = null!;
         private CheckBox _startWithWindowsCheck = null!;
         private CheckBox _showTrayTempCheck = null!;
-        private TextBox _benchmarkNameBox = null!;
-        private TextBox _benchmarkUrlBox = null!;
-        private Label _benchmarkStatusLabel = null!;
-        private Label _benchmarkLastResultLabel = null!;
-        private Button _benchmarkRunButton = null!;
-        private Button _benchmarkRefreshResultButton = null!;
-        private Button _benchmarkOpenFolderButton = null!;
+        private BenchmarkDashboardControl _benchmarkDashboard = null!;
         private ComboBox _fontSizeCombo = null!;
         private ComboBox _fontFamilyCombo = null!;
         private List<string> _allFontFamilies = new();
@@ -201,23 +188,6 @@ namespace HotCPU
                 .DistinctBy(s => s.Identifier)
                 .ToDictionary(s => s.Identifier);
 
-            // Update all category lists (value + history for average-based filters)
-            foreach (var list in _categoryLists.Values)
-            {
-                for (int i = 0; i < list.Items.Count; i++)
-                {
-                    if (list.Items[i] is SensorItem item && allSensors.TryGetValue(item.Id, out var sensor))
-                    {
-                        if (item.Unit == "°C" && (sensor.Value > 500 || sensor.Value < -50))
-                        {
-                            System.Diagnostics.Debug.WriteLine($"[HotCPU REFRESH] EXTREME TEMP in CurrentReading: {item.Name} = {sensor.Value}°C (ID: {item.Id})");
-                        }
-                        item.UpdateFromSensor(sensor);
-                    }
-                }
-                list.Invalidate();
-            }
-
             // Update Logging List
             for (int i = 0; i < _logSensorsCheckList.Items.Count; i++)
             {
@@ -235,38 +205,6 @@ namespace HotCPU
                 {
                     item.UpdateFromSensor(sensor);
                 }
-            }
-        }
-
-        /// <summary>
-        /// Checks sensors whose <em>average</em> reading (from history) is
-        /// significantly non-zero. Using the instantaneous value missed sensors
-        /// that were briefly 0 at click time (idle cores, idle network, etc.).
-        /// </summary>
-        private void SelectNonZeroSensors()
-        {
-            var visibleList = _categoryLists.Values.FirstOrDefault(l => l.Visible);
-            if (visibleList == null) return;
-
-            // Prefer live history from TemperatureService if available so we
-            // don't depend only on whatever snapshot was stored in the item.
-            Dictionary<string, SensorTemp>? live = null;
-            if (_tempService?.CurrentReading?.AllTemps != null)
-            {
-                live = _tempService.CurrentReading.AllTemps
-                    .SelectMany(h => h.Sensors)
-                    .DistinctBy(s => s.Identifier)
-                    .ToDictionary(s => s.Identifier);
-            }
-
-            for (int i = 0; i < visibleList.Items.Count; i++)
-            {
-                if (visibleList.Items[i] is not SensorItem item) continue;
-
-                if (live != null && live.TryGetValue(item.Id, out var sensor))
-                    item.UpdateFromSensor(sensor);
-
-                visibleList.SetItemChecked(i, item.IsSignificantlyNonZero);
             }
         }
 
@@ -467,9 +405,6 @@ namespace HotCPU
             _panelColors = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
             BuildColorsPanel(_panelColors);
 
-            _panelSensors = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
-            BuildSensorsPanel(_panelSensors);
-
             _panelTray = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
             BuildTrayPanel(_panelTray);
 
@@ -486,7 +421,6 @@ namespace HotCPU
             // CheckedListBox) with sleek Fluent themed borders across all tabs.
             WrapModernInputs(_panelGeneral);
             WrapModernInputs(_panelColors);
-            WrapModernInputs(_panelSensors);
             WrapModernInputs(_panelTray);
             WrapModernInputs(_panelWidgets);
             WrapModernInputs(_panelLogging);
@@ -494,7 +428,6 @@ namespace HotCPU
 
             _btnGeneral   = CreateNavButton("SettingsForm_Tab_General",   "⚙",  navPanel, _panelGeneral);
             _btnColors    = CreateNavButton("SettingsForm_Tab_Colors",    "🎨", navPanel, _panelColors);
-            _btnSensors   = CreateNavButton("SettingsForm_Tab_Sensors",   "📊", navPanel, _panelSensors);
             _btnTray      = CreateNavButton("SettingsForm_Tab_Tray",      "🖥", navPanel, _panelTray);
             _btnWidgets   = CreateNavButtonLiteral("Widgets",             "🧩", navPanel, _panelWidgets);
             _btnLogging   = CreateNavButton("SettingsForm_Tab_Logging",   "📝", navPanel, _panelLogging);
@@ -546,7 +479,7 @@ namespace HotCPU
 
             CancelButton = _cancelButton;
 
-            foreach (var panel in new[] { _panelGeneral, _panelColors, _panelSensors, _panelTray, _panelLogging, _panelBenchmark })
+            foreach (var panel in new[] { _panelGeneral, _panelColors, _panelTray, _panelLogging, _panelBenchmark })
                 panel.AutoScroll = true;
         }
 
@@ -667,7 +600,6 @@ namespace HotCPU
             ResetNavButtons();
             if (_contentPanel.Controls.Contains(_panelGeneral)) HighlightButton(_btnGeneral);
             else if (_contentPanel.Controls.Contains(_panelColors)) HighlightButton(_btnColors);
-            else if (_contentPanel.Controls.Contains(_panelSensors)) HighlightButton(_btnSensors);
             else if (_contentPanel.Controls.Contains(_panelTray)) HighlightButton(_btnTray);
             else if (_contentPanel.Controls.Contains(_panelWidgets)) HighlightButton(_btnWidgets);
             else if (_contentPanel.Controls.Contains(_panelLogging)) HighlightButton(_btnLogging);
@@ -675,13 +607,11 @@ namespace HotCPU
 
             // Update All Content Panels (visible and hidden)
             _contentPanel.Invalidate();
-            UpdateControlTheme(_panelGeneral, surfaceColor, textColor, borderColor);
-            UpdateControlTheme(_panelColors, surfaceColor, textColor, borderColor);
-            UpdateControlTheme(_panelSensors, surfaceColor, textColor, borderColor);
-            UpdateControlTheme(_panelTray, surfaceColor, textColor, borderColor);
-            UpdateControlTheme(_panelWidgets, surfaceColor, textColor, borderColor);
-            UpdateControlTheme(_panelLogging, surfaceColor, textColor, borderColor);
-            UpdateControlTheme(_panelBenchmark, surfaceColor, textColor, borderColor);
+            foreach (var p in new[] { _panelGeneral, _panelColors, _panelTray, _panelWidgets, _panelLogging, _panelBenchmark })
+            {
+                Helpers.ThemeHelper.ApplyScrollBarTheme(p, theme.IsDark);
+                UpdateControlTheme(p, surfaceColor, textColor, borderColor);
+            }
 
             // Primary Accent Save Button + Subtle Secondary Cancel Button
             _saveButton.BackColor = theme.Accent;
@@ -695,13 +625,6 @@ namespace HotCPU
             _cancelButton.FlatStyle = FlatStyle.Flat;
             _cancelButton.FlatAppearance.BorderColor = borderColor;
             _cancelButton.FlatAppearance.MouseOverBackColor = theme.Selection;
-
-            // Refresh Sensor Nav Buttons (restore active/inactive states)
-            var activeCategory = _categoryLists.FirstOrDefault(x => x.Value.Visible).Key;
-            if (activeCategory != null)
-            {
-                ShowSensorCategory(activeCategory);
-            }
 
             if (_themeGalleryBorder != null)
                 _themeGalleryBorder.BackColor = theme.Border;
@@ -760,6 +683,9 @@ namespace HotCPU
             var children = container.Controls.Cast<Control>().ToList();
             foreach (var c in children)
             {
+                if (c is BenchmarkDashboardControl)
+                    continue;
+
                 if (c is Panel p && p.Tag as string is "ModernInputWrapper" or "ModernListWrapper")
                     continue;
 
@@ -866,14 +792,6 @@ namespace HotCPU
                 }
                 else if (c is CheckedListBox clb)
                 {
-                    // Lists inside _sensorContentPanel are switched via clb.Visible;
-                    // _sensorContentPanel itself provides the 1px themed border.
-                    if (container == _sensorContentPanel)
-                    {
-                        clb.BorderStyle = BorderStyle.None;
-                        continue;
-                    }
-
                     var wrapper = new Panel
                     {
                         Tag = "ModernListWrapper",
@@ -906,7 +824,12 @@ namespace HotCPU
         {
             foreach (Control c in parent.Controls)
             {
-                if (c is Panel wp && wp.Tag as string == "ModernInputWrapper")
+                if (c is BenchmarkDashboardControl bdc)
+                {
+                    bdc.ApplyTheme();
+                    continue;
+                }
+                else if (c is Panel wp && wp.Tag as string == "ModernInputWrapper")
                 {
                     wp.BackColor = surfaceColor;
                     wp.Invalidate();
@@ -919,6 +842,8 @@ namespace HotCPU
                 }
                 else if (c is Panel or TableLayoutPanel or FlowLayoutPanel)
                 {
+                    if (c is ScrollableControl sc && sc.AutoScroll)
+                        Helpers.ThemeHelper.ApplyScrollBarTheme(sc, Helpers.ThemeHelper.GetTheme(_settings).IsDark);
                     UpdateControlTheme(c, surfaceColor, textColor, borderColor);
                 }
                 else if (c is Label || c is CheckBox || c is GroupBox)
@@ -1019,12 +944,12 @@ namespace HotCPU
         {
             _contentPanel.Controls.Clear();
             _contentPanel.Controls.Add(panel);
+            Helpers.ThemeHelper.ApplyScrollBarTheme(panel, Helpers.ThemeHelper.GetTheme(_settings).IsDark);
             
             // Validate visual state of buttons
             ResetNavButtons();
             if (panel == _panelGeneral) HighlightButton(_btnGeneral);
             else if (panel == _panelColors) HighlightButton(_btnColors);
-            else if (panel == _panelSensors) HighlightButton(_btnSensors);
             else if (panel == _panelTray) HighlightButton(_btnTray);
             else if (panel == _panelWidgets) HighlightButton(_btnWidgets);
             else if (panel == _panelLogging) HighlightButton(_btnLogging);
@@ -1040,7 +965,7 @@ namespace HotCPU
             var theme = Helpers.ThemeHelper.GetTheme(_settings);
             _activeNavButton = null;
 
-            foreach (var btn in new[] { _btnGeneral, _btnColors, _btnSensors, _btnTray, _btnWidgets, _btnLogging, _btnBenchmark })
+            foreach (var btn in new[] { _btnGeneral, _btnColors, _btnTray, _btnWidgets, _btnLogging, _btnBenchmark })
             {
                 btn.BackColor = theme.NavBackground;
                 btn.ForeColor = theme.DimText;
@@ -1389,320 +1314,13 @@ namespace HotCPU
 
         private void BuildBenchmarkPanel(Panel page)
         {
-            // Double-buffered scrollable host + stack prevent flicker over
-            // gradient backgrounds when hovering buttons or typing in inputs.
-            var scroll = new BufferedPanel
-            {
-                Dock = DockStyle.Fill,
-                AutoScroll = true,
-                Padding = new Padding(16, 12, 16, 12),
-                BackColor = Color.Transparent,
-            };
-            page.Controls.Add(scroll);
-
-            var stack = new BufferedTableLayoutPanel
-            {
-                ColumnCount = 1,
-                RowCount = 12,
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                Dock = DockStyle.Top,
-                BackColor = Color.Transparent,
-                Padding = new Padding(0),
-            };
-            stack.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
-            for (int i = 0; i < 12; i++)
-                stack.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-
-            int row = 0;
-            void AddRow(Control c, int bottomPad = 8)
-            {
-                c.Margin = new Padding(0, 0, 8, bottomPad);
-                c.Dock = DockStyle.Fill;
-                stack.Controls.Add(c, 0, row++);
-            }
-
-            AddRow(new Label
-            {
-                Text = "CPU Benchmark",
-                AutoSize = true,
-                Font = new Font(Font, FontStyle.Bold),
-            }, 4);
-
-            AddRow(new Label
-            {
-                Text = "Run a 15-second multi-threaded ray-trace race (Rust engine). " +
-                       "Score is Raspberry Power: 1.0 = one Raspberry Pi 5. " +
-                       "Example: 42.5 means your PC is about 42.5× a Pi 5.",
-                AutoSize = true,
-                MaximumSize = new Size(580, 0),
-                ForeColor = Color.Gray,
-            }, 12);
-
-            AddRow(new Label
-            {
-                Text = "Display name (optional leaderboard name)",
-                AutoSize = true,
-            }, 2);
-
-            _benchmarkNameBox = new TextBox
-            {
-                Width = 360,
-                Anchor = AnchorStyles.Left | AnchorStyles.Top,
-                PlaceholderText = "e.g. Sinan-PC",
-            };
-            // TextBox does not Dock.Fill well for height; keep natural height.
-            _benchmarkNameBox.Margin = new Padding(0, 0, 8, 10);
-            stack.Controls.Add(_benchmarkNameBox, 0, row++);
-
-            AddRow(new Label
-            {
-                Text = "Upload URL (leave empty until remote site is ready)",
-                AutoSize = true,
-            }, 2);
-
-            _benchmarkUrlBox = new TextBox
-            {
-                Width = 560,
-                Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top,
-                PlaceholderText = "https://your-site.example/api/benchmarks",
-            };
-            _benchmarkUrlBox.Margin = new Padding(0, 0, 8, 10);
-            stack.Controls.Add(_benchmarkUrlBox, 0, row++);
-
-            _benchmarkStatusLabel = new Label
-            {
-                AutoSize = true,
-                MaximumSize = new Size(580, 0),
-                Text = "Engine: checking…",
-            };
-            AddRow(_benchmarkStatusLabel, 10);
-
-            AddRow(new Label
-            {
-                Text = "Last result",
-                AutoSize = true,
-                Font = new Font(Font, FontStyle.Bold),
-            }, 4);
-
-            // Fixed-height multi-line box so long paths/results scroll inside
-            // instead of pushing over the action buttons.
-            _benchmarkLastResultLabel = new Label
-            {
-                AutoSize = false,
-                Size = new Size(580, 110),
-                MaximumSize = new Size(580, 110),
-                Text = "No result yet. Run a benchmark to generate a score.",
-            };
-            AddRow(_benchmarkLastResultLabel, 10);
-
-            var actions = new FlowLayoutPanel
-            {
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                FlowDirection = FlowDirection.LeftToRight,
-                WrapContents = true,
-                BackColor = Color.Transparent,
-                Margin = new Padding(0, 0, 0, 8),
-            };
-
-            _benchmarkRunButton = new Button
-            {
-                Text = "Run benchmark…",
-                Size = new Size(140, 32),
-                Margin = new Padding(0, 0, 8, 4),
-                UseVisualStyleBackColor = true,
-            };
-            _benchmarkRunButton.Click += (_, _) =>
-            {
-                _settings.BenchmarkDisplayName = _benchmarkNameBox.Text?.Trim() ?? "";
-                _settings.BenchmarkUploadUrl = _benchmarkUrlBox.Text?.Trim() ?? "";
-                _settings.Save();
-                BenchmarkManager.RunBenchmark(_settings);
-            };
-            actions.Controls.Add(_benchmarkRunButton);
-
-            _benchmarkRefreshResultButton = new Button
-            {
-                Text = "Refresh result",
-                Size = new Size(120, 32),
-                Margin = new Padding(0, 0, 8, 4),
-                UseVisualStyleBackColor = true,
-            };
-            _benchmarkRefreshResultButton.Click += (_, _) => RefreshBenchmarkStatus();
-            actions.Controls.Add(_benchmarkRefreshResultButton);
-
-            _benchmarkOpenFolderButton = new Button
-            {
-                Text = "Open results folder",
-                Size = new Size(150, 32),
-                Margin = new Padding(0, 0, 8, 4),
-                UseVisualStyleBackColor = true,
-            };
-            _benchmarkOpenFolderButton.Click += (_, _) => OpenBenchmarkResultsFolder();
-            actions.Controls.Add(_benchmarkOpenFolderButton);
-
-            stack.Controls.Add(actions, 0, row++);
-
-            var pathHint = new Label
-            {
-                Text = $"Results file: {BenchmarkManager.LastResultsPath}",
-                AutoSize = true,
-                MaximumSize = new Size(580, 0),
-                ForeColor = Color.Gray,
-                Margin = new Padding(0, 4, 8, 12),
-            };
-            stack.Controls.Add(pathHint, 0, row++);
-
-            scroll.Controls.Add(stack);
-
-            // Keep text boxes full width inside the scroll host without
-            // triggering scrollbar resize oscillation or wrapper fights.
-            bool resizingFields = false;
-            int lastWidth = -1;
-            void ResizeFields()
-            {
-                if (resizingFields) return;
-                int w = Math.Max(200, scroll.ClientSize.Width - 40);
-                if (Math.Abs(w - lastWidth) < 2) return;
-
-                resizingFields = true;
-                lastWidth = w;
-                stack.SuspendLayout();
-                try
-                {
-                    Control nameTarget = (_benchmarkNameBox.Parent?.Tag as string == "ModernInputWrapper")
-                        ? _benchmarkNameBox.Parent
-                        : _benchmarkNameBox;
-                    Control urlTarget = (_benchmarkUrlBox.Parent?.Tag as string == "ModernInputWrapper")
-                        ? _benchmarkUrlBox.Parent
-                        : _benchmarkUrlBox;
-
-                    nameTarget.Width = Math.Min(360, w);
-                    urlTarget.Width = w;
-                    _benchmarkLastResultLabel.Width = w;
-                    _benchmarkLastResultLabel.MaximumSize = new Size(w, 110);
-                    _benchmarkStatusLabel.MaximumSize = new Size(w, 0);
-                    pathHint.MaximumSize = new Size(w, 0);
-                }
-                finally
-                {
-                    stack.ResumeLayout(true);
-                    resizingFields = false;
-                }
-            }
-            scroll.Resize += (_, _) => ResizeFields();
-            ResizeFields();
-
-            RefreshBenchmarkStatus();
+            _benchmarkDashboard = new BenchmarkDashboardControl(_settings, _tempService);
+            page.Controls.Add(_benchmarkDashboard);
         }
 
         private void RefreshBenchmarkStatus()
         {
-            if (_benchmarkStatusLabel == null || _benchmarkLastResultLabel == null)
-                return;
-
-            string? exe = BenchmarkManager.FindBenchmarkExecutable();
-            if (string.IsNullOrEmpty(exe))
-            {
-                _benchmarkStatusLabel.Text =
-                    "Engine: not found. Build with  cargo build --release  in the benchmark folder.";
-                _benchmarkStatusLabel.ForeColor = Color.OrangeRed;
-                if (_benchmarkRunButton != null)
-                    _benchmarkRunButton.Enabled = false;
-            }
-            else
-            {
-                _benchmarkStatusLabel.Text = $"Engine: ready  ({exe})";
-                _benchmarkStatusLabel.ForeColor = Color.ForestGreen;
-                if (_benchmarkRunButton != null)
-                    _benchmarkRunButton.Enabled = true;
-            }
-
-            _benchmarkLastResultLabel.Text = FormatLastBenchmarkResult(BenchmarkManager.LastResultsPath);
-        }
-
-        private static string FormatLastBenchmarkResult(string path)
-        {
-            try
-            {
-                if (!File.Exists(path))
-                    return "No result yet. Run a benchmark to generate a score.";
-
-                using var doc = JsonDocument.Parse(File.ReadAllText(path));
-                var root = doc.RootElement;
-
-                string scoreText = "?";
-                if (root.TryGetProperty("score", out var s))
-                {
-                    scoreText = s.ValueKind == JsonValueKind.Number
-                        ? s.GetDouble().ToString("0.##", CultureInfo.InvariantCulture)
-                        : s.ToString();
-                }
-                string baseline = root.TryGetProperty("baselineDevice", out var bd)
-                    ? bd.GetString() ?? "Raspberry Pi 5"
-                    : "Raspberry Pi 5";
-                string cpu = root.TryGetProperty("cpuName", out var c) ? c.GetString() ?? "" : "";
-                string duration = root.TryGetProperty("durationSecs", out var d)
-                    ? d.GetDouble().ToString("0.0", CultureInfo.InvariantCulture)
-                    : "?";
-                string finished = root.TryGetProperty("finishedAtUtc", out var f)
-                    ? f.GetString() ?? ""
-                    : "";
-                string kind = root.TryGetProperty("benchmarkKind", out var k)
-                    ? k.GetString() ?? ""
-                    : "";
-                long samples = root.TryGetProperty("samples", out var sm) ? sm.GetInt64() : 0;
-
-                string summary;
-                if (double.TryParse(scoreText, NumberStyles.Float, CultureInfo.InvariantCulture, out var scoreVal))
-                {
-                    summary = scoreVal < 1.15 && scoreVal > 0.85
-                        ? $"Your computer is about as powerful as one {baseline}."
-                        : $"Your computer has the power of about {scoreText} {baseline} boards.";
-                }
-                else
-                {
-                    summary = $"Raspberry Power: {scoreText} × {baseline}";
-                }
-
-                return
-                    $"{summary}\n" +
-                    $"Score: {scoreText} × {baseline}\n" +
-                    $"CPU: {cpu}\n" +
-                    $"Duration: {duration}s  ·  Samples: {samples:N0}\n" +
-                    $"Finished: {finished}\n" +
-                    $"Kind: {kind}";
-            }
-            catch (Exception ex)
-            {
-                return $"Could not read last result: {ex.Message}";
-            }
-        }
-
-        private static void OpenBenchmarkResultsFolder()
-        {
-            try
-            {
-                string path = BenchmarkManager.LastResultsPath;
-                string? dir = Path.GetDirectoryName(path);
-                if (string.IsNullOrEmpty(dir))
-                    return;
-                Directory.CreateDirectory(dir);
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-                {
-                    FileName = dir,
-                    UseShellExecute = true,
-                });
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(
-                    $"Could not open results folder:\n{ex.Message}",
-                    "Benchmark",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-            }
+            _benchmarkDashboard?.RefreshStatus();
         }
 
         private void BuildColorsPanel(Panel page)
@@ -1812,141 +1430,6 @@ namespace HotCPU
             _criticalColorBtn.BackColorChanged += (s, e) => { _gradientSlider.CriticalColor = _criticalColorBtn.BackColor; _gradientSlider.Invalidate(); };
         }
 
-        private void BuildSensorsPanel(Panel page)
-        {
-            var label = new Label
-            {
-                Text = S("SettingsForm_Sensors_Title"),
-                Location = new Point(10, 10),
-                AutoSize = true
-            };
-            page.Controls.Add(label);
-
-            var chkSelectAll = new CheckBox 
-            { 
-                Text = S("SettingsForm_SelectAll"),
-                Location = new Point(10, 415), 
-                AutoSize = true,
-                UseVisualStyleBackColor = true
-            };
-            page.Controls.Add(chkSelectAll);
-
-            var btnSelectNonZero = new Button
-            {
-                Text = "Non-Zero",
-                Location = new Point(120, 415), // Adjusted position slightly right
-                Size = new Size(80, 23),
-                UseVisualStyleBackColor = true
-            };
-            btnSelectNonZero.Click += (s, e) => SelectNonZeroSensors();
-            page.Controls.Add(btnSelectNonZero);
-
-
-
-            // === Custom "Tab" Layout for Sensors (to support Dark Mode) ===
-            
-            // 1. Navigation Buttons Container
-            _sensorNavPanel = new FlowLayoutPanel
-            {
-                Location = new Point(10, 35),
-                Size = new Size(540, 30),
-                BackColor = Color.Transparent, // Let theme handling set this or keep transparent
-                Padding = new Padding(0)
-            };
-            page.Controls.Add(_sensorNavPanel);
-
-            // 2. Content Container (acts as the 1px themed border for category lists)
-            _sensorContentPanel = new Panel
-            {
-                Tag = "ModernListWrapper",
-                Location = new Point(10, 65),
-                Size = new Size(540, 340),
-                Padding = new Padding(1),
-                BorderStyle = BorderStyle.None,
-            };
-            page.Controls.Add(_sensorContentPanel);
-
-            // Create "tabs" (Buttons + Lists)
-            string[] categories = { "CPU", "GPU", "RAM", "Network" };
-            
-            foreach (var category in categories)
-            {
-                // Nav Button
-                var btn = new Button
-                {
-                    Text = category,
-                    Size = new Size(70, 30),
-                    FlatStyle = FlatStyle.Flat,
-                    Margin = new Padding(0, 0, 5, 0),
-                    Tag = category
-                };
-                btn.FlatAppearance.BorderSize = 0;
-                btn.Click += (s, e) => ShowSensorCategory(category);
-                
-                _sensorNavPanel.Controls.Add(btn);
-                _categoryButtons[category] = btn;
-
-                // Content List
-                var list = new CheckedListBox
-                {
-                    CheckOnClick = true,
-                    Dock = DockStyle.Fill,
-                    Visible = false // Hidden by default
-                };
-                _sensorContentPanel.Controls.Add(list);
-                _categoryLists[category] = list;
-            }
-
-            // Select first category by default
-            if (categories.Any())
-                ShowSensorCategory(categories[0]);
-
-            // Keep reference to CPU list (compatibility)
-            _sensorsCheckList = _categoryLists["CPU"];
-
-            chkSelectAll.CheckedChanged += (s, e) =>
-            {
-                // Find currently visible list
-                var visibleList = _categoryLists.Values.FirstOrDefault(l => l.Visible);
-                if (visibleList != null)
-                {
-                    for (int i = 0; i < visibleList.Items.Count; i++)
-                        visibleList.SetItemChecked(i, chkSelectAll.Checked);
-                }
-            };
-        }
-
-        private void ShowSensorCategory(string category)
-        {
-            // 1. Update Buttons
-            bool isDark = Helpers.ThemeHelper.IsDarkMode(_settings);
-            Color activeColor = isDark ? Color.FromArgb(80, 80, 80) : Color.FromArgb(180, 180, 180);
-            Color inactiveColor = isDark ? Color.FromArgb(50, 50, 50) : Color.FromArgb(220, 220, 220);
-            Color textColor = Helpers.ThemeHelper.GetTextColor(isDark);
-
-            foreach (var kvp in _categoryButtons)
-            {
-                if (kvp.Key == category)
-                {
-                    kvp.Value.BackColor = activeColor;
-                    kvp.Value.Font = BoldUiFont;
-                }
-                else
-                {
-                    kvp.Value.BackColor = inactiveColor;
-                    kvp.Value.Font = RegularUiFont;
-                }
-                kvp.Value.ForeColor = textColor;
-            }
-
-            // 2. Show Content
-            foreach (var kvp in _categoryLists)
-            {
-                kvp.Value.Visible = (kvp.Key == category);
-            }
-        }
-
-
         private void BuildTrayPanel(Panel page)
         {
             var label = new Label
@@ -1981,6 +1464,10 @@ namespace HotCPU
 
         private void BuildWidgetsPanel(Panel page)
         {
+            page.AutoScroll = false;
+            page.HorizontalScroll.Enabled = false;
+            page.HorizontalScroll.Visible = false;
+            page.HorizontalScroll.Maximum = 0;
             page.AutoScroll = true;
             int x = 16;
             int y = 12;
@@ -2020,6 +1507,25 @@ namespace HotCPU
                 UseVisualStyleBackColor = true,
             };
             page.Controls.Add(_chkShowCostWidget);
+            y += 24;
+
+            _chkShowRamWidget = new CheckBox
+            {
+                Text = "RAM Widget",
+                Location = new Point(165, y - 1),
+                AutoSize = true,
+                UseVisualStyleBackColor = true,
+            };
+            page.Controls.Add(_chkShowRamWidget);
+
+            _chkShowNetworkWidget = new CheckBox
+            {
+                Text = "Network Widget",
+                Location = new Point(275, y - 1),
+                AutoSize = true,
+                UseVisualStyleBackColor = true,
+            };
+            page.Controls.Add(_chkShowNetworkWidget);
             y += 26;
 
             var styleHeading = new Label
@@ -2054,6 +1560,8 @@ namespace HotCPU
             {
                 int availW = Math.Max(260, page.ClientSize.Width - (x * 2));
                 _styleGalleryBorder.Width = availW;
+                if (_monitorListPanel != null)
+                    _monitorListPanel.MaximumSize = new Size(availW, 0);
 
                 // Size 4 cards evenly across the available inner width (minus
                 // padding and vertical scrollbar) so there's no dead gap on the right.
@@ -2138,7 +1646,7 @@ namespace HotCPU
             _widgetOpacityTrack = new ThemedSlider(() => Helpers.ThemeHelper.GetTheme(_settings))
             {
                 Location = new Point(84, y - 2),
-                Size = new Size(210, 28),
+                Size = new Size(192, 28),
                 Minimum = 50,
                 Maximum = 100,
                 Value = 94,
@@ -2146,7 +1654,7 @@ namespace HotCPU
             _widgetOpacityValueLabel = new Label
             {
                 Text = "94%",
-                Location = new Point(302, y + 3),
+                Location = new Point(284, y + 3),
                 AutoSize = true,
             };
             _widgetOpacityTrack.ValueChanged += (_, _) =>
@@ -2164,8 +1672,8 @@ namespace HotCPU
             _btnResetWidgetPos = new Button
             {
                 Text = "Reset Positions",
-                Location = new Point(416, y - 2),
-                Size = new Size(140, 28),
+                Location = new Point(372, y - 2),
+                Size = new Size(134, 28),
                 Cursor = Cursors.Hand,
             };
             _btnResetWidgetPos.Click += (_, _) =>
@@ -2176,6 +1684,10 @@ namespace HotCPU
                 _settings.GpuWidgetY = null;
                 _settings.CostWidgetX = null;
                 _settings.CostWidgetY = null;
+                _settings.RamWidgetX = null;
+                _settings.RamWidgetY = null;
+                _settings.NetworkWidgetX = null;
+                _settings.NetworkWidgetY = null;
                 _settings.Save();
                 _onSettingsChanged();
             };
@@ -2235,20 +1747,20 @@ namespace HotCPU
             AddLabel(page, "Rate / kWh:", x, y + 4);
             _txtElectricityRate = new TextBox
             {
-                Location = new Point(x + 82, y + 1),
-                Width = 72,
+                Location = new Point(x + 80, y + 1),
+                Width = 64,
                 Text = "0.15",
             };
             page.Controls.Add(_txtElectricityRate);
 
-            AddLabel(page, "Currency:", x + 170, y + 4);
-            _cmbCurrency = CreateComboBox(page, x + 236, y, 64);
+            AddLabel(page, "Currency:", x + 156, y + 4);
+            _cmbCurrency = CreateComboBox(page, x + 220, y, 58);
             _cmbCurrency.Items.AddRange(new object[] { "$", "€", "₺", "£" });
 
-            AddLabel(page, "System Overhead (W):", x + 314, y + 4);
+            AddLabel(page, "Overhead (W):", x + 292, y + 4);
             _numSystemOverhead = new NumericUpDown
             {
-                Location = new Point(x + 454, y + 1),
+                Location = new Point(x + 392, y + 1),
                 Width = 68,
                 Minimum = 0,
                 Maximum = 300,
@@ -2281,9 +1793,10 @@ namespace HotCPU
             _monitorListPanel = new Panel
             {
                 Location = new Point(x, y),
-                Size = new Size(520, 0),
+                Size = new Size(490, 0),
                 AutoSize = true,
                 AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Padding = new Padding(0, 0, 0, 12),
             };
             page.Controls.Add(_monitorListPanel);
         }
@@ -2812,6 +2325,8 @@ namespace HotCPU
             _settings.ShowCpuWidget = _chkShowCpuWidget.Checked;
             _settings.ShowGpuWidget = _chkShowGpuWidget.Checked;
             _settings.ShowCostWidget = _chkShowCostWidget.Checked;
+            _settings.ShowRamWidget = _chkShowRamWidget.Checked;
+            _settings.ShowNetworkWidget = _chkShowNetworkWidget.Checked;
             ApplyCostWidgetInputsToSettings();
             _settings.WidgetTopMost = _chkWidgetTopMost.Checked;
             _settings.WidgetLocked = _chkWidgetLocked.Checked;
@@ -2928,13 +2443,14 @@ namespace HotCPU
 
             _startWithWindowsCheck.Checked = _settings.StartWithWindows;
             _showTrayTempCheck.Checked = _settings.ShowTrayIconTemperature;
-            _benchmarkNameBox.Text = _settings.BenchmarkDisplayName ?? "";
-            _benchmarkUrlBox.Text = _settings.BenchmarkUploadUrl ?? "";
+            _benchmarkDashboard.DisplayName = _settings.BenchmarkDisplayName ?? "";
 
             // Desktop Widgets
             _chkShowCpuWidget.Checked = _settings.ShowCpuWidget;
             _chkShowGpuWidget.Checked = _settings.ShowGpuWidget;
             _chkShowCostWidget.Checked = _settings.ShowCostWidget;
+            _chkShowRamWidget.Checked = _settings.ShowRamWidget;
+            _chkShowNetworkWidget.Checked = _settings.ShowNetworkWidget;
             _txtElectricityRate.Text = _settings.ElectricityRatePerKwh.ToString("0.####", CultureInfo.InvariantCulture);
             int curIdx = _cmbCurrency.Items.IndexOf(_settings.CurrencySymbol);
             _cmbCurrency.SelectedIndex = curIdx >= 0 ? curIdx : 0;
@@ -2958,29 +2474,6 @@ namespace HotCPU
             _hotColorBtn.BackColor = _settings.GetHotColorValue();
             _criticalColorBtn.BackColor = _settings.GetCriticalColorValue();
             UpdateColorButtonsEnabled();
-
-            // Sensors - populate by category
-            foreach (var list in _categoryLists.Values)
-                list.Items.Clear();
-                
-            foreach (var hw in _availableHardware)
-            {
-                // Determine which category this hardware belongs to
-                string category = GetHardwareCategory(hw.Type);
-                
-                // Debug: Log hardware types
-                System.Diagnostics.Debug.WriteLine($"[HotCPU SETTINGS] Hardware: {hw.Name}, Type: {hw.Type}, Category: {category}, Sensors: {hw.Sensors.Count}");
-                
-                if (_categoryLists.TryGetValue(category, out var targetList))
-                {
-                    foreach (var sensor in hw.Sensors)
-                    {
-                        bool isVisible = !_settings.HiddenSensorIds.Contains(sensor.Identifier);
-                        string displayName = $"{hw.Name} - {sensor.Name}";
-                        targetList.Items.Add(new SensorItem(displayName, sensor.Identifier, sensor.Value, sensor.Unit, sensor.History), isVisible);
-                    }
-                }
-            }
 
             // Tray Sensors
             _traySensorsCheckList.Items.Clear();
@@ -3208,6 +2701,8 @@ namespace HotCPU
             _settings.ShowCpuWidget = _chkShowCpuWidget.Checked;
             _settings.ShowGpuWidget = _chkShowGpuWidget.Checked;
             _settings.ShowCostWidget = _chkShowCostWidget.Checked;
+            _settings.ShowRamWidget = _chkShowRamWidget.Checked;
+            _settings.ShowNetworkWidget = _chkShowNetworkWidget.Checked;
             ApplyCostWidgetInputsToSettings();
             _settings.WidgetTopMost = _chkWidgetTopMost.Checked;
             _settings.WidgetLocked = _chkWidgetLocked.Checked;
@@ -3225,34 +2720,13 @@ namespace HotCPU
 
             _settings.StartWithWindows = _startWithWindowsCheck.Checked;
             _settings.ShowTrayIconTemperature = _showTrayTempCheck.Checked;
-            _settings.BenchmarkDisplayName = _benchmarkNameBox.Text?.Trim() ?? "";
-            _settings.BenchmarkUploadUrl = _benchmarkUrlBox.Text?.Trim() ?? "";
+            _settings.BenchmarkDisplayName = _benchmarkDashboard.DisplayName;
             _settings.UseGradientColors = _useGradientCheck.Checked;
 
             _settings.SetCoolColor(_coolColorBtn.BackColor);
             _settings.SetWarmColor(_warmColorBtn.BackColor);
             _settings.SetHotColor(_hotColorBtn.BackColor);
             _settings.SetCriticalColor(_criticalColorBtn.BackColor);
-
-            // Update hidden sensors - collect from all category lists
-            // Build new lists and swap them in with a single assignment. The
-            // logger and temperature timers read these lists from other
-            // threads, so they must never see a list being cleared and refilled.
-            var hiddenIds = new List<string>();
-            foreach (var list in _categoryLists.Values)
-            {
-                for (int i = 0; i < list.Items.Count; i++)
-                {
-                    // If UNCHECKED, it means hidden
-                    if (!list.GetItemChecked(i))
-                    {
-                        if (list.Items[i] is SensorItem item)
-                        {
-                            hiddenIds.Add(item.Id);
-                        }
-                    }
-                }
-            }
 
             // Update System Startup logic and surface the real outcome. Silent failure here
             // used to leave the checkbox on while Windows ignored the request.
@@ -3262,8 +2736,6 @@ namespace HotCPU
             // Re-read actual state so the persisted flag reflects reality, not intent.
             _settings.StartWithWindows = await StartupManager.IsStartupEnabledAsync();
             _startWithWindowsCheck.Checked = _settings.StartWithWindows;
-
-            _settings.HiddenSensorIds = hiddenIds;
 
             // Save Tray Sensors
             var trayIds = new List<string>();
