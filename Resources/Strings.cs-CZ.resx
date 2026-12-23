@@ -979,4 +979,79 @@ HotCPU automaticky uloží skóre, nejvyšší teplotu a výkon CPU.</value>
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} zůstává na kritickém limitu. Zkontrolujte chlazení nebo zavřete náročné programy.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Propouštět kliknutí skrz widgety</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Widgety pak nereagují na myš. Vypněte to zde nebo v nabídce ikony v oznamovací oblasti, v části Widgety na ploše.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Skrýt všechny widgety</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Zobrazit všechny widgety</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Zkratka pro skrytí nebo zobrazení všech widgetů:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Klikněte do pole a stiskněte kombinaci kláves.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Vymazat</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Tuto kombinaci často používají jiné programy. Zvolte Ctrl+Alt nebo Alt+Shift s písmenem či číslicí, nebo Ctrl či Alt s funkční klávesou.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} na vaší klávesnici píše znak. Zvolte jinou kombinaci.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} už používá jiný program. Zvolte jinou kombinaci v Nastavení.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Widget disku</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Zobrazený disk</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automaticky (disk s Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Tento disk nehlásí svou teplotu.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Rychlost</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Čtení</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Zápis</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Záloha nastavení</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Uložit do souboru...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Načíst ze souboru...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Nahradit vaše nastavení nastavením z tohoto souboru? Vybrané senzory, pozice widgetů, záznam a spouštění s Windows zůstanou na tomto počítači beze změny.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Toto není soubor nastavení HotCPU nebo je poškozený. Nic se nezměnilo.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Soubor se nepodařilo uložit.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Nastavení HotCPU</value>
+  </data>
 </root>

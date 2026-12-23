@@ -979,4 +979,79 @@ HotCPU اسکور، زیادہ سے زیادہ درجہ حرارت اور CPU پ
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} اپنی نازک حد پر برقرار ہے۔ کولنگ چیک کریں یا بھاری پروگرام بند کریں۔</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>کلکس کو ویجٹس کے پار جانے دیں</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>پھر ویجٹس ماؤس کو نظر انداز کریں گے۔ اسے یہاں یا ٹرے آئیکن کے مینو میں ڈیسک ٹاپ ویجٹس کے تحت بند کریں۔</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>تمام ویجٹس چھپائیں</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>تمام ویجٹس دکھائیں</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>تمام ویجٹس چھپانے یا دکھانے کا شارٹ کٹ:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>خانے پر کلک کریں اور کلیدوں کا مجموعہ دبائیں۔</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>صاف کریں</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>دوسرے پروگرام اکثر یہ مجموعہ استعمال کرتے ہیں۔ Ctrl+Alt یا Alt+Shift کے ساتھ کوئی حرف یا ہندسہ، یا Ctrl یا Alt کے ساتھ کوئی فنکشن کلید منتخب کریں۔</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} آپ کے کی بورڈ پر ایک حرف ٹائپ کرتا ہے۔ کوئی اور مجموعہ منتخب کریں۔</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} پہلے سے کسی اور پروگرام کے استعمال میں ہے۔ ترتیبات میں کوئی اور مجموعہ منتخب کریں۔</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>ڈسک ویجٹ</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>ڈسک</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>دکھائی جانے والی ڈسک</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>خودکار (Windows ڈسک)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>یہ ڈسک اپنا درجہ حرارت نہیں بتاتی۔</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>رفتار</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>پڑھنا</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>لکھنا</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>ترتیبات کا بیک اپ</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>فائل میں محفوظ کریں...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>فائل سے لوڈ کریں...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>کیا اپنی ترتیبات کو اس فائل کی ترتیبات سے بدلنا ہے؟ منتخب سینسر، ویجٹس کی جگہ، لاگنگ اور اسٹارٹ اپ اس PC پر جوں کے توں رہیں گے۔</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>یہ HotCPU کی ترتیبات کی فائل نہیں ہے یا خراب ہے۔ کچھ نہیں بدلا گیا۔</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>فائل محفوظ نہیں ہو سکی۔</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU ترتیبات</value>
+  </data>
 </root>

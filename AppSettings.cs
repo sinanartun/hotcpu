@@ -10,7 +10,8 @@ namespace HotCPU
     /// </summary>
     internal class AppSettings
     {
-        private static readonly string DefaultSettingsPath = Path.Combine(
+        /// <summary>The settings file. Only tests change it.</summary>
+        internal static string SettingsPath { get; set; } = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "HotCPU", "settings.json");
 
@@ -123,6 +124,11 @@ namespace HotCPU
         public bool ShowNetworkWidget { get; set; } = false;
         public int? NetworkWidgetX { get; set; }
         public int? NetworkWidgetY { get; set; }
+        public bool ShowDiskWidget { get; set; } = false;
+        public int? DiskWidgetX { get; set; }
+        public int? DiskWidgetY { get; set; }
+        /// <summary><see cref="DiskSnapshot.Id"/> of the disk to show; null for the Windows disk.</summary>
+        public string? DiskWidgetDiskId { get; set; }
         public double ElectricityRatePerKwh { get; set; } = 0.15;
         public string CurrencySymbol { get; set; } = "$";
         public int PsuEfficiencyPercent { get; set; } = 91;
@@ -134,6 +140,10 @@ namespace HotCPU
         public List<MonitorPowerEntry> Monitors { get; set; } = new();
         public bool WidgetTopMost { get; set; } = false;
         public bool WidgetLocked { get; set; } = false;
+        /// <summary>Widgets ignore the mouse; clicks reach the window behind.</summary>
+        public bool WidgetClickThrough { get; set; } = false;
+        /// <summary>Shortcut that hides or shows all widgets, such as "Ctrl+Alt+H". Empty when off.</summary>
+        public string WidgetHotkey { get; set; } = "";
         public double WidgetOpacity { get; set; } = 0.94;
         /// <summary>Range of the widget size in Settings (percent).</summary>
         public const int MinWidgetScale = 75;
@@ -167,7 +177,7 @@ namespace HotCPU
         public void SetLightTextColor(System.Drawing.Color c) => LightTextColor = c.ToArgb();
         public void SetDarkTextColor(System.Drawing.Color c) => DarkTextColor = c.ToArgb();
 
-        public static AppSettings Load() => Load(DefaultSettingsPath);
+        public static AppSettings Load() => Load(SettingsPath);
 
         /// <summary>
         /// Load settings from the specified path. Exposed for testing and for future
@@ -199,7 +209,7 @@ namespace HotCPU
             return settings;
         }
 
-        public void Save() => Save(DefaultSettingsPath);
+        public void Save() => Save(SettingsPath);
 
         /// <summary>
         /// Atomic save: write to a temp file, then replace the destination.
@@ -305,6 +315,7 @@ namespace HotCPU
             if (double.IsNaN(WidgetOpacity) || double.IsInfinity(WidgetOpacity))
                 WidgetOpacity = 0.94;
             WidgetOpacity = Math.Clamp(WidgetOpacity, 0.5, 1.0);
+            WidgetHotkey = HotkeyCombo.Parse(WidgetHotkey)?.ToString() ?? "";
             WidgetScalePercent = Math.Clamp(WidgetScalePercent, MinWidgetScale, MaxWidgetScale);
             if (string.IsNullOrWhiteSpace(WidgetStyle)) WidgetStyle = "Bento";
 

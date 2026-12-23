@@ -16,6 +16,9 @@
     *   **Storage** (NVMe, SSD, HDD)
     *   **Network**, **Memory**, **PSU**, and **Batteries**
 *   **Real-time Alerts**: Tray icon color changes based on customizable temperature thresholds (Cool, Warm, Hot, Critical).
+*   **Temperature Alert**: Optional notification and sound when the CPU or GPU stays at its critical limit.
+*   **Desktop Widgets**: CPU, GPU, session cost, RAM, network and disk, in 15 styles. They can let clicks through, and a shortcut hides or shows them all.
+*   **Settings Backup**: Save your settings to a file and load them on another PC.
 *   **Detailed Insights**: Hover over or click the tray icon for a detailed summary of all sensors.
 *   **Modern Tech Stack**: Utilizes [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) and [NvAPIWrapper](https://github.com/falahati/NvAPIWrapper) for accurate hardware readings.
 

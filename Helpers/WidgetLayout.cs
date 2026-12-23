@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace HotCPU.Helpers
 {
-    internal enum WidgetSlot { Cpu, Gpu, Cost, Ram, Network }
+    internal enum WidgetSlot { Cpu, Gpu, Cost, Ram, Network, Disk }
 
     /// <summary>One monitor: where it is, the part widgets may use, and its scale (1 = 96 DPI).</summary>
     internal readonly record struct WidgetArea(Rectangle Bounds, Rectangle Working, float Scale);
@@ -45,7 +45,7 @@ namespace HotCPU.Helpers
             bool rightColumn = slot is WidgetSlot.Cpu or WidgetSlot.Gpu;
             int x = rightColumn
                 ? area.Right - size.Width - margin
-                : Math.Max(area.Left + margin, area.Right - (size.Width * 2) - (margin * 2));
+                : Math.Max(area.Left + margin, area.Right - (size.Width + margin) * (slot == WidgetSlot.Disk ? 3 : 2));
             int y = area.Top + margin + slot switch
             {
                 WidgetSlot.Gpu => size.Height + Px(Gap),

@@ -817,4 +817,79 @@ HotCPU স্কোর, সর্বোচ্চ তাপমাত্রা ও
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} সংকটপূর্ণ সীমায় রয়ে গেছে। কুলিং পরীক্ষা করুন বা ভারী প্রোগ্রাম বন্ধ করুন।</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>ক্লিককে উইজেট ভেদ করে যেতে দিন</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>তখন উইজেটগুলো মাউস উপেক্ষা করবে। এখানে বা ট্রে আইকনের মেনুতে "ডেস্কটপ উইজেট" থেকে এটি বন্ধ করুন।</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>সব উইজেট লুকান</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>সব উইজেট দেখান</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>সব উইজেট লুকানো বা দেখানোর শর্টকাট:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>বাক্সে ক্লিক করে কয়েকটি কী একসঙ্গে চাপুন।</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>মুছুন</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>অন্য প্রোগ্রাম প্রায়ই এই সমন্বয় ব্যবহার করে। Ctrl+Alt বা Alt+Shift-এর সঙ্গে একটি অক্ষর বা সংখ্যা, অথবা Ctrl বা Alt-এর সঙ্গে একটি ফাংশন কী বেছে নিন।</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} আপনার কীবোর্ডে একটি অক্ষর টাইপ করে। অন্য সমন্বয় বেছে নিন।</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} অন্য একটি প্রোগ্রাম আগে থেকেই ব্যবহার করছে। সেটিংসে অন্য সমন্বয় বেছে নিন।</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>ডিস্ক উইজেট</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>ডিস্ক</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>যে ডিস্ক দেখানো হবে</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>স্বয়ংক্রিয় (Windows ডিস্ক)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>এই ডিস্ক তার তাপমাত্রা জানায় না।</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>গতি</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>পড়া</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>লেখা</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>সেটিংস ব্যাকআপ</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>ফাইলে সংরক্ষণ করুন...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>ফাইল থেকে লোড করুন...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>আপনার সেটিংস কি এই ফাইলের সেটিংস দিয়ে বদলাবেন? সেন্সর নির্বাচন, উইজেটের অবস্থান, লগিং ও স্টার্টআপ এই পিসিতে যেমন আছে তেমনই থাকবে।</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>এটি HotCPU সেটিংস ফাইল নয়, অথবা এটি নষ্ট। কিছুই বদলানো হয়নি।</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>ফাইলটি সংরক্ষণ করা যায়নি।</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU সেটিংস</value>
+  </data>
 </root>

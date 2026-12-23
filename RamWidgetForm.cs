@@ -14,7 +14,7 @@ namespace HotCPU
     /// Persistent, draggable desktop gadget displaying live RAM utilization,
     /// used/available GB, and a live usage trend sparkline.
     /// </summary>
-    internal sealed class RamWidgetForm : Form, IArrangeableWidget
+    internal sealed class RamWidgetForm : WidgetWindow, IDesktopWidget
     {
         private readonly AppSettings _settings;
         private RamSnapshot _snapshot = new(0, 0, 0, 0, Array.Empty<float>());
@@ -98,6 +98,7 @@ namespace HotCPU
             ShowInTaskbar = false;
             TopMost = _settings.WidgetTopMost;
             Opacity = _settings.WidgetOpacity;
+            SetClickThrough(_settings.WidgetClickThrough);
             DoubleBuffered = true;
             SetStyle(
                 ControlStyles.AllPaintingInWmPaint |
@@ -218,19 +219,7 @@ namespace HotCPU
             RestorePosition();
         }
 
-        protected override bool ShowWithoutActivation => true;
-
-        protected override CreateParams CreateParams
-        {
-            get
-            {
-                const int WS_EX_TOOLWINDOW = 0x00000080;
-                const int WS_EX_NOACTIVATE = 0x08000000;
-                var cp = base.CreateParams;
-                cp.ExStyle |= WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
-                return cp;
-            }
-        }
+        protected override string HoverText => $"{LocalizationService.GetString("Widget_Memory")}: {SessionSystemMetricsTracker.FormatDataSize(_snapshot.TotalGb * 1_000_000_000d)}";
 
         private RectangleF GetMenuButtonRect()
         {
@@ -268,6 +257,7 @@ namespace HotCPU
             if (IsDisposed) return;
             TopMost = _settings.WidgetTopMost;
             Opacity = _settings.WidgetOpacity;
+            SetClickThrough(_settings.WidgetClickThrough);
             _topMostItem.Checked = _settings.WidgetTopMost;
             _lockItem.Checked = _settings.WidgetLocked;
             ApplyStyleSize();

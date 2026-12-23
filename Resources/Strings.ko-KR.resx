@@ -979,6 +979,81 @@ HotCPU가 점수, 최고 온도, CPU 전력을 자동으로 기록합니다.</va
   <data name="Alert_Text" xml:space="preserve">
     <value>{0}이(가) 위험 임계값에 머물러 있습니다. 냉각 상태를 확인하거나 부하가 큰 프로그램을 닫으세요.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>클릭이 위젯을 통과하도록 하기</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>위젯이 마우스에 반응하지 않습니다. 여기 또는 트레이 아이콘 메뉴의 '바탕 화면 위젯'에서 끌 수 있습니다.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>모든 위젯 숨기기</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>모든 위젯 표시</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>모든 위젯을 숨기거나 표시하는 단축키:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>상자를 클릭하고 키 조합을 누르세요.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>지우기</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>다른 프로그램에서 자주 쓰는 조합입니다. Ctrl+Alt 또는 Alt+Shift와 문자나 숫자, 또는 Ctrl이나 Alt와 기능 키를 사용하세요.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0}은(는) 키보드에서 문자를 입력합니다. 다른 조합을 선택하세요.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0}은(는) 이미 다른 프로그램에서 사용 중입니다. 설정에서 다른 조합을 선택하세요.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>디스크 위젯</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>디스크</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>표시할 디스크</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>자동 (Windows 디스크)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>이 디스크는 온도를 보고하지 않습니다.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>속도</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>읽기</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>쓰기</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>설정 백업</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>파일로 저장...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>파일에서 불러오기...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>현재 설정을 이 파일의 설정으로 바꾸시겠습니까? 센서 선택, 위젯 위치, 로그 기록, 시작 프로그램 설정은 이 PC에서 그대로 유지됩니다.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>HotCPU 설정 파일이 아니거나 손상되었습니다. 변경된 내용이 없습니다.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>파일을 저장할 수 없습니다.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU 설정</value>
+  </data>
 </root>
 
 

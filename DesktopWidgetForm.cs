@@ -49,7 +49,7 @@ namespace HotCPU
     /// GPU telemetry (model, temperature pill, usage bar, clock, power, and
     /// live sparkline) styled with the active <see cref="AppTheme"/>.
     /// </summary>
-    internal sealed class DesktopWidgetForm : Form, IArrangeableWidget
+    internal sealed class DesktopWidgetForm : WidgetWindow, IDesktopWidget
     {
         private readonly DesktopWidgetKind _kind;
         private readonly AppSettings _settings;
@@ -216,7 +216,7 @@ namespace HotCPU
         }
 
         public event Action? ThemeChanged;
-        public event Action<DesktopWidgetKind>? HiddenByUser;
+        public event Action? HiddenByUser;
         public event Action? WidgetOptionsChanged;
 
         public DesktopWidgetForm(DesktopWidgetKind kind, AppSettings settings)
@@ -229,6 +229,7 @@ namespace HotCPU
             ShowInTaskbar = false;
             TopMost = _settings.WidgetTopMost;
             Opacity = _settings.WidgetOpacity;
+            SetClickThrough(_settings.WidgetClickThrough);
             DoubleBuffered = true;
             SetStyle(
                 ControlStyles.AllPaintingInWmPaint |
@@ -303,7 +304,7 @@ namespace HotCPU
                 else _settings.ShowGpuWidget = false;
                 _settings.Save();
                 Hide();
-                HiddenByUser?.Invoke(_kind);
+                HiddenByUser?.Invoke();
             };
 
             var styleMenu = new ToolStripMenuItem(LocalizationService.GetString("Widget_Style"));
@@ -359,26 +360,14 @@ namespace HotCPU
             RestorePosition();
         }
 
-        protected override bool ShowWithoutActivation => true;
-
-        protected override CreateParams CreateParams
-        {
-            get
-            {
-                // WS_EX_TOOLWINDOW keeps the gadget out of Alt+Tab and the taskbar.
-                const int WS_EX_TOOLWINDOW = 0x00000080;
-                const int WS_EX_NOACTIVATE = 0x08000000;
-                var cp = base.CreateParams;
-                cp.ExStyle |= WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
-                return cp;
-            }
-        }
+        protected override string HoverText => _modelName;
 
         public void SyncOptionsFromSettings()
         {
             if (IsDisposed) return;
             TopMost = _settings.WidgetTopMost;
             Opacity = _settings.WidgetOpacity;
+            SetClickThrough(_settings.WidgetClickThrough);
             _topMostItem.Checked = _settings.WidgetTopMost;
             _lockItem.Checked = _settings.WidgetLocked;
             ApplyStyleSize();

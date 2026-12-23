@@ -93,6 +93,15 @@ namespace HotCPU.Helpers
         }
 
         /// <summary>
+        /// Disk space the way Explorer shows it (1 GB = 1024 MB), so the numbers match.
+        /// </summary>
+        public static string FormatDiskSize(long bytes)
+        {
+            double gb = bytes / (1024d * 1024 * 1024);
+            return gb >= 1000 ? $"{gb / 1024:F2} TB" : gb >= 10 ? $"{gb:F0} GB" : $"{gb:F1} GB";
+        }
+
+        /// <summary>
         /// Format a bytes-per-second value (LibreHardwareMonitor's Throughput unit)
         /// as a short human-readable string using decimal prefixes.
         /// </summary>

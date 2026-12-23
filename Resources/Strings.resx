@@ -979,6 +979,81 @@ HotCPU will automatically record your score, peak temperature, and CPU power.</v
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} has stayed at its critical limit. Check the cooling or close demanding programs.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Let clicks pass through the widgets</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>The widgets then ignore the mouse. Turn this off here or in the tray icon's menu, under Desktop Widgets.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Hide all widgets</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Show all widgets</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Shortcut to hide or show all widgets:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Click the box and press a key combination.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Other programs often use this combination. Choose Ctrl+Alt or Alt+Shift with a letter or number, or Ctrl or Alt with a function key.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} types a character on your keyboard. Choose another combination.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} is already used by another program. Choose another combination in Settings.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Disk Widget</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Disk to show</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automatic (Windows disk)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>This disk does not report its temperature.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Read</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Write</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Settings backup</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Save to a file...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Load from a file...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Replace your settings with the ones in this file? Sensor choices, widget positions, logging and startup stay as they are on this PC.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>This is not a HotCPU settings file, or it is damaged. Nothing was changed.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>The file could not be saved.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU settings</value>
+  </data>
 </root>
 
 

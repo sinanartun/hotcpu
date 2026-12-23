@@ -979,4 +979,79 @@ HotCPU mencatat skor, suhu puncak, dan daya CPU secara otomatis.</value>
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} tetap berada di batas kritis. Periksa pendinginan atau tutup program berat.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Biarkan klik menembus widget</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Widget lalu mengabaikan mouse. Matikan di sini atau di menu ikon baki, di bawah Widget Desktop.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Sembunyikan semua widget</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Tampilkan semua widget</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Pintasan untuk menyembunyikan atau menampilkan semua widget:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Klik kotak lalu tekan kombinasi tombol.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Program lain sering memakai kombinasi ini. Pilih Ctrl+Alt atau Alt+Shift dengan huruf atau angka, atau Ctrl atau Alt dengan tombol fungsi.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} mengetik karakter di keyboard Anda. Pilih kombinasi lain.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} sudah dipakai program lain. Pilih kombinasi lain di Pengaturan.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Widget Disk</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Disk yang ditampilkan</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Otomatis (disk Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Disk ini tidak melaporkan suhunya.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Kecepatan</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Baca</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Tulis</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Cadangan pengaturan</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Simpan ke file...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Muat dari file...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Ganti pengaturan Anda dengan yang ada di file ini? Pilihan sensor, posisi widget, pencatatan log, dan mulai otomatis di PC ini tetap seperti sekarang.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Ini bukan file pengaturan HotCPU atau filenya rusak. Tidak ada yang diubah.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>File tidak dapat disimpan.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Pengaturan HotCPU</value>
+  </data>
 </root>

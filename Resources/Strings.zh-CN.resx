@@ -979,6 +979,81 @@ HotCPU 会自动记录分数、最高温度和 CPU 功耗。</value>
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} 持续处于临界温度。请检查散热或关闭高负载程序。</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>让点击穿透小组件</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>启用后小组件不再响应鼠标。可在此处或托盘图标菜单的“桌面小组件”中关闭。</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>隐藏所有小组件</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>显示所有小组件</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>隐藏或显示所有小组件的快捷键：</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>点击输入框，然后按下组合键。</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>其他程序经常使用此组合键。请使用 Ctrl+Alt 或 Alt+Shift 加字母或数字，或使用 Ctrl 或 Alt 加功能键。</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} 在您的键盘上会输入字符。请选择其他组合键。</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} 已被其他程序占用。请在设置中选择其他组合键。</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>磁盘小组件</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>磁盘</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>要显示的磁盘</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>自动（Windows 磁盘）</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>此磁盘不报告温度。</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>速度</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>读取</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>写入</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>设置备份</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>保存到文件...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>从文件加载...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>要用此文件中的设置替换当前设置吗？传感器选择、小组件位置、日志记录和开机启动将保持本机原样。</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>这不是 HotCPU 设置文件，或者文件已损坏。未做任何更改。</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>无法保存文件。</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU 设置</value>
+  </data>
 </root>
 
 

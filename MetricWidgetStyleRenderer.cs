@@ -25,7 +25,8 @@ namespace HotCPU
         string Stat3Label,
         string Stat3Value,
         float[] PrimaryHistory,
-        float[]? SecondaryHistory = null);
+        float[]? SecondaryHistory = null,
+        float? Stat1Percent = null);
 
     /// <summary>
     /// Shared multi-style renderer so RAM, Network, and Session Cost desktop widgets
@@ -132,7 +133,7 @@ namespace HotCPU
             g.DrawRectangle(pen, px / 2f, px / 2f, size.Width - px, size.Height - px);
         }
 
-        private static Color CardBg(AppTheme theme) =>
+        internal static Color CardBg(AppTheme theme) =>
             theme.IsDark ? Color.FromArgb(42, 0, 0, 0) : Color.FromArgb(185, theme.Background);
 
         private static Color TrackBg(AppTheme theme) =>
@@ -187,7 +188,7 @@ namespace HotCPU
             var leftDial = new RectangleF(startX, dialY, dialSize, dialSize);
             var rightDial = new RectangleF(startX + dialSize + gap, dialY, dialSize, dialSize);
 
-            DrawArcGauge(g, theme, leftDial, d.PrimaryPercent, d.AccentColor, 8 * k);
+            DrawArcGauge(g, theme, leftDial, d.Stat1Percent ?? d.PrimaryPercent, d.AccentColor, 8 * k);
             DrawArcGauge(g, theme, rightDial, d.SecondaryPercent, d.SecondaryColor, 8 * k);
 
             using var fVal = new Font("Segoe UI Semibold", 9.4f, FontStyle.Bold);
@@ -228,7 +229,7 @@ namespace HotCPU
             {
                 (new RectangleF(pad, topY, cellW, cellH), d.PrimaryPercent, d.AccentColor, d.HeroValue, d.Title),
                 (new RectangleF(pad + cellW + 8 * k, topY, cellW, cellH), d.SecondaryPercent, d.SecondaryColor, d.Stat2Value, d.Stat2Label),
-                (new RectangleF(pad, topY + cellH + 8 * k, cellW, cellH), Math.Clamp(d.PrimaryPercent * 0.85f, 8f, 100f), c1, d.Stat1Value, d.Stat1Label),
+                (new RectangleF(pad, topY + cellH + 8 * k, cellW, cellH), d.Stat1Percent ?? Math.Clamp(d.PrimaryPercent * 0.85f, 8f, 100f), c1, d.Stat1Value, d.Stat1Label),
                 (new RectangleF(pad + cellW + 8 * k, topY + cellH + 8 * k, cellW, cellH), Math.Clamp(100f - d.PrimaryPercent, 8f, 100f), c2, d.Stat3Value, d.Stat3Label),
             };
 
@@ -353,7 +354,7 @@ namespace HotCPU
 
             float y = 42 * k;
             float barW = w - pad * 2;
-            DrawLabeledBar(g, theme, pad, y, barW, d.Stat1Label, d.Stat1Value, d.PrimaryPercent, d.AccentColor, k);
+            DrawLabeledBar(g, theme, pad, y, barW, d.Stat1Label, d.Stat1Value, d.Stat1Percent ?? d.PrimaryPercent, d.AccentColor, k);
             y += 38 * k;
             DrawLabeledBar(g, theme, pad, y, barW, d.Stat2Label, d.Stat2Value, d.SecondaryPercent, d.SecondaryColor, k);
             y += 38 * k;
@@ -622,7 +623,7 @@ namespace HotCPU
         }
 
         // ── Shared Primitives ────────────────────────────────────────────────
-        private static void DrawHeader(Graphics g, AppTheme theme, string title, string badgeText, Color accent, float x, float y, float width, float k)
+        internal static void DrawHeader(Graphics g, AppTheme theme, string title, string badgeText, Color accent, float x, float y, float width, float k)
         {
             using var fTitle = new Font("Segoe UI Semibold", 8.8f, FontStyle.Bold);
             DrawLeftText(g, title, fTitle, theme.Text, new RectangleF(x, y, width * 0.52f, 18 * k));
@@ -669,7 +670,7 @@ namespace HotCPU
             }
         }
 
-        private static void DrawProgressBar(Graphics g, AppTheme theme, RectangleF rect, float percent, Color accent)
+        internal static void DrawProgressBar(Graphics g, AppTheme theme, RectangleF rect, float percent, Color accent)
         {
             float r = Math.Min(3f, rect.Height / 2f);
             FillRounded(g, TrackBg(theme), rect, r);
@@ -687,7 +688,7 @@ namespace HotCPU
             DrawProgressBar(g, theme, new RectangleF(x, y + 18 * k, w, 9 * k), pct, accent);
         }
 
-        private static void DrawStatTile(Graphics g, AppTheme theme, RectangleF rect, string label, string value, Color valueColor, float k)
+        internal static void DrawStatTile(Graphics g, AppTheme theme, RectangleF rect, string label, string value, Color valueColor, float k)
         {
             FillRounded(g, CardBg(theme), rect, 4 * k);
             DrawRounded(g, theme.Border, rect, 4 * k, 1f);
@@ -697,7 +698,7 @@ namespace HotCPU
             DrawLeftText(g, value, fVal, valueColor, new RectangleF(rect.X + 8 * k, rect.Y + 18 * k, rect.Width - 16 * k, rect.Height - 22 * k));
         }
 
-        private static void DrawSparklineBox(Graphics g, AppTheme theme, RectangleF rect, float[] primary, float[]? secondary, Color c1, Color c2, float k)
+        internal static void DrawSparklineBox(Graphics g, AppTheme theme, RectangleF rect, float[] primary, float[]? secondary, Color c1, Color c2, float k)
         {
             FillRounded(g, CardBg(theme), rect, 4 * k);
             DrawRounded(g, theme.Border, rect, 4 * k, 1f);
@@ -750,7 +751,7 @@ namespace HotCPU
             DrawRightText(g, val, f, theme.Text, new RectangleF(x + w * 0.40f, y, w * 0.60f, 18));
         }
 
-        private static void DrawMenuButton(Graphics g, AppTheme theme, RectangleF rect, bool hovered, float k)
+        internal static void DrawMenuButton(Graphics g, AppTheme theme, RectangleF rect, bool hovered, float k)
         {
             if (hovered)
                 FillRounded(g, CardBg(theme), rect, 4 * k);
@@ -765,7 +766,7 @@ namespace HotCPU
             g.FillEllipse(dotBrush, cx - r, cy + step - r, r * 2, r * 2);
         }
 
-        private static void DrawLeftText(Graphics g, string text, Font font, Color color, RectangleF rect)
+        internal static void DrawLeftText(Graphics g, string text, Font font, Color color, RectangleF rect)
         {
             using var brush = new SolidBrush(color);
             using var sf = new StringFormat
@@ -778,7 +779,7 @@ namespace HotCPU
             g.DrawString(text, font, brush, rect, sf);
         }
 
-        private static void DrawRightText(Graphics g, string text, Font font, Color color, RectangleF rect)
+        internal static void DrawRightText(Graphics g, string text, Font font, Color color, RectangleF rect)
         {
             using var brush = new SolidBrush(color);
             using var sf = new StringFormat
@@ -804,14 +805,14 @@ namespace HotCPU
             g.DrawString(text, font, brush, rect, sf);
         }
 
-        private static void FillRounded(Graphics g, Color color, RectangleF rect, float radius)
+        internal static void FillRounded(Graphics g, Color color, RectangleF rect, float radius)
         {
             using var path = CreateRoundedRect(rect, radius);
             using var brush = new SolidBrush(color);
             g.FillPath(brush, path);
         }
 
-        private static void DrawRounded(Graphics g, Color color, RectangleF rect, float radius, float width)
+        internal static void DrawRounded(Graphics g, Color color, RectangleF rect, float radius, float width)
         {
             using var path = CreateRoundedRect(rect, radius);
             using var pen = new Pen(color, width);

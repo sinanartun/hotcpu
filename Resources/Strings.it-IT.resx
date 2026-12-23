@@ -979,4 +979,79 @@ HotCPU registrerà automaticamente punteggio, temperatura massima e potenza dell
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} resta alla soglia critica. Controlla il raffreddamento o chiudi i programmi pesanti.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Lascia passare i clic attraverso i widget</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>I widget ignorano quindi il mouse. Disattiva l'opzione qui o nel menu dell'icona nell'area di notifica, sotto Widget desktop.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Nascondi tutti i widget</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Mostra tutti i widget</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Scorciatoia per nascondere o mostrare tutti i widget:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Fai clic sulla casella e premi una combinazione di tasti.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Cancella</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Altri programmi usano spesso questa combinazione. Scegli Ctrl+Alt o Alt+Maiusc con una lettera o un numero, oppure Ctrl o Alt con un tasto funzione.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} digita un carattere sulla tua tastiera. Scegli un'altra combinazione.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} è già usato da un altro programma. Scegli un'altra combinazione nelle impostazioni.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Widget disco</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disco</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Disco da mostrare</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automatico (disco di Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Questo disco non comunica la temperatura.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Velocità</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Lettura</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Scrittura</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Backup delle impostazioni</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Salva in un file...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Carica da un file...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Sostituire le impostazioni con quelle di questo file? Sensori scelti, posizioni dei widget, registrazione e avvio automatico restano invariati su questo PC.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Non è un file di impostazioni di HotCPU oppure è danneggiato. Non è stato modificato nulla.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Impossibile salvare il file.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Impostazioni di HotCPU</value>
+  </data>
 </root>

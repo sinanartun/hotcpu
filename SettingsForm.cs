@@ -56,6 +56,11 @@ namespace HotCPU
         private CheckBox _chkShowCostWidget = null!;
         private CheckBox _chkShowRamWidget = null!;
         private CheckBox _chkShowNetworkWidget = null!;
+        private CheckBox _chkShowDiskWidget = null!;
+        private CheckBox _chkClickThrough = null!;
+        private HotkeyBox _hotkeyBox = null!;
+        private Label _hotkeyMessage = null!;
+        private readonly Func<HotkeyCombo, bool>? _isHotkeyAvailable;
         private TextBox _txtElectricityRate = null!;
         private ComboBox _cmbCurrency = null!;
         private ComboBox _cmbPsuEfficiency = null!;
@@ -131,10 +136,10 @@ namespace HotCPU
         private DesktopWidgetForm? _previewWidget;
 
         // Snapshot for live preview revert if the user cancels without saving
-        private readonly string _origThemeMode;
-        private readonly string _origWidgetStyle;
-        private readonly double _origWidgetOpacity;
-        private readonly int _origWidgetScalePercent;
+        private string _origThemeMode;
+        private string _origWidgetStyle;
+        private double _origWidgetOpacity;
+        private int _origWidgetScalePercent;
         private bool _saved;
 
         // Original Fields
@@ -164,7 +169,7 @@ namespace HotCPU
         private CheckBox _alertSoundCheck = null!;
         private Button _alertTestButton = null!;
         private readonly Action<bool>? _showTestAlert;
-        private readonly bool _origUseFahrenheit;
+        private bool _origUseFahrenheit;
         private CheckBox _startWithWindowsCheck = null!;
         private CheckBox _showTrayTempCheck = null!;
         private BenchmarkDashboardControl _benchmarkDashboard = null!;
@@ -194,19 +199,16 @@ namespace HotCPU
         private readonly TemperatureService? _tempService;
         private System.Windows.Forms.Timer? _refreshTimer;
 
-        public SettingsForm(AppSettings settings, Action onSettingsChanged, List<HardwareTemps> availableHardware, TemperatureService? tempService = null, Action<bool>? showTestAlert = null)
+        public SettingsForm(AppSettings settings, Action onSettingsChanged, List<HardwareTemps> availableHardware, TemperatureService? tempService = null, Action<bool>? showTestAlert = null, Func<HotkeyCombo, bool>? isHotkeyAvailable = null)
         {
+            _isHotkeyAvailable = isHotkeyAvailable;
             _showTestAlert = showTestAlert;
-            _origUseFahrenheit = settings.UseFahrenheit;
             _settings = settings;
             _onSettingsChanged = onSettingsChanged;
             _availableHardware = availableHardware;
             _tempService = tempService;
 
-            _origThemeMode = settings.ThemeMode;
-            _origWidgetStyle = settings.WidgetStyle;
-            _origWidgetOpacity = settings.WidgetOpacity;
-            _origWidgetScalePercent = settings.WidgetScalePercent;
+            RememberPreviewValues();
             
             // We can keep double buffering for smoothness, but no need for heavy composition if no bg image
             SetStyle(ControlStyles.DoubleBuffer | 
@@ -226,6 +228,16 @@ namespace HotCPU
                 _refreshTimer.Tick += OnRefreshTimerTick;
                 _refreshTimer.Start();
             }
+        }
+
+        [System.Diagnostics.CodeAnalysis.MemberNotNull(nameof(_origThemeMode), nameof(_origWidgetStyle))]
+        private void RememberPreviewValues()
+        {
+            _origThemeMode = _settings.ThemeMode;
+            _origWidgetStyle = _settings.WidgetStyle;
+            _origWidgetOpacity = _settings.WidgetOpacity;
+            _origWidgetScalePercent = _settings.WidgetScalePercent;
+            _origUseFahrenheit = _settings.UseFahrenheit;
         }
 
         private void OnRefreshTimerTick(object? sender, EventArgs e)
@@ -712,6 +724,7 @@ namespace HotCPU
             foreach (var card in _themeCards.Values)
                 card.Invalidate();
 
+            _hotkeyMessage.ForeColor = HotkeyMessageColor(_hotkeyMessage.Tag != null);
             RefreshWidgetPreview();
         }
 
@@ -1390,6 +1403,27 @@ namespace HotCPU
                 UseVisualStyleBackColor = true
             };
             page.Controls.Add(_showTrayTempCheck);
+            y += 34;
+
+            page.Controls.Add(new Label { Text = S("SettingsForm_Backup_Title"), Font = BoldUiFont, Location = new Point(x, y), AutoSize = true });
+            y += 24;
+            Button AddBackupButton(string text, int left, Action action)
+            {
+                var button = new Button
+                {
+                    Text = text,
+                    Location = new Point(left, y),
+                    Size = new Size(Math.Max(130, TextRenderer.MeasureText(text, RegularUiFont).Width + 20), 28),
+                    Cursor = Cursors.Hand,
+                };
+                button.Click += (_, _) => action();
+                page.Controls.Add(button);
+                return button;
+            }
+            var saveBackup = AddBackupButton(S("SettingsForm_Backup_Save"), x, SaveBackup);
+            AddBackupButton(S("SettingsForm_Backup_Load"), saveBackup.Right + 10, LoadBackup);
+            y += 28;
+            page.Controls.Add(new Label { Location = new Point(x, y), Size = new Size(1, 14) }); // Space at the end when scrolling.
         }
 
         private void BuildBenchmarkPanel(Panel page)
@@ -1673,13 +1707,13 @@ namespace HotCPU
             page.Controls.Add(title);
 
             string cpuText = S("Widget_Cpu"), gpuText = S("Widget_Gpu"), costText = S("Widget_SessionCost");
-            string ramText = S("Widget_Ram"), networkText = S("Widget_Network");
+            string ramText = S("Widget_Ram"), networkText = S("Widget_Network"), diskText = S("Widget_Disk");
             int firstCol = Math.Max(CheckW(cpuText), CheckW(ramText)) + 8;
             int secondCol = Math.Max(CheckW(gpuText), CheckW(networkText)) + 8;
             int col1 = Math.Max(165, x + TextW(title.Text, BoldUiFont) + 12);
             int col2 = Math.Max(275, col1 + firstCol);
             int col3 = Math.Max(385, col2 + secondCol);
-            if (col3 + CheckW(costText) > rightEdge)
+            if (col3 + Math.Max(CheckW(costText), CheckW(diskText)) > rightEdge)
             {
                 // Longer names: give the heading a line of its own.
                 y += 24;
@@ -1707,6 +1741,7 @@ namespace HotCPU
             y += 24;
             _chkShowRamWidget = AddCheck(ramText, col1, y - 1);
             _chkShowNetworkWidget = AddCheck(networkText, col2, y - 1);
+            _chkShowDiskWidget = AddCheck(diskText, col3, y - 1);
             y += 26;
 
             var styleHeading = new Label
@@ -1875,6 +1910,8 @@ namespace HotCPU
                 _settings.RamWidgetY = null;
                 _settings.NetworkWidgetX = null;
                 _settings.NetworkWidgetY = null;
+                _settings.DiskWidgetX = null;
+                _settings.DiskWidgetY = null;
                 _settings.Save();
                 _onSettingsChanged();
             };
@@ -1924,7 +1961,59 @@ namespace HotCPU
             _chkWidgetAnimations = AddCheck(animationText, x, y);
             if (!twoColumns) y += 24;
             _chkPauseInFullscreen = AddCheck(autoHideText, behaviorCol, y);
+            y += 24;
+            _chkClickThrough = AddCheck(S("Widget_ClickThrough"), x, y);
+            y += 22;
+            y += AddNote(S("SettingsForm_Widgets_ClickThroughHint"), y).Height + 10;
+
+            // Shortcut that hides or shows all widgets
+            string hotkeyText = S("SettingsForm_Widgets_Hotkey"), clearText = S("SettingsForm_Widgets_HotkeyClear");
+            const int hotkeyWidth = 150;
+            int clearWidth = Math.Max(70, TextW(clearText) + 16);
+            int hotkeyLeft = x + TextW(hotkeyText) + 8;
+            if (hotkeyLeft + hotkeyWidth + 8 + clearWidth > rightEdge)
+            {
+                AddLabel(page, hotkeyText, x, y);
+                y += 24;
+                hotkeyLeft = x;
+            }
+            else
+            {
+                AddLabel(page, hotkeyText, x, y + 4);
+            }
+            _hotkeyBox = new HotkeyBox { Location = new Point(hotkeyLeft, y), Width = hotkeyWidth };
+            _hotkeyBox.Captured += OnHotkeyCaptured;
+            _hotkeyBox.Cleared += () => SetHotkey(null, null);
+            page.Controls.Add(_hotkeyBox);
+            var clearButton = new Button
+            {
+                Text = clearText,
+                Location = new Point(hotkeyLeft + hotkeyWidth + 8, y - 2),
+                Size = new Size(clearWidth, 28),
+                Cursor = Cursors.Hand,
+            };
+            clearButton.Click += (_, _) => SetHotkey(null, null);
+            page.Controls.Add(clearButton);
             y += 30;
+            _hotkeyMessage = AddNote(S("Hotkey_NotAllowed"), y); // The longest message, for the height.
+            int messageHeight = _hotkeyMessage.Height;
+            _hotkeyMessage.AutoSize = false;
+            _hotkeyMessage.Size = new Size(rightEdge - x, messageHeight);
+            y += messageHeight + 10;
+
+            Label AddNote(string text, int top)
+            {
+                var note = new Label
+                {
+                    Text = text,
+                    Location = new Point(x, top),
+                    MaximumSize = new Size(rightEdge - x, 0),
+                    AutoSize = true,
+                };
+                page.Controls.Add(note);
+                note.Size = note.GetPreferredSize(new Size(rightEdge - x, 0));
+                return note;
+            }
 
             // Session Cost / Power estimation settings
             var costHeading = new Label
@@ -2544,6 +2633,99 @@ namespace HotCPU
             return decimal.TryParse(normalized, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out seconds);
         }
 
+        private void OnHotkeyCaptured(HotkeyCombo combo)
+        {
+            // A refused combination leaves the one that was set.
+            string? problem = combo.Check() switch
+            {
+                HotkeyProblem.NotAllowed => S("Hotkey_NotAllowed"),
+                HotkeyProblem.TypesCharacter => LocalizationService.Format("Hotkey_TypesCharacter", combo.ToString()),
+                _ => _isHotkeyAvailable?.Invoke(combo) == false ? LocalizationService.Format("Hotkey_InUse", combo.ToString()) : null,
+            };
+            SetHotkey(problem == null ? combo : _hotkeyBox.Combo, problem);
+        }
+
+        private void SetHotkey(HotkeyCombo? combo, string? problem)
+        {
+            _hotkeyBox.Combo = combo;
+            _hotkeyMessage.Text = problem ?? S("SettingsForm_Widgets_HotkeyPrompt");
+            _hotkeyMessage.ForeColor = HotkeyMessageColor(problem != null);
+            _hotkeyMessage.Tag = problem;
+        }
+
+        private Color HotkeyMessageColor(bool problem)
+        {
+            var theme = Helpers.ThemeHelper.GetTheme(_settings);
+            return problem ? Helpers.ThemeHelper.EnsureContrast(theme.WarningText, theme.Background, 4.5) : theme.DimText;
+        }
+
+        private void ShowSavedHotkey()
+        {
+            var combo = HotkeyCombo.Parse(_settings.WidgetHotkey);
+            bool taken = combo is HotkeyCombo c && _isHotkeyAvailable?.Invoke(c) == false;
+            SetHotkey(combo, taken ? LocalizationService.Format("Hotkey_InUse", combo.ToString()!) : null);
+        }
+
+        /// <summary>Click-through was switched in the tray menu while this window is open.</summary>
+        internal void ShowClickThrough(bool enabled)
+        {
+            if (!IsDisposed) _chkClickThrough.Checked = enabled;
+        }
+
+        private void SaveBackup()
+        {
+            using var dialog = new SaveFileDialog
+            {
+                Filter = S("SettingsForm_Backup_Filter") + "|*.json",
+                FileName = "HotCPU-settings.json",
+            };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return;
+            try
+            {
+                System.IO.File.WriteAllText(dialog.FileName, SettingsBackup.Export(_settings));
+            }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+            {
+                DebugLog.Error("Settings", "Saving the settings file failed", ex);
+                RtlLayout.ShowMessage(S("SettingsForm_Backup_SaveFailed") + "\n\n" + ex.Message, "HotCPU", MessageBoxButtons.OK, MessageBoxIcon.Warning, owner: this);
+            }
+        }
+
+        private void LoadBackup()
+        {
+            using var dialog = new OpenFileDialog { Filter = S("SettingsForm_Backup_Filter") + "|*.json" };
+            if (dialog.ShowDialog(this) != DialogResult.OK) return;
+
+            var imported = SettingsBackup.ImportFile(dialog.FileName, _settings);
+            if (imported == null)
+            {
+                RtlLayout.ShowMessage(S("SettingsForm_Backup_Invalid"), "HotCPU", MessageBoxButtons.OK, MessageBoxIcon.Warning, owner: this);
+                return;
+            }
+            if (RtlLayout.ShowMessage(S("SettingsForm_Backup_Confirm"), "HotCPU", MessageBoxButtons.YesNo, MessageBoxIcon.Question, owner: this) != DialogResult.Yes)
+                return;
+            ApplyImported(imported);
+        }
+
+        internal void ApplyImported(AppSettings imported)
+        {
+            SettingsBackup.CopyTo(imported, _settings);
+            _settings.Save();
+            RememberPreviewValues(); // Cancel must not bring the old ones back.
+
+            // The restart question for a new language has to wait until every
+            // input shows the loaded values, because it saves the inputs.
+            int oldLanguage = _initialLanguageIndex;
+            _languageWarningShown = true;
+            LoadSettings();
+            if (_fontFamilyCombo.Items.Contains(_settings.TrayFontFamily)) _fontFamilyCombo.SelectedItem = _settings.TrayFontFamily;
+            ApplyTheme();
+            _onSettingsChanged();
+            _initialLanguageIndex = oldLanguage;
+            _languageWarningShown = false;
+            OnLanguageChanged(null, EventArgs.Empty);
+        }
+
         private void ApplyTemperatureInputsToSettings()
         {
             _settings.UseFahrenheit = _temperatureUnitCombo.SelectedIndex == 1;
@@ -2576,6 +2758,9 @@ namespace HotCPU
             _settings.ShowCostWidget = _chkShowCostWidget.Checked;
             _settings.ShowRamWidget = _chkShowRamWidget.Checked;
             _settings.ShowNetworkWidget = _chkShowNetworkWidget.Checked;
+            _settings.ShowDiskWidget = _chkShowDiskWidget.Checked;
+            _settings.WidgetClickThrough = _chkClickThrough.Checked;
+            _settings.WidgetHotkey = _hotkeyBox.Combo?.ToString() ?? "";
             ApplyCostWidgetInputsToSettings();
             _settings.WidgetTopMost = _chkWidgetTopMost.Checked;
             _settings.WidgetLocked = _chkWidgetLocked.Checked;
@@ -2677,6 +2862,9 @@ namespace HotCPU
             _chkShowCostWidget.Checked = _settings.ShowCostWidget;
             _chkShowRamWidget.Checked = _settings.ShowRamWidget;
             _chkShowNetworkWidget.Checked = _settings.ShowNetworkWidget;
+            _chkShowDiskWidget.Checked = _settings.ShowDiskWidget;
+            _chkClickThrough.Checked = _settings.WidgetClickThrough;
+            ShowSavedHotkey();
             _txtElectricityRate.Text = _settings.ElectricityRatePerKwh.ToString("0.####", CultureInfo.InvariantCulture);
             int curIdx = Array.FindIndex(CurrencyOptions,
                 c => string.Equals(c.Symbol, _settings.CurrencySymbol, StringComparison.OrdinalIgnoreCase));
@@ -2938,6 +3126,9 @@ namespace HotCPU
             _settings.ShowCostWidget = _chkShowCostWidget.Checked;
             _settings.ShowRamWidget = _chkShowRamWidget.Checked;
             _settings.ShowNetworkWidget = _chkShowNetworkWidget.Checked;
+            _settings.ShowDiskWidget = _chkShowDiskWidget.Checked;
+            _settings.WidgetClickThrough = _chkClickThrough.Checked;
+            _settings.WidgetHotkey = _hotkeyBox.Combo?.ToString() ?? "";
             ApplyCostWidgetInputsToSettings();
             _settings.WidgetTopMost = _chkWidgetTopMost.Checked;
             _settings.WidgetLocked = _chkWidgetLocked.Checked;

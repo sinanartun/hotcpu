@@ -817,6 +817,81 @@ HotCPU स्कोर, अधिकतम तापमान और CPU पा�
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} अपनी गंभीर सीमा पर बना हुआ है। कूलिंग जाँचें या भारी प्रोग्राम बंद करें।</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>क्लिक को विजेट के पार जाने दें</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>तब विजेट माउस को अनदेखा करेंगे। इसे यहाँ या ट्रे आइकन के मेनू में "डेस्कटॉप विजेट" के नीचे बंद करें।</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>सभी विजेट छिपाएँ</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>सभी विजेट दिखाएँ</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>सभी विजेट छिपाने या दिखाने का शॉर्टकट:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>बॉक्स पर क्लिक करें और कुंजियाँ एक साथ दबाएँ।</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>साफ़ करें</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>दूसरे प्रोग्राम अक्सर इस संयोजन का उपयोग करते हैं। Ctrl+Alt या Alt+Shift के साथ कोई अक्षर या अंक, या Ctrl या Alt के साथ कोई फ़ंक्शन कुंजी चुनें।</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} आपके कीबोर्ड पर एक अक्षर टाइप करता है। कोई दूसरा संयोजन चुनें।</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} का उपयोग कोई दूसरा प्रोग्राम पहले से कर रहा है। सेटिंग्स में कोई दूसरा संयोजन चुनें।</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>डिस्क विजेट</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>डिस्क</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>दिखाई जाने वाली डिस्क</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>स्वचालित (Windows डिस्क)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>यह डिस्क अपना तापमान नहीं बताती।</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>गति</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>पढ़ना</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>लिखना</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>सेटिंग्स बैकअप</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>फ़ाइल में सहेजें...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>फ़ाइल से लोड करें...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>क्या अपनी सेटिंग्स को इस फ़ाइल की सेटिंग्स से बदलें? सेंसर के चयन, विजेट के स्थान, लॉगिंग और स्टार्टअप इस PC पर जैसे हैं वैसे ही रहेंगे।</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>यह HotCPU की सेटिंग्स फ़ाइल नहीं है या यह खराब है। कुछ भी नहीं बदला गया।</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>फ़ाइल सहेजी नहीं जा सकी।</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU सेटिंग्स</value>
+  </data>
 </root>
 
 

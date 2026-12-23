@@ -979,4 +979,79 @@ HotCPU امتیاز، بیشینه دما و توان CPU را خودکار ثب
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} همچنان در حد بحرانی است. خنک‌کننده را بررسی کنید یا برنامه‌های سنگین را ببندید.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>عبور کلیک‌ها از ابزارک‌ها</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>در این حالت ابزارک‌ها به ماوس واکنش نشان نمی‌دهند. آن را اینجا یا در منوی نماد سینی سیستم، بخش ابزارک‌های میز کار، خاموش کنید.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>پنهان کردن همه ابزارک‌ها</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>نمایش همه ابزارک‌ها</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>میان‌بر پنهان کردن یا نمایش همه ابزارک‌ها:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>روی کادر کلیک کنید و یک ترکیب کلید را فشار دهید.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>پاک کردن</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>برنامه‌های دیگر اغلب از این ترکیب استفاده می‌کنند. Ctrl+Alt یا Alt+Shift را با یک حرف یا عدد، یا Ctrl یا Alt را با یک کلید تابعی انتخاب کنید.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} در صفحه‌کلید شما یک نویسه تایپ می‌کند. ترکیب دیگری انتخاب کنید.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} را برنامه دیگری استفاده می‌کند. در تنظیمات ترکیب دیگری انتخاب کنید.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>ابزارک دیسک</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>دیسک</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>دیسکی که نمایش داده می‌شود</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>خودکار (دیسک Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>این دیسک دمای خود را گزارش نمی‌کند.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>سرعت</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>خواندن</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>نوشتن</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>پشتیبان تنظیمات</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>ذخیره در فایل...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>بارگذاری از فایل...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>تنظیمات شما با تنظیمات این فایل جایگزین شود؟ حسگرهای انتخاب‌شده، جایگاه ابزارک‌ها، ثبت گزارش و اجرای خودکار در این رایانه بدون تغییر می‌مانند.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>این فایل تنظیمات HotCPU نیست یا آسیب دیده است. چیزی تغییر نکرد.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>فایل ذخیره نشد.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>تنظیمات HotCPU</value>
+  </data>
 </root>

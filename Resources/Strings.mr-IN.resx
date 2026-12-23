@@ -817,4 +817,79 @@ HotCPU स्कोअर, कमाल तापमान आणि CPU पॉ�
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} गंभीर मर्यादेवर कायम आहे. कूलिंग तपासा किंवा जड प्रोग्राम बंद करा.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>क्लिक विजेटच्या पलीकडे जाऊ द्या</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>मग विजेट माउसकडे दुर्लक्ष करतील. हे येथे किंवा ट्रे चिन्हाच्या मेनूमध्ये "डेस्कटॉप विजेट" खाली बंद करा.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>सर्व विजेट लपवा</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>सर्व विजेट दाखवा</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>सर्व विजेट लपवण्याचा किंवा दाखवण्याचा शॉर्टकट:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>चौकटीवर क्लिक करा आणि की एकत्र दाबा.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>साफ करा</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>इतर प्रोग्राम हे संयोजन अनेकदा वापरतात. Ctrl+Alt किंवा Alt+Shift सोबत एक अक्षर किंवा अंक, किंवा Ctrl किंवा Alt सोबत एक फंक्शन की निवडा.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} तुमच्या कीबोर्डवर एक अक्षर टाइप करते. दुसरे संयोजन निवडा.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} आधीच दुसरा प्रोग्राम वापरत आहे. सेटिंग्जमध्ये दुसरे संयोजन निवडा.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>डिस्क विजेट</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>डिस्क</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>दाखवायची डिस्क</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>स्वयंचलित (Windows डिस्क)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>ही डिस्क तिचे तापमान सांगत नाही.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>वेग</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>वाचन</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>लेखन</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>सेटिंग्ज बॅकअप</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>फाइलमध्ये जतन करा...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>फाइलमधून लोड करा...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>तुमच्या सेटिंग्ज या फाइलमधील सेटिंग्जने बदलायच्या का? सेन्सरची निवड, विजेटची स्थाने, लॉगिंग आणि स्टार्टअप या PC वर आहेत तसेच राहतील.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>ही HotCPU सेटिंग्ज फाइल नाही किंवा ती खराब आहे. काहीही बदलले नाही.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>फाइल जतन करता आली नाही.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU सेटिंग्ज</value>
+  </data>
 </root>

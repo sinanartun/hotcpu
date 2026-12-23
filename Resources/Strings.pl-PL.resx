@@ -979,4 +979,79 @@ HotCPU automatycznie zapisze wynik, najwyższą temperaturę i moc CPU.</value>
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} utrzymuje się na progu krytycznym. Sprawdź chłodzenie lub zamknij wymagające programy.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Przepuszczaj kliknięcia przez widżety</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Widżety ignorują wtedy mysz. Wyłącz tę opcję tutaj lub w menu ikony w zasobniku, w sekcji Widżety pulpitu.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Ukryj wszystkie widżety</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Pokaż wszystkie widżety</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Skrót do ukrywania i pokazywania widżetów:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Kliknij pole i naciśnij kombinację klawiszy.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Wyczyść</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Inne programy często używają tej kombinacji. Wybierz Ctrl+Alt lub Alt+Shift z literą lub cyfrą albo Ctrl lub Alt z klawiszem funkcyjnym.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} wpisuje znak na Twojej klawiaturze. Wybierz inną kombinację.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} jest już używany przez inny program. Wybierz inną kombinację w Ustawieniach.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Widżet dysku</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Dysk</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Wyświetlany dysk</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automatycznie (dysk Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Ten dysk nie podaje temperatury.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Prędkość</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Odczyt</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Zapis</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Kopia zapasowa ustawień</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Zapisz do pliku...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Wczytaj z pliku...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Zastąpić Twoje ustawienia tymi z pliku? Wybrane czujniki, położenie widżetów, dziennik i autostart na tym komputerze pozostaną bez zmian.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>To nie jest plik ustawień HotCPU lub jest uszkodzony. Niczego nie zmieniono.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Nie udało się zapisać pliku.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Ustawienia HotCPU</value>
+  </data>
 </root>

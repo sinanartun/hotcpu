@@ -817,4 +817,79 @@ HotCPU స్కోరు, గరిష్ఠ ఉష్ణోగ్రత, CPU �
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} ప్రమాదకర పరిమితి వద్దే కొనసాగుతోంది. కూలింగ్‌ను తనిఖీ చేయండి లేదా భారీ ప్రోగ్రామ్‌లను మూసివేయండి.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>క్లిక్‌లను విడ్జెట్ల గుండా వెళ్లనివ్వు</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>అప్పుడు విడ్జెట్లు మౌస్‌ను పట్టించుకోవు. దీన్ని ఇక్కడ లేదా ట్రే ఐకాన్ మెనూలో "డెస్క్‌టాప్ విడ్జెట్లు" కింద ఆఫ్ చేయండి.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>అన్ని విడ్జెట్లను దాచు</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>అన్ని విడ్జెట్లను చూపు</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>అన్ని విడ్జెట్లను దాచే లేదా చూపే షార్ట్‌కట్:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>పెట్టెపై క్లిక్ చేసి కీలను కలిపి నొక్కండి.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>క్లియర్ చేయి</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>ఇతర ప్రోగ్రామ్‌లు ఈ కలయికను తరచుగా వాడతాయి. Ctrl+Alt లేదా Alt+Shift తో ఒక అక్షరం లేదా అంకె, లేదా Ctrl లేదా Alt తో ఒక ఫంక్షన్ కీని ఎంచుకోండి.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} మీ కీబోర్డ్‌లో ఒక అక్షరాన్ని టైప్ చేస్తుంది. మరో కలయికను ఎంచుకోండి.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} ను ఇప్పటికే మరో ప్రోగ్రామ్ వాడుతోంది. సెట్టింగ్‌లలో మరో కలయికను ఎంచుకోండి.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>డిస్క్ విడ్జెట్</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>డిస్క్</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>చూపించాల్సిన డిస్క్</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>ఆటోమేటిక్ (Windows డిస్క్)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>ఈ డిస్క్ తన ఉష్ణోగ్రతను తెలియజేయదు.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>వేగం</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>చదవడం</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>రాయడం</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>సెట్టింగ్‌ల బ్యాకప్</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>ఫైల్‌లో సేవ్ చేయి...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>ఫైల్ నుండి లోడ్ చేయి...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>మీ సెట్టింగ్‌లను ఈ ఫైల్‌లోని వాటితో మార్చాలా? సెన్సార్ ఎంపికలు, విడ్జెట్ స్థానాలు, లాగింగ్, స్టార్టప్ ఈ PC లో ఉన్నట్లే ఉంటాయి.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>ఇది HotCPU సెట్టింగ్‌ల ఫైల్ కాదు లేదా పాడైంది. ఏదీ మార్చబడలేదు.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>ఫైల్‌ను సేవ్ చేయడం సాధ్యం కాలేదు.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU సెట్టింగ్‌లు</value>
+  </data>
 </root>

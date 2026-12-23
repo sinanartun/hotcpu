@@ -979,4 +979,79 @@ HotCPU sparar poäng, högsta temperatur och CPU-effekt automatiskt.</value>
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} ligger kvar vid sin kritiska gräns. Kontrollera kylningen eller stäng krävande program.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Låt klick gå igenom widgetarna</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Widgetarna reagerar då inte på musen. Stäng av det här eller i aktivitetsfältsikonens meny, under Skrivbordswidgetar.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Dölj alla widgetar</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Visa alla widgetar</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Kortkommando för att dölja eller visa alla widgetar:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Klicka i rutan och tryck på en tangentkombination.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Rensa</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Andra program använder ofta den här kombinationen. Välj Ctrl+Alt eller Alt+Skift med en bokstav eller siffra, eller Ctrl eller Alt med en funktionstangent.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} skriver ett tecken på ditt tangentbord. Välj en annan kombination.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} används redan av ett annat program. Välj en annan kombination i Inställningar.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Diskwidget</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Disk som visas</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automatisk (Windows-disken)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Den här disken rapporterar inte sin temperatur.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Hastighet</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Läsning</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Skrivning</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Säkerhetskopia av inställningar</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Spara till en fil...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Läs in från en fil...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Ersätta dina inställningar med dem i filen? Valda sensorer, widgetarnas positioner, loggning och autostart förblir som de är på den här datorn.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Det här är ingen HotCPU-inställningsfil eller så är den skadad. Inget har ändrats.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Filen kunde inte sparas.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU-inställningar</value>
+  </data>
 </root>

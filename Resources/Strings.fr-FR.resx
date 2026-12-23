@@ -979,6 +979,81 @@ HotCPU enregistre automatiquement le score, la température maximale et la puiss
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} reste à son seuil critique. Vérifiez le refroidissement ou fermez les programmes exigeants.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Laisser passer les clics à travers les widgets</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Les widgets ignorent alors la souris. Désactivez cette option ici ou dans le menu de l'icône de la zone de notification, sous Widgets de bureau.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Masquer tous les widgets</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Afficher tous les widgets</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Raccourci pour masquer ou afficher tous les widgets :</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Cliquez dans la zone et appuyez sur une combinaison de touches.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>D'autres programmes utilisent souvent cette combinaison. Choisissez Ctrl+Alt ou Alt+Maj avec une lettre ou un chiffre, ou Ctrl ou Alt avec une touche de fonction.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} saisit un caractère sur votre clavier. Choisissez une autre combinaison.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} est déjà utilisé par un autre programme. Choisissez une autre combinaison dans les paramètres.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Widget disque</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disque</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Disque affiché</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automatique (disque Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Ce disque n'indique pas sa température.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Vitesse</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Lecture</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Écriture</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Sauvegarde des paramètres</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Enregistrer dans un fichier...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Charger depuis un fichier...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Remplacer vos paramètres par ceux de ce fichier ? Les capteurs choisis, la position des widgets, la journalisation et le démarrage restent inchangés sur ce PC.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Ce n'est pas un fichier de paramètres HotCPU ou il est endommagé. Rien n'a été modifié.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Impossible d'enregistrer le fichier.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Paramètres HotCPU</value>
+  </data>
 </root>
 
 

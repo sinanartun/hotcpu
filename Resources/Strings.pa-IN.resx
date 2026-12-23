@@ -817,4 +817,79 @@ HotCPU ਸਕੋਰ, ਵੱਧ ਤੋਂ ਵੱਧ ਤਾਪਮਾਨ ਅਤੇ 
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} ਆਪਣੀ ਗੰਭੀਰ ਸੀਮਾ 'ਤੇ ਬਣਿਆ ਹੋਇਆ ਹੈ। ਕੂਲਿੰਗ ਜਾਂਚੋ ਜਾਂ ਭਾਰੀ ਪ੍ਰੋਗਰਾਮ ਬੰਦ ਕਰੋ।</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>ਕਲਿੱਕਾਂ ਨੂੰ ਵਿਜੇਟਾਂ ਵਿੱਚੋਂ ਲੰਘਣ ਦਿਓ</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>ਫਿਰ ਵਿਜੇਟ ਮਾਊਸ ਨੂੰ ਅਣਡਿੱਠਾ ਕਰਨਗੇ। ਇਸਨੂੰ ਇੱਥੇ ਜਾਂ ਟਰੇ ਆਈਕਨ ਦੇ ਮੀਨੂ ਵਿੱਚ "ਡੈਸਕਟਾਪ ਵਿਜੇਟ" ਹੇਠ ਬੰਦ ਕਰੋ।</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>ਸਾਰੇ ਵਿਜੇਟ ਲੁਕਾਓ</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>ਸਾਰੇ ਵਿਜੇਟ ਦਿਖਾਓ</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>ਸਾਰੇ ਵਿਜੇਟ ਲੁਕਾਉਣ ਜਾਂ ਦਿਖਾਉਣ ਦਾ ਸ਼ਾਰਟਕੱਟ:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>ਬਾਕਸ 'ਤੇ ਕਲਿੱਕ ਕਰੋ ਅਤੇ ਕੁੰਜੀਆਂ ਇਕੱਠੀਆਂ ਦਬਾਓ।</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>ਸਾਫ਼ ਕਰੋ</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਅਕਸਰ ਇਹ ਸੁਮੇਲ ਵਰਤਦੇ ਹਨ। Ctrl+Alt ਜਾਂ Alt+Shift ਨਾਲ ਕੋਈ ਅੱਖਰ ਜਾਂ ਅੰਕ, ਜਾਂ Ctrl ਜਾਂ Alt ਨਾਲ ਕੋਈ ਫੰਕਸ਼ਨ ਕੁੰਜੀ ਚੁਣੋ।</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} ਤੁਹਾਡੇ ਕੀਬੋਰਡ 'ਤੇ ਇੱਕ ਅੱਖਰ ਟਾਈਪ ਕਰਦਾ ਹੈ। ਕੋਈ ਹੋਰ ਸੁਮੇਲ ਚੁਣੋ।</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} ਨੂੰ ਕੋਈ ਹੋਰ ਪ੍ਰੋਗਰਾਮ ਪਹਿਲਾਂ ਹੀ ਵਰਤ ਰਿਹਾ ਹੈ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਕੋਈ ਹੋਰ ਸੁਮੇਲ ਚੁਣੋ।</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>ਡਿਸਕ ਵਿਜੇਟ</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>ਡਿਸਕ</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>ਦਿਖਾਈ ਜਾਣ ਵਾਲੀ ਡਿਸਕ</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>ਆਟੋਮੈਟਿਕ (Windows ਡਿਸਕ)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>ਇਹ ਡਿਸਕ ਆਪਣਾ ਤਾਪਮਾਨ ਨਹੀਂ ਦੱਸਦੀ।</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>ਗਤੀ</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>ਪੜ੍ਹਨਾ</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>ਲਿਖਣਾ</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>ਸੈਟਿੰਗਾਂ ਦਾ ਬੈਕਅੱਪ</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>ਫਾਈਲ ਵਿੱਚ ਸੰਭਾਲੋ...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>ਫਾਈਲ ਤੋਂ ਲੋਡ ਕਰੋ...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>ਕੀ ਆਪਣੀਆਂ ਸੈਟਿੰਗਾਂ ਨੂੰ ਇਸ ਫਾਈਲ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਨਾਲ ਬਦਲਣਾ ਹੈ? ਸੈਂਸਰਾਂ ਦੀ ਚੋਣ, ਵਿਜੇਟਾਂ ਦੀ ਥਾਂ, ਲੌਗਿੰਗ ਅਤੇ ਸਟਾਰਟਅੱਪ ਇਸ PC 'ਤੇ ਉਵੇਂ ਹੀ ਰਹਿਣਗੇ।</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>ਇਹ HotCPU ਸੈਟਿੰਗਾਂ ਦੀ ਫਾਈਲ ਨਹੀਂ ਹੈ ਜਾਂ ਖਰਾਬ ਹੈ। ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ।</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>ਫਾਈਲ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU ਸੈਟਿੰਗਾਂ</value>
+  </data>
 </root>

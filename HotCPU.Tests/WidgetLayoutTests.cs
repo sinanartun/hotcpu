@@ -23,6 +23,7 @@ namespace HotCPU.Tests
             [WidgetSlot.Network] = new(2285, 479),
             [WidgetSlot.Cpu] = new(2295, 571),
             [WidgetSlot.Ram] = new(2274, 689),
+            [WidgetSlot.Disk] = new(2262, 790),
         };
 
         private static Size SizeOf(WidgetSlot slot, DesktopWidgetStyle style) => slot switch
@@ -30,6 +31,7 @@ namespace HotCPU.Tests
             WidgetSlot.Cost => MetricWidgetStyleRenderer.GetBaseSize(style, new Size(276, 268)),
             WidgetSlot.Ram => MetricWidgetStyleRenderer.GetBaseSize(style, new Size(276, 236)),
             WidgetSlot.Network => MetricWidgetStyleRenderer.GetBaseSize(style, new Size(276, 248)),
+            WidgetSlot.Disk => MetricWidgetStyleRenderer.GetBaseSize(style, DiskWidgetForm.BentoSize),
             _ => DesktopWidgetForm.GetBaseSizeForStyle(style),
         };
 
@@ -107,7 +109,7 @@ namespace HotCPU.Tests
                     : new Point(origin.X + random.Next(spread) - spread / 2, origin.Y + random.Next(spread) - spread / 2));
 
                 var spots = WidgetLayout.Arrange(items, TwoMonitors);
-                Assert.Equal(5, spots.Count);
+                Assert.Equal(6, spots.Count);
                 AssertTidy(spots, TwoMonitors, $"round {i} {style}");
             }
         }
@@ -185,7 +187,7 @@ namespace HotCPU.Tests
         {
             var tiny = new[] { new WidgetArea(new Rectangle(0, 0, 300, 340), new Rectangle(0, 0, 300, 340), 1f) };
             var spots = WidgetLayout.Arrange(Items(DesktopWidgetStyle.Bento, _ => null), tiny);
-            Assert.Equal(5, spots.Count);
+            Assert.Equal(6, spots.Count);
             Assert.All(spots.Values, r => Assert.True(tiny[0].Working.Contains(r)));
         }
 

@@ -979,4 +979,79 @@ HotCPU sẽ tự ghi lại điểm, nhiệt độ cao nhất và công suất CP
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} vẫn ở ngưỡng nguy hiểm. Hãy kiểm tra tản nhiệt hoặc đóng các chương trình nặng.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Cho phép nhấp chuột xuyên qua tiện ích</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Khi đó tiện ích sẽ bỏ qua chuột. Tắt tùy chọn này tại đây hoặc trong menu của biểu tượng khay, mục Tiện ích trên màn hình.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Ẩn tất cả tiện ích</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Hiện tất cả tiện ích</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Phím tắt để ẩn hoặc hiện tất cả tiện ích:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Nhấp vào ô rồi nhấn một tổ hợp phím.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Các chương trình khác thường dùng tổ hợp này. Hãy chọn Ctrl+Alt hoặc Alt+Shift với một chữ cái hoặc chữ số, hoặc Ctrl hay Alt với một phím chức năng.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} gõ ra một ký tự trên bàn phím của bạn. Hãy chọn tổ hợp khác.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} đang được chương trình khác sử dụng. Hãy chọn tổ hợp khác trong Cài đặt.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Tiện ích ổ đĩa</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Ổ đĩa</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Ổ đĩa hiển thị</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Tự động (ổ đĩa Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Ổ đĩa này không báo nhiệt độ.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Tốc độ</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Đọc</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Ghi</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Sao lưu cài đặt</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Lưu vào tệp...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Tải từ tệp...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Thay cài đặt của bạn bằng cài đặt trong tệp này? Cảm biến đã chọn, vị trí tiện ích, ghi nhật ký và khởi động cùng Windows trên PC này vẫn giữ nguyên.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Đây không phải tệp cài đặt HotCPU hoặc tệp bị hỏng. Không có gì thay đổi.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Không thể lưu tệp.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Cài đặt HotCPU</value>
+  </data>
 </root>

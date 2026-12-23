@@ -979,6 +979,81 @@ HotCPU сам сохранит результат, максимальную те
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} остаётся на критическом пороге. Проверьте охлаждение или закройте ресурсоёмкие программы.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Пропускать щелчки сквозь виджеты</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Виджеты перестанут реагировать на мышь. Отключить можно здесь или в меню значка в трее, в разделе «Виджеты рабочего стола».</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Скрыть все виджеты</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Показать все виджеты</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Сочетание клавиш, чтобы скрыть или показать виджеты:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Щёлкните поле и нажмите сочетание клавиш.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Это сочетание часто используют другие программы. Выберите Ctrl+Alt или Alt+Shift с буквой или цифрой либо Ctrl или Alt с функциональной клавишей.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} вводит символ на вашей клавиатуре. Выберите другое сочетание.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} уже используется другой программой. Выберите другое сочетание в настройках.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Виджет диска</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Показываемый диск</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Автоматически (диск Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Этот диск не сообщает температуру.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Скорость</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Чтение</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Запись</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Резервная копия настроек</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Сохранить в файл...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Загрузить из файла...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Заменить ваши настройки настройками из этого файла? Выбранные датчики, положение виджетов, журнал и автозапуск на этом ПК не изменятся.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Это не файл настроек HotCPU, или он повреждён. Ничего не изменено.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить файл.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Настройки HotCPU</value>
+  </data>
 </root>
 
 

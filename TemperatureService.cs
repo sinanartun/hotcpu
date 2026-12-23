@@ -1169,21 +1169,22 @@ namespace HotCPU
 
         public string DisplayText => HasCpuTemperature ? RoundedTemperature.ToString() : "--";
 
+        /// <summary>The CPU's name and temperature, or why there is none.</summary>
+        public string CpuTooltipText => HasCpuTemperature
+            ? $"{CpuName}: {TemperatureFormat.Text(RoundedTemperature)}"
+            : CpuStatus switch
+            {
+                CpuSensorStatus.DriverMissing     => $"{CpuName}: no sensor (PawnIO required)",
+                CpuSensorStatus.ElevationRequired => $"{CpuName}: requires Administrator (PawnIO)",
+                CpuSensorStatus.NotDetected       => "CPU not detected",
+                _                                 => $"{CpuName}: --",
+            };
+
         public string TooltipText
         {
             get
             {
-                string cpuPart = HasCpuTemperature
-                    ? $"{CpuName}: {TemperatureFormat.Text(RoundedTemperature)}"
-                    : CpuStatus switch
-                    {
-                        CpuSensorStatus.DriverMissing     => $"{CpuName}: no sensor (PawnIO required)",
-                        CpuSensorStatus.ElevationRequired => $"{CpuName}: requires Administrator (PawnIO)",
-                        CpuSensorStatus.NotDetected       => "CPU not detected",
-                        _                                 => $"{CpuName}: --",
-                    };
-
-                var parts = new List<string> { cpuPart };
+                var parts = new List<string> { CpuTooltipText };
 
                 var gpu = AllTemps.FirstOrDefault(h => h.Type.Contains("Gpu"));
                 if (gpu?.MaxTemp != null)

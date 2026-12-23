@@ -15,7 +15,7 @@ namespace HotCPU
     /// accumulated session energy (kWh), and estimated electricity cost, styled
     /// with the active <see cref="AppTheme"/>.
     /// </summary>
-    internal sealed class CostWidgetForm : Form, IArrangeableWidget
+    internal sealed class CostWidgetForm : WidgetWindow, IDesktopWidget
     {
         private readonly AppSettings _settings;
         private readonly SessionPowerTracker _tracker;
@@ -94,6 +94,9 @@ namespace HotCPU
 
         public event Action? ThemeChanged;
         public event Action? HiddenByUser;
+
+        /// <summary>Names of the devices whose power is added up, one per line.</summary>
+        public string Devices { get; set; } = "";
         public event Action? WidgetOptionsChanged;
 
         public CostWidgetForm(AppSettings settings, SessionPowerTracker tracker)
@@ -107,6 +110,7 @@ namespace HotCPU
             ShowInTaskbar = false;
             TopMost = _settings.WidgetTopMost;
             Opacity = _settings.WidgetOpacity;
+            SetClickThrough(_settings.WidgetClickThrough);
             DoubleBuffered = true;
             SetStyle(
                 ControlStyles.AllPaintingInWmPaint |
@@ -246,19 +250,7 @@ namespace HotCPU
             RestorePosition();
         }
 
-        protected override bool ShowWithoutActivation => true;
-
-        protected override CreateParams CreateParams
-        {
-            get
-            {
-                const int WS_EX_TOOLWINDOW = 0x00000080;
-                const int WS_EX_NOACTIVATE = 0x08000000;
-                var cp = base.CreateParams;
-                cp.ExStyle |= WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
-                return cp;
-            }
-        }
+        protected override string HoverText => Devices;
 
         private RectangleF GetMenuButtonRect()
         {
@@ -296,6 +288,7 @@ namespace HotCPU
             if (IsDisposed) return;
             TopMost = _settings.WidgetTopMost;
             Opacity = _settings.WidgetOpacity;
+            SetClickThrough(_settings.WidgetClickThrough);
             _topMostItem.Checked = _settings.WidgetTopMost;
             _lockItem.Checked = _settings.WidgetLocked;
             ApplyStyleSize();

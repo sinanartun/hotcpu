@@ -979,4 +979,79 @@ HotCPU itarekodi alama, halijoto ya juu zaidi na nguvu ya CPU yenyewe.</value>
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} imebaki katika kikomo chake hatari. Kagua upoozaji au funga programu nzito.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Ruhusu mibofyo ipite kwenye wijeti</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Wijeti hazitaitikia kipanya. Zima hapa au kwenye menyu ya ikoni ya trei, chini ya Wijeti za Eneo-kazi.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Ficha wijeti zote</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Onyesha wijeti zote</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Njia ya mkato ya kuficha au kuonyesha wijeti zote:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Bofya kisanduku kisha ubonyeze mchanganyiko wa vitufe.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Futa</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Programu nyingine hutumia mchanganyiko huu mara nyingi. Chagua Ctrl+Alt au Alt+Shift pamoja na herufi au nambari, au Ctrl au Alt pamoja na kitufe cha kazi.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} huandika herufi kwenye kibodi yako. Chagua mchanganyiko mwingine.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} tayari inatumiwa na programu nyingine. Chagua mchanganyiko mwingine kwenye Mipangilio.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Wijeti ya Diski</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Diski</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Diski ya kuonyesha</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Kiotomatiki (diski ya Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Diski hii haitoi taarifa ya halijoto yake.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Kasi</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Kusoma</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Kuandika</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Hifadhi rudufu ya mipangilio</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Hifadhi kwenye faili...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Pakia kutoka kwenye faili...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Ungependa kubadilisha mipangilio yako kwa ile iliyo kwenye faili hii? Vihisi vilivyochaguliwa, nafasi za wijeti, kumbukumbu na kuanza na Windows vitabaki vilivyo kwenye Kompyuta hii.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Hii si faili ya mipangilio ya HotCPU au imeharibika. Hakuna kilichobadilishwa.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Faili haikuweza kuhifadhiwa.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Mipangilio ya HotCPU</value>
+  </data>
 </root>

@@ -979,6 +979,81 @@
   <data name="Alert_Text" xml:space="preserve">
     <value>بقي {0} عند حده الحرج. تحقق من التبريد أو أغلق البرامج الثقيلة.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>السماح للنقرات بالمرور عبر الأدوات</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>عندها تتجاهل الأدوات الماوس. أوقف هذا الخيار من هنا أو من قائمة أيقونة علبة النظام ضمن أدوات سطح المكتب.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>إخفاء كل الأدوات</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>إظهار كل الأدوات</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>اختصار إخفاء كل الأدوات أو إظهارها:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>انقر على المربع ثم اضغط على مجموعة مفاتيح.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>مسح</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>تستخدم برامج أخرى هذه المجموعة كثيرًا. اختر Ctrl+Alt أو Alt+Shift مع حرف أو رقم، أو Ctrl أو Alt مع مفتاح وظيفي.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>تكتب {0} حرفًا على لوحة مفاتيحك. اختر مجموعة أخرى.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>يستخدم برنامج آخر {0} بالفعل. اختر مجموعة أخرى من الإعدادات.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>أداة القرص</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>القرص</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>القرص المعروض</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>تلقائي (قرص Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>لا يبلّغ هذا القرص عن درجة حرارته.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>السرعة</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>قراءة</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>كتابة</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>نسخة احتياطية للإعدادات</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>حفظ في ملف...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>تحميل من ملف...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>هل تريد استبدال إعداداتك بالإعدادات الموجودة في هذا الملف؟ تبقى المستشعرات المختارة ومواضع الأدوات والتسجيل وبدء التشغيل كما هي على هذا الكمبيوتر.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>هذا ليس ملف إعدادات HotCPU أو أنه تالف. لم يتغير شيء.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>تعذر حفظ الملف.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>إعدادات HotCPU</value>
+  </data>
 </root>
 
 

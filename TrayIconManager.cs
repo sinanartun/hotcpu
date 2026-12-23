@@ -28,20 +28,16 @@ namespace HotCPU
         private readonly Control _uiInvoker = new Control();
         private readonly SessionPowerTracker _powerTracker;
         private readonly SessionSystemMetricsTracker _systemMetricsTracker = new();
-        private DesktopWidgetForm? _cpuWidget;
-        private DesktopWidgetForm? _gpuWidget;
-        private CostWidgetForm? _costWidget;
-        private RamWidgetForm? _ramWidget;
-        private NetworkWidgetForm? _networkWidget;
+        private readonly DiskMonitor _diskMonitor = new();
+        private readonly List<WidgetEntry> _widgets;
+        private readonly GlobalHotkey _hotkey = new();
+        private bool _widgetsHidden; // by the shortcut or the menu, until shown again
+        private ToolStripMenuItem? _hideWidgetsItem;
+        private ToolStripMenuItem? _clickThroughItem;
         private readonly WidgetLayoutManager _widgetLayout;
         private readonly System.Windows.Forms.Timer _displayChangeTimer = new() { Interval = 750 };
         private bool _widgetLayoutPaused;
         private bool _displaysChanged;
-        private ToolStripMenuItem? _cpuWidgetMenuItem;
-        private ToolStripMenuItem? _gpuWidgetMenuItem;
-        private ToolStripMenuItem? _costWidgetMenuItem;
-        private ToolStripMenuItem? _ramWidgetMenuItem;
-        private ToolStripMenuItem? _networkWidgetMenuItem;
         private bool _driverWarningShown;
         private ToolStripMenuItem? _driverStatusItem;
         private ToolStripMenuItem? _retrySensorsItem;
@@ -59,6 +55,7 @@ namespace HotCPU
 
             DebugLog.Info("Tray", $"TrayIconManager ctor; log path = {DebugLog.LogPath}");
 
+            _widgets = CreateWidgetEntries();
             _contextMenu = CreateContextMenu();
 
             _temperatureService.TemperatureChanged += OnTemperatureChanged;
@@ -82,22 +79,95 @@ namespace HotCPU
 
             // Restore any desktop widgets that were enabled on the previous run.
             _widgetLayoutPaused = true;
-            if (_settings.ShowCpuWidget) SetWidgetVisible(DesktopWidgetKind.Cpu, true, persist: false);
-            if (_settings.ShowGpuWidget) SetWidgetVisible(DesktopWidgetKind.Gpu, true, persist: false);
-            if (_settings.ShowCostWidget) SetCostWidgetVisible(true, persist: false);
-            if (_settings.ShowRamWidget) SetRamWidgetVisible(true, persist: false);
-            if (_settings.ShowNetworkWidget) SetNetworkWidgetVisible(true, persist: false);
+            foreach (var entry in _widgets.Where(e => e.IsEnabled())) SetWidgetVisible(entry, true, persist: false);
             _widgetLayoutPaused = false;
             UpdateWidgetLayout();
+
+            _hotkey.Pressed += ToggleWidgetsHidden;
+            ApplyHotkey();
         }
+
+        /// <summary>One kind of desktop widget: its setting, its window and its menu item.</summary>
+        private sealed class WidgetEntry
+        {
+            public required string NameKey { get; init; }
+            public required Func<bool> IsEnabled { get; init; }
+            public required Action<bool> SetEnabled { get; init; }
+            public required Func<IDesktopWidget> Create { get; init; }
+            /// <summary>Hands the latest values to the window.</summary>
+            public required Action<IDesktopWidget, TemperatureReading> Update { get; init; }
+            public IDesktopWidget? Window { get; set; }
+            public ToolStripMenuItem? MenuItem { get; set; }
+
+            public bool IsOpen => Window is { IsDisposed: false };
+        }
+
+        private List<WidgetEntry> CreateWidgetEntries() => new()
+        {
+            new()
+            {
+                NameKey = "Widget_Cpu",
+                IsEnabled = () => _settings.ShowCpuWidget,
+                SetEnabled = v => _settings.ShowCpuWidget = v,
+                Create = () => new DesktopWidgetForm(DesktopWidgetKind.Cpu, _settings),
+                Update = (w, reading) => ((DesktopWidgetForm)w).UpdateData(reading),
+            },
+            new()
+            {
+                NameKey = "Widget_Gpu",
+                IsEnabled = () => _settings.ShowGpuWidget,
+                SetEnabled = v => _settings.ShowGpuWidget = v,
+                Create = () => new DesktopWidgetForm(DesktopWidgetKind.Gpu, _settings),
+                Update = (w, reading) => ((DesktopWidgetForm)w).UpdateData(reading),
+            },
+            new()
+            {
+                NameKey = "Widget_Cost",
+                IsEnabled = () => _settings.ShowCostWidget,
+                SetEnabled = v => _settings.ShowCostWidget = v,
+                Create = () => new CostWidgetForm(_settings, _powerTracker),
+                Update = (w, reading) =>
+                {
+                    var cost = (CostWidgetForm)w;
+                    cost.Devices = string.Join("\n", reading.AllTemps
+                        .Where(h => h.Type == "Cpu" || h.Type.StartsWith("Gpu", StringComparison.Ordinal)).Select(h => h.Name));
+                    cost.UpdateSnapshot(_powerTracker.GetSnapshot());
+                },
+            },
+            new()
+            {
+                NameKey = "Widget_Ram",
+                IsEnabled = () => _settings.ShowRamWidget,
+                SetEnabled = v => _settings.ShowRamWidget = v,
+                Create = () => new RamWidgetForm(_settings),
+                Update = (w, _) => ((RamWidgetForm)w).UpdateSnapshot(_systemMetricsTracker.GetRamSnapshot()),
+            },
+            new()
+            {
+                NameKey = "Widget_Network",
+                IsEnabled = () => _settings.ShowNetworkWidget,
+                SetEnabled = v => _settings.ShowNetworkWidget = v,
+                Create = () => new NetworkWidgetForm(_settings, _systemMetricsTracker),
+                Update = (w, _) => ((NetworkWidgetForm)w).UpdateSnapshot(_systemMetricsTracker.GetNetworkSnapshot()),
+            },
+            new()
+            {
+                NameKey = "Widget_Disk",
+                IsEnabled = () => _settings.ShowDiskWidget,
+                SetEnabled = v => _settings.ShowDiskWidget = v,
+                Create = () => new DiskWidgetForm(_settings),
+                Update = (w, reading) => _diskMonitor.Poll(reading, disks =>
+                {
+                    try { _uiInvoker.BeginInvoke(() => ((DiskWidgetForm)w).UpdateDisks(disks)); }
+                    catch (InvalidOperationException) { } // The app is closing.
+                }),
+            },
+        };
 
         private IEnumerable<IArrangeableWidget> GetShownWidgets()
         {
-            if (_settings.ShowCpuWidget && _cpuWidget != null) yield return _cpuWidget;
-            if (_settings.ShowGpuWidget && _gpuWidget != null) yield return _gpuWidget;
-            if (_settings.ShowCostWidget && _costWidget != null) yield return _costWidget;
-            if (_settings.ShowRamWidget && _ramWidget != null) yield return _ramWidget;
-            if (_settings.ShowNetworkWidget && _networkWidget != null) yield return _networkWidget;
+            foreach (var entry in _widgets)
+                if (entry.IsEnabled() && entry.Window != null) yield return entry.Window;
         }
 
         private void UpdateWidgetLayout()
@@ -134,199 +204,94 @@ namespace HotCPU
         {
             Helpers.ThemeHelper.ApplyMenuTheme(_contextMenu, _settings);
             UpdateTrayIcons();
-            _cpuWidget?.RefreshTheme();
-            _gpuWidget?.RefreshTheme();
-            _costWidget?.RefreshTheme();
-            _ramWidget?.RefreshTheme();
-            _networkWidget?.RefreshTheme();
+            foreach (var entry in _widgets) entry.Window?.RefreshTheme();
             if (_currentSettingsForm != null && !_currentSettingsForm.IsDisposed)
                 _currentSettingsForm.RefreshTheme();
         }
 
-        private void SetWidgetVisible(DesktopWidgetKind kind, bool visible, bool persist = true)
+        private void SetWidgetVisible(WidgetEntry entry, bool visible, bool persist = true)
         {
             if (persist)
             {
-                if (kind == DesktopWidgetKind.Cpu) _settings.ShowCpuWidget = visible;
-                else _settings.ShowGpuWidget = visible;
+                entry.SetEnabled(visible);
                 _settings.Save();
-            }
-
-            ref DesktopWidgetForm? slot = ref (kind == DesktopWidgetKind.Cpu ? ref _cpuWidget : ref _gpuWidget);
-            if (visible)
-            {
-                if (slot == null || slot.IsDisposed)
-                {
-                    var widget = new DesktopWidgetForm(kind, _settings);
-                    widget.ThemeChanged += OnThemeChangedFromChild;
-                    widget.WidgetOptionsChanged += SyncAllWidgetOptions;
-                    widget.Dropped += _widgetLayout.OnDropped;
-                    widget.DpiChanged += OnWidgetDpiChanged;
-                    widget.HiddenByUser += hiddenKind =>
-                    {
-                        if (hiddenKind == DesktopWidgetKind.Cpu && _cpuWidgetMenuItem != null)
-                            _cpuWidgetMenuItem.Checked = false;
-                        if (hiddenKind == DesktopWidgetKind.Gpu && _gpuWidgetMenuItem != null)
-                            _gpuWidgetMenuItem.Checked = false;
-                        UpdateWidgetLayout();
-                    };
-                    slot = widget;
-                }
-
-                var reading = _temperatureService.CurrentReading;
-                if (reading != null) slot.UpdateData(reading);
-                slot.RefreshTheme();
-                // Don't pop a widget over a fullscreen game/video; it appears
-                // when the fullscreen app closes.
-                if (!slot.IsFullscreenSuspended && IsFullscreenPauseActive())
-                    slot.SetFullscreenSuspended(true);
-                if (!slot.Visible && !slot.IsFullscreenSuspended) slot.Show();
-            }
-            else
-            {
-                slot?.Hide();
-            }
-
-            if (kind == DesktopWidgetKind.Cpu && _cpuWidgetMenuItem != null)
-                _cpuWidgetMenuItem.Checked = visible;
-            if (kind == DesktopWidgetKind.Gpu && _gpuWidgetMenuItem != null)
-                _gpuWidgetMenuItem.Checked = visible;
-            UpdateWidgetLayout();
-        }
-
-        private void SetCostWidgetVisible(bool visible, bool persist = true)
-        {
-            if (persist)
-            {
-                _settings.ShowCostWidget = visible;
-                _settings.Save();
+                // Turning a widget on means wanting to see it.
+                if (visible) SetWidgetsHidden(false);
             }
 
             if (visible)
             {
-                if (_costWidget == null || _costWidget.IsDisposed)
+                if (!entry.IsOpen)
                 {
-                    var widget = new CostWidgetForm(_settings, _powerTracker);
+                    var widget = entry.Create();
                     widget.ThemeChanged += OnThemeChangedFromChild;
                     widget.WidgetOptionsChanged += SyncAllWidgetOptions;
                     widget.Dropped += _widgetLayout.OnDropped;
                     widget.DpiChanged += OnWidgetDpiChanged;
                     widget.HiddenByUser += () =>
                     {
-                        if (_costWidgetMenuItem != null)
-                            _costWidgetMenuItem.Checked = false;
+                        if (entry.MenuItem != null) entry.MenuItem.Checked = false;
+                        UpdateHideWidgetsItem();
                         UpdateWidgetLayout();
                     };
-                    _costWidget = widget;
+                    entry.Window = widget;
                 }
 
-                _costWidget.UpdateSnapshot(_powerTracker.GetSnapshot());
-                _costWidget.RefreshTheme();
-                if (!_costWidget.IsFullscreenSuspended && IsFullscreenPauseActive())
-                    _costWidget.SetFullscreenSuspended(true);
-                if (!_costWidget.Visible && !_costWidget.IsFullscreenSuspended) _costWidget.Show();
+                var window = entry.Window!;
+                var reading = _temperatureService.CurrentReading;
+                if (reading != null) entry.Update(window, reading);
+                window.RefreshTheme();
+                // Don't pop a widget over a fullscreen game/video; it appears
+                // when the fullscreen app closes.
+                if (!window.IsFullscreenSuspended && ShouldSuspendWidgets())
+                    window.SetFullscreenSuspended(true);
+                if (!window.Visible && !window.IsFullscreenSuspended) window.Show();
             }
             else
             {
-                _costWidget?.Hide();
+                entry.Window?.Hide();
             }
 
-            if (_costWidgetMenuItem != null)
-                _costWidgetMenuItem.Checked = visible;
+            if (entry.MenuItem != null) entry.MenuItem.Checked = visible;
+            UpdateHideWidgetsItem();
             UpdateWidgetLayout();
+        }
+
+        private bool ShouldSuspendWidgets() => _widgetsHidden || IsFullscreenPauseActive();
+
+        private void ToggleWidgetsHidden() => SetWidgetsHidden(!_widgetsHidden);
+
+        private void SetWidgetsHidden(bool hidden)
+        {
+            _widgetsHidden = hidden;
+            bool suspend = ShouldSuspendWidgets();
+            foreach (var entry in _widgets) entry.Window?.SetFullscreenSuspended(suspend);
+            UpdateHideWidgetsItem();
+        }
+
+        private void UpdateHideWidgetsItem()
+        {
+            if (_hideWidgetsItem == null) return;
+            _hideWidgetsItem.Text = S(_widgetsHidden ? "Tray_Menu_ShowWidgets" : "Tray_Menu_HideWidgets");
+            _hideWidgetsItem.ShortcutKeyDisplayString = _hotkey.Active?.ToString();
+            _hideWidgetsItem.Enabled = _widgets.Any(e => e.IsEnabled());
+        }
+
+        private void ApplyHotkey()
+        {
+            var wanted = HotkeyCombo.Parse(_settings.WidgetHotkey);
+            if (!_hotkey.Set(wanted))
+            {
+                DebugLog.Info("Tray", $"Shortcut {wanted} is taken by another program");
+                ShowBalloonText("HotCPU", LocalizationService.Format("Hotkey_InUse", wanted.ToString()!));
+            }
+            UpdateHideWidgetsItem();
         }
 
         private void SyncAllWidgetOptions()
         {
-            _cpuWidget?.SyncOptionsFromSettings();
-            _gpuWidget?.SyncOptionsFromSettings();
-            _costWidget?.SyncOptionsFromSettings();
-            _ramWidget?.SyncOptionsFromSettings();
-            _networkWidget?.SyncOptionsFromSettings();
-            UpdateWidgetLayout();
-        }
-
-        private void SetRamWidgetVisible(bool visible, bool persist = true)
-        {
-            if (persist)
-            {
-                _settings.ShowRamWidget = visible;
-                _settings.Save();
-            }
-
-            if (visible)
-            {
-                if (_ramWidget == null || _ramWidget.IsDisposed)
-                {
-                    var widget = new RamWidgetForm(_settings);
-                    widget.ThemeChanged += OnThemeChangedFromChild;
-                    widget.WidgetOptionsChanged += SyncAllWidgetOptions;
-                    widget.Dropped += _widgetLayout.OnDropped;
-                    widget.DpiChanged += OnWidgetDpiChanged;
-                    widget.HiddenByUser += () =>
-                    {
-                        if (_ramWidgetMenuItem != null)
-                            _ramWidgetMenuItem.Checked = false;
-                        UpdateWidgetLayout();
-                    };
-                    _ramWidget = widget;
-                }
-
-                _ramWidget.UpdateSnapshot(_systemMetricsTracker.GetRamSnapshot());
-                _ramWidget.RefreshTheme();
-                if (!_ramWidget.IsFullscreenSuspended && IsFullscreenPauseActive())
-                    _ramWidget.SetFullscreenSuspended(true);
-                if (!_ramWidget.Visible && !_ramWidget.IsFullscreenSuspended) _ramWidget.Show();
-            }
-            else
-            {
-                _ramWidget?.Hide();
-            }
-
-            if (_ramWidgetMenuItem != null)
-                _ramWidgetMenuItem.Checked = visible;
-            UpdateWidgetLayout();
-        }
-
-        private void SetNetworkWidgetVisible(bool visible, bool persist = true)
-        {
-            if (persist)
-            {
-                _settings.ShowNetworkWidget = visible;
-                _settings.Save();
-            }
-
-            if (visible)
-            {
-                if (_networkWidget == null || _networkWidget.IsDisposed)
-                {
-                    var widget = new NetworkWidgetForm(_settings, _systemMetricsTracker);
-                    widget.ThemeChanged += OnThemeChangedFromChild;
-                    widget.WidgetOptionsChanged += SyncAllWidgetOptions;
-                    widget.Dropped += _widgetLayout.OnDropped;
-                    widget.DpiChanged += OnWidgetDpiChanged;
-                    widget.HiddenByUser += () =>
-                    {
-                        if (_networkWidgetMenuItem != null)
-                            _networkWidgetMenuItem.Checked = false;
-                        UpdateWidgetLayout();
-                    };
-                    _networkWidget = widget;
-                }
-
-                _networkWidget.UpdateSnapshot(_systemMetricsTracker.GetNetworkSnapshot());
-                _networkWidget.RefreshTheme();
-                if (!_networkWidget.IsFullscreenSuspended && IsFullscreenPauseActive())
-                    _networkWidget.SetFullscreenSuspended(true);
-                if (!_networkWidget.Visible && !_networkWidget.IsFullscreenSuspended) _networkWidget.Show();
-            }
-            else
-            {
-                _networkWidget?.Hide();
-            }
-
-            if (_networkWidgetMenuItem != null)
-                _networkWidgetMenuItem.Checked = visible;
+            foreach (var entry in _widgets) entry.Window?.SyncOptionsFromSettings();
+            if (_clickThroughItem != null) _clickThroughItem.Checked = _settings.WidgetClickThrough;
             UpdateWidgetLayout();
         }
 
@@ -430,61 +395,36 @@ namespace HotCPU
             };
 
             var widgetsMenu = new ToolStripMenuItem(S("Widget_Desktop"));
-            _cpuWidgetMenuItem = new ToolStripMenuItem(S("Widget_Cpu"))
+            foreach (var entry in _widgets)
+            {
+                var item = new ToolStripMenuItem(S(entry.NameKey)) { CheckOnClick = true, Checked = entry.IsEnabled() };
+                item.Click += (_, _) => SetWidgetVisible(entry, item.Checked);
+                entry.MenuItem = item;
+                widgetsMenu.DropDownItems.Add(item);
+            }
+
+            _hideWidgetsItem = new ToolStripMenuItem();
+            _hideWidgetsItem.Click += (_, _) => ToggleWidgetsHidden();
+            UpdateHideWidgetsItem();
+
+            // Also here and not only in Settings: widgets that let clicks
+            // through have no menu of their own to turn it off again.
+            _clickThroughItem = new ToolStripMenuItem(S("Widget_ClickThrough"))
             {
                 CheckOnClick = true,
-                Checked = _settings.ShowCpuWidget,
+                Checked = _settings.WidgetClickThrough,
             };
-            _cpuWidgetMenuItem.Click += (_, _) =>
+            _clickThroughItem.Click += (_, _) =>
             {
-                SetWidgetVisible(DesktopWidgetKind.Cpu, _cpuWidgetMenuItem.Checked);
+                _settings.WidgetClickThrough = _clickThroughItem.Checked;
+                _settings.Save();
+                SyncAllWidgetOptions();
+                _currentSettingsForm?.ShowClickThrough(_settings.WidgetClickThrough);
             };
 
-            _gpuWidgetMenuItem = new ToolStripMenuItem(S("Widget_Gpu"))
-            {
-                CheckOnClick = true,
-                Checked = _settings.ShowGpuWidget,
-            };
-            _gpuWidgetMenuItem.Click += (_, _) =>
-            {
-                SetWidgetVisible(DesktopWidgetKind.Gpu, _gpuWidgetMenuItem.Checked);
-            };
-
-            _costWidgetMenuItem = new ToolStripMenuItem(S("Widget_Cost"))
-            {
-                CheckOnClick = true,
-                Checked = _settings.ShowCostWidget,
-            };
-            _costWidgetMenuItem.Click += (_, _) =>
-            {
-                SetCostWidgetVisible(_costWidgetMenuItem.Checked);
-            };
-
-            _ramWidgetMenuItem = new ToolStripMenuItem(S("Widget_Ram"))
-            {
-                CheckOnClick = true,
-                Checked = _settings.ShowRamWidget,
-            };
-            _ramWidgetMenuItem.Click += (_, _) =>
-            {
-                SetRamWidgetVisible(_ramWidgetMenuItem.Checked);
-            };
-
-            _networkWidgetMenuItem = new ToolStripMenuItem(S("Widget_Network"))
-            {
-                CheckOnClick = true,
-                Checked = _settings.ShowNetworkWidget,
-            };
-            _networkWidgetMenuItem.Click += (_, _) =>
-            {
-                SetNetworkWidgetVisible(_networkWidgetMenuItem.Checked);
-            };
-
-            widgetsMenu.DropDownItems.Add(_cpuWidgetMenuItem);
-            widgetsMenu.DropDownItems.Add(_gpuWidgetMenuItem);
-            widgetsMenu.DropDownItems.Add(_costWidgetMenuItem);
-            widgetsMenu.DropDownItems.Add(_ramWidgetMenuItem);
-            widgetsMenu.DropDownItems.Add(_networkWidgetMenuItem);
+            widgetsMenu.DropDownItems.Add(new ToolStripSeparator());
+            widgetsMenu.DropDownItems.Add(_hideWidgetsItem);
+            widgetsMenu.DropDownItems.Add(_clickThroughItem);
 
             menu.Items.Add(_driverStatusItem);
             menu.Items.Add(_retrySensorsItem);
@@ -815,7 +755,7 @@ namespace HotCPU
                 hardware = _temperatureService.CurrentReading.AllTemps;
             }
  
-            _currentSettingsForm = new SettingsForm(_settings, OnSettingsChanged, hardware, _temperatureService, ShowTestAlert);
+            _currentSettingsForm = new SettingsForm(_settings, OnSettingsChanged, hardware, _temperatureService, ShowTestAlert, _hotkey.IsAvailable);
             _currentSettingsForm.FormClosed += (s, e) => _currentSettingsForm = null;
             _currentSettingsForm.Show();
         }
@@ -828,19 +768,9 @@ namespace HotCPU
             Helpers.ThemeHelper.ApplyMenuTheme(_contextMenu, _settings);
             UpdateTrayIcons();
             _widgetLayoutPaused = true;
-            SetWidgetVisible(DesktopWidgetKind.Cpu, _settings.ShowCpuWidget, persist: false);
-            SetWidgetVisible(DesktopWidgetKind.Gpu, _settings.ShowGpuWidget, persist: false);
-            SetCostWidgetVisible(_settings.ShowCostWidget, persist: false);
-            SetRamWidgetVisible(_settings.ShowRamWidget, persist: false);
-            SetNetworkWidgetVisible(_settings.ShowNetworkWidget, persist: false);
-            if (!_settings.PauseWidgetsInFullscreen)
-            {
-                _cpuWidget?.SetFullscreenSuspended(false);
-                _gpuWidget?.SetFullscreenSuspended(false);
-                _costWidget?.SetFullscreenSuspended(false);
-                _ramWidget?.SetFullscreenSuspended(false);
-                _networkWidget?.SetFullscreenSuspended(false);
-            }
+            foreach (var entry in _widgets) SetWidgetVisible(entry, entry.IsEnabled(), persist: false);
+            SetWidgetsHidden(_widgetsHidden);
+            ApplyHotkey();
             _widgetLayoutPaused = false;
             SyncAllWidgetOptions();
         }
@@ -1066,56 +996,28 @@ namespace HotCPU
                     }
                     oldIcon?.Dispose();
 
-                    // NotifyIcon.Text is limited to 63 characters on older
-                    // Windows versions; the Windows 10/11 API accepts more but
-                    // we keep the message short to stay compatible.
                     string hoverText = id == "DEFAULT_CPU"
-                        ? TruncateTooltip(reading.TooltipText)
-                        : "HotCPU";
-                    try { notifyIcon.Text = hoverText; } catch { }
+                        ? TrayHoverText.ForMain(reading)
+                        : selectedSensor != null
+                            ? TrayHoverText.ForSensor(hardwareName ?? "", selectedSensor, isNetworkHardware)
+                            : "HotCPU";
+                    if (notifyIcon.Text != hoverText) notifyIcon.Text = hoverText;
                 }
                 catch { }
             }
 
             // Automatically suspend widget animations and hide widgets while a
             // fullscreen game/video/presentation is active.
-            bool hasActiveWidgets = (_cpuWidget != null && !_cpuWidget.IsDisposed && _settings.ShowCpuWidget)
-                                 || (_gpuWidget != null && !_gpuWidget.IsDisposed && _settings.ShowGpuWidget)
-                                 || (_costWidget != null && !_costWidget.IsDisposed && _settings.ShowCostWidget)
-                                 || (_ramWidget != null && !_ramWidget.IsDisposed && _settings.ShowRamWidget)
-                                 || (_networkWidget != null && !_networkWidget.IsDisposed && _settings.ShowNetworkWidget);
-            if (hasActiveWidgets)
+            var active = _widgets.Where(e => e.IsOpen && e.IsEnabled()).ToList();
+            if (active.Count > 0)
             {
-                bool suspendForFullscreen = IsFullscreenPauseActive();
-                _cpuWidget?.SetFullscreenSuspended(suspendForFullscreen);
-                _gpuWidget?.SetFullscreenSuspended(suspendForFullscreen);
-                _costWidget?.SetFullscreenSuspended(suspendForFullscreen);
-                _ramWidget?.SetFullscreenSuspended(suspendForFullscreen);
-                _networkWidget?.SetFullscreenSuspended(suspendForFullscreen);
-
-                if (!suspendForFullscreen)
+                bool suspend = ShouldSuspendWidgets();
+                foreach (var entry in active)
                 {
-                    if (_cpuWidget != null && !_cpuWidget.IsDisposed && _cpuWidget.Visible)
-                        _cpuWidget.UpdateData(reading);
-                    if (_gpuWidget != null && !_gpuWidget.IsDisposed && _gpuWidget.Visible)
-                        _gpuWidget.UpdateData(reading);
-                    if (_costWidget != null && !_costWidget.IsDisposed && _costWidget.Visible)
-                        _costWidget.UpdateSnapshot(_powerTracker.GetSnapshot());
-                    if (_ramWidget != null && !_ramWidget.IsDisposed && _ramWidget.Visible)
-                        _ramWidget.UpdateSnapshot(_systemMetricsTracker.GetRamSnapshot());
-                    if (_networkWidget != null && !_networkWidget.IsDisposed && _networkWidget.Visible)
-                        _networkWidget.UpdateSnapshot(_systemMetricsTracker.GetNetworkSnapshot());
+                    entry.Window!.SetFullscreenSuspended(suspend);
+                    if (!suspend && entry.Window.Visible) entry.Update(entry.Window, reading);
                 }
             }
-        }
-
-        private static string TruncateTooltip(string text)
-        {
-            // NotifyIcon.Text has a historical 63-character limit. Keep within
-            // bounds and append an ellipsis when we truncate.
-            const int Limit = 63;
-            if (string.IsNullOrEmpty(text) || text.Length <= Limit) return text ?? string.Empty;
-            return text.Substring(0, Limit - 1) + "…";
         }
 
         private void UpdateDriverStatusMenu(TemperatureReading reading)
@@ -1183,7 +1085,9 @@ namespace HotCPU
             ShowTemperatureAlert(new(reading.CpuName, Math.Max(_settings.CpuLimits.Critical, reading.Temperature)), sound);
         }
 
-        private void ShowBalloon(string titleKey, string textKey)
+        private void ShowBalloon(string titleKey, string textKey) => ShowBalloonText(S(titleKey), S(textKey));
+
+        private void ShowBalloonText(string title, string text)
         {
             // Use the first visible tray icon to host the balloon. There will
             // always be at least one by the time this runs because
@@ -1197,8 +1101,8 @@ namespace HotCPU
 
             try
             {
-                host.BalloonTipTitle = S(titleKey);
-                host.BalloonTipText = S(textKey);
+                host.BalloonTipTitle = title;
+                host.BalloonTipText = text;
                 host.BalloonTipIcon = ToolTipIcon.Warning;
                 host.ShowBalloonTip(8000);
             }
@@ -1229,11 +1133,8 @@ namespace HotCPU
             _notifyIcons.Clear();
             
             _contextMenu.Dispose();
-            _cpuWidget?.Dispose();
-            _gpuWidget?.Dispose();
-            _costWidget?.Dispose();
-            _ramWidget?.Dispose();
-            _networkWidget?.Dispose();
+            foreach (var entry in _widgets) entry.Window?.Dispose();
+            _hotkey.Dispose();
             _uiInvoker.Dispose();
         }
 

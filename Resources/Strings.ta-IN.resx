@@ -817,4 +817,79 @@ HotCPU மதிப்பெண், உச்ச வெப்பநிலை, CP
   <data name="Alert_Text" xml:space="preserve">
     <value>{0} ஆபத்தான வரம்பில் நீடிக்கிறது. குளிரூட்டலைச் சரிபார்க்கவும் அல்லது கனமான நிரல்களை மூடவும்.</value>
   </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>கிளிக்குகள் விட்ஜெட்களை ஊடுருவட்டும்</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>அப்போது விட்ஜெட்கள் மவுஸைப் புறக்கணிக்கும். இதை இங்கே அல்லது ட்ரே ஐகான் மெனுவில் "டெஸ்க்டாப் விட்ஜெட்கள்" பகுதியில் அணைக்கலாம்.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>எல்லா விட்ஜெட்களையும் மறை</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>எல்லா விட்ஜெட்களையும் காட்டு</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>எல்லா விட்ஜெட்களையும் மறைக்க/காட்ட குறுக்குவழி:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>பெட்டியைக் கிளிக் செய்து விசைகளைச் சேர்த்து அழுத்தவும்.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>அழி</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>பிற நிரல்கள் இந்தச் சேர்க்கையை அடிக்கடி பயன்படுத்துகின்றன. Ctrl+Alt அல்லது Alt+Shift உடன் ஓர் எழுத்து அல்லது எண், அல்லது Ctrl அல்லது Alt உடன் ஒரு செயல்பாட்டு விசையைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} உங்கள் விசைப்பலகையில் ஓர் எழுத்தைத் தட்டச்சு செய்கிறது. வேறு சேர்க்கையைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} ஏற்கனவே வேறு நிரலால் பயன்படுத்தப்படுகிறது. அமைப்புகளில் வேறு சேர்க்கையைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>வட்டு விட்ஜெட்</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>வட்டு</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>காட்ட வேண்டிய வட்டு</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>தானியங்கி (Windows வட்டு)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>இந்த வட்டு தன் வெப்பநிலையைத் தெரிவிப்பதில்லை.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>வேகம்</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>படித்தல்</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>எழுதுதல்</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>அமைப்புகள் காப்புப்பிரதி</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>கோப்பில் சேமி...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>கோப்பிலிருந்து ஏற்று...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>உங்கள் அமைப்புகளை இந்தக் கோப்பில் உள்ளவற்றால் மாற்றவா? சென்சார் தேர்வுகள், விட்ஜெட் இடங்கள், பதிவு செய்தல், தொடக்கம் ஆகியவை இந்த கணினியில் உள்ளபடியே இருக்கும்.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>இது HotCPU அமைப்புகள் கோப்பு அல்ல அல்லது சேதமடைந்துள்ளது. எதுவும் மாற்றப்படவில்லை.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>கோப்பைச் சேமிக்க முடியவில்லை.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU அமைப்புகள்</value>
+  </data>
 </root>
