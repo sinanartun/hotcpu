@@ -1097,6 +1097,18 @@ HotCPU speichert Punktzahl, Höchsttemperatur und CPU-Leistung automatisch.</val
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>Klicken, um die CPU-Temperatur einzurichten</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU-Update verfügbar</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Im Microsoft Store gibt es eine neuere Version von HotCPU. Sie haben Version {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Einmal täglich nach Updates suchen</value>
+  </data>
 </root>
 
 

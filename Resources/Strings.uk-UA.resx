@@ -1097,4 +1097,16 @@ HotCPU сам збереже результат, максимальну темп
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>Натисніть, щоб налаштувати температуру ЦП</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Доступне оновлення HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>У Microsoft Store є новіша версія HotCPU. У вас версія {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Оновити</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Перевіряти оновлення раз на день</value>
+  </data>
 </root>

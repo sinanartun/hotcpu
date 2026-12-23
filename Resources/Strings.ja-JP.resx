@@ -1097,6 +1097,18 @@ Windows を再起動すると、CPU 温度が自動的に表示されます。</
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>クリックして CPU 温度を設定</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU の更新があります</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store に HotCPU の新しいバージョンがあります。お使いのバージョンは {0} です。</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>1 日に 1 回更新を確認する</value>
+  </data>
 </root>
 
 

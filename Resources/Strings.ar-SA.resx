@@ -1097,6 +1097,18 @@
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>انقر لإعداد حرارة المعالج</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>يتوفر تحديث لـ HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>يوجد إصدار أحدث من HotCPU في Microsoft Store. الإصدار المثبّت لديك هو {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>التحقق من وجود تحديثات مرة واحدة يوميًا</value>
+  </data>
 </root>
 
 

@@ -1097,6 +1097,18 @@ HotCPU сам сохранит результат, максимальную те
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>Нажмите, чтобы настроить температуру ЦП</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Доступно обновление HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>В Microsoft Store есть более новая версия HotCPU. У вас версия {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Проверять обновления раз в день</value>
+  </data>
 </root>
 
 

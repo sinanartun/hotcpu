@@ -166,6 +166,13 @@ namespace HotCPU
         /// <summary>The setup window for the CPU temperature opened by itself once; it does not do that again.</summary>
         public bool DriverSetupOffered { get; set; } = false;
 
+        /// <summary>Look once a day for a newer version in the Microsoft Store (see <see cref="UpdateReminder"/>).</summary>
+        public bool CheckForUpdates { get; set; } = true;
+        /// <summary>The last check that the Store answered.</summary>
+        public DateTime? LastUpdateCheckUtc { get; set; }
+        /// <summary>The newer version that the user was told about; the window does not come again for it.</summary>
+        public string? OfferedUpdate { get; set; }
+
         public System.Drawing.Color GetCoolColorValue() => System.Drawing.Color.FromArgb(CoolColor);
         public System.Drawing.Color GetWarmColorValue() => System.Drawing.Color.FromArgb(WarmColor);
         public System.Drawing.Color GetHotColorValue() => System.Drawing.Color.FromArgb(HotColor);

@@ -1097,4 +1097,16 @@ HotCPU sẽ tự ghi lại điểm, nhiệt độ cao nhất và công suất CP
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>Nhấp để thiết lập nhiệt độ CPU</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Có bản cập nhật HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store có phiên bản HotCPU mới hơn. Bạn đang dùng phiên bản {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Cập nhật</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Kiểm tra bản cập nhật mỗi ngày một lần</value>
+  </data>
 </root>

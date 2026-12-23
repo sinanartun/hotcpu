@@ -941,6 +941,18 @@ HotCPU स्कोर, अधिकतम तापमान और CPU पा�
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>CPU तापमान सेट अप करने के लिए क्लिक करें</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU का अपडेट उपलब्ध है</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store में HotCPU का नया संस्करण उपलब्ध है। आपके पास संस्करण {0} है।</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>अपडेट करें</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>दिन में एक बार अपडेट की जाँच करें</value>
+  </data>
 </root>
 
 

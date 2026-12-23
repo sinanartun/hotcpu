@@ -941,4 +941,16 @@ HotCPU స్కోరు, గరిష్ఠ ఉష్ణోగ్రత, CPU �
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>CPU ఉష్ణోగ్రతను సెటప్ చేయడానికి క్లిక్ చేయండి</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU అప్‌డేట్ అందుబాటులో ఉంది</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Storeలో HotCPU కొత్త వెర్షన్ ఉంది. మీ వద్ద ఉన్నది వెర్షన్ {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>అప్‌డేట్ చేయండి</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>రోజుకు ఒకసారి అప్‌డేట్‌ల కోసం తనిఖీ చేయి</value>
+  </data>
 </root>

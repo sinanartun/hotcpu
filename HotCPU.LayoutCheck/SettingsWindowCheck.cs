@@ -63,7 +63,27 @@ namespace HotCPU.LayoutCheck
                 CheckChildren(dialog, name, faults);
             }
             CheckDriverSetup(language, scale, shots, settings, faults);
+            CheckUpdate(language, scale, shots, settings, faults);
             return faults;
+        }
+
+        private static void CheckUpdate(string language, int scale, string shots, AppSettings settings, List<string> faults)
+        {
+            using var form = new UpdateForm(Helpers.ThemeHelper.GetTheme(settings), () => { })
+            {
+                StartPosition = FormStartPosition.Manual,
+                Location = new Point(-20000, 0),
+                ShowInTaskbar = false,
+            };
+            form.Show();
+            Application.DoEvents();
+            if (shots.Length > 0)
+            {
+                // The picture comes from the screen composition, which is a little behind.
+                for (int i = 0; i < 20; i++, Thread.Sleep(15)) Application.DoEvents();
+                Save(form, Path.Combine(shots, $"{language}_{scale}_Update.png"));
+            }
+            CheckChildren(form, "Update", faults);
         }
 
         /// <summary>Every step of the CPU temperature setup, with the longest texts it can have.</summary>

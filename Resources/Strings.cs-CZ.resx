@@ -1097,4 +1097,16 @@ HotCPU automaticky uloží skóre, nejvyšší teplotu a výkon CPU.</value>
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>Kliknutím nastavíte teplotu CPU</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Je dostupná aktualizace HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>V Microsoft Store je novější verze HotCPU. Máte verzi {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Aktualizovat</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Jednou denně kontrolovat aktualizace</value>
+  </data>
 </root>

@@ -1097,4 +1097,16 @@ HotCPU sparar poäng, högsta temperatur och CPU-effekt automatiskt.</value>
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>Klicka för att konfigurera CPU-temperaturen</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Uppdatering av HotCPU finns</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Det finns en nyare version av HotCPU i Microsoft Store. Du har version {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Uppdatera</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Sök efter uppdateringar en gång om dagen</value>
+  </data>
 </root>

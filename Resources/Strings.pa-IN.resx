@@ -941,4 +941,16 @@ HotCPU ਸਕੋਰ, ਵੱਧ ਤੋਂ ਵੱਧ ਤਾਪਮਾਨ ਅਤੇ 
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>CPU ਤਾਪਮਾਨ ਸੈੱਟ ਅੱਪ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU ਦਾ ਅੱਪਡੇਟ ਉਪਲਬਧ ਹੈ</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store ਵਿੱਚ HotCPU ਦਾ ਨਵਾਂ ਸੰਸਕਰਣ ਉਪਲਬਧ ਹੈ। ਤੁਹਾਡੇ ਕੋਲ ਸੰਸਕਰਣ {0} ਹੈ।</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>ਅੱਪਡੇਟ ਕਰੋ</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ ਅੱਪਡੇਟ ਦੀ ਜਾਂਚ ਕਰੋ</value>
+  </data>
 </root>

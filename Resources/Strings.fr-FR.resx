@@ -1097,6 +1097,18 @@ HotCPU enregistre automatiquement le score, la température maximale et la puiss
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>Cliquez pour configurer la température du CPU</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Mise à jour de HotCPU disponible</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Une version plus récente de HotCPU est disponible dans le Microsoft Store. Vous avez la version {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Mettre à jour</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Rechercher les mises à jour une fois par jour</value>
+  </data>
 </root>
 
 

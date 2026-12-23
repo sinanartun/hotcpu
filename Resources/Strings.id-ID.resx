@@ -1097,4 +1097,16 @@ HotCPU mencatat skor, suhu puncak, dan daya CPU secara otomatis.</value>
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>Klik untuk menyiapkan suhu CPU</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Pembaruan HotCPU tersedia</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Versi HotCPU yang lebih baru tersedia di Microsoft Store. Versi Anda {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Perbarui</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Periksa pembaruan sekali sehari</value>
+  </data>
 </root>

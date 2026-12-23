@@ -941,4 +941,16 @@ HotCPU স্কোর, সর্বোচ্চ তাপমাত্রা ও
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>CPU তাপমাত্রা সেট আপ করতে ক্লিক করুন</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU-এর আপডেট পাওয়া যাচ্ছে</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store-এ HotCPU-এর নতুন সংস্করণ আছে। আপনার সংস্করণ {0}।</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>আপডেট করুন</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>দিনে একবার আপডেট আছে কি না দেখুন</value>
+  </data>
 </root>

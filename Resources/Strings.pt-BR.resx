@@ -1097,6 +1097,18 @@ O HotCPU registra a pontuação, a temperatura máxima e a potência da CPU auto
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>Clique para configurar a temperatura da CPU</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Atualização do HotCPU disponível</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Há uma versão mais recente do HotCPU na Microsoft Store. Você tem a versão {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Atualizar</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Procurar atualizações uma vez por dia</value>
+  </data>
 </root>
 
 

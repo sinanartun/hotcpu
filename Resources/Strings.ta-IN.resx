@@ -941,4 +941,16 @@ HotCPU மதிப்பெண், உச்ச வெப்பநிலை, CP
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>CPU வெப்பநிலையை அமைக்க கிளிக் செய்யவும்</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU புதுப்பிப்பு உள்ளது</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store-இல் HotCPU-இன் புதிய பதிப்பு உள்ளது. உங்களிடம் பதிப்பு {0} உள்ளது.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>புதுப்பி</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>நாளுக்கு ஒருமுறை புதுப்பிப்புகளைச் சரிபார்</value>
+  </data>
 </root>

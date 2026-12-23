@@ -44,6 +44,8 @@ namespace HotCPU
         private ToolStripMenuItem? _retrySensorsItem;
         private bool _skippedHardwareShown;
         private readonly TemperatureAlertMonitor _alertMonitor = new();
+        private readonly System.Windows.Forms.Timer _updateTimer = new() { Interval = 60_000 };
+        private UpdateForm? _updateForm;
 
         public TrayIconManager(TemperatureService temperatureService, LoggerService loggerService, AppSettings settings, Action exitAction, Func<Task> startSensors)
         {
@@ -87,6 +89,23 @@ namespace HotCPU
 
             _hotkey.Pressed += ToggleWidgetsHidden;
             ApplyHotkey();
+
+            var updates = new UpdateReminder(_settings, StoreUpdates.FindAsync,
+                () => _disposed || _driverSetupForm != null || Helpers.FullscreenDetector.IsFullscreenAppActive(), ShowUpdate);
+            _updateTimer.Tick += async (_, _) =>
+            {
+                try { await updates.TickAsync(DateTime.UtcNow); }
+                catch (Exception ex) { DebugLog.Error("Update", "Showing the update failed", ex); }
+            };
+            _updateTimer.Start();
+        }
+
+        private void ShowUpdate()
+        {
+            using var scaling = Helpers.ScalingScope.MainMonitor();
+            _updateForm?.Dispose();
+            _updateForm = new UpdateForm(Helpers.ThemeHelper.GetTheme(_settings), StoreUpdates.OpenProductPage);
+            _updateForm.Show();
         }
 
         /// <summary>One kind of desktop widget: its setting, its window and its menu item.</summary>
@@ -1061,6 +1080,8 @@ namespace HotCPU
             _temperatureService.TemperatureChanged -= OnTemperatureChanged;
             Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
             _displayChangeTimer.Dispose();
+            _updateTimer.Dispose();
+            _updateForm?.Dispose();
             
             // Dispose all icons - unsubscribe events first
             foreach (var icon in _notifyIcons.Values)

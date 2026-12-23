@@ -1097,4 +1097,16 @@ HotCPU اسکور، زیادہ سے زیادہ درجہ حرارت اور CPU پ
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>CPU درجہ حرارت سیٹ اپ کرنے کے لیے کلک کریں</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU کی اپ ڈیٹ دستیاب ہے</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store میں HotCPU کا نیا ورژن موجود ہے۔ آپ کے پاس ورژن {0} ہے۔</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>اپ ڈیٹ کریں</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>دن میں ایک بار اپ ڈیٹس چیک کریں</value>
+  </data>
 </root>

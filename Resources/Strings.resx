@@ -1097,6 +1097,18 @@ HotCPU will automatically record your score, peak temperature, and CPU power.</v
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>Click to set up CPU temperature</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU update available</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>A newer version of HotCPU is in the Microsoft Store. You have version {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Check for updates once a day</value>
+  </data>
 </root>
 
 

@@ -170,6 +170,7 @@ namespace HotCPU
         private readonly Action<bool>? _showTestAlert;
         private bool _origUseFahrenheit;
         private CheckBox _startWithWindowsCheck = null!;
+        private CheckBox _checkForUpdatesCheck = null!;
         private CheckBox _showTrayTempCheck = null!;
         private BenchmarkDashboardControl _benchmarkDashboard = null!;
         private ThemedSlider _fontSizeTrack = null!;
@@ -1316,6 +1317,16 @@ namespace HotCPU
                 UseVisualStyleBackColor = true
             };
             page.Controls.Add(_showTrayTempCheck);
+            y += 25;
+
+            _checkForUpdatesCheck = new CheckBox
+            {
+                Text = S("SettingsForm_General_CheckForUpdates"),
+                Location = new Point(x, y),
+                AutoSize = true,
+                UseVisualStyleBackColor = true
+            };
+            page.Controls.Add(_checkForUpdatesCheck);
             y += 34;
 
             page.Controls.Add(new Label { Text = S("SettingsForm_Backup_Title"), Font = BoldUiFont, Location = new Point(x, y), AutoSize = true });
@@ -2686,6 +2697,7 @@ namespace HotCPU
             {
                 _settings.Language = selectedLanguage.CultureCode;
             }
+            _settings.CheckForUpdates = _checkForUpdatesCheck.Checked;
         }
 
         private void PopulateLanguageCombo()
@@ -2761,6 +2773,7 @@ namespace HotCPU
             }
 
             _startWithWindowsCheck.Checked = _settings.StartWithWindows;
+            _checkForUpdatesCheck.Checked = _settings.CheckForUpdates;
             _showTrayTempCheck.Checked = _settings.ShowTrayIconTemperature;
             _benchmarkDashboard.DisplayName = _settings.BenchmarkDisplayName ?? "";
 
@@ -3027,6 +3040,7 @@ namespace HotCPU
             }
 
             _settings.StartWithWindows = _startWithWindowsCheck.Checked;
+            _settings.CheckForUpdates = _checkForUpdatesCheck.Checked;
             _settings.ShowTrayIconTemperature = _showTrayTempCheck.Checked;
             _settings.BenchmarkDisplayName = _benchmarkDashboard.DisplayName;
             _settings.UseGradientColors = _useGradientCheck.Checked;

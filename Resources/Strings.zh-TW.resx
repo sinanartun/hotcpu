@@ -1097,4 +1097,16 @@ HotCPU 會自動記錄分數、最高溫度和 CPU 功耗。</value>
   <data name="Setup_WidgetHint" xml:space="preserve">
     <value>按一下以設定 CPU 溫度</value>
   </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU 有可用的更新</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store 中有較新版本的 HotCPU。您目前的版本是 {0}。</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>每天檢查一次更新</value>
+  </data>
 </root>
