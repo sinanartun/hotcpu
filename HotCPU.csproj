@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>HotCPU</AssemblyName>
-    <Version>1.0.10.0</Version>
+    <Version>1.0.11.0</Version>
     <Company>HotCPU</Company>
     <Product>HotCPU - CPU Temperature Monitor</Product>
     <Description>A lightweight system tray application to monitor CPU temperature</Description>
@@ -35,6 +35,7 @@
 
   <ItemGroup>
     <Compile Remove="HotCPU.Tests\**" />
+    <Compile Remove="store\**" />
     <EmbeddedResource Remove="HotCPU.Tests\**" />
     <None Remove="HotCPU.Tests\**" />
   </ItemGroup>
