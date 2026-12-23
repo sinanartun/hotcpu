@@ -9,7 +9,7 @@
 | Arşiv | [23 Aralık 2026 tarihli lisans kopyası](Mixkit-Stock-Music-Free-2026-12-23.html) |
 | Kullanım | Microsoft Store tanıtımı için 01:15,98–01:39,98 arasındaki 24 saniye. Ses düzeyi ayarlandı, giriş ve çıkış yumuşatıldı. |
 
-**“Pitbull” içeren dosyalar** — [Türkçe fragman](../tr/HotCPU-Pitbull.mp4), [İngilizce fragman](../en/HotCPU-Pitbull.mp4) ve [Türkçe önizleme](../HotCPU-Pitbull-Preview-TR.mp4). Kaynak bilgisi üç dosyanın da yorum alanında yer alır.
+**“Pitbull” içeren dosyalar** — [29 dildeki fragmanlar](../localized/README.md), [Türkçe fragman](../tr/HotCPU-Pitbull.mp4), [İngilizce fragman](../en/HotCPU-Pitbull.mp4) ve [Türkçe önizleme](../HotCPU-Pitbull-Preview-TR.mp4). Kaynak bilgisi her MP4 dosyasının yorum alanında yer alır.
 
 Önceki `HotCPU.mp4` dosyalarında ilk hazırlanan özgün müzik var. Bu kayıt yalnızca “Pitbull” için geçerlidir. Uygulamanın MIT lisansı bu parçayı kapsamaz.
 

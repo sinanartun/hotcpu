@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HotCPU · 29 dilde tanıtım</title>
+<style>
+*{box-sizing:border-box}body{background:#0b0c14;color:#f7f6fc;font:16px/1.5 "Segoe UI",sans-serif;margin:0}
+main{display:grid;grid-template-columns:310px minmax(0,1fr);margin:auto;max-width:1850px}
+nav{height:100vh;overflow:auto;background:#111320;padding:18px 16px 40px;scrollbar-color:#37384b #111320}
+h1{font-size:29px;letter-spacing:-1px;margin:6px 12px 24px}h1 span{color:#ff735d}
+h2{font-size:13px;font-weight:600;letter-spacing:.5px;color:#acaec8;margin:24px 12px 9px}
+button{color:inherit;cursor:pointer;background:transparent;border:0;width:100%;padding:10px 12px;border-radius:8px;display:flex;align-items:center;text-align:left;justify-content:space-between;font:inherit;font-size:15px;gap:6px}button:hover{background:#27283a}button[aria-pressed=true]{background:#45232b;color:#ffa18d}small{font-size:12px;color:#b1b2c5;white-space:nowrap}
+article{min-width:0;padding:clamp(20px,4vw,70px);align-self:center}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:12px;flex-wrap:wrap}
+h3{font-size:clamp(23px,2.4vw,38px);letter-spacing:-.7px;margin:0}
+header span,p{color:#b4b6ce;font-size:15px}
+video{width:100%;aspect-ratio:16/9;max-height:68vh;border-radius:14px;display:block;background:#050609;box-shadow:0 12px 36px #0005}
+footer{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+a{color:inherit;text-decoration:none;padding:11px 20px;border-radius:8px;background:#212337;font-weight:600;font-size:15px}a:first-child{background:#ff705c;color:#220e0b}a:hover{filter:brightness(1.2)}
+@media(max-width:850px){main{display:flex;flex-direction:column-reverse}nav{height:auto}button{padding:13px}article{width:100%}h1{font-size:24px}}
+</style>
+<main><nav aria-label="Dil seçimi"><h1>Hot<span>CPU</span> <small>29 dil</small></h1><h2>Avrupa</h2><button id="en-US" type="button" aria-pressed="false">İngilizce<small>en-US</small></button>
+<button id="tr-TR" type="button" aria-pressed="false">Türkçe<small>tr-TR</small></button>
+<button id="de-DE" type="button" aria-pressed="false">Almanca<small>de-DE</small></button>
+<button id="fr-FR" type="button" aria-pressed="false">Fransızca<small>fr-FR</small></button>
+<button id="es-ES" type="button" aria-pressed="false">İspanyolca<small>es-ES</small></button>
+<button id="it-IT" type="button" aria-pressed="false">İtalyanca<small>it-IT</small></button>
+<button id="pt-BR" type="button" aria-pressed="false">Portekizce (Brezilya)<small>pt-BR</small></button>
+<button id="nl-NL" type="button" aria-pressed="false">Felemenkçe<small>nl-NL</small></button>
+<button id="sv-SE" type="button" aria-pressed="false">İsveççe<small>sv-SE</small></button>
+<button id="pl-PL" type="button" aria-pressed="false">Lehçe<small>pl-PL</small></button>
+<button id="cs-CZ" type="button" aria-pressed="false">Çekçe<small>cs-CZ</small></button>
+<button id="ru-RU" type="button" aria-pressed="false">Rusça<small>ru-RU</small></button>
+<button id="uk-UA" type="button" aria-pressed="false">Ukraynaca<small>uk-UA</small></button>
+<h2>Orta Doğu ve Afrika</h2><button id="ar-SA" type="button" aria-pressed="false">Arapça<small>ar-SA</small></button>
+<button id="fa-IR" type="button" aria-pressed="false">Farsça<small>fa-IR</small></button>
+<button id="sw-KE" type="button" aria-pressed="false">Svahili<small>sw-KE</small></button>
+<h2>Güney Asya</h2><button id="ur-PK" type="button" aria-pressed="false">Urduca<small>ur-PK</small></button>
+<button id="hi-IN" type="button" aria-pressed="false">Hintçe<small>hi-IN</small></button>
+<button id="bn-BD" type="button" aria-pressed="false">Bengalce<small>bn-BD</small></button>
+<button id="pa-IN" type="button" aria-pressed="false">Pencapça<small>pa-IN</small></button>
+<button id="ta-IN" type="button" aria-pressed="false">Tamilce<small>ta-IN</small></button>
+<button id="te-IN" type="button" aria-pressed="false">Telugu<small>te-IN</small></button>
+<button id="mr-IN" type="button" aria-pressed="false">Marathi<small>mr-IN</small></button>
+<h2>Doğu ve Güneydoğu Asya</h2><button id="zh-CN" type="button" aria-pressed="false">Çince (Basitleştirilmiş)<small>zh-CN</small></button>
+<button id="zh-TW" type="button" aria-pressed="false">Çince (Geleneksel)<small>zh-TW</small></button>
+<button id="ja-JP" type="button" aria-pressed="false">Japonca<small>ja-JP</small></button>
+<button id="ko-KR" type="button" aria-pressed="false">Korece<small>ko-KR</small></button>
+<button id="vi-VN" type="button" aria-pressed="false">Vietnamca<small>vi-VN</small></button>
+<button id="id-ID" type="button" aria-pressed="false">Endonezce<small>id-ID</small></button>
+</nav>
+<article><header><h3 id="language"></h3><span>Microsoft Store · 24 sn · 1080p · 30 FPS</span></header>
+<video id="film" controls playsinline preload="metadata"></video>
+<p>HotCPU | <bdi id="title"></bdi></p>
+<footer><a id="open">MP4’ü aç</a><a id="cover">Kapak görseli</a><a id="text">Mağaza başlığı</a></footer>
+<p>Müzik · Michael Ramir C. — Pitbull</p></article></main>
+<script>
+const data=[{"code": "en-US", "name": "İngilizce", "title": "Live desktop widgets"}, {"code": "tr-TR", "name": "Türkçe", "title": "Canlı masaüstü göstergeleri"}, {"code": "de-DE", "name": "Almanca", "title": "Live-Widgets für den Desktop"}, {"code": "fr-FR", "name": "Fransızca", "title": "Widgets de bureau en temps réel"}, {"code": "es-ES", "name": "İspanyolca", "title": "Widgets de escritorio en tiempo real"}, {"code": "it-IT", "name": "İtalyanca", "title": "Widget desktop in tempo reale"}, {"code": "pt-BR", "name": "Portekizce (Brezilya)", "title": "Widgets em tempo real no desktop"}, {"code": "nl-NL", "name": "Felemenkçe", "title": "Live widgets op je bureaublad"}, {"code": "sv-SE", "name": "İsveççe", "title": "Skrivbordswidgetar i realtid"}, {"code": "pl-PL", "name": "Lehçe", "title": "Widżety pulpitu na żywo"}, {"code": "cs-CZ", "name": "Çekçe", "title": "Widgety na ploše v reálném čase"}, {"code": "ru-RU", "name": "Rusça", "title": "Виджеты рабочего стола в реальном времени"}, {"code": "uk-UA", "name": "Ukraynaca", "title": "Віджети робочого столу в реальному часі"}, {"code": "ar-SA", "name": "Arapça", "title": "أدوات سطح المكتب المباشرة"}, {"code": "fa-IR", "name": "Farsça", "title": "ویجت‌های زندهٔ دسکتاپ"}, {"code": "sw-KE", "name": "Svahili", "title": "Wijeti za eneo-kazi za wakati halisi"}, {"code": "ur-PK", "name": "Urduca", "title": "ڈیسک ٹاپ پر لائیو ویجٹس"}, {"code": "hi-IN", "name": "Hintçe", "title": "लाइव डेस्कटॉप विजेट"}, {"code": "bn-BD", "name": "Bengalce", "title": "লাইভ ডেস্কটপ উইজেট"}, {"code": "pa-IN", "name": "Pencapça", "title": "ਲਾਈਵ ਡੈਸਕਟਾਪ ਵਿਜੇਟ"}, {"code": "ta-IN", "name": "Tamilce", "title": "நேரலை டெஸ்க்டாப் விட்ஜெட்டுகள்"}, {"code": "te-IN", "name": "Telugu", "title": "లైవ్ డెస్క్‌టాప్ విడ్జెట్‌లు"}, {"code": "mr-IN", "name": "Marathi", "title": "लाइव्ह डेस्कटॉप विजेट्स"}, {"code": "zh-CN", "name": "Çince (Basitleştirilmiş)", "title": "实时桌面小组件"}, {"code": "zh-TW", "name": "Çince (Geleneksel)", "title": "即時桌面小工具"}, {"code": "ja-JP", "name": "Japonca", "title": "リアルタイムデスクトップウィジェット"}, {"code": "ko-KR", "name": "Korece", "title": "실시간 데스크톱 위젯"}, {"code": "vi-VN", "name": "Vietnamca", "title": "Tiện ích máy tính theo thời gian thực"}, {"code": "id-ID", "name": "Endonezce", "title": "Widget desktop real-time"}];
+const el=id=>document.getElementById(id);
+function choose(code){
+ const item=data.find(v=>v.code===code)||data[1];
+ const film=el('film');
+ const path=item.code+'/';
+ const playing=!film.paused;
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.id===item.code)));
+ el('language').textContent=item.name;
+ el('title').textContent=item.title;
+ el('title').lang=item.code;
+ film.poster=el('cover').href=path+'Thumbnail.png';
+ film.src=el('open').href=path+'HotCPU-'+item.code+'.mp4';
+ el('text').href=path+'Title.txt';
+ if(playing)film.play().catch(()=>{});
+}
+for(const v of data)el(v.code).onclick=()=>{location.hash=v.code;if(innerWidth<=850)scrollTo(0,0)};
+window.onhashchange=()=>choose(location.hash.slice(1));
+choose(location.hash.slice(1));
+</script></html>
