@@ -247,19 +247,47 @@ namespace HotCPU
             return value; // LibreHardwareMonitor Throughput defaults to B/s
         }
 
+        /// <summary>
+        /// Format a network speed measured in bytes per second as bits per second
+        /// (Kbps, Mbps, Gbps), the unit internet connections are sold in.
+        /// </summary>
         internal static string FormatSpeed(double bytesPerSec)
         {
-            if (double.IsNaN(bytesPerSec) || double.IsInfinity(bytesPerSec) || bytesPerSec < 0)
-                bytesPerSec = 0;
+            double bits = ToBits(bytesPerSec);
 
-            if (bytesPerSec >= 1_000_000_000d)
-                return $"{(bytesPerSec / 1_000_000_000d).ToString("0.00", CultureInfo.InvariantCulture)} GB/s";
-            if (bytesPerSec >= 1_000_000d)
-                return $"{(bytesPerSec / 1_000_000d).ToString(bytesPerSec >= 100_000_000d ? "0.0" : "0.00", CultureInfo.InvariantCulture)} MB/s";
-            if (bytesPerSec >= 1_000d)
-                return $"{(bytesPerSec / 1_000d).ToString("0.0", CultureInfo.InvariantCulture)} KB/s";
-            return $"{Math.Round(bytesPerSec):0} B/s";
+            // Thresholds sit just below each unit so rounding never prints "1000 Mbps".
+            if (bits >= 999_500_000d)
+                return $"{(bits / 1_000_000_000d).ToString("0.00", CultureInfo.InvariantCulture)} Gbps";
+            if (bits >= 999_500d)
+                return $"{FormatThreeDigits(bits / 1_000_000d)} Mbps";
+            if (bits >= 999.5d)
+                return $"{FormatThreeDigits(bits / 1_000d)} Kbps";
+            return $"{Math.Round(bits):0} bps";
         }
+
+        /// <summary>
+        /// Same as <see cref="FormatSpeed"/>, shortened for a 16x16 tray icon: "40K", ".4M", "05M", "2G".
+        /// Four characters on one line are unreadable there, so 100 Mbps and up puts the unit on a second line.
+        /// </summary>
+        internal static string FormatSpeedCompact(double bytesPerSec)
+        {
+            double bits = ToBits(bytesPerSec);
+            if (bits >= 999_500_000d)
+                return $"{Math.Min(999, Math.Round(bits / 1_000_000_000d)):0}G";
+            if (bits >= 99_500_000d)
+                return $"{Math.Round(bits / 1_000_000d):0}\nM";
+            if (bits >= 950_000d)
+                return $"{Math.Round(bits / 1_000_000d):00}M";
+            if (bits >= 99_500d)
+                return $".{Math.Round(bits / 100_000d):0}M";
+            return $"{Math.Round(bits / 1_000d):00}K";
+        }
+
+        private static double ToBits(double bytesPerSec) =>
+            double.IsNaN(bytesPerSec) || double.IsInfinity(bytesPerSec) || bytesPerSec < 0 ? 0 : bytesPerSec * 8d;
+
+        private static string FormatThreeDigits(double value) =>
+            value.ToString(value >= 99.95d ? "0" : value >= 9.995d ? "0.0" : "0.00", CultureInfo.InvariantCulture);
 
         internal static string FormatDataSize(double bytes)
         {

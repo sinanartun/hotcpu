@@ -946,7 +946,7 @@ namespace HotCPU
                         }
                         else if (isThroughputSensor && selectedSensor != null)
                         {
-                            text = FormatThroughputInline(selectedSensor);
+                            text = FormatThroughputInline(selectedSensor, isNetworkHardware);
                         }
                         else
                         {
@@ -1150,7 +1150,7 @@ namespace HotCPU
         }
 
 
-        private static string FormatThroughputInline(SensorTemp sensor)
+        private static string FormatThroughputInline(SensorTemp sensor, bool isNetwork)
         {
             float value = sensor.Value;
             if (float.IsNaN(value) || float.IsInfinity(value)) value = 0;
@@ -1166,6 +1166,10 @@ namespace HotCPU
                 "BPS" => value / 8d,
                 _ => value
             };
+
+            // Network speeds are shown in bits, like the network widget; disks stay in bytes.
+            if (isNetwork)
+                return SessionSystemMetricsTracker.FormatSpeedCompact(bytesPerSecond);
 
             double displayValue;
             string suffix;

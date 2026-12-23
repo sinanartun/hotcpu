@@ -49,6 +49,16 @@ namespace HotCPU.Tests
         }
 
         [Fact]
+        public void ToString_ShowsNetworkInBitsAndDiskInBytes()
+        {
+            var net = new SettingsForm.SensorItem("Download Speed", "/nic/x/dl", 12_500_000f, "B/s", isNetwork: true);
+            var disk = new SettingsForm.SensorItem("Read Rate", "/nvme/0/read", 12_500_000f, "B/s");
+
+            Assert.Equal("Download Speed (100 Mbps)", net.ToString());
+            Assert.EndsWith(" MB/s)", disk.ToString());
+        }
+
+        [Fact]
         public void IsSignificantlyNonZero_False_WhenAverageNearZero()
         {
             var item = new SettingsForm.SensorItem(

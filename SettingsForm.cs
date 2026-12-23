@@ -2540,7 +2540,7 @@ namespace HotCPU
                 {
                     bool isSelected = _settings.TraySensorIds.Contains(sensor.Identifier);
                     string displayName = $"{hw.Name} - {sensor.Name}";
-                    _traySensorsCheckList.Items.Add(new SensorItem(displayName, sensor.Identifier, sensor.Value, sensor.Unit, sensor.History), isSelected);
+                    _traySensorsCheckList.Items.Add(new SensorItem(displayName, sensor.Identifier, sensor.Value, sensor.Unit, sensor.History, isNetwork: string.Equals(hw.Type, "Network", StringComparison.OrdinalIgnoreCase)), isSelected);
                 }
             }
 
@@ -2561,7 +2561,7 @@ namespace HotCPU
                 {
                     bool isLogged = _settings.LogSensorIds.Contains(sensor.Identifier);
                     string displayName = $"{hw.Name} - {sensor.Name}";
-                    _logSensorsCheckList.Items.Add(new SensorItem(displayName, sensor.Identifier, sensor.Value, sensor.Unit, sensor.History), isLogged);
+                    _logSensorsCheckList.Items.Add(new SensorItem(displayName, sensor.Identifier, sensor.Value, sensor.Unit, sensor.History, isNetwork: string.Equals(hw.Type, "Network", StringComparison.OrdinalIgnoreCase)), isLogged);
                 }
             }
             _isLoadingSettings = false;
@@ -2642,12 +2642,15 @@ namespace HotCPU
             public string Id { get; }
             public float Value { get; set; }
             public string Unit { get; }
+            /// <summary>Network speeds are shown in bits per second; disk speeds stay in bytes.</summary>
+            public bool IsNetwork { get; }
             /// <summary>Recent samples from TemperatureService (may be empty on first paint).</summary>
             public float[] History { get; private set; }
 
-            public SensorItem(string name, string id, float value, string unit, float[]? history = null)
+            public SensorItem(string name, string id, float value, string unit, float[]? history = null, bool isNetwork = false)
             {
                 Name = name;
+                IsNetwork = isNetwork;
                 Id = id;
                 Value = value;
                 Unit = unit;
@@ -2705,6 +2708,8 @@ namespace HotCPU
 
             public override string ToString()
             {
+                if (Unit == "B/s" && IsNetwork)
+                    return $"{Name} ({SessionSystemMetricsTracker.FormatSpeed(Value)})";
                 if (Unit == "B/s")
                     return $"{Name} ({HotCPU.Helpers.StringHelper.FormatBytesPerSecond(Value)})";
 

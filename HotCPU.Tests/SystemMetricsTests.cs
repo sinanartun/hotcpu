@@ -79,13 +79,35 @@ namespace HotCPU.Tests
         }
 
         [Theory]
-        [InlineData(512, "512 B/s")]
-        [InlineData(12_500, "12.5 KB/s")]
-        [InlineData(4_560_000, "4.56 MB/s")]
-        [InlineData(1_250_000_000, "1.25 GB/s")]
-        public void FormatSpeed_FormatsUnitsCleanly(double bps, string expected)
+        [InlineData(0, "0 bps")]
+        [InlineData(-5, "0 bps")]
+        [InlineData(100, "800 bps")]
+        [InlineData(1_000, "8.00 Kbps")]
+        [InlineData(4_560, "36.5 Kbps")]
+        [InlineData(124_990, "1.00 Mbps")]
+        [InlineData(1_000_000, "8.00 Mbps")]
+        [InlineData(4_560_000, "36.5 Mbps")]
+        [InlineData(12_500_000, "100 Mbps")]
+        [InlineData(124_990_000, "1.00 Gbps")]
+        [InlineData(312_500_000, "2.50 Gbps")]
+        public void FormatSpeed_ConvertsBytesToBits(double bytesPerSec, string expected)
         {
-            Assert.Equal(expected, SessionSystemMetricsTracker.FormatSpeed(bps));
+            Assert.Equal(expected, SessionSystemMetricsTracker.FormatSpeed(bytesPerSec));
+        }
+
+        [Theory]
+        [InlineData(0, "00K")]
+        [InlineData(5_000, "40K")]
+        [InlineData(12_450, ".1M")]
+        [InlineData(50_000, ".4M")]
+        [InlineData(118_700, ".9M")]
+        [InlineData(118_750, "01M")]
+        [InlineData(625_000, "05M")]
+        [InlineData(18_750_000, "150\nM")]
+        [InlineData(125_000_000, "1G")]
+        public void FormatSpeedCompact_ConvertsBytesToBits(double bytesPerSec, string expected)
+        {
+            Assert.Equal(expected, SessionSystemMetricsTracker.FormatSpeedCompact(bytesPerSec));
         }
 
         [Theory]
