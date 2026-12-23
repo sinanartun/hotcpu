@@ -32,7 +32,7 @@ HotCPU is a lightweight system tray app that shows your CPU temperature right in
 Features
 - Live CPU temperature in the system tray, colored by your own warning and critical thresholds
 - Desktop widgets for CPU, GPU, RAM, network and session electricity cost, in several styles and themes
-- Built-in 30-second multi-core CPU benchmark, scored in Apollo Moon Computers (1.0k = 1,000 Apollo Guidance Computers)
+- Built-in 30-second multi-core CPU benchmark, scored in Apollo Moon Computers (1 point = 1 Apollo Guidance Computer)
 - Optional public leaderboard: a score is uploaded only when you choose to publish it, with or without your hardware details
 - Light and dark theme that follows Windows
 - Start with Windows (optional)
@@ -47,7 +47,7 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 Özellikler
 - Sistem tepsisinde canlı CPU sıcaklığı, kendi uyarı ve kritik eşiklerinize göre renklenir
 - CPU, GPU, RAM, ağ ve oturum elektrik maliyeti için farklı stil ve temalarda masaüstü widget'ları
-- Apollo Ay Bilgisayarı cinsinden puanlanan, 30 saniyelik çok çekirdekli dahili CPU benchmark'ı (1.0k = 1.000 Apollo bilgisayarı)
+- Apollo Ay Bilgisayarı cinsinden puanlanan, 30 saniyelik çok çekirdekli dahili CPU benchmark'ı (1 puan = 1 Apollo bilgisayarı)
 - İsteğe bağlı herkese açık sıralama: puan yalnızca siz yayınlamayı seçerseniz, donanım bilgilerinizle veya onlarsız gönderilir
 - Windows'a uyan açık ve koyu tema
 - Windows ile başlatma (isteğe bağlı)

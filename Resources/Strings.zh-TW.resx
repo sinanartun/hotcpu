@@ -588,7 +588,7 @@
     <value>正在檢查引擎…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>30 秒多核心 3D 光線追蹤 · 1.0k = 1,000 台阿波羅電腦。</value>
+    <value>30 秒多核心 3D 光線追蹤 · 1 分 = 1 台阿波羅電腦。</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>開始測試</value>
@@ -660,10 +660,10 @@
     <value>正在將分數上傳到 {0}…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>已更新為 {0} · 第 {1} 名 · 最佳 {2}k · 最近 {3}k Apollo</value>
+    <value>已更新為 {0} · 第 {1} 名 · 最佳 {2} · 最近 {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>已發佈為 {0} · 第 {1} 名 · 最佳 {2}k · 最近 {3}k Apollo</value>
+    <value>已發佈為 {0} · 第 {1} 名 · 最佳 {2} · 最近 {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>上傳失敗：{0}</value>
@@ -886,12 +886,6 @@ HotCPU 會自動記錄分數、最高溫度和 CPU 功耗。</value>
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0}M 光線/秒</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>與 1,000 台阿波羅電腦比較</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>您</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>新的第一名！</value>

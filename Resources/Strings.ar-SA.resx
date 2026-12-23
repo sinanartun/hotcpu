@@ -588,7 +588,7 @@
     <value>جارٍ فحص المحرك…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>تتبع أشعة ثلاثي الأبعاد لمدة 30 ثانية على كل الأنوية · 1.0k = 1,000 حاسوب أبولو.</value>
+    <value>تتبع أشعة ثلاثي الأبعاد لمدة 30 ثانية على كل الأنوية · كل نقطة = حاسوب أبولو واحد.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>بدء الاختبار</value>
@@ -660,10 +660,10 @@
     <value>جارٍ رفع النتيجة إلى {0}…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>تم التحديث باسم {0} · المركز {1} · الأفضل {2}k · الأخيرة {3}k Apollo</value>
+    <value>تم التحديث باسم {0} · المركز {1} · الأفضل {2} · الأخيرة {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>تم النشر باسم {0} · المركز {1} · الأفضل {2}k · الأخيرة {3}k Apollo</value>
+    <value>تم النشر باسم {0} · المركز {1} · الأفضل {2} · الأخيرة {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>فشل الرفع: {0}</value>
@@ -886,12 +886,6 @@
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0}M شعاع/ث</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>مقارنة مع 1,000 حاسوب أبولو</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>أنت</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>المركز الأول الجديد!</value>

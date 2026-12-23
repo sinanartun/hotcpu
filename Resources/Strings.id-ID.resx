@@ -588,7 +588,7 @@ Suhu CPU akan muncul otomatis setelah Windows dimulai ulang.</value>
     <value>Memeriksa mesin…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>Ray tracing 3D 30 detik di semua inti · 1,0k = 1.000 komputer Apollo.</value>
+    <value>Ray tracing 3D 30 detik di semua inti · 1 poin = 1 komputer Apollo.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>Mulai tes</value>
@@ -660,10 +660,10 @@ Suhu CPU akan muncul otomatis setelah Windows dimulai ulang.</value>
     <value>Mengunggah skor ke {0}…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>Diperbarui sebagai {0} · Peringkat {1} · Terbaik {2}k · Terakhir {3}k Apollo</value>
+    <value>Diperbarui sebagai {0} · Peringkat {1} · Terbaik {2} · Terakhir {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>Dipublikasikan sebagai {0} · Peringkat {1} · Terbaik {2}k · Terakhir {3}k Apollo</value>
+    <value>Dipublikasikan sebagai {0} · Peringkat {1} · Terbaik {2} · Terakhir {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Gagal mengunggah: {0}</value>
@@ -886,12 +886,6 @@ HotCPU mencatat skor, suhu puncak, dan daya CPU secara otomatis.</value>
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0} jt sinar/dtk</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>Perbandingan dengan 1.000 komputer Apollo</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>Anda</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>Nomor 1 baru!</value>

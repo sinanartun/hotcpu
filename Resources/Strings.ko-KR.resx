@@ -588,7 +588,7 @@ Windows를 다시 시작하면 CPU 온도가 자동으로 표시됩니다.</valu
     <value>엔진 확인 중…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>30초 멀티코어 3D 레이 트레이싱 · 1.0k = 아폴로 컴퓨터 1,000대.</value>
+    <value>30초 멀티코어 3D 레이 트레이싱 · 1점 = 아폴로 컴퓨터 1대.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>테스트 시작</value>
@@ -660,10 +660,10 @@ Windows를 다시 시작하면 CPU 온도가 자동으로 표시됩니다.</valu
     <value>{0}에 점수 업로드 중…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>{0}(으)로 업데이트됨 · {1}위 · 최고 {2}k · 최근 {3}k Apollo</value>
+    <value>{0}(으)로 업데이트됨 · {1}위 · 최고 {2} · 최근 {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>{0}(으)로 게시됨 · {1}위 · 최고 {2}k · 최근 {3}k Apollo</value>
+    <value>{0}(으)로 게시됨 · {1}위 · 최고 {2} · 최근 {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>업로드 실패: {0}</value>
@@ -886,12 +886,6 @@ HotCPU가 점수, 최고 온도, CPU 전력을 자동으로 기록합니다.</va
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0}M 광선/초</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>아폴로 컴퓨터 1,000대와 비교</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>나</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>새로운 1위!</value>

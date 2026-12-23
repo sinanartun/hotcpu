@@ -53,11 +53,24 @@ namespace HotCPU
 
         public string BaselineName => "Apollo Moon Computer";
 
-        public string FormatScore() => Score switch
+        public string FormatScore() => FormatScore(Score);
+
+        /// <summary>
+        /// A score as the whole number of Apollo Moon Computers: 178.11 is "178,110".
+        /// Keep the separators in step with <c>whole_number</c> in benchmark/src/i18n.rs.
+        /// </summary>
+        public static string FormatScore(double score) => FormatScore(score, LocalizationService.CurrentCulture);
+
+        internal static string FormatScore(double score, CultureInfo culture)
         {
-            < 10.0 => $"{Score.ToString("0.00", CultureInfo.InvariantCulture)}k",
-            _ => $"{Score.ToString("0.0", CultureInfo.InvariantCulture)}k",
-        };
+            string separator = culture.TwoLetterISOLanguageName switch
+            {
+                "de" or "es" or "id" or "it" or "nl" or "pt" or "tr" or "vi" => ".",
+                "cs" or "fr" or "pl" or "ru" or "sv" or "uk" => "\u00A0",
+                _ => ",",
+            };
+            return Math.Round(Math.Max(0, score) * 1000).ToString("#,0", CultureInfo.InvariantCulture).Replace(",", separator);
+        }
 
         public string GetPowerTier() => Score switch
         {
@@ -87,7 +100,7 @@ namespace HotCPU
             static string S(string key) => LocalizationService.GetString(key);
             var lines = new List<string>
             {
-                $"HotCPU Benchmark — {FormatScore()} × {S("Bench_Apollo")} ({GetLocalizedPowerTier()})",
+                $"HotCPU Benchmark — {FormatScore()} {S("Bench_Apollo")} ({GetLocalizedPowerTier()})",
                 $"CPU: {CpuName} ({PhysicalCores}C/{LogicalProcessors}T)",
                 $"{S("Bench_Duration")}: {DurationSecs.ToString("0.0", CultureInfo.InvariantCulture)}s · {S("Bench_SampleCount")}: {Samples:N0}",
             };

@@ -563,7 +563,7 @@ namespace HotCPU
                 if (res.Ok)
                 {
                     _publishStatusLabel.Text = F(res.Updated ? "Bench_UpdatedAs" : "Bench_PublishedAs",
-                        res.DisplayName ?? choice.Name, res.Rank, $"{res.BestScore:0.0}", $"{latest.Result.Score:0.0}");
+                        res.DisplayName ?? choice.Name, res.Rank, BenchmarkResult.FormatScore(res.BestScore), latest.Result.FormatScore());
                     var theme = ThemeHelper.GetTheme(_settings);
                     _publishStatusLabel.ForeColor = theme.IsDark ? Color.FromArgb(110, 231, 183) : Color.FromArgb(16, 124, 65);
                 }

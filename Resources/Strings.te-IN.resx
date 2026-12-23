@@ -588,7 +588,7 @@ Windows పునఃప్రారంభించిన తర్వాత CPU 
     <value>ఇంజిన్‌ను తనిఖీ చేస్తోంది…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>అన్ని కోర్‌లపై 30 సెకన్ల 3D రే ట్రేసింగ్ · 1.0k = 1,000 అపోలో కంప్యూటర్లు.</value>
+    <value>అన్ని కోర్‌లపై 30 సెకన్ల 3D రే ట్రేసింగ్ · 1 పాయింట్ = 1 అపోలో కంప్యూటర్.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>పరీక్ష ప్రారంభించు</value>
@@ -660,10 +660,10 @@ Windows పునఃప్రారంభించిన తర్వాత CPU 
     <value>స్కోరును {0}కి అప్‌లోడ్ చేస్తోంది…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>{0} పేరుతో నవీకరించబడింది · ర్యాంక్ {1} · ఉత్తమం {2}k · చివరిది {3}k Apollo</value>
+    <value>{0} పేరుతో నవీకరించబడింది · ర్యాంక్ {1} · ఉత్తమం {2} · చివరిది {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>{0} పేరుతో ప్రచురించబడింది · ర్యాంక్ {1} · ఉత్తమం {2}k · చివరిది {3}k Apollo</value>
+    <value>{0} పేరుతో ప్రచురించబడింది · ర్యాంక్ {1} · ఉత్తమం {2} · చివరిది {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>అప్‌లోడ్ విఫలమైంది: {0}</value>

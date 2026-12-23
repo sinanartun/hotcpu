@@ -164,9 +164,6 @@ pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
                 .size(14.0)
                 .color(theme().muted),
         );
-
-        ui.add_space(12.0);
-        draw_power_bars(ui, res.score);
     }));
 
     ui.add_space(10.0);
@@ -266,9 +263,8 @@ pub fn draw_idle_card(ui: &mut egui::Ui, cpu_name: &str, logical_threads: usize)
         ui.add_space(10.0);
         ui.label(RichText::new(vis(t("BenchWin_Scale"))).small().strong().color(theme().text));
         for (score, meaning) in [
-            ("1k", format!("1,000 {}", t("Bench_Apollo"))),
-            ("25k", t("BenchWin_ScaleModern").to_owned()),
-            ("150k+", t("BenchWin_ScaleExtreme").to_owned()),
+            (i18n::whole_number(25_000), t("BenchWin_ScaleModern")),
+            (i18n::whole_number(150_000) + "+", t("BenchWin_ScaleExtreme")),
         ] {
             let line = format!("•  {score}{} = {meaning}", i18n::LRM);
             ui.label(RichText::new(wrapped(ui, &line, SMALL)).small().color(theme().muted));
@@ -470,72 +466,6 @@ pub fn draw_upload_confirmation(
             });
         });
     answer
-}
-
-fn draw_power_bars(ui: &mut egui::Ui, score: f64) {
-    let max_visual = score.max(1.0);
-
-    ui.label(RichText::new(wrapped(ui, t("BenchWin_Comparison"), SMALL)).small().color(theme().muted));
-    ui.add_space(4.0);
-
-    let rows = [
-        ("Apollo".to_owned(), "1k".to_owned(), 1.0, theme().muted, theme().muted, theme().good),
-        (
-            vis(t("BenchWin_You")),
-            format!("{}k", result::format_score_number(score)),
-            score,
-            theme().text,
-            theme().accent,
-            theme().accent,
-        ),
-    ];
-
-    // Size the bars from the real text widths so both rows line up and never outgrow the card.
-    let font = egui::TextStyle::Small.resolve(ui.style());
-    let text_w = |text: &str| {
-        ui.painter()
-            .layout_no_wrap(text.to_owned(), font.clone(), theme().text)
-            .size()
-            .x
-    };
-    let label_w = rows.iter().map(|r| text_w(&r.0)).fold(0.0, f32::max);
-    let value_w = rows.iter().map(|r| text_w(&r.1)).fold(0.0, f32::max);
-    let gap = 10.0_f32;
-    let bar_h = 12.0_f32;
-    let bar_w = (ui.available_width() - label_w - value_w - 2.0 * gap).max(40.0);
-
-    for (label, value, amount, label_col, value_col, bar_col) in rows {
-        let (row, _) = ui.allocate_exact_size(
-            Vec2::new(label_w + value_w + 2.0 * gap + bar_w, 18.0),
-            egui::Sense::hover(),
-        );
-        let rtl = i18n::is_rtl();
-        let before = if rtl { value_w } else { label_w };
-        let bar = egui::Rect::from_min_size(
-            egui::pos2(row.left() + before + gap, row.center().y - bar_h * 0.5),
-            Vec2::new(bar_w, bar_h),
-        );
-        let frac = (amount / max_visual).clamp(0.0, 1.0) as f32;
-        let fill = Vec2::new((bar_w * frac).max(5.0), bar_h);
-        let painter = ui.painter();
-        let (label_at, value_at, bar_fill) = if rtl {
-            (
-                (row.right_center(), egui::Align2::RIGHT_CENTER),
-                (egui::pos2(bar.left() - gap, row.center().y), egui::Align2::RIGHT_CENTER),
-                egui::Rect::from_min_max(egui::pos2(bar.right() - fill.x, bar.top()), bar.max),
-            )
-        } else {
-            (
-                (row.left_center(), egui::Align2::LEFT_CENTER),
-                (egui::pos2(bar.right() + gap, row.center().y), egui::Align2::LEFT_CENTER),
-                egui::Rect::from_min_size(bar.min, fill),
-            )
-        };
-        painter.text(label_at.0, label_at.1, label, font.clone(), label_col);
-        painter.rect_filled(bar, 2.0, theme().track);
-        painter.rect_filled(bar_fill, 2.0, bar_col);
-        painter.text(value_at.0, value_at.1, value, font.clone(), value_col);
-    }
 }
 
 fn text_width(ui: &egui::Ui, text: &str, size: f32) -> f32 {
@@ -787,8 +717,8 @@ pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> 
                                     tf(
                                         "BenchWin_BestLast",
                                         &[
-                                            &format!("{:.1}k Apollo", info.best_score),
-                                            &format!("{:.1}k", info.last_score),
+                                            &format!("{} Apollo", result::format_score_number(info.best_score)),
+                                            &result::format_score_number(info.last_score),
                                         ],
                                     )
                                 ),

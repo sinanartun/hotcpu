@@ -588,7 +588,7 @@
     <value>Проверка модуля…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>30 с трассировки лучей 3D на всех ядрах · 1,0k = 1000 компьютеров «Аполлон».</value>
+    <value>30 с трассировки лучей 3D на всех ядрах · 1 балл = 1 компьютер «Аполлон».</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>Запустить тест</value>
@@ -660,10 +660,10 @@
     <value>Отправка результата на {0}…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>Обновлено как {0} · Место {1} · Лучший {2}k · Последний {3}k Apollo</value>
+    <value>Обновлено как {0} · Место {1} · Лучший {2} · Последний {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>Опубликовано как {0} · Место {1} · Лучший {2}k · Последний {3}k Apollo</value>
+    <value>Опубликовано как {0} · Место {1} · Лучший {2} · Последний {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Не удалось отправить: {0}</value>
@@ -886,12 +886,6 @@ HotCPU сам сохранит результат, максимальную те
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0} млн лучей/с</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>Сравнение с 1000 компьютеров «Аполлон»</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>Вы</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>Новый лидер!</value>

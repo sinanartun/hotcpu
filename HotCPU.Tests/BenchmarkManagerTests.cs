@@ -112,6 +112,19 @@ namespace HotCPU.Tests
             }
         }
 
+        [Theory]
+        [InlineData(178.11, "en-US", "178,110")]
+        [InlineData(189.553, "tr-TR", "189.553")]
+        [InlineData(189.553, "de-AT", "189.553")]
+        [InlineData(189.553, "fr-FR", "189\u00A0553")]
+        [InlineData(12345.67, "ja-JP", "12,345,670")]
+        [InlineData(0.85, "en-US", "850")]
+        [InlineData(0, "", "0")]
+        public void FormatScore_ShowsTheWholeNumberOfApolloComputers(double score, string culture, string expected)
+        {
+            Assert.Equal(expected, BenchmarkResult.FormatScore(score, System.Globalization.CultureInfo.GetCultureInfo(culture)));
+        }
+
         [Fact]
         public void GetBestScore_IgnoresRunsOfOtherBenchmarkKinds()
         {

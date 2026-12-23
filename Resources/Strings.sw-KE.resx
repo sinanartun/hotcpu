@@ -588,7 +588,7 @@ Halijoto ya CPU itaonekana yenyewe baada ya kuwasha Windows upya.</value>
     <value>Inakagua injini…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>Ufuatiliaji miale wa 3D wa sekunde 30 · 1.0k = kompyuta 1,000 za Apollo.</value>
+    <value>Ufuatiliaji miale wa 3D wa sekunde 30 · pointi 1 = kompyuta 1 ya Apollo.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>Anza kipimo</value>
@@ -660,10 +660,10 @@ Halijoto ya CPU itaonekana yenyewe baada ya kuwasha Windows upya.</value>
     <value>Inapakia alama kwenye {0}…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>Imesasishwa kama {0} · Nafasi {1} · Bora {2}k · Ya mwisho {3}k Apollo</value>
+    <value>Imesasishwa kama {0} · Nafasi {1} · Bora {2} · Ya mwisho {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>Imechapishwa kama {0} · Nafasi {1} · Bora {2}k · Ya mwisho {3}k Apollo</value>
+    <value>Imechapishwa kama {0} · Nafasi {1} · Bora {2} · Ya mwisho {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Upakiaji umeshindwa: {0}</value>
@@ -886,12 +886,6 @@ HotCPU itarekodi alama, halijoto ya juu zaidi na nguvu ya CPU yenyewe.</value>
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>miale milioni {0}/sek</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>Ulinganisho na kompyuta 1,000 za Apollo</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>Wewe</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>Nambari 1 mpya!</value>
