@@ -145,6 +145,12 @@ namespace HotCPU.Tests
         [InlineData(0.0042, "$", "$0.0042")]
         [InlineData(0.456, "€", "€0.456")]
         [InlineData(12.345, "₺", "₺12.35")]
+        [InlineData(12.345, "R$", "R$12.35")]
+        [InlineData(0, "kr", "0.0000\u00A0kr")]
+        [InlineData(12.345, "zł", "12.35\u00A0zł")]
+        [InlineData(12.345, "₫", "12.35\u00A0₫")]
+        [InlineData(12.345, "CHF", "CHF\u00A012.35")]
+        [InlineData(12.345, "Rp", "Rp\u00A012.35")]
         public void FormatCost_FormatsPrecisionByMagnitude(double amount, string currency, string expected)
         {
             Assert.Equal(expected, SessionPowerTracker.FormatCost(amount, currency));

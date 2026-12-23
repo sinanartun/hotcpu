@@ -332,9 +332,26 @@ namespace HotCPU
         private static bool IsValidPower(float value) =>
             !float.IsNaN(value) && !float.IsInfinity(value) && value >= 0f && value < 5000f;
 
-        internal static string FormatCost(double amount, string currency)
+        /// <summary>Currencies written after the amount, as in "12.35 kr".</summary>
+        private static readonly HashSet<string> TrailingCurrencies = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "kr", "zł", "Kč", "Ft", "₽", "₴", "₫",
+        };
+
+        /// <summary>
+        /// Puts the currency on the side of the number where it is normally written.
+        /// Names made of letters are kept apart from the digits by a no-break space;
+        /// signs such as $ and € stay attached.
+        /// </summary>
+        internal static string WithCurrency(string number, string currency)
         {
             string sym = string.IsNullOrWhiteSpace(currency) ? "$" : currency.Trim();
+            if (TrailingCurrencies.Contains(sym)) return $"{number}\u00A0{sym}";
+            return char.IsLetter(sym[^1]) ? $"{sym}\u00A0{number}" : $"{sym}{number}";
+        }
+
+        internal static string FormatCost(double amount, string currency)
+        {
             if (double.IsNaN(amount) || double.IsInfinity(amount) || amount < 0) amount = 0;
 
             string formatted = amount switch
@@ -343,7 +360,7 @@ namespace HotCPU
                 < 10.0 => amount.ToString("F3", CultureInfo.InvariantCulture),
                 _ => amount.ToString("F2", CultureInfo.InvariantCulture),
             };
-            return $"{sym}{formatted}";
+            return WithCurrency(formatted, currency);
         }
 
         internal static string FormatDuration(TimeSpan duration)

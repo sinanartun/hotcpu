@@ -160,7 +160,7 @@ namespace HotCPU
             using var fHero = new Font("Segoe UI", 15.5f, FontStyle.Bold);
             using var fSub = new Font("Segoe UI", 7.8f, FontStyle.Regular);
             DrawCenteredText(g, d.HeroValue, fHero, theme.Text,
-                new RectangleF(dialRect.X + 8 * k, dialRect.Y + dialRect.Height * 0.34f, dialRect.Width - 16 * k, 28 * k));
+                new RectangleF(dialRect.X + 8 * k, dialRect.Y + dialRect.Height * 0.34f, dialRect.Width - 16 * k, 28 * k), shrinkToFit: true);
             DrawCenteredText(g, d.Subtitle, fSub, theme.DimText,
                 new RectangleF(dialRect.X + 10 * k, dialRect.Y + dialRect.Height * 0.60f, dialRect.Width - 20 * k, 18 * k));
 
@@ -245,8 +245,10 @@ namespace HotCPU
                 var rRect = new RectangleF(rect.X + (rect.Width - ring) / 2f, rect.Y + 6 * k, ring, ring);
                 DrawRing(g, theme, rRect, pct, col, 5.5f * k);
 
+                // Kept inside the ring, so that a long amount does not run over it.
+                float inner = ring - 4 * k;
                 DrawCenteredText(g, val, fVal, theme.Text,
-                    new RectangleF(rect.X + 4 * k, rRect.Y + (ring - 16 * k) / 2f, rect.Width - 8 * k, 16 * k));
+                    new RectangleF(rRect.X + (ring - inner) / 2f, rRect.Y + (ring - 16 * k) / 2f, inner, 16 * k), shrinkToFit: true);
                 DrawCenteredText(g, lbl, fLbl, theme.DimText,
                     new RectangleF(rect.X + 4 * k, rect.Bottom - 18 * k, rect.Width - 8 * k, 14 * k));
             }
@@ -295,7 +297,7 @@ namespace HotCPU
 
             using var fHero = new Font("Segoe UI", 12.5f, FontStyle.Bold);
             DrawCenteredText(g, d.HeroValue, fHero, accent,
-                new RectangleF(meterRect.X + 8 * k, meterRect.Y + 8 * k, meterRect.Width - 16 * k, 22 * k));
+                new RectangleF(meterRect.X + 8 * k, meterRect.Y + 8 * k, meterRect.Width - 16 * k, 22 * k), shrinkToFit: true);
 
             float tileY = meterRect.Bottom + 8 * k;
             float tileW = (w - pad * 2 - 8 * k) / 2f;
@@ -314,7 +316,8 @@ namespace HotCPU
 
             using var fHero = new Font("Segoe UI", 18f, FontStyle.Bold);
             using var fSub = new Font("Segoe UI", 8.0f, FontStyle.Regular);
-            DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad, 34 * k, w * 0.56f, 30 * k));
+            DrawLeftText(g, d.HeroValue, fHero, theme.Text,
+                new RectangleF(pad, 34 * k, w * 0.56f, 30 * k), shrinkToFit: true);
             DrawRightText(g, d.Subtitle, fSub, theme.DimText, new RectangleF(w * 0.50f, 42 * k, w * 0.50f - pad, 18 * k));
 
             var chartRect = new RectangleF(pad, 72 * k, w - pad * 2, h - 118 * k);
@@ -384,7 +387,8 @@ namespace HotCPU
 
             using var fHero = new Font("Consolas", 19.5f, FontStyle.Bold);
             using var fSub = new Font("Consolas", 8.2f, FontStyle.Regular);
-            DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad, 42 * k, w - pad * 2, 34 * k));
+            DrawLeftText(g, d.HeroValue, fHero, theme.Text,
+                new RectangleF(pad, 42 * k, w - pad * 2, 34 * k), shrinkToFit: true);
             DrawLeftText(g, d.Subtitle, fSub, theme.DimText, new RectangleF(pad, 78 * k, w - pad * 2, 18 * k));
 
             int cols = 16;
@@ -425,7 +429,8 @@ namespace HotCPU
             DrawLeftText(g, d.Title, fKicker, theme.DimText, new RectangleF(pad, 20 * k, w - pad * 2 - 22 * k, 18 * k));
 
             using var fHero = new Font("Segoe UI Light", 25f, FontStyle.Regular);
-            DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad - 2 * k, 40 * k, w - pad * 2, 46 * k));
+            DrawLeftText(g, d.HeroValue, fHero, theme.Text,
+                new RectangleF(pad - 2 * k, 40 * k, w - pad * 2, 46 * k), shrinkToFit: true);
 
             using var fSub = new Font("Segoe UI", 8.5f, FontStyle.Regular);
             DrawLeftText(g, d.Subtitle, fSub, accent, new RectangleF(pad, 92 * k, w - pad * 2, 18 * k));
@@ -464,7 +469,8 @@ namespace HotCPU
             DrawLeftText(g, $"// {d.Title}", fHud, accent, new RectangleF(pad, 10 * k, w * 0.65f, 18 * k));
 
             using var fHero = new Font("Consolas", 18.5f, FontStyle.Bold);
-            DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad, 34 * k, w - pad * 2, 30 * k));
+            DrawLeftText(g, d.HeroValue, fHero, theme.Text,
+                new RectangleF(pad, 34 * k, w - pad * 2, 30 * k), shrinkToFit: true);
 
             int segs = 18;
             int lit = (int)Math.Round(Math.Clamp(d.PrimaryPercent, 0f, 100f) / 100f * segs);
@@ -498,7 +504,8 @@ namespace HotCPU
             DrawLeftText(g, $"> hotcpu --{d.Command}", fMonoBold, accent,
                 new RectangleF(pad, 10 * k, w - pad * 2 - 22 * k, 18 * k));
 
-            DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad, 34 * k, w - pad * 2, 26 * k));
+            DrawLeftText(g, d.HeroValue, fHero, theme.Text,
+                new RectangleF(pad, 34 * k, w - pad * 2, 26 * k), shrinkToFit: true);
 
             int blocks = 20;
             int filled = (int)Math.Round(Math.Clamp(d.PrimaryPercent, 0f, 100f) / 100f * blocks);
@@ -536,7 +543,8 @@ namespace HotCPU
             using var fSub = new Font("Segoe UI", 7.8f, FontStyle.Regular);
 
             DrawLeftText(g, d.Title, fTitle, accent, new RectangleF(pad + 2 * k, 10 * k, 130 * k, 16 * k));
-            DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad + 2 * k, 28 * k, 140 * k, 28 * k));
+            DrawLeftText(g, d.HeroValue, fHero, theme.Text,
+                new RectangleF(pad + 2 * k, 28 * k, 140 * k, 28 * k), shrinkToFit: true);
             DrawLeftText(g, d.Subtitle, fSub, theme.DimText, new RectangleF(pad + 2 * k, 60 * k, 145 * k, 18 * k));
 
             var sparkRect = new RectangleF(158 * k, 14 * k, 114 * k, h - 28 * k);
@@ -562,7 +570,8 @@ namespace HotCPU
             using var fVal = new Font("Segoe UI Semibold", 8.4f, FontStyle.Bold);
 
             DrawLeftText(g, d.Title, fTitle, accent, new RectangleF(pad, 10 * k, w - pad - 24 * k, 18 * k));
-            DrawCenteredText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad, 34 * k, w - pad * 2, 24 * k));
+            DrawCenteredText(g, d.HeroValue, fHero, theme.Text,
+                new RectangleF(pad, 34 * k, w - pad * 2, 24 * k), shrinkToFit: true);
 
             float barW = 24 * k;
             float barH = 128 * k;
@@ -593,7 +602,8 @@ namespace HotCPU
             using var fHero = new Font("Segoe UI", 16f, FontStyle.Bold);
             using var fStat = new Font("Segoe UI Semibold", 8.2f, FontStyle.Bold);
 
-            DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad, 34 * k, w * 0.52f, 28 * k));
+            DrawLeftText(g, d.HeroValue, fHero, theme.Text,
+                new RectangleF(pad, 34 * k, w * 0.52f, 28 * k), shrinkToFit: true);
             DrawRightText(g, $"{d.Stat1Value} · {d.Stat2Value}", fStat, theme.DimText,
                 new RectangleF(w * 0.45f, 40 * k, w * 0.55f - pad, 18 * k));
 
@@ -618,7 +628,8 @@ namespace HotCPU
                     new RectangleF(pad + 58 * k, 8 * k, Math.Max(30 * k, rightLimit - (pad + 58 * k)), 16 * k));
             }
 
-            DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad, 26 * k, w - pad * 2, 26 * k));
+            DrawLeftText(g, d.HeroValue, fHero, theme.Text,
+                new RectangleF(pad, 26 * k, w - pad * 2, 26 * k), shrinkToFit: true);
             DrawProgressBar(g, theme, new RectangleF(pad, h - 13 * k, w - pad * 2, 5 * k), d.PrimaryPercent, d.AccentColor);
         }
 
@@ -766,7 +777,26 @@ namespace HotCPU
             g.FillEllipse(dotBrush, cx - r, cy + step - r, r * 2, r * 2);
         }
 
-        internal static void DrawLeftText(Graphics g, string text, Font font, Color color, RectangleF rect)
+        /// <summary>
+        /// The largest smaller font that shows the text in full, or null when the given
+        /// one already fits. Never goes below 60%, after which the text is cut off.
+        /// </summary>
+        internal static Font? SmallerFontToFit(Graphics g, string text, Font font, float width)
+        {
+            float needed = g.MeasureString(text, font).Width;
+            if (needed <= width) return null;
+            float min = font.Size * 0.6f;
+            float size = Math.Max(min, font.Size * Math.Max(0f, width) / needed);
+            while (true)
+            {
+                var smaller = new Font(font.FontFamily, size, font.Style, font.Unit);
+                if (size <= min || g.MeasureString(text, smaller).Width <= width) return smaller;
+                smaller.Dispose();
+                size = Math.Max(min, size - 0.25f);
+            }
+        }
+
+        internal static void DrawLeftText(Graphics g, string text, Font font, Color color, RectangleF rect, bool shrinkToFit = false)
         {
             using var brush = new SolidBrush(color);
             using var sf = new StringFormat
@@ -776,7 +806,8 @@ namespace HotCPU
                 Trimming = StringTrimming.EllipsisCharacter,
                 FormatFlags = StringFormatFlags.NoWrap,
             };
-            g.DrawString(text, font, brush, rect, sf);
+            using var smaller = shrinkToFit ? SmallerFontToFit(g, text, font, rect.Width) : null;
+            g.DrawString(text, smaller ?? font, brush, rect, sf);
         }
 
         internal static void DrawRightText(Graphics g, string text, Font font, Color color, RectangleF rect)
@@ -792,7 +823,7 @@ namespace HotCPU
             g.DrawString(text, font, brush, rect, sf);
         }
 
-        private static void DrawCenteredText(Graphics g, string text, Font font, Color color, RectangleF rect)
+        private static void DrawCenteredText(Graphics g, string text, Font font, Color color, RectangleF rect, bool shrinkToFit = false)
         {
             using var brush = new SolidBrush(color);
             using var sf = new StringFormat
@@ -802,7 +833,8 @@ namespace HotCPU
                 Trimming = StringTrimming.EllipsisCharacter,
                 FormatFlags = StringFormatFlags.NoWrap,
             };
-            g.DrawString(text, font, brush, rect, sf);
+            using var smaller = shrinkToFit ? SmallerFontToFit(g, text, font, rect.Width) : null;
+            g.DrawString(text, smaller ?? font, brush, rect, sf);
         }
 
         internal static void FillRounded(Graphics g, Color color, RectangleF rect, float radius)

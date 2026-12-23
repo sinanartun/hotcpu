@@ -489,10 +489,10 @@ namespace HotCPU
                 double totalPc = Math.Max(1.0, _snapshot.CurrentWallWatts);
                 float gpuSharePct = (float)Math.Clamp((_snapshot.GpuWatts / totalPc) * 100.0, 0, 100);
                 string cur = _snapshot.CurrencySymbol;
-                string costStr = $"{cur}{_snapshot.SessionCost.ToString(_snapshot.SessionCost < 0.10 ? "0.000" : "0.00", CultureInfo.InvariantCulture)}";
+                string costStr = SessionPowerTracker.WithCurrency(_snapshot.SessionCost.ToString(_snapshot.SessionCost < 0.10 ? "0.000" : "0.00", CultureInfo.InvariantCulture), cur);
                 string wallStr = $"{Math.Round(_snapshot.CurrentWallWatts):0} W";
                 string kwhStr = $"{_snapshot.SessionKwh.ToString("0.000", CultureInfo.InvariantCulture)} kWh";
-                string perHourStr = LocalizationService.Format("Widget_PerHour", $"{cur}{_snapshot.HourlyCost.ToString("0.00", CultureInfo.InvariantCulture)}");
+                string perHourStr = LocalizationService.Format("Widget_PerHour", SessionPowerTracker.WithCurrency(_snapshot.HourlyCost.ToString("0.00", CultureInfo.InvariantCulture), cur));
                 var data = new MetricWidgetData(
                     Title: LocalizationService.Upper("Widget_CostShort"),
                     Command: "cost",
@@ -569,9 +569,6 @@ namespace HotCPU
 
             // 3. Hero Cost + Hourly Rate Pill
             string costText = SessionPowerTracker.FormatCost(_snapshot.SessionCost, _snapshot.CurrencySymbol);
-            using (var heroBrush = new SolidBrush(theme.Text))
-                g.DrawString(costText, _fontHero, heroBrush, pad - 2 * k, y);
-
             string ratePill = LocalizationService.Format("Widget_PerHour", SessionPowerTracker.FormatCost(_snapshot.HourlyCost, _snapshot.CurrencySymbol));
             var pillTextSize = g.MeasureString(ratePill, _fontPill);
             float pillW = pillTextSize.Width + 14 * k;
@@ -593,6 +590,18 @@ namespace HotCPU
 
             // Projected daily cost at the session's average draw, right-aligned under the pill.
             string dailyText = "≈ " + LocalizationService.Format("Widget_PerDay", SessionPowerTracker.FormatCost(_snapshot.DailyCost, _snapshot.CurrencySymbol));
+
+            // The amount gives way to the pill and the daily cost when it is long.
+            float heroX = pad - 2 * k;
+            float heroRight = Math.Min(pillRect.X, pillRect.Right - 2 * k - g.MeasureString(dailyText, _fontSmall).Width);
+            using (var heroBrush = new SolidBrush(theme.Text))
+            using (var smaller = MetricWidgetStyleRenderer.SmallerFontToFit(g, costText, _fontHero, heroRight - heroX))
+            {
+                var heroFont = smaller ?? _fontHero;
+                float drop = (_fontHero.GetHeight(g) - heroFont.GetHeight(g)) / 2f;
+                g.DrawString(costText, heroFont, heroBrush, heroX, y + drop);
+            }
+
             var dailyRect = new RectangleF(pad, pillRect.Bottom + 2 * k, pillRect.Right - 2 * k - pad, 14 * k);
             using (var dailyBrush = new SolidBrush(theme.DimText))
             using (var sf = new StringFormat(StringFormatFlags.NoWrap) { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Near })
