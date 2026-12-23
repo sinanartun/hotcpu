@@ -57,7 +57,7 @@ pub fn upload_result(upload_url: &str, result: &BenchmarkResult) -> UploadOutcom
                 }
             } else if status == 428 {
                 UploadOutcome::Failed {
-                    message: "First upload from this PC — please enter a Leaderboard Name above."
+                    message: "First upload from this PC — please enter a username above."
                         .into(),
                 }
             } else {

@@ -288,6 +288,27 @@ fn dirs_next_local_data() -> Option<PathBuf> {
     std::env::var_os("HOME").map(PathBuf::from)
 }
 
+fn saved_name_path() -> Option<PathBuf> {
+    dirs_next_local_data().map(|d| d.join("HotCPU").join("benchmark-username"))
+}
+
+/// Username of the last successful upload, if any.
+pub fn load_saved_name() -> Option<String> {
+    let name = fs::read_to_string(saved_name_path()?).ok()?;
+    let name = name.trim();
+    (!name.is_empty()).then(|| name.to_owned())
+}
+
+/// Remembers the username for the next run. Best effort: failing only means retyping it.
+pub fn save_name(name: &str) {
+    if let Some(path) = saved_name_path() {
+        if let Some(dir) = path.parent() {
+            let _ = fs::create_dir_all(dir);
+        }
+        let _ = fs::write(path, name);
+    }
+}
+
 pub fn utc_now_rfc3339() -> String {
     let secs = SystemTime::now()
         .duration_since(UNIX_EPOCH)

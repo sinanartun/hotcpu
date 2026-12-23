@@ -14,6 +14,9 @@ use std::sync::mpsc::{channel, Receiver, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
+/// The leaderboard keeps at most this many characters of a name.
+const MAX_NAME_CHARS: usize = 40;
+
 pub fn optional_name(name: &str) -> Option<String> {
     let t = name.trim();
     if t.is_empty() {
@@ -54,7 +57,10 @@ pub struct HotCpuApp {
 
 impl HotCpuApp {
     pub fn new(cfg: Config) -> Self {
-        let display_name_edit = cfg.display_name.clone();
+        // HotCPU passes the name from its settings; otherwise reuse the last uploaded one.
+        let display_name_edit = optional_name(&cfg.display_name)
+            .or_else(result::load_saved_name)
+            .unwrap_or_default();
         let (cpu_hint, logical_threads) = {
             let mut sys = sysinfo::System::new();
             sys.refresh_cpu();
@@ -222,7 +228,11 @@ impl HotCpuApp {
         }
 
         if self.cfg.auto_upload {
-            self.start_upload(ctx, res.clone());
+            if res.display_name.is_some() {
+                self.start_upload(ctx, res.clone());
+            } else {
+                self.status_message = "Enter a username to upload this result.".into();
+            }
         }
 
         self.last_result = Some(res);
@@ -251,6 +261,9 @@ impl HotCpuApp {
             self.upload_rx = None;
             match outcome {
                 UploadOutcome::Success { status, body } => {
+                    if let Some(name) = optional_name(&self.display_name_edit) {
+                        result::save_name(&name);
+                    }
                     if let Ok(v) = serde_json::from_str::<serde_json::Value>(&body) {
                         let rank = v.get("rank").and_then(|x| x.as_u64()).unwrap_or(0);
                         let best = v.get("bestScore").and_then(|x| x.as_f64()).unwrap_or(0.0);
@@ -461,28 +474,33 @@ impl HotCpuApp {
                 egui::ScrollArea::vertical()
                     .auto_shrink([false, false])
                     .show(ui, |ui| {
-                    ui.label(
-                        RichText::new("LEADERBOARD NAME")
-                            .small()
-                            .strong()
-                            .color(ui::TEXT_MUTED),
-                    );
-                    ui.add_space(2.0);
-                    ui.add_enabled(
-                        !self.is_running,
-                        egui::TextEdit::singleline(&mut self.display_name_edit)
-                            .desired_width(ui.available_width())
-                            .hint_text("Optional display name"),
-                    );
-
-                    ui.add_space(12.0);
-
                     let finished = self.last_result.clone();
                     if let Some(res) = finished {
                         ui::draw_result_card(ui, &res);
 
                         ui.add_space(12.0);
-                        let upload_enabled = !self.is_running && !self.is_upload_busy();
+                        let has_name = optional_name(&self.display_name_edit).is_some();
+                        ui.label(
+                            RichText::new("USERNAME")
+                                .small()
+                                .strong()
+                                .color(ui::TEXT_MUTED),
+                        );
+                        ui.add(
+                            egui::TextEdit::singleline(&mut self.display_name_edit)
+                                .desired_width(ui.available_width())
+                                .margin(egui::vec2(10.0, 7.0))
+                                .char_limit(MAX_NAME_CHARS)
+                                .hint_text(RichText::new("Enter your username").color(ui::TEXT_MUTED)),
+                        );
+                        if !has_name {
+                            ui.label(
+                                RichText::new("A username is required to upload your result.")
+                                    .small()
+                                    .color(ui::ACCENT_AMBER),
+                            );
+                        }
+
                         let upload_label = if self.is_upload_busy() {
                             "Uploading…"
                         } else if self.cfg.upload_url.trim().is_empty() {
@@ -490,40 +508,17 @@ impl HotCpuApp {
                         } else {
                             "Upload Result"
                         };
-                        if ui
-                            .add_enabled(
-                                upload_enabled,
-                                egui::Button::new(upload_label)
-                                    .min_size(egui::vec2(ui.available_width(), 34.0)),
-                            )
-                            .clicked()
-                        {
+                        let size = egui::vec2(ui.available_width(), 38.0);
+                        let clicked = ui
+                            .add_enabled_ui(has_name && !self.is_upload_busy(), |ui| {
+                                ui.add_sized(size, egui::Button::new(upload_label)).clicked()
+                            })
+                            .inner;
+                        if clicked {
                             let mut to_upload = res.clone();
                             to_upload.display_name = optional_name(&self.display_name_edit);
                             self.start_upload(ctx, to_upload);
                         }
-
-                        ui.add_space(6.0);
-                        ui.horizontal(|ui| {
-                            let half = (ui.available_width() - ui.spacing().item_spacing.x) * 0.5;
-                            if ui
-                                .add(egui::Button::new("Copy Result").min_size(egui::vec2(half, 30.0)))
-                                .clicked()
-                            {
-                                let text = format!("{}\n{}", res.score_label(), res.power_summary());
-                                ui.output_mut(|o| o.copied_text = text);
-                                self.status_message = "Result copied to clipboard.".into();
-                            }
-                            if ui
-                                .add(egui::Button::new("Copy JSON").min_size(egui::vec2(half, 30.0)))
-                                .clicked()
-                            {
-                                if let Ok(json) = res.to_pretty_json() {
-                                    ui.output_mut(|o| o.copied_text = json);
-                                    self.status_message = "JSON copied to clipboard.".into();
-                                }
-                            }
-                        });
                     } else if self.is_running {
                         let (stage_frac, stage_ops) = if self.active_stage == BenchmarkStage::RayTrace {
                             let el = self.stage_started_at.map(|s| s.elapsed().as_secs_f32()).unwrap_or(0.0);
@@ -731,6 +726,7 @@ mod tests {
         app.cpu_hint = cpu.into();
         app.last_result = Some(res);
         app.status_message = "Done".into();
+        app.display_name_edit = "synan".into();
         app
     }
 
@@ -770,6 +766,48 @@ mod tests {
         assert!(texts > 8, "sidebar was not drawn");
     }
 
+    /// Clicks the upload button and reports whether an upload started. The URL is empty, so
+    /// nothing leaves the machine.
+    fn upload_starts_with_name(name: &str) -> bool {
+        let mut app = finished_app("CPU", 1.0);
+        app.cfg.upload_url.clear();
+        app.display_name_edit = name.into();
+        let ctx = egui::Context::default();
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1180.0, 1600.0));
+        let mut run = |events| {
+            let input = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
+            ctx.run(input, |ctx| app.draw(ctx)).shapes
+        };
+        run(vec![]);
+        let shapes = run(vec![]);
+        let texts: Vec<_> = shapes
+            .iter()
+            .filter_map(|s| match &s.shape {
+                egui::Shape::Text(t) => Some((t.galley.text(), s.shape.visual_bounding_rect())),
+                _ => None,
+            })
+            .collect();
+        assert!(!texts.iter().any(|(t, _)| t.contains("Copy")));
+        let pos = texts.iter().find(|(t, _)| *t == "Upload (not configured)").unwrap().1.center();
+        let button = |pressed| egui::Event::PointerButton {
+            pos,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Default::default(),
+        };
+        run(vec![egui::Event::PointerMoved(pos)]);
+        run(vec![button(true)]);
+        run(vec![button(false)]);
+        app.upload_rx.is_some() || app.status_message != "Done"
+    }
+
+    #[test]
+    fn upload_requires_a_username() {
+        assert!(!upload_starts_with_name(""));
+        assert!(!upload_starts_with_name("   "));
+        assert!(upload_starts_with_name("synan"));
+    }
+
     #[test]
     fn sidebar_fits_at_every_window_size_and_scale() {
         let cpus = [
@@ -780,7 +818,10 @@ mod tests {
             for scale in [1.0, 1.25, 1.5, 2.0] {
                 for cpu in cpus {
                     for score in [0.85, 643.04, 12345.67] {
-                        assert_sidebar_fits(&mut finished_app(cpu, score), width, scale);
+                        let mut app = finished_app(cpu, score);
+                        assert_sidebar_fits(&mut app, width, scale);
+                        app.display_name_edit.clear();
+                        assert_sidebar_fits(&mut app, width, scale);
                     }
                     let mut idle = finished_app(cpu, 1.0);
                     idle.last_result = None;
