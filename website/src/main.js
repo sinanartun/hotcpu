@@ -99,6 +99,10 @@ const escapeHtml = (str) =>
     "'": '&#39;',
   }[c]));
 
+// The API reports thousands of Apollo computers (189.62); show the whole number with dots (189.620).
+const formatScore = (kilo) =>
+  String(Math.round(Number(kilo || 0) * 1000)).replace(/\B(?=(\d{3})+$)/g, '.');
+
 async function loadLeaderboardPreview() {
   if (!lbBody) return;
   try {
@@ -115,8 +119,7 @@ async function loadLeaderboardPreview() {
       const rank = entry.rank ?? idx + 1;
       const name = escapeHtml(entry.displayName || 'Anonymous');
       const cpu = escapeHtml(entry.cpuName || 'Unknown CPU');
-      const scoreNum = Number(entry.bestScore ?? 0);
-      const scoreText = `${scoreNum.toFixed(1)}k Apollo`;
+      const scoreText = `${formatScore(entry.bestScore)} Apollo`;
       return `
         <div class="lb-row">
           <div class="lb-rank">#${rank}</div>
