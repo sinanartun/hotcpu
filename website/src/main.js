@@ -105,17 +105,17 @@ async function loadLeaderboardPreview() {
     const res = await fetch('https://hotcpu.github.rocks/api/benchmarks?limit=5');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    const rows = Array.isArray(data) ? data : (data.entries || data.results || []);
+    const rows = data.items || [];
     if (!rows.length) {
       lbBody.innerHTML = '<div class="lb-loading">No benchmark scores uploaded yet. Be the first!</div>';
       return;
     }
 
     lbBody.innerHTML = rows.slice(0, 5).map((entry, idx) => {
-      const rank = idx + 1;
-      const name = escapeHtml(entry.display_name || entry.name || 'Anonymous');
-      const cpu = escapeHtml(entry.cpu_name || entry.cpu || 'Unknown CPU');
-      const scoreNum = Number(entry.best_score ?? entry.score ?? 0);
+      const rank = entry.rank ?? idx + 1;
+      const name = escapeHtml(entry.displayName || 'Anonymous');
+      const cpu = escapeHtml(entry.cpuName || 'Unknown CPU');
+      const scoreNum = Number(entry.bestScore ?? 0);
       const scoreText = `${scoreNum.toFixed(1)}k Apollo`;
       return `
         <div class="lb-row">

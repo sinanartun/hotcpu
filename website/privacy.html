@@ -48,7 +48,7 @@
         <main class="privacy-page">
             <section class="privacy-content">
                 <h1>Privacy Policy</h1>
-                <p class="last-updated">Last Updated: December 14, 2026</p>
+                <p class="last-updated">Last Updated: December 23, 2026</p>
 
                 <div class="privacy-section">
                     <h2>Overview</h2>
@@ -63,11 +63,13 @@
 
                 <div class="privacy-section">
                     <h2>Information We Collect</h2>
-                    <p><strong>We do not collect any personal information.</strong></p>
                     <p>
-                        HotCPU runs entirely on your local computer. All temperature readings, sensor data, and
-                        application
-                        settings are stored locally on your device and are never transmitted to any external servers.
+                        Temperature readings, sensor data and application settings stay on your computer.
+                        HotCPU has no analytics, tracking or advertising.
+                    </p>
+                    <p>
+                        We receive data from HotCPU only when you publish a benchmark score to the public leaderboard.
+                        What is sent is listed under <strong>Optional Leaderboard</strong> below.
                     </p>
                 </div>
 
@@ -83,7 +85,8 @@
                     </ul>
                     <p>
                         This information is read in real-time, displayed to you, and optionally logged locally.
-                        <strong>None of this data leaves your computer.</strong>
+                        It leaves your computer only as the peak CPU temperature and power of a benchmark run that you
+                        choose to publish.
                     </p>
                 </div>
 
@@ -100,24 +103,47 @@
                 </div>
 
                 <div class="privacy-section">
-                    <h2>Third-Party Services &amp; Optional Leaderboard</h2>
+                    <h2>Optional Leaderboard</h2>
                     <p>
-                        HotCPU does not use any third-party analytics, tracking, or advertising services.
-                        Real-time sensor monitoring runs 100% locally and never leaves your computer.
+                        Nothing is published unless you click <strong>Publish</strong> in HotCPU or
+                        <strong>Upload Result</strong> in the benchmark window. HotCPU then sends the following to
+                        <code>https://hotcpu.github.rocks</code>:
                     </p>
+                    <ul>
+                        <li>The display name you chose</li>
+                        <li>Benchmark score, type, duration and amount of work completed</li>
+                        <li>CPU model and vendor, number of cores and threads, and amount of memory</li>
+                        <li>Peak CPU temperature and power during the run, if your sensors report them</li>
+                        <li>HotCPU version</li>
+                        <li>
+                            A machine ID: a one-way SHA-256 hash of your CPU ID, motherboard serial number and system
+                            UUID (or of your computer name when those are not available). The serial numbers and
+                            the computer name themselves are not sent. If the benchmark is started without HotCPU, a
+                            random ID is used instead.
+                        </li>
+                    </ul>
                     <p>
-                        If you explicitly choose to click <strong>Upload Result</strong> after running the built-in
-                        CPU benchmark, HotCPU submits your chosen display name, CPU model/core count, benchmark
-                        score, and a one-way SHA-256 hardware hash (used solely to update your own best score without
-                        creating duplicate entries) to <code>https://hotcpu.github.rocks/api/benchmarks</code>.
+                        The machine ID keeps one entry per computer, so a new score updates your entry instead of
+                        adding another. HotCPU also sends it when you click <strong>Publish</strong>, to look up whether
+                        your computer already has an entry. It is stored with your entry but is not shown on the
+                        leaderboard. The rest of the entry can be seen by anyone.
+                    </p>
+                </div>
+
+                <div class="privacy-section">
+                    <h2>Third-Party Services</h2>
+                    <p>
+                        This website and the leaderboard are hosted by Cloudflare, which processes your IP address to
+                        deliver them, as with any website. If you choose to install the optional PawnIO driver, HotCPU
+                        downloads it from GitHub.
                     </p>
                 </div>
 
                 <div class="privacy-section">
                     <h2>Data Sharing</h2>
                     <p>
-                        We do not sell, trade, or otherwise transfer your information to outside parties.
-                        Since we don't collect any data, there is nothing to share.
+                        We do not sell or trade your information. Apart from the public leaderboard and the hosting
+                        described above, we do not pass it on to anyone.
                     </p>
                 </div>
 

@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/AppIcon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="HotCPU — Real-time Windows hardware telemetry, 5 customizable desktop widgets in 15 styles & 12 themes, and a 4-stage Rust CPU benchmark scored in Apollo Moon Computers." />
+  <meta name="description" content="HotCPU — Real-time Windows hardware telemetry, 5 customizable desktop widgets in 15 styles & 12 themes, and a 30-second multi-core Rust CPU benchmark scored in Apollo Moon Computers." />
   <title>HotCPU — Desktop Telemetry Widgets &amp; CPU Benchmark</title>
 </head>
 
@@ -57,7 +57,7 @@
           <h1>Real-Time Telemetry, Desktop Widgets &amp; CPU Benchmarking</h1>
           <p>
             Keep an eye on your PC without the clutter. HotCPU combines live system tray temperatures,
-            5 customizable desktop widgets across 15 layout styles &amp; 12 themes, and a 4-stage Rust CPU benchmark
+            5 customizable desktop widgets across 15 layout styles &amp; 12 themes, and a 30-second Rust CPU benchmark
             with a global leaderboard.
           </p>
           <div class="cta-group">
@@ -78,7 +78,7 @@
               <span>Curated Themes</span>
             </div>
             <div class="hero-stat">
-              <strong>4-Stage</strong>
+              <strong>30 s</strong>
               <span>Rust Benchmark</span>
             </div>
           </div>
@@ -222,10 +222,10 @@
           <div class="benchmark-layout">
             <div class="benchmark-copy">
               <span class="kicker">NATIVE RUST ENGINE</span>
-              <h2>4-Stage Unified CPU Benchmark</h2>
+              <h2>30-Second Multi-Core CPU Benchmark</h2>
               <p>
-                Built in pure Rust for zero overhead, HotCPU runs a timed 20-second multi-workload suite
-                and scores your processor in <strong>Apollo Moon Computers (kApollo)</strong> — where
+                Built in pure Rust for zero overhead, HotCPU ray-traces a 3D scene on every CPU thread
+                for 30 seconds and scores your processor in <strong>Apollo Moon Computers (kApollo)</strong> — where
                 <code>1.0k</code> equals 1,000 1969 Apollo Guidance Computers working together.
               </p>
 
@@ -233,29 +233,22 @@
                 <div class="stage-item">
                   <span class="stage-num">01</span>
                   <div>
-                    <strong>3D Ray-Trace (8s)</strong>
-                    <p>Multi-core animated path tracing with real-time live render preview.</p>
+                    <strong>Every Thread, 30 Seconds</strong>
+                    <p>The same fixed-time 3D ray-trace on every PC, with a live render preview.</p>
                   </div>
                 </div>
                 <div class="stage-item">
                   <span class="stage-num">02</span>
                   <div>
-                    <strong>Single-Core IPC (4s)</strong>
-                    <p>Measures single-thread latency, branch prediction, and boost clock efficiency.</p>
+                    <strong>Temperature &amp; Power</strong>
+                    <p>Records peak CPU temperature and package power during the run when your sensors report them.</p>
                   </div>
                 </div>
                 <div class="stage-item">
                   <span class="stage-num">03</span>
                   <div>
-                    <strong>AI Matrix GEMM (4s)</strong>
-                    <p>FP32 SIMD matrix multiplication throughput across all logical threads.</p>
-                  </div>
-                </div>
-                <div class="stage-item">
-                  <span class="stage-num">04</span>
-                  <div>
-                    <strong>Integer &amp; Cache (4s)</strong>
-                    <p>LZ-style compression, hashing, and L1/L2/L3 memory cache bandwidth.</p>
+                    <strong>Share Only If You Want</strong>
+                    <p>Results stay on your PC until you choose to upload one to the leaderboard.</p>
                   </div>
                 </div>
               </div>
@@ -266,7 +259,7 @@
               <div class="lb-head">
                 <div>
                   <h3>Global Leaderboard</h3>
-                  <p>Top verified scores on <strong>hotcpu.github.rocks</strong></p>
+                  <p>Top scores on <strong>hotcpu.github.rocks</strong></p>
                 </div>
                 <a href="https://hotcpu.github.rocks/leaderboard" class="btn secondary small-btn">Full Table &rarr;</a>
               </div>
@@ -274,7 +267,7 @@
                 <div class="lb-loading">Loading live scores...</div>
               </div>
               <div class="lb-foot">
-                <span>Hardware-verified &middot; Best + Last score tracked per PC</span>
+                <span>Best + Last score tracked per PC</span>
               </div>
             </div>
           </div>

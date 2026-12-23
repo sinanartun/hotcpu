@@ -1,10 +1,11 @@
-# HotCPU 1.0.10.0 – Microsoft Store gönderimi
+# HotCPU 1.0.12.0 – Microsoft Store gönderimi
 
-Yükleme dosyası: `HotCPU.Package\AppPackages\hotcpuPublish_1.0.10.0_x64_bundle.msixupload` (yaklaşık 85 MB)
-Yeniden derlemek için: `.\publish_store.ps1`
+Yükleme dosyası: `HotCPU.Package\AppPackages\hotcpuPublish_1.0.12.0_x64_bundle.msixupload` (yaklaşık 85 MB)
+Yeniden derlemek için: `.\publish_store.ps1` (önce Rust benchmark'ını da derler; Rust kurulu olmalıdır)
+Derlemeden önce sürümü `HotCPU.csproj`, `HotCPU.Package\Package.appxmanifest`, `benchmark\Cargo.toml` ve `benchmark\Cargo.lock` içinde yükseltin.
 
 Paket kimliği, Partner Center'da zaten ayrılmış olan uygulamayla eşleşiyor:
-`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.0.10.0`.
+`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.0.12.0`.
 Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına gerek yoktur.
 
 ---
@@ -13,7 +14,7 @@ Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına g
 
 1. https://partner.microsoft.com/dashboard/apps-and-games/overview adresine girin ve **hotcpu** uygulamasını açın.
 2. **Start update** (Güncellemeyi başlat) ile yeni bir gönderim açın.
-3. **Packages** bölümüne `hotcpuPublish_1.0.10.0_x64_bundle.msixupload` dosyasını sürükleyin. Eski 1.0.9.0 paketini kaldırın. Doğrulamanın yeşil olmasını bekleyin.
+3. **Packages** bölümüne `hotcpuPublish_1.0.12.0_x64_bundle.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
 4. **Store listings** > English (ve Türkçe varsa) bölümünde aşağıdaki **Açıklama** ve **What's new** metinlerini yapıştırın.
 5. **Properties** bölümünde **Privacy policy URL** alanının dolu olduğunu kontrol edin (aşağıya bakın; Win32 uygulamalarında zorunludur).
 6. **Submission options** > **Notes for certification** alanına aşağıdaki sertifikasyon notunu yapıştırın.
@@ -29,8 +30,9 @@ HotCPU is a lightweight system tray app that shows your CPU temperature right in
 
 Features
 - Live CPU temperature in the system tray, colored by your own warning and critical thresholds
-- Hover window with CPU, GPU and per-sensor details
-- Built-in multi-threaded CPU benchmark, scored against a Raspberry Pi 5
+- Desktop widgets for CPU, GPU, RAM, network and session electricity cost, in several styles and themes
+- Built-in 30-second multi-core CPU benchmark, scored in Apollo Moon Computers (1.0k = 1,000 Apollo Guidance Computers)
+- Optional public leaderboard: a score is uploaded only when you choose to publish it
 - Light and dark theme that follows Windows
 - Start with Windows (optional)
 - Available in 12 languages
@@ -43,8 +45,9 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 
 Özellikler
 - Sistem tepsisinde canlı CPU sıcaklığı, kendi uyarı ve kritik eşiklerinize göre renklenir
-- CPU, GPU ve sensör ayrıntılarını gösteren üzerine gelme penceresi
-- Raspberry Pi 5'e göre puanlanan, çok çekirdekli dahili CPU benchmark'ı
+- CPU, GPU, RAM, ağ ve oturum elektrik maliyeti için farklı stil ve temalarda masaüstü widget'ları
+- Apollo Ay Bilgisayarı cinsinden puanlanan, 30 saniyelik çok çekirdekli dahili CPU benchmark'ı (1.0k = 1.000 Apollo bilgisayarı)
+- İsteğe bağlı herkese açık sıralama: puan yalnızca siz yayınlamayı seçerseniz gönderilir
 - Windows'a uyan açık ve koyu tema
 - Windows ile başlatma (isteğe bağlı)
 - 12 dil desteği
@@ -53,23 +56,21 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 
 ## What's new in this version (English)
 
-- Fixed crashes on some NVIDIA and AMD graphics drivers. If a graphics driver still crashes, HotCPU now skips that device on the next start instead of crashing again
-- Faster startup: hardware is detected in the background, so Windows no longer reports HotCPU as not responding
-- Settings and the sensor window now scale correctly on high-resolution (150%/200%) screens, and Save is always visible
-- CPU temperature is no longer guessed from other sensors; it shows "--" until a real CPU sensor is available
-- New CPU benchmark tab: a multi-threaded ray-tracing test scored relative to a Raspberry Pi 5
-- Ryzen and Intel temperatures are read through the optional PawnIO driver, which HotCPU can download and install for you after verifying its checksum and digital signature. PawnIO only allows Administrator access, so HotCPU offers to restart as Administrator to read the CPU temperature; if you decline, it won't ask again at startup
-- Translation updates for all 12 languages
+- A crash inside a graphics driver, for example while the driver is being updated, no longer closes HotCPU. GPU readings come back on their own
+- If a sensor has to be skipped because it keeps crashing, HotCPU now tells you, and you can try it again from the tray menu
+- The benchmark is now one 30-second multi-core test. Scores from the older 4-stage test cannot be compared with it
+- Every benchmark run is saved as soon as it finishes, with its own peak temperature and power
+- Fixed: Settings could fail to open when the temperature thresholds were set close to 99 °C
+- The session cost widget supports 31 currencies
 
 ## Bu sürümde yenilikler (Türkçe)
 
-- Bazı NVIDIA ve AMD ekran kartı sürücülerindeki çökmeler düzeltildi. Bir sürücü yine çökerse HotCPU bir sonraki açılışta o cihazı atlıyor, tekrar tekrar çökmüyor
-- Daha hızlı açılış: donanım arka planda algılanıyor, Windows artık HotCPU'yu "yanıt vermiyor" olarak göstermiyor
-- Ayarlar ve sensör penceresi yüksek çözünürlüklü (%150/%200) ekranlarda doğru ölçekleniyor, Kaydet düğmesi her zaman görünüyor
-- CPU sıcaklığı artık başka sensörlerden tahmin edilmiyor; gerçek CPU sensörü yoksa "--" gösteriliyor
-- Yeni CPU benchmark sekmesi: Raspberry Pi 5'e göre puanlanan çok çekirdekli ışın izleme testi
-- Ryzen ve Intel sıcaklıkları isteğe bağlı PawnIO sürücüsüyle okunuyor; HotCPU sürücüyü sağlama toplamını ve dijital imzasını doğruladıktan sonra indirip kurabiliyor. PawnIO yalnızca yönetici erişimine izin verdiği için HotCPU, CPU sıcaklığını okumak üzere yönetici olarak yeniden başlatmayı öneriyor; reddederseniz açılışta tekrar sormuyor
-- 12 dilin tamamında çeviri güncellemeleri
+- Ekran kartı sürücüsünün içindeki bir çökme (örneğin sürücü güncellenirken) artık HotCPU'yu kapatmıyor. GPU değerleri kendiliğinden geri geliyor
+- Sürekli çöktüğü için atlanan bir sensör olursa HotCPU bunu bildiriyor; tepsi menüsünden yeniden deneyebilirsiniz
+- Benchmark artık 30 saniyelik tek bir çok çekirdekli test. Eski 4 aşamalı testin puanları bununla karşılaştırılamaz
+- Her benchmark sonucu, test biter bitmez kendi en yüksek sıcaklık ve güç değeriyle kaydediliyor
+- Düzeltildi: sıcaklık eşikleri 99 °C'ye yakın ayarlandığında Ayarlar açılmayabiliyordu
+- Oturum maliyeti widget'ı 31 para birimini destekliyor
 
 ---
 
@@ -79,15 +80,19 @@ HotCPU is a Win32 (Desktop Bridge) tray app that reads hardware sensors through 
 
 Dependency disclosure (policy 10.2.4): on AMD Ryzen and some Intel CPUs, CPU temperature can only be read through the third-party PawnIO kernel driver (https://github.com/namazso/PawnIO.Setup). The driver is NOT bundled in the package. The app works without it (it shows GPU and other sensors, and "--" for CPU). Only when the user explicitly clicks "Install PawnIO driver" in the tray menu does the app download the official signed installer from the PawnIO GitHub release, verify its SHA-256 and Authenticode signature, and launch it with a Windows UAC prompt. PawnIO is installed in its default (restricted) mode, which only allows Administrator processes, so the app offers to restart itself as Administrator; it never prompts at sign-in, and it stops prompting at startup once the user declines. The dependency is disclosed at the beginning of the Store description.
 
-How to test: right-click the tray icon to open Settings, the hover window and the CPU benchmark. No account or sign-in is required.
+How to test: right-click the tray icon to open Settings, the desktop widgets and the CPU benchmark. No account or sign-in is required.
+
+Background process: HotCPU starts a second, windowless copy of itself (HotCPU.exe --gpu-worker) that reads the graphics card sensors, so that a crash inside a graphics driver library does not close the app. It ends together with HotCPU.
+
+Network use: the benchmark sends a score to https://hotcpu.github.rocks only when the user clicks Publish or Upload Result. The privacy policy lists every field that is sent.
 
 ---
 
 ## Gizlilik politikası (Privacy policy)
 
-Store politikası 10.5.1, Win32 (Desktop Bridge) uygulamaları için her zaman bir gizlilik politikası URL'si ister. Partner Center'da URL zaten doluysa ona dokunmayın. Yoksa aşağıdaki metni web sitenizde (ör. `website/` altındaki siteye bir sayfa olarak) yayınlayıp URL'sini girin:
+Store politikası 10.5.1, Win32 (Desktop Bridge) uygulamaları için her zaman bir gizlilik politikası URL'si ister. Partner Center'da URL zaten doluysa ona dokunmayın. Yoksa `https://hotcpu.github.rocks/privacy.html` adresini girin (kaynağı: `website/privacy.html`). Gönderilen alanların tam listesi o sayfadadır.
 
-> HotCPU does not collect, store or send any personal information. Temperature readings, settings and logs stay on your PC (in %LOCALAPPDATA%\HotCPU). The app connects to the internet only when you choose to install the PawnIO driver (to download it from GitHub). The benchmark can upload a score only if you set an upload address yourself; nothing is uploaded by default.
+Partner Center'daki veri toplama sorularını da buna göre yanıtlayın: kullanıcı bir benchmark puanı yayınlarsa görünen ad, puan, işlemci ve bellek bilgisi, en yüksek sıcaklık ve güç, uygulama sürümü ve donanımdan türetilen bir SHA-256 kimliği gönderilir. Görünen ad ve sonuç herkese açıktır.
 
 ---
 
