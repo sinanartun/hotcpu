@@ -25,8 +25,6 @@ namespace HotCPU
         private readonly Action _onSettingsChanged;
 
         // Chrome & Navigation
-        private static readonly Font NavRegularFont = new Font("Segoe UI", 10.5f, FontStyle.Regular);
-        private static readonly Font NavBoldFont = new Font("Segoe UI Semibold", 10.5f, FontStyle.Bold);
         private Panel _sidebarPanel = null!;
         private Panel _bottomBar = null!;
         private Label _brandTitleLabel = null!;
@@ -331,10 +329,13 @@ namespace HotCPU
         private void InitializeComponent()
         {
             Text = S("SettingsForm_Title");
-            // Every size below is in 96-DPI pixels. Scale them to the
-            // monitor's DPI; without this the window kept its 100% layout
-            // while the text grew, so on 150%/200% screens controls overlapped
-            // and the Save button could end up out of reach.
+            // Every size below is in 96-DPI pixels and is scaled to the monitor's
+            // DPI by ResumeLayout at the end. Windows Forms scales only once, and
+            // only the controls that are in the window by then. So the layout has
+            // to stay suspended until every page is built and added: otherwise the
+            // empty window is scaled and the pages keep their 100% layout under
+            // 150% text.
+            SuspendLayout();
             AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(780, 580);
@@ -358,7 +359,7 @@ namespace HotCPU
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 196f)); // sidebar
             root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));  // content
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100f));        // main area
-            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 58f));        // bottom bar
+            root.RowStyles.Add(new RowStyle(SizeType.Absolute, 60f));        // bottom bar
             Controls.Add(root);
 
             // === Left Sidebar Navigation ===
@@ -448,7 +449,7 @@ namespace HotCPU
             _bottomBar = new Panel
             {
                 Dock = DockStyle.Fill,
-                Padding = new Padding(16, 12, 18, 12),
+                Padding = new Padding(16, 10, 18, 10),
                 Margin = Padding.Empty,
             };
             _bottomBar.Paint += (s, e) =>
@@ -499,6 +500,13 @@ namespace HotCPU
             _btnLogging   = CreateNavButton("SettingsForm_Tab_Logging",   "📝", navPanel, _panelLogging);
             _btnBenchmark = CreateNavButton("SettingsForm_Tab_Benchmark", "⚡", navPanel, _panelBenchmark);
 
+            // All pages stay in the window and only one is visible, so scaling reaches them all.
+            foreach (var panel in Pages)
+            {
+                panel.Visible = false;
+                _contentPanel.Controls.Add(panel);
+            }
+
             // Default View
             ShowPanel(_panelGeneral);
 
@@ -519,6 +527,7 @@ namespace HotCPU
                 Text = S("Common_Save"),
                 MinimumSize = new Size(96, 32),
                 AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Padding = new Padding(12, 0, 12, 0),
                 Margin = new Padding(10, 0, 0, 0),
                 FlatStyle = FlatStyle.Flat,
@@ -534,6 +543,7 @@ namespace HotCPU
                 Text = S("Common_Cancel"),
                 MinimumSize = new Size(90, 32),
                 AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
                 Padding = new Padding(10, 0, 10, 0),
                 Margin = new Padding(10, 0, 0, 0),
                 FlatStyle = FlatStyle.Flat,
@@ -547,6 +557,9 @@ namespace HotCPU
 
             foreach (var panel in new[] { _panelGeneral, _panelTemperature, _panelColors, _panelTray, _panelLogging, _panelBenchmark })
                 panel.AutoScroll = true;
+
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         protected override void OnLoad(EventArgs e)
@@ -572,8 +585,8 @@ namespace HotCPU
                 MinimumSize = new Size(Width, MinimumSize.Height);
                 RtlLayout.MirrorChildren(_sidebarPanel);
                 _canMirrorPages = true;
-                if (_contentPanel.Controls.Count > 0)
-                    MirrorPageOnce(_contentPanel.Controls[0]);
+                if (_currentPage != null)
+                    MirrorPageOnce(_currentPage);
             }
         }
 
@@ -584,7 +597,10 @@ namespace HotCPU
         {
             if (!_canMirrorPages || !_mirroredPages.Add(page)) return;
             page.PerformLayout();
+            // Laying out in between would move the controls that are already mirrored.
+            page.SuspendLayout();
             RtlLayout.MirrorChildren(page);
+            page.ResumeLayout();
         }
 
         private Button CreateNavButton(string resourceKey, string icon, Panel parent, Panel targetPanel)
@@ -612,9 +628,9 @@ namespace HotCPU
                     var theme = Helpers.ThemeHelper.GetTheme(_settings);
                     using var pillBrush = new SolidBrush(theme.Accent);
                     e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                    int barH = Math.Max(14, b.Height - 16);
+                    int barH = b.Height - Px(16);
                     int barY = (b.Height - barH) / 2;
-                    e.Graphics.FillRectangle(pillBrush, LocalizationService.IsRightToLeft ? b.Width - 5 : 2, barY, 3, barH);
+                    e.Graphics.FillRectangle(pillBrush, LocalizationService.IsRightToLeft ? b.Width - Px(5) : Px(2), barY, Px(3), barH);
                 }
             };
             btn.Click += (s, e) => ShowPanel(targetPanel);
@@ -685,17 +701,17 @@ namespace HotCPU
 
             // Sync Left Sidebar Nav Buttons
             ResetNavButtons();
-            if (_contentPanel.Controls.Contains(_panelGeneral)) HighlightButton(_btnGeneral);
-            else if (_contentPanel.Controls.Contains(_panelTemperature)) HighlightButton(_btnTemperature);
-            else if (_contentPanel.Controls.Contains(_panelColors)) HighlightButton(_btnColors);
-            else if (_contentPanel.Controls.Contains(_panelTray)) HighlightButton(_btnTray);
-            else if (_contentPanel.Controls.Contains(_panelWidgets)) HighlightButton(_btnWidgets);
-            else if (_contentPanel.Controls.Contains(_panelLogging)) HighlightButton(_btnLogging);
-            else if (_contentPanel.Controls.Contains(_panelBenchmark)) HighlightButton(_btnBenchmark);
+            if (_currentPage == _panelGeneral) HighlightButton(_btnGeneral);
+            else if (_currentPage == _panelTemperature) HighlightButton(_btnTemperature);
+            else if (_currentPage == _panelColors) HighlightButton(_btnColors);
+            else if (_currentPage == _panelTray) HighlightButton(_btnTray);
+            else if (_currentPage == _panelWidgets) HighlightButton(_btnWidgets);
+            else if (_currentPage == _panelLogging) HighlightButton(_btnLogging);
+            else if (_currentPage == _panelBenchmark) HighlightButton(_btnBenchmark);
 
             // Update All Content Panels (visible and hidden)
             _contentPanel.Invalidate();
-            foreach (var p in new[] { _panelGeneral, _panelTemperature, _panelColors, _panelTray, _panelWidgets, _panelLogging, _panelBenchmark })
+            foreach (var p in Pages)
             {
                 Helpers.ThemeHelper.ApplyScrollBarTheme(p, theme.IsDark);
                 UpdateControlTheme(p, surfaceColor, textColor, borderColor);
@@ -780,8 +796,8 @@ namespace HotCPU
 
                 if (c is TextBox tb)
                 {
-                    int targetH = Math.Max(28, tb.Height + 6);
-                    var wrapper = new Panel
+                    int targetH = Math.Max(28, AtFullSize(tb.Height) + 6);
+                    var wrapper = new InputFrame(tb, sideSpace: 8)
                     {
                         Tag = "ModernInputWrapper",
                         Location = new Point(tb.Left, tb.Top - 2),
@@ -798,19 +814,10 @@ namespace HotCPU
 
                     tb.BorderStyle = BorderStyle.None;
                     tb.Dock = DockStyle.None;
-                    tb.Width = Math.Max(20, wrapper.Width - 16);
-                    tb.Location = new Point(8, Math.Max(3, (wrapper.Height - tb.PreferredHeight) / 2));
-                    tb.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-
                     wrapper.Controls.Add(tb);
                     wrapper.Click += (_, _) => tb.Focus();
                     tb.GotFocus += (_, _) => wrapper.Invalidate();
                     tb.LostFocus += (_, _) => wrapper.Invalidate();
-                    wrapper.Resize += (_, _) =>
-                    {
-                        tb.Width = Math.Max(20, wrapper.Width - 16);
-                        tb.Top = Math.Max(3, (wrapper.Height - tb.PreferredHeight) / 2);
-                    };
                     wrapper.Paint += (s, e) =>
                     {
                         var theme = Helpers.ThemeHelper.GetTheme(_settings);
@@ -836,8 +843,8 @@ namespace HotCPU
                 }
                 else if (c is NumericUpDown num)
                 {
-                    int targetH = Math.Max(28, num.Height + 6);
-                    var wrapper = new Panel
+                    int targetH = Math.Max(28, AtFullSize(num.Height) + 6);
+                    var wrapper = new InputFrame(num, sideSpace: 5)
                     {
                         Tag = "ModernInputWrapper",
                         Location = new Point(num.Left, num.Top - 2),
@@ -851,18 +858,9 @@ namespace HotCPU
 
                     num.BorderStyle = BorderStyle.None;
                     num.Dock = DockStyle.None;
-                    num.Width = Math.Max(36, wrapper.Width - 10);
-                    num.Location = new Point(5, Math.Max(3, (wrapper.Height - num.PreferredHeight) / 2));
-                    num.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-
                     wrapper.Controls.Add(num);
                     num.GotFocus += (_, _) => wrapper.Invalidate();
                     num.LostFocus += (_, _) => wrapper.Invalidate();
-                    wrapper.Resize += (_, _) =>
-                    {
-                        num.Width = Math.Max(36, wrapper.Width - 10);
-                        num.Top = Math.Max(3, (wrapper.Height - num.PreferredHeight) / 2);
-                    };
                     wrapper.Paint += (s, e) =>
                     {
                         var theme = Helpers.ThemeHelper.GetTheme(_settings);
@@ -1029,10 +1027,22 @@ namespace HotCPU
             _repeatTimer?.Stop();
         }
 
+        /// <summary>Width of a check box with this text at 100% scaling.</summary>
+        private int CheckW(string text)
+        {
+            using var box = new CheckBox { Text = text.Replace("&", "&&"), Font = RegularUiFont, UseVisualStyleBackColor = true };
+            return AtFullSize(box.GetPreferredSize(Size.Empty).Width);
+        }
+
+        private Panel[] Pages => new[] { _panelGeneral, _panelTemperature, _panelColors, _panelTray, _panelWidgets, _panelLogging, _panelBenchmark };
+        private Panel? _currentPage;
+
         private void ShowPanel(Panel panel)
         {
-            _contentPanel.Controls.Clear();
-            _contentPanel.Controls.Add(panel);
+            _currentPage = panel;
+            panel.Visible = true;
+            foreach (var other in Pages)
+                if (other != panel) other.Visible = false;
             MirrorPageOnce(panel);
             Helpers.ThemeHelper.ApplyScrollBarTheme(panel, Helpers.ThemeHelper.GetTheme(_settings).IsDark);
             
@@ -1186,7 +1196,9 @@ namespace HotCPU
             _fontFamilyCombo.DropDownStyle = ComboBoxStyle.DropDown; 
             _fontFamilyCombo.AutoCompleteMode = AutoCompleteMode.None; // Disable standard auto-complete
             _fontFamilyCombo.DropDownWidth = 250; 
-            _fontFamilyCombo.ItemHeight = 20; 
+            // Room for the sample, which is drawn 2 points larger than the name.
+            _fontFamilyCombo.FontChanged += (_, _) => _fontFamilyCombo.ItemHeight = _fontFamilyCombo.Font.Height + Px(5);
+            _fontFamilyCombo.ItemHeight = _fontFamilyCombo.Font.Height + Px(5);
             _fontFamilyCombo.MaxDropDownItems = 15; 
             _fontFamilyCombo.DrawItem -= OnDrawComboItem; 
             _fontFamilyCombo.DrawItem += OnDrawFontFamilyItem;
@@ -1246,20 +1258,16 @@ namespace HotCPU
             _themeGalleryBorder.Controls.Add(_themeGalleryFlow);
             page.Controls.Add(_themeGalleryBorder);
 
-            page.Resize += (_, _) =>
+            void FitThemeGallery()
             {
-                int availW = Math.Max(260, page.ClientSize.Width - (x * 2));
+                int availW = Math.Max(Px(260), page.ClientSize.Width - Px(x * 2));
                 _themeGalleryBorder.Width = availW;
-                if (_canMirrorPages)
-                    _themeGalleryBorder.Left = page.ClientSize.Width - x - availW;
-                int innerW = availW - 2 - SystemInformation.VerticalScrollBarWidth - 16;
-                int cardW = Math.Clamp((innerW - (4 * 8)) / 4, 96, 148);
-                foreach (var card in _themeCards.Values)
-                {
-                    if (card.Width != cardW)
-                        card.Width = cardW;
-                }
-            };
+                if (_mirroredPages.Contains(page))
+                    _themeGalleryBorder.Left = page.ClientSize.Width - Px(x) - availW;
+                FitCards(_themeCards.Values, availW, 96);
+            }
+            page.Resize += (_, _) => FitThemeGallery();
+            page.Layout += (_, _) => FitThemeGallery();
 
             foreach (var themeId in Helpers.ThemeHelper.SelectableThemeIds)
             {
@@ -1296,8 +1304,8 @@ namespace HotCPU
                     bool selected = string.Equals(_selectedThemeId, capturedId, StringComparison.OrdinalIgnoreCase);
 
                     var r = new Rectangle(1, 1, card.Width - 3, card.Height - 3);
-                    var previewRect = new Rectangle(r.X, r.Y, r.Width, 34);
-                    var footerRect = new Rectangle(r.X, r.Y + 34, r.Width, r.Height - 34);
+                    var previewRect = new Rectangle(r.X, r.Y, r.Width, Px(34));
+                    var footerRect = new Rectangle(r.X, r.Y + previewRect.Height, r.Width, r.Height - previewRect.Height);
 
                     // Top visual preview banner
                     if (string.Equals(capturedId, Helpers.ThemeHelper.AutoThemeId, StringComparison.OrdinalIgnoreCase))
@@ -1325,8 +1333,8 @@ namespace HotCPU
 
                     // Mini palette accent dots inside the preview banner
                     var dots = new[] { previewTheme.Accent, previewTheme.TempChart, previewTheme.LoadChart, previewTheme.ClockChart };
-                    int dotD = 8;
-                    int dotGap = 5;
+                    int dotD = Px(8);
+                    int dotGap = Px(5);
                     int totalDotW = dots.Length * dotD + (dots.Length - 1) * dotGap;
                     int dx = previewRect.X + (previewRect.Width - totalDotW) / 2;
                     int dy = previewRect.Y + (previewRect.Height - dotD) / 2;
@@ -1365,8 +1373,9 @@ namespace HotCPU
             // Compact side-by-side Tray Text Color swatches
             AddLabel(page, S("SettingsForm_General_TextColorLight"), x, y);
             _lightTextColorBtn = CreateColorButton(page, 170, y - 3, Color.Black);
-            AddLabel(page, S("SettingsForm_General_TextColorDark"), 272, y);
-            _darkTextColorBtn = CreateColorButton(page, 422, y - 3, Color.White);
+            string darkText = S("SettingsForm_General_TextColorDark");
+            AddLabel(page, darkText, 272, y);
+            _darkTextColorBtn = CreateColorButton(page, Math.Max(422, 272 + TextW(darkText) + 4), y - 3, Color.White);
             y += 34;
 
             AddLabel(page, S("SettingsForm_General_Language"), x, y);
@@ -1413,7 +1422,7 @@ namespace HotCPU
                 {
                     Text = text,
                     Location = new Point(left, y),
-                    Size = new Size(Math.Max(130, TextRenderer.MeasureText(text, RegularUiFont).Width + 20), 28),
+                    Size = new Size(Math.Max(130, TextW(text) + 20), 28),
                     Cursor = Cursors.Hand,
                 };
                 button.Click += (_, _) => action();
@@ -1502,7 +1511,7 @@ namespace HotCPU
 
             string unitText = S("SettingsForm_Temp_Unit");
             AddLabel(page, unitText, x, y);
-            _temperatureUnitCombo = CreateComboBox(page, Math.Max(170, x + TextRenderer.MeasureText(unitText, RegularUiFont).Width + 8), y - 3, 150);
+            _temperatureUnitCombo = CreateComboBox(page, Math.Max(170, x + TextW(unitText) + 8), y - 3, 150);
             _temperatureUnitCombo.Items.AddRange(new object[] { "Celsius (°C)", "Fahrenheit (°F)" });
             _temperatureUnitCombo.SelectedIndexChanged += (_, _) =>
             {
@@ -1536,7 +1545,7 @@ namespace HotCPU
 
             string secondsText = S("SettingsForm_Temp_AlertSeconds");
             AddLabel(page, secondsText, x, y + 3);
-            int secondsLeft = x + TextRenderer.MeasureText(secondsText, RegularUiFont).Width + 8;
+            int secondsLeft = x + TextW(secondsText) + 8;
             _alertSecondsNum = CreateNumericUpDown(page, secondsLeft, y + 1, AppSettings.MinAlertSeconds, AppSettings.MaxAlertSeconds);
             _alertSecondsNum.Increment = 5;
             y += 36;
@@ -1548,7 +1557,7 @@ namespace HotCPU
             {
                 Text = testText,
                 Location = new Point(x, y + 2),
-                Size = new Size(Math.Max(130, TextRenderer.MeasureText(testText, RegularUiFont).Width + 24), 28),
+                Size = new Size(Math.Max(130, TextW(testText) + 24), 28),
                 Cursor = Cursors.Hand,
             };
             _alertTestButton.Click += (_, _) => _showTestAlert?.Invoke(_alertSoundCheck.Checked);
@@ -1670,6 +1679,18 @@ namespace HotCPU
             page.Controls.Add(_traySensorsCheckList);
         }
 
+        /// <summary>
+        /// Sizes 4 cards evenly across a gallery (minus padding and the vertical
+        /// scrollbar) so there's no dead gap at the end of a row.
+        /// </summary>
+        private void FitCards(IEnumerable<Panel> cards, int galleryWidth, int minWidth)
+        {
+            int innerW = galleryWidth - 2 - SystemInformation.GetVerticalScrollBarWidthForDpi(DeviceDpi) - Px(16);
+            int cardW = Math.Clamp((innerW - (4 * Px(8))) / 4, Px(minWidth), Px(148));
+            foreach (var card in cards)
+                card.Width = cardW;
+        }
+
         private void SelectWidgetStyle(string styleId, bool notifyLive)
         {
             _selectedWidgetStyleId = DesktopWidgetForm.ParseStyle(styleId).ToString();
@@ -1693,9 +1714,7 @@ namespace HotCPU
             int x = 16;
             int y = 12;
 
-            int TextW(string text, Font? font = null) => TextRenderer.MeasureText(text, font ?? RegularUiFont).Width;
-            int CheckW(string text) => TextW(text) + 20;
-            const int rightEdge = 544; // usable width of the page at its default size
+            const int rightEdge = 540; // usable width of the page at its default size
 
             var title = new Label
             {
@@ -1772,25 +1791,18 @@ namespace HotCPU
             _styleGalleryBorder.Controls.Add(_styleGalleryFlow);
             page.Controls.Add(_styleGalleryBorder);
 
-            page.Resize += (_, _) =>
+            void FitStyleGallery()
             {
-                int availW = Math.Max(260, page.ClientSize.Width - (x * 2));
+                int availW = Math.Max(Px(260), page.ClientSize.Width - Px(x * 2));
                 _styleGalleryBorder.Width = availW;
-                if (_canMirrorPages)
-                    _styleGalleryBorder.Left = page.ClientSize.Width - x - availW;
+                if (_mirroredPages.Contains(page))
+                    _styleGalleryBorder.Left = page.ClientSize.Width - Px(x) - availW;
                 if (_monitorListPanel != null)
                     _monitorListPanel.MaximumSize = new Size(availW, 0);
-
-                // Size 4 cards evenly across the available inner width (minus
-                // padding and vertical scrollbar) so there's no dead gap on the right.
-                int innerW = availW - 2 - SystemInformation.VerticalScrollBarWidth - 16;
-                int cardW = Math.Clamp((innerW - (4 * 8)) / 4, 104, 148);
-                foreach (var card in _styleCards.Values)
-                {
-                    if (card.Width != cardW)
-                        card.Width = cardW;
-                }
-            };
+                FitCards(_styleCards.Values, availW, 104);
+            }
+            page.Resize += (_, _) => FitStyleGallery();
+            page.Layout += (_, _) => FitStyleGallery();
 
             foreach (var (_, id) in DesktopWidgetForm.StyleCatalog)
             {
@@ -1827,19 +1839,18 @@ namespace HotCPU
                     // Miniature widget thumbnail
                     if (_styleThumbnails.TryGetValue(capturedId, out var thumb))
                     {
-                        float availW = card.Width - 16;
-                        float availH = card.Height - 30;
+                        float availW = card.Width - Px(16);
+                        float availH = card.Height - Px(30);
                         float scale = Math.Min(availW / thumb.Width, availH / thumb.Height);
-                        scale = Math.Min(scale, 1f);
                         int dw = Math.Max(1, (int)Math.Round(thumb.Width * scale));
                         int dh = Math.Max(1, (int)Math.Round(thumb.Height * scale));
                         int dx = (card.Width - dw) / 2;
-                        int dy = 6 + (int)Math.Round((availH - dh) / 2f);
+                        int dy = Px(6) + (int)Math.Round((availH - dh) / 2f);
                         g.DrawImage(thumb, new Rectangle(dx, dy, dw, dh));
                     }
 
                     // Style label at bottom
-                    var labelRect = new Rectangle(4, card.Height - 22, card.Width - 8, 18);
+                    var labelRect = new Rectangle(Px(4), card.Height - Px(22), card.Width - Px(8), Px(18));
                     TextRenderer.DrawText(
                         g,
                         RtlLayout.InReadingOrder(capturedLabel),
@@ -1996,10 +2007,7 @@ namespace HotCPU
             page.Controls.Add(clearButton);
             y += 30;
             _hotkeyMessage = AddNote(S("Hotkey_NotAllowed"), y); // The longest message, for the height.
-            int messageHeight = _hotkeyMessage.Height;
-            _hotkeyMessage.AutoSize = false;
-            _hotkeyMessage.Size = new Size(rightEdge - x, messageHeight);
-            y += messageHeight + 10;
+            y += _hotkeyMessage.Height + 10;
 
             Label AddNote(string text, int top)
             {
@@ -2007,11 +2015,9 @@ namespace HotCPU
                 {
                     Text = text,
                     Location = new Point(x, top),
-                    MaximumSize = new Size(rightEdge - x, 0),
-                    AutoSize = true,
                 };
                 page.Controls.Add(note);
-                note.Size = note.GetPreferredSize(new Size(rightEdge - x, 0));
+                note.Size = new Size(rightEdge - x, WithSpareHeight(note.GetPreferredSize(new Size(Px(rightEdge - x), 0)).Height));
                 return note;
             }
 
@@ -2130,9 +2136,8 @@ namespace HotCPU
                 .GroupBy(m => m.Id, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
 
-            // Controls created after the form's DPI scaling must be scaled by hand;
-            // the Refresh button's width tells how much the form was scaled.
-            float scale = _btnRefreshMonitors.Width / (float)MonitorRefreshButtonWidth;
+            // Controls created after the form's DPI scaling must be scaled by hand.
+            float scale = DeviceDpi / 96f;
 
             var rows = new Panel
             {
@@ -2142,7 +2147,7 @@ namespace HotCPU
             };
 
             var dimLabels = new List<Label>();
-            int y = 0;
+            int y = 1;
             if (monitors.Count == 0)
             {
                 var none = new Label { Text = S("SettingsForm_Widgets_NoMonitors"), Location = new Point(0, y + 4), AutoSize = true };
@@ -2392,8 +2397,9 @@ namespace HotCPU
             int statLeft = 10;
             CheckBox AddStat(string key)
             {
-                var box = new CheckBox { Text = S(key), Location = new Point(statLeft, 20), AutoSize = true, UseVisualStyleBackColor = true };
-                statLeft += Math.Max(60, TextRenderer.MeasureText(box.Text, RegularUiFont).Width + 26);
+                var box = new CheckBox { Text = S(key), Location = new Point(statLeft, 20), UseVisualStyleBackColor = true };
+                box.Size = new Size(CheckW(box.Text), 24);
+                statLeft += Math.Max(60, box.Width + 8);
                 return box;
             }
             _chkLogAvg = AddStat("SettingsForm_Logging_Stats_Avg");
@@ -2412,7 +2418,7 @@ namespace HotCPU
             var chkSelectAll = new CheckBox 
             { 
                 Text = S("SettingsForm_SelectAll"), 
-                Location = new Point(Math.Min(x + 400, 555 - TextRenderer.MeasureText(S("SettingsForm_SelectAll"), RegularUiFont).Width - 20), y - 2),
+                Location = new Point(Math.Min(x + 400, 560 - CheckW(S("SettingsForm_SelectAll"))), y - 2),
                 AutoSize = true,
                 UseVisualStyleBackColor = true
             };
@@ -2459,7 +2465,7 @@ namespace HotCPU
                     using var g = Graphics.FromHwnd(Handle);
                     g.SmoothingMode = SmoothingMode.AntiAlias;
 
-                    int dropW = SystemInformation.VerticalScrollBarWidth + 2;
+                    int dropW = SystemInformation.GetVerticalScrollBarWidthForDpi(DeviceDpi) + 2;
                     var arrowRect = new Rectangle(RightToLeft == RightToLeft.Yes ? 1 : Width - dropW - 1, 1, dropW, Height - 2);
                     using (var bg = new SolidBrush(theme.Surface))
                         g.FillRectangle(bg, arrowRect);
@@ -2482,7 +2488,8 @@ namespace HotCPU
                     // Crisp modern chevron
                     float cx = arrowRect.X + (arrowRect.Width / 2f);
                     float cy = Height / 2f;
-                    using var chevPen = new Pen(Focused ? theme.Accent : theme.DimText, 1.5f)
+                    float k = DeviceDpi / 96f;
+                    using var chevPen = new Pen(Focused ? theme.Accent : theme.DimText, 1.5f * k)
                     {
                         StartCap = LineCap.Round,
                         EndCap = LineCap.Round,
@@ -2490,9 +2497,9 @@ namespace HotCPU
                     };
                     g.DrawLines(chevPen, new[]
                     {
-                        new PointF(cx - 3.5f, cy - 1.5f),
-                        new PointF(cx, cy + 2f),
-                        new PointF(cx + 3.5f, cy - 1.5f),
+                        new PointF(cx - 3.5f * k, cy - 1.5f * k),
+                        new PointF(cx, cy + 2f * k),
+                        new PointF(cx + 3.5f * k, cy - 1.5f * k),
                     });
                 }
             }
@@ -2532,7 +2539,7 @@ namespace HotCPU
                 e.Graphics.FillRectangle(brush, e.Bounds);
 
             string text = RtlLayout.InReadingOrder(cmb.Items[e.Index]?.ToString() ?? "");
-            var textBounds = new Rectangle(e.Bounds.X + 4, e.Bounds.Y, Math.Max(1, e.Bounds.Width - 8), e.Bounds.Height);
+            var textBounds = new Rectangle(e.Bounds.X + Px(4), e.Bounds.Y, Math.Max(1, e.Bounds.Width - Px(8)), e.Bounds.Height);
             var align = LocalizationService.IsRightToLeft ? TextFormatFlags.Right | TextFormatFlags.RightToLeft : TextFormatFlags.Left;
             TextRenderer.DrawText(e.Graphics, text, cmb.Font, textBounds, textColor, align | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
@@ -3270,8 +3277,8 @@ namespace HotCPU
                 e.Graphics.FillRectangle(brush, e.Bounds);
 
             // 1. Draw Font Name
-            int nameWidth = 180; // Increased width for name since we have more space
-            Rectangle nameRect = new Rectangle(e.Bounds.X + 4, e.Bounds.Y, nameWidth, e.Bounds.Height); // Added 4px padding
+            int nameWidth = Px(180); // Increased width for name since we have more space
+            Rectangle nameRect = new Rectangle(e.Bounds.X + Px(4), e.Bounds.Y, nameWidth, e.Bounds.Height); // Added 4px padding
             TextRenderer.DrawText(e.Graphics, fontName, cmb.Font, nameRect, mbText, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
 
             // 2. Draw Sample Temp
@@ -3312,16 +3319,42 @@ namespace HotCPU
             {
                 // Right align
                 // We use Graphics.DrawString for the custom font/brush
-                e.Graphics.DrawString(sampleText, font, brush, e.Bounds.X + nameWidth + 5, e.Bounds.Y + 1);
+                e.Graphics.DrawString(sampleText, font, brush, e.Bounds.X + nameWidth + Px(5), e.Bounds.Y + 1);
             }
         }
 
         // Shared fonts for nav / category buttons. These used to be created on
         // every tab switch and never disposed (GDI handle leak).
-        private Font? _regularUiFont;
-        private Font? _boldUiFont;
-        private Font RegularUiFont => _regularUiFont ??= new Font(Font, FontStyle.Regular);
-        private Font BoldUiFont => _boldUiFont ??= new Font(Font, FontStyle.Bold);
+        private readonly Dictionary<(string Family, float Size, FontStyle Style), Font> _uiFonts = new();
+        private Font RegularUiFont => UiFont(Font.Name, Font.Size, FontStyle.Regular);
+        private Font BoldUiFont => UiFont(Font.Name, Font.Size, FontStyle.Bold);
+        private Font NavRegularFont => UiFont("Segoe UI", Font.Size * 10.5f / 9f, FontStyle.Regular);
+        private Font NavBoldFont => UiFont("Segoe UI Semibold", Font.Size * 10.5f / 9f, FontStyle.Bold);
+
+        private Font UiFont(string family, float size, FontStyle style)
+        {
+            if (!_uiFonts.TryGetValue((family, size, style), out var font))
+                _uiFonts[(family, size, style)] = font = new Font(family, size, style);
+            return font;
+        }
+
+        /// <summary>Converts a size at 100% scaling to the pixels of the monitor this window is on.</summary>
+        private int Px(int size) => LogicalToDeviceUnits(size);
+
+        /// <summary>
+        /// The pages are laid out for 100% and scaled afterwards, but text is measured in the
+        /// pixels of the monitor. This brings a measured size back to 100%.
+        /// </summary>
+        private int AtFullSize(int pixels) => (int)Math.Ceiling(pixels * 96.0 / DeviceDpi);
+
+        /// <summary>
+        /// Like <see cref="AtFullSize"/>, for the height of a wrapped text. Fonts don't grow evenly:
+        /// a line is 15 pixels high at 100%, but 25 at 150%.
+        /// </summary>
+        private int WithSpareHeight(int pixels) => (int)Math.Ceiling(AtFullSize(pixels) * 1.12);
+
+        /// <summary>Width of a text at 100% scaling.</summary>
+        private int TextW(string text, Font? font = null) => AtFullSize(TextRenderer.MeasureText(text, font ?? RegularUiFont).Width);
 
         protected override void Dispose(bool disposing)
         {
@@ -3332,8 +3365,8 @@ namespace HotCPU
                     bmp.Dispose();
                 _styleThumbnails.Clear();
                 _previewWidget?.Dispose();
-                _regularUiFont?.Dispose();
-                _boldUiFont?.Dispose();
+                foreach (var font in _uiFonts.Values)
+                    font.Dispose();
             }
         }
 
@@ -3389,7 +3422,7 @@ namespace HotCPU
 
             private const int _min = AppSettings.MinThreshold;
             private const int _max = AppSettings.MaxThreshold;
-            private int _thumbSize = 12;
+            private int _thumbSize => LogicalToDeviceUnits(12);
             private int _dragIndex = -1; // 0=Warm, 1=Hot, 2=Critical
 
             public GradientThresholdSlider()
@@ -3413,12 +3446,12 @@ namespace HotCPU
                 var g = e.Graphics;
                 g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
 
-                int trackHeight = 10;
+                int trackHeight = LogicalToDeviceUnits(10);
                 int trackY = (Height - trackHeight) / 2;
                 Rectangle trackRect = new Rectangle(_thumbSize / 2, trackY, Width - _thumbSize, trackHeight);
 
                 // Draw Track Background
-                using (var path = GetRoundedRect(trackRect, 4))
+                using (var path = GetRoundedRect(trackRect, LogicalToDeviceUnits(4)))
                 using (var brush = new System.Drawing.Drawing2D.LinearGradientBrush(trackRect, CoolColor, CriticalColor, 0f))
                 {
                     // Create a blended gradient based on positions
@@ -3481,7 +3514,7 @@ namespace HotCPU
                     g.FillEllipse(brush, thumbRect);
                 
                 // Border
-                using (var pen = new Pen(Color.White, 2))
+                using (var pen = new Pen(Color.White, LogicalToDeviceUnits(2)))
                     g.DrawEllipse(pen, thumbRect);
             }
 
@@ -3506,7 +3539,7 @@ namespace HotCPU
             protected override void OnMouseDown(MouseEventArgs e)
             {
                 base.OnMouseDown(e);
-                int trackHeight = 10;
+                int trackHeight = LogicalToDeviceUnits(10);
                 int trackY = (Height - trackHeight) / 2;
                 Rectangle trackRect = new Rectangle(_thumbSize / 2, trackY, Width - _thumbSize, trackHeight);
                 
@@ -3518,7 +3551,7 @@ namespace HotCPU
                 base.OnMouseMove(e);
                 if (e.Button == MouseButtons.Left && _dragIndex != -1)
                 {
-                    int trackHeight = 10;
+                    int trackHeight = LogicalToDeviceUnits(10);
                     int trackY = (Height - trackHeight) / 2;
                     Rectangle trackRect = new Rectangle(_thumbSize / 2, trackY, Width - _thumbSize, trackHeight);
 
@@ -3661,7 +3694,7 @@ namespace HotCPU
 
             private void UpdateFromMouseX(int x)
             {
-                int pad = 9;
+                int pad = LogicalToDeviceUnits(9);
                 int trackW = Math.Max(1, Width - pad * 2);
                 float ratio = Math.Clamp((float)(x - pad) / trackW, 0f, 1f);
                 Value = _minimum + (int)Math.Round(ratio * (_maximum - _minimum) / Step) * Step;
@@ -3711,9 +3744,9 @@ namespace HotCPU
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 var theme = _getTheme();
 
-                float pad = 9f;
+                float pad = LogicalToDeviceUnits(9);
                 float trackW = Math.Max(1f, Width - pad * 2);
-                float trackH = 5f;
+                float trackH = LogicalToDeviceUnits(5);
                 float cy = Height / 2f;
                 float trackY = cy - trackH / 2f;
 
@@ -3734,7 +3767,7 @@ namespace HotCPU
                     g.FillPath(fillBrush, fillPath);
 
                 // Thumb with subtle hover/drag expansion
-                float r = (_dragging || _hovered || Focused) ? 8f : 7f;
+                float r = LogicalToDeviceUnits((_dragging || _hovered || Focused) ? 8 : 7);
                 using (var outerBrush = new SolidBrush(theme.Accent))
                     g.FillEllipse(outerBrush, thumbX - r, cy - r, r * 2, r * 2);
 
@@ -3757,6 +3790,29 @@ namespace HotCPU
                 p.AddArc(rect.Right - d, rect.Y, d, d, 270, 180);
                 p.CloseFigure();
                 return p;
+            }
+        }
+
+        /// <summary>Themed frame that keeps its input centered at any scaling.</summary>
+        private sealed class InputFrame : Panel
+        {
+            private readonly Control _input;
+            private readonly int _sideSpace;
+
+            public InputFrame(Control input, int sideSpace)
+            {
+                _input = input;
+                _sideSpace = sideSpace;
+            }
+
+            protected override bool ScaleChildren => false; // OnLayout places the input.
+
+            protected override void OnLayout(LayoutEventArgs e)
+            {
+                base.OnLayout(e);
+                int side = LogicalToDeviceUnits(_sideSpace);
+                _input.SetBounds(side, Math.Max(1, (Height - _input.PreferredSize.Height) / 2), Math.Max(1, Width - side * 2), 0,
+                    BoundsSpecified.Location | BoundsSpecified.Width);
             }
         }
 

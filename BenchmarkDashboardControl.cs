@@ -68,6 +68,12 @@ namespace HotCPU
         private readonly Font _fontHeroScore = new("Segoe UI", 26f, FontStyle.Bold);
         private readonly Font _fontHeroUnit = new("Segoe UI Semibold", 11f, FontStyle.Bold);
 
+        /// <summary>Converts a size at 100% scaling to the pixels of the monitor.</summary>
+        private int Px(int size) => LogicalToDeviceUnits(size);
+
+        /// <summary><see cref="LayoutAll"/> places everything for the current scaling itself.</summary>
+        protected override bool ScaleChildren => false;
+
         public string DisplayName
         {
             get => _nameBox.Text?.Trim() ?? "";
@@ -98,16 +104,12 @@ namespace HotCPU
                     _copyButton.Text = S("Common_Copy");
             };
 
-            int x = 16;
-            int y = 12;
-
+            // LayoutAll sets every position and size.
             // Header row
             _titleLabel = new Label
             {
                 Text = S("Bench_Title"),
                 Font = _fontTitle,
-                Location = new Point(x, y),
-                AutoSize = true,
             };
             Controls.Add(_titleLabel);
 
@@ -115,143 +117,106 @@ namespace HotCPU
             {
                 Text = S("Bench_Checking"),
                 Font = _fontBadge,
-                AutoSize = true,
-                Padding = new Padding(8, 3, 8, 3),
-                Location = new Point(360, y + 1),
             };
             Controls.Add(_statusPill);
-            y += 26;
 
             _subtitleLabel = new Label
             {
                 Text = S("Bench_Subtitle"),
                 Font = _fontSmall,
-                Location = new Point(x, y),
-                AutoSize = true,
             };
             Controls.Add(_subtitleLabel);
-            y += 24;
 
             // Hero Score Card
-            _heroCard = new BufferedCardPanel
-            {
-                Location = new Point(x, y),
-                Size = new Size(510, 148),
-            };
+            _heroCard = new BufferedCardPanel();
             _heroCard.Paint += OnPaintHeroCard;
             Controls.Add(_heroCard);
-            y += 158;
 
             // Action Buttons row 1: Primary workflow
-            _runButton = CreateActionButton(S("Bench_Run"), x, y, 134);
+            _runButton = CreateActionButton(S("Bench_Run"));
             _runButton.Click += OnRunClicked;
             Controls.Add(_runButton);
 
-            _publishButton = CreateActionButton(S("Bench_Publish"), x + 142, y, 118);
+            _publishButton = CreateActionButton(S("Bench_Publish"));
             _publishButton.Click += OnPublishClicked;
             Controls.Add(_publishButton);
 
-            _leaderboardButton = CreateActionButton(LeaderboardText, x + 268, y, 118);
+            _leaderboardButton = CreateActionButton(LeaderboardText);
             _leaderboardButton.Click += (_, _) => OpenLeaderboardPage();
             Controls.Add(_leaderboardButton);
 
-            _copyButton = CreateActionButton(S("Common_Copy"), x + 394, y, 66);
+            _copyButton = CreateActionButton(S("Common_Copy"));
             _copyButton.Click += OnCopyClicked;
             Controls.Add(_copyButton);
 
-            _openFolderButton = CreateActionButton(S("Common_Folder"), x + 466, y, 60);
+            _openFolderButton = CreateActionButton(S("Common_Folder"));
             _openFolderButton.Click += (_, _) => OpenResultsFolder();
             Controls.Add(_openFolderButton);
-            y += 36;
 
             _publishStatusLabel = new Label
             {
                 Text = PublishHint,
                 Font = _fontSmall,
-                Location = new Point(x, y),
-                AutoSize = true,
             };
             Controls.Add(_publishStatusLabel);
-            y += 24;
 
             // Recent Runs Card
             _historyHeading = new Label
             {
                 Text = S("Bench_RecentRuns"),
                 Font = _fontSection,
-                Location = new Point(x, y),
-                AutoSize = true,
             };
             Controls.Add(_historyHeading);
 
-            _clearHistoryButton = CreateActionButton(S("Common_Clear"), x + 460, y - 4, 66);
-            _clearHistoryButton.Height = 24;
+            _clearHistoryButton = CreateActionButton(S("Common_Clear"));
             _clearHistoryButton.Click += OnClearHistoryClicked;
             Controls.Add(_clearHistoryButton);
-            y += 24;
 
-            _historyCard = new BufferedCardPanel
-            {
-                Location = new Point(x, y),
-                Size = new Size(510, 116),
-            };
+            _historyCard = new BufferedCardPanel();
             _historyCard.Paint += OnPaintHistoryCard;
             Controls.Add(_historyCard);
-            y += 128;
 
             // Leaderboard Configuration
             _leaderboardHeading = new Label
             {
                 Text = $"{S("Bench_Profile")} ({SiteName})",
                 Font = _fontSection,
-                Location = new Point(x, y),
-                AutoSize = true,
             };
             Controls.Add(_leaderboardHeading);
-            y += 22;
 
             _nameLabel = new Label
             {
                 Text = S("Bench_DisplayName"),
                 Font = _fontSmall,
-                Location = new Point(x, y),
-                AutoSize = true,
             };
             Controls.Add(_nameLabel);
-            y += 18;
 
-            (_nameWrap, _nameBox) = CreateThemedInput(new Point(x, y), 280, F("Bench_NameExample", "Gaming-PC"));
+            (_nameWrap, _nameBox) = CreateThemedInput(F("Bench_NameExample", "Gaming-PC"));
             Controls.Add(_nameWrap);
 
             // Bottom spacer so scrolling clears the last input cleanly
-            _bottomSpacer = new Panel { Location = new Point(x, y + 36), Size = new Size(10, 12), BackColor = Color.Transparent };
+            _bottomSpacer = new Panel { BackColor = Color.Transparent };
             Controls.Add(_bottomSpacer);
-
-            Resize += (_, _) => LayoutResponsiveWidths();
 
             BenchmarkManager.RunStateChanged += OnBenchmarkRunStateChanged;
             BenchmarkManager.RunCompleted += OnBenchmarkRunCompleted;
 
             RefreshStatus();
             ApplyTheme();
-            LayoutResponsiveWidths();
-
-            // These labels grow with their text; keep them on their side of the card.
-            _statusPill.SizeChanged += (_, _) => LayoutResponsiveWidths();
-            _publishStatusLabel.SizeChanged += (_, _) => LayoutResponsiveWidths();
+            LayoutAll();
+            foreach (var label in new[] { _titleLabel, _statusPill, _subtitleLabel, _publishStatusLabel })
+                label.TextChanged += (_, _) => LayoutAll();
         }
 
-        private Button CreateActionButton(string text, int x, int y, int width) => new()
+        private Button CreateActionButton(string text) => new()
         {
             Text = text,
             Font = _fontBody,
-            Location = new Point(x, y),
-            Size = new Size(width, 30),
             FlatStyle = FlatStyle.Flat,
             Cursor = Cursors.Hand,
         };
 
-        private (Panel Wrapper, TextBox Box) CreateThemedInput(Point location, int width, string placeholder)
+        private (Panel Wrapper, TextBox Box) CreateThemedInput(string placeholder)
         {
             var tb = new TextBox
             {
@@ -262,24 +227,14 @@ namespace HotCPU
 
             var wrap = new Panel
             {
-                Location = location,
-                Size = new Size(width, 28),
                 Cursor = Cursors.IBeam,
             };
 
-            tb.Width = Math.Max(20, wrap.Width - 16);
-            tb.Location = new Point(8, Math.Max(3, (wrap.Height - tb.PreferredHeight) / 2));
-            tb.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             wrap.Controls.Add(tb);
 
             wrap.Click += (_, _) => tb.Focus();
             tb.GotFocus += (_, _) => wrap.Invalidate();
             tb.LostFocus += (_, _) => wrap.Invalidate();
-            wrap.Resize += (_, _) =>
-            {
-                tb.Width = Math.Max(20, wrap.Width - 16);
-                tb.Top = Math.Max(3, (wrap.Height - tb.PreferredHeight) / 2);
-            };
             wrap.Paint += (_, e) =>
             {
                 var theme = ThemeHelper.GetTheme(_settings);
@@ -296,21 +251,108 @@ namespace HotCPU
             return (wrap, tb);
         }
 
-        private void LayoutResponsiveWidths()
+        protected override void OnLayout(LayoutEventArgs e)
         {
-            // The form's DPI scaling reaches the buttons too; their height tells by how much.
-            float k = _runButton.Height / 30f;
-            int x = (int)(16 * k);
-            int availW = Math.Max((int)(360 * k), ClientSize.Width - (x * 2) - (int)(4 * k));
+            // Also runs after DPI scaling.
+            if (_bottomSpacer != null) LayoutAll();
+            base.OnLayout(e);
+        }
 
-            _heroCard.Width = availW;
-            _historyCard.Width = availW;
-            _publishStatusLabel.MaximumSize = new Size(availW, 0);
-            _subtitleLabel.MaximumSize = new Size(availW, 0);
-            _nameWrap.Width = Math.Clamp(availW * 55 / 100, 180, 320);
+        private bool _layingOut;
 
-            // The primary buttons share one row: as wide as their texts need, never past the card.
-            int TextW(params string[] texts) => texts.Max(t => TextRenderer.MeasureText(t, _fontBody).Width);
+        /// <summary>
+        /// Places everything from top to bottom. Heights come from the fonts, so lines
+        /// can't run into each other at any display scaling or in any language.
+        /// </summary>
+        private void LayoutAll()
+        {
+            if (_layingOut || IsDisposed) return;
+            _layingOut = true;
+            SuspendLayout();
+            try
+            {
+                int x = Px(16);
+                int availW = Math.Max(Px(360), ClientSize.Width - x * 2 - Px(4));
+                int y = Px(12) + AutoScrollPosition.Y;
+                int buttonH = Math.Max(Px(30), _fontBody.Height + Px(10));
+
+                _statusPill.Padding = new Padding(Px(8), Px(3), Px(8), Px(3));
+                Fit(_titleLabel, availW);
+                Fit(_statusPill, availW);
+                Place(_titleLabel, x, y);
+                Place(_statusPill, Math.Max(x + _titleLabel.Width, x + availW - _statusPill.Width), y);
+                y = Math.Max(_titleLabel.Bottom, _statusPill.Bottom) + Px(3);
+
+                Fit(_subtitleLabel, availW);
+                Place(_subtitleLabel, x, y);
+                y = _subtitleLabel.Bottom + Px(8);
+
+                _heroCard.Size = new Size(availW, HeroRows().Bottom);
+                Place(_heroCard, x, y);
+                y = _heroCard.Bottom + Px(10);
+
+                // The primary buttons share one row, as wide as their texts need. When they
+                // don't fit, the last ones go to a second row.
+                int left = x;
+                int gap = Px(6);
+                foreach (var (button, width) in ButtonWidths(availW, gap))
+                {
+                    if (left > x && left + width > x + availW)
+                    {
+                        left = x;
+                        y += buttonH + gap;
+                    }
+                    button.Size = new Size(width, buttonH);
+                    Place(button, left, y);
+                    left += width + gap;
+                }
+                y += buttonH + Px(6);
+
+                Fit(_publishStatusLabel, availW);
+                Place(_publishStatusLabel, x, y);
+                y = _publishStatusLabel.Bottom + Px(9);
+
+                _clearHistoryButton.Size = new Size(Math.Max(Px(66), TextW(S("Common_Clear")) + Px(16)), Math.Max(Px(24), _fontBody.Height + Px(6)));
+                Place(_clearHistoryButton, x + availW - _clearHistoryButton.Width, y);
+                Fit(_historyHeading, availW - _clearHistoryButton.Width);
+                Place(_historyHeading, x, y + (_clearHistoryButton.Height - _historyHeading.Height) / 2);
+                y = _clearHistoryButton.Bottom + Px(4);
+
+                _historyCard.Size = new Size(availW, HistoryRowHeight * 4 + Px(12));
+                Place(_historyCard, x, y);
+                y = _historyCard.Bottom + Px(12);
+
+                Fit(_leaderboardHeading, availW);
+                Place(_leaderboardHeading, x, y);
+                y = _leaderboardHeading.Bottom + Px(3);
+                Fit(_nameLabel, availW);
+                Place(_nameLabel, x, y);
+                y = _nameLabel.Bottom + Px(4);
+
+                _nameWrap.Size = new Size(Math.Clamp(availW * 55 / 100, Px(180), Px(320)), Math.Max(Px(28), _nameBox.PreferredHeight + Px(6)));
+                Place(_nameWrap, x, y);
+                _nameBox.SetBounds(Px(8), (_nameWrap.Height - _nameBox.PreferredHeight) / 2, _nameWrap.Width - Px(16), 0,
+                    BoundsSpecified.Location | BoundsSpecified.Width);
+
+                // Space at the end, so scrolling clears the last input.
+                _bottomSpacer.Size = new Size(Px(10), Px(12));
+                Place(_bottomSpacer, x, _nameWrap.Bottom + Px(4));
+            }
+            finally
+            {
+                ResumeLayout(false);
+                _layingOut = false;
+            }
+            _heroCard.Invalidate();
+            _historyCard.Invalidate();
+        }
+
+        private static void Fit(Label label, int maxWidth) => label.Size = label.GetPreferredSize(new Size(maxWidth, 0));
+
+        private int TextW(params string[] texts) => texts.Max(t => TextRenderer.MeasureText(t, _fontBody).Width);
+
+        private IEnumerable<(Button Button, int Width)> ButtonWidths(int availW, int gap)
+        {
             var row = new (Button Button, int Base, int Text)[]
             {
                 (_runButton, 134, TextW(S("Bench_Run"), S("Bench_Open"))),
@@ -319,54 +361,47 @@ namespace HotCPU
                 (_copyButton, 66, TextW(S("Common_Copy"), S("Common_Copied"))),
                 (_openFolderButton, 60, TextW(S("Common_Folder"))),
             };
-            int gap = (int)(6 * k);
             int room = availW - gap * (row.Length - 1);
-            var widths = row.Select(b => Math.Max((int)(b.Base * k), b.Text + (int)(16 * k))).ToArray();
+            var widths = row.Select(b => Math.Max(Px(b.Base), b.Text + Px(16))).ToArray();
             int excess = widths.Sum() - room;
-            if (excess > 0)
+            // Take the space back from buttons that have more than their text needs.
+            var spare = row.Select((b, n) => Math.Max(0, widths[n] - b.Text - Px(6))).ToArray();
+            if (excess > 0 && spare.Sum() >= excess)
             {
-                // Take the space back from buttons that have more than their text needs.
-                var spare = row.Select((b, n) => Math.Max(0, widths[n] - b.Text - (int)(6 * k))).ToArray();
-                int totalSpare = Math.Max(1, spare.Sum());
                 for (int n = 0; n < widths.Length; n++)
-                    widths[n] -= (int)Math.Ceiling(Math.Min(excess, totalSpare) * (double)spare[n] / totalSpare);
+                    widths[n] -= Math.Min(spare[n], (int)Math.Ceiling(excess * (double)spare[n] / spare.Sum()));
             }
-            int left = x;
-            for (int n = 0; n < row.Length; n++)
-            {
-                row[n].Button.Width = widths[n];
-                Place(row[n].Button, left);
-                left += widths[n] + gap;
-            }
+            return row.Select((b, n) => (b.Button, widths[n]));
+        }
 
-            _clearHistoryButton.Width = Math.Max((int)(66 * k), TextW(S("Common_Clear")) + (int)(16 * k));
-            foreach (var c in new Control[] { _titleLabel, _subtitleLabel, _heroCard, _publishStatusLabel, _historyHeading, _historyCard, _leaderboardHeading, _nameLabel, _nameWrap })
-                Place(c, x);
-            Place(_statusPill, Math.Max(x + 150, x + availW - _statusPill.Width));
-            Place(_clearHistoryButton, Math.Max(x + 150, x + availW - _clearHistoryButton.Width));
+        private int PillHeight => _fontBadge.Height + Px(5);
+        private int HistoryRowHeight => Math.Max(Px(26), _fontSmall.Height + Px(10));
 
-            // The status text above the history may take a second line.
-            int move = _publishStatusLabel.Bottom + (int)(9 * k) - _historyHeading.Top;
-            if (move != 0)
-            {
-                foreach (var c in new Control[] { _historyHeading, _clearHistoryButton, _historyCard, _leaderboardHeading, _nameLabel, _nameWrap, _bottomSpacer })
-                    c.Top += move;
-            }
-
-            _heroCard.Invalidate();
-            _historyCard.Invalidate();
+        /// <summary>Top of each line in the score card, and the height of the card.</summary>
+        private (int Badges, int Score, int Cpu, int Pills, int Bottom) HeroRows()
+        {
+            int badges = Px(10);
+            int score = badges + PillHeight + Px(1);
+            int cpu = score + _fontHeroScore.Height;
+            int pills = cpu + _fontBody.Height + Px(6);
+            return (badges, score, cpu, pills, pills + PillHeight + Px(12));
         }
 
         /// <summary>Sets the distance from the edge where reading starts.</summary>
-        private void Place(Control control, int start) =>
-            control.Left = LocalizationService.IsRightToLeft ? ClientSize.Width - start - control.Width : start;
+        private void Place(Control control, int start, int top) =>
+            control.Location = new Point(LocalizationService.IsRightToLeft ? ClientSize.Width - start - control.Width : start, top);
+
+        /// <summary>Tells the layout check where a text was painted on a card.</summary>
+        internal static Action<string, RectangleF>? PaintedText { get; set; }
 
         /// <summary>Draws text at a distance from the edge where reading starts.</summary>
         private static void DrawAtStart(Graphics g, string text, Font font, Brush brush, float start, float y, float cardWidth)
         {
             text = RtlLayout.InReadingOrder(text);
-            float x = LocalizationService.IsRightToLeft ? cardWidth - start - g.MeasureString(text, font).Width : start;
+            var size = g.MeasureString(text, font);
+            float x = LocalizationService.IsRightToLeft ? cardWidth - start - size.Width : start;
             g.DrawString(text, font, brush, x, y);
+            PaintedText?.Invoke(text, new RectangleF(x, y, size.Width, font.Height));
         }
 
         public void RefreshStatus()
@@ -388,7 +423,7 @@ namespace HotCPU
             UpdateStatusControls();
             _heroCard.Invalidate();
             _historyCard.Invalidate();
-            LayoutResponsiveWidths();
+            LayoutAll();
         }
 
         private bool LatestIsRanked =>
@@ -580,69 +615,82 @@ namespace HotCPU
 
         private string? PromptForDisplayName()
         {
-            var theme = ThemeHelper.GetTheme(_settings);
-            using var dlg = new Form
-            {
-                Text = S("Bench_ChooseName"),
-                RightToLeft = RtlLayout.Direction,
-                RightToLeftLayout = LocalizationService.IsRightToLeft,
-                FormBorderStyle = FormBorderStyle.FixedDialog,
-                StartPosition = FormStartPosition.CenterParent,
-                ClientSize = new Size(360, 146),
-                MaximizeBox = false,
-                MinimizeBox = false,
-                BackColor = theme.Background,
-                ForeColor = theme.Text,
-            };
+            using var scaling = Helpers.ScalingScope.MainMonitor();
+            using var dlg = CreateNameDialog(ThemeHelper.GetTheme(_settings), out var box);
+            return dlg.ShowDialog(FindForm()) == DialogResult.OK ? box.Text?.Trim() : null;
+        }
+
+        internal static Form CreateNameDialog(AppTheme theme, out TextBox box)
+        {
+            var dlg = new Form();
+            // Sizes are for 100% scaling. ResumeLayout scales them, once every control is in.
+            dlg.SuspendLayout();
+            dlg.AutoScaleDimensions = new SizeF(96F, 96F);
+            dlg.AutoScaleMode = AutoScaleMode.Dpi;
+            dlg.Text = S("Bench_ChooseName");
+            dlg.RightToLeft = RtlLayout.Direction;
+            dlg.RightToLeftLayout = LocalizationService.IsRightToLeft;
+            dlg.FormBorderStyle = FormBorderStyle.FixedDialog;
+            dlg.StartPosition = FormStartPosition.CenterParent;
+            dlg.MaximizeBox = false;
+            dlg.MinimizeBox = false;
+            dlg.BackColor = theme.Background;
+            dlg.ForeColor = theme.Text;
+
+            const int margin = 16, width = 328;
+            // Text is measured in the pixels of the monitor.
+            float k = dlg.DeviceDpi / 96f;
+            int AtFullSize(int pixels) => (int)Math.Ceiling(pixels / k);
 
             var lbl = new Label
             {
                 Text = F("Bench_FirstTime", SiteName),
-                Location = new Point(16, 14),
-                AutoSize = true,
+                Location = new Point(margin, 14),
                 ForeColor = theme.Text,
             };
-            var box = new TextBox
+            lbl.Size = new Size(width, (int)Math.Ceiling(AtFullSize(lbl.GetPreferredSize(new Size((int)(width * k), 0)).Height) * 1.12));
+            box = new TextBox
             {
-                Location = new Point(16, 56),
-                Width = 328,
+                Location = new Point(margin, lbl.Bottom + 10),
+                Width = width,
                 MaxLength = 40,
                 BackColor = theme.Surface,
                 ForeColor = theme.Text,
                 BorderStyle = BorderStyle.FixedSingle,
                 PlaceholderText = F("Bench_NameExample", "Gaming-PC"),
             };
-            var okBtn = new Button
+
+            int buttonTop = box.Top + AtFullSize(box.Height) + 18;
+            Button CreateButton(string text, DialogResult result, int right)
             {
-                Text = S("Bench_PublishButton"),
-                DialogResult = DialogResult.OK,
-                Location = new Point(178, 98),
-                Size = new Size(80, 30),
-                FlatStyle = FlatStyle.Flat,
-                BackColor = theme.Accent,
-                ForeColor = GetContrastTextColor(theme.Accent),
-            };
+                int buttonWidth = Math.Max(80, AtFullSize(TextRenderer.MeasureText(text, dlg.Font).Width) + 16);
+                return new Button
+                {
+                    Text = text,
+                    DialogResult = result,
+                    Location = new Point(right - buttonWidth, buttonTop),
+                    Size = new Size(buttonWidth, 30),
+                    FlatStyle = FlatStyle.Flat,
+                };
+            }
+            var cancelBtn = CreateButton(S("Common_Cancel"), DialogResult.Cancel, margin + width);
+            cancelBtn.BackColor = theme.Surface;
+            cancelBtn.ForeColor = theme.Text;
+            cancelBtn.FlatAppearance.BorderColor = theme.Border;
+            var okBtn = CreateButton(S("Bench_PublishButton"), DialogResult.OK, cancelBtn.Left - 6);
+            okBtn.BackColor = theme.Accent;
+            okBtn.ForeColor = GetContrastTextColor(theme.Accent);
             okBtn.FlatAppearance.BorderSize = 0;
 
-            var cancelBtn = new Button
-            {
-                Text = S("Common_Cancel"),
-                DialogResult = DialogResult.Cancel,
-                Location = new Point(264, 98),
-                Size = new Size(80, 30),
-                FlatStyle = FlatStyle.Flat,
-                BackColor = theme.Surface,
-                ForeColor = theme.Text,
-            };
-            cancelBtn.FlatAppearance.BorderColor = theme.Border;
-
+            dlg.ClientSize = new Size(width + margin * 2, buttonTop + 30 + 18);
             dlg.Controls.AddRange(new Control[] { lbl, box, okBtn, cancelBtn });
             if (LocalizationService.IsRightToLeft)
                 RtlLayout.MirrorChildren(dlg);
             dlg.AcceptButton = okBtn;
             dlg.CancelButton = cancelBtn;
-
-            return dlg.ShowDialog(FindForm()) == DialogResult.OK ? box.Text?.Trim() : null;
+            dlg.ResumeLayout(false);
+            dlg.PerformLayout();
+            return dlg;
         }
 
         private static void OpenLeaderboardPage()
@@ -720,9 +768,9 @@ namespace HotCPU
             {
                 using var titleBrush = new SolidBrush(theme.Text);
                 using var dimBrush = new SolidBrush(theme.DimText);
-                DrawAtStart(g, S("Bench_NoResult"), _fontSection, titleBrush, 16, 44, _heroCard.Width);
+                DrawAtStart(g, S("Bench_NoResult"), _fontSection, titleBrush, Px(16), Px(12), _heroCard.Width);
                 using var format = new StringFormat(LocalizationService.IsRightToLeft ? StringFormatFlags.DirectionRightToLeft : 0);
-                g.DrawString(S("Bench_NoResultText"), _fontBody, dimBrush, new RectangleF(16, 68, _heroCard.Width - 32, 76), format);
+                g.DrawString(S("Bench_NoResultText"), _fontBody, dimBrush, new RectangleF(Px(16), Px(16) + _fontSection.Height, _heroCard.Width - Px(32), _heroCard.Height - Px(20) - _fontSection.Height), format);
                 return;
             }
 
@@ -730,29 +778,25 @@ namespace HotCPU
             var best = BenchmarkHistoryStore.GetBestRun(_history)!;
             var res = best.Result;
 
-            float pad = 16f;
-            float y = 12f;
+            var rows = HeroRows();
+            float pad = Px(16);
 
             // Top micro label + badges (always lead with Personal Best, show Last right alongside)
             using (var accentBrush = new SolidBrush(theme.Accent))
-                DrawAtStart(g, "★ " + LocalizationService.Upper("Bench_BestPower"), _fontBadge, accentBrush, pad, y, _heroCard.Width);
+                DrawAtStart(g, "★ " + LocalizationService.Upper("Bench_BestPower"), _fontBadge, accentBrush, pad, rows.Badges + Px(2), _heroCard.Width);
 
             float badgeRight = _heroCard.Width - pad;
-            badgeRight = DrawPillAtEnd(g, F("Bench_Last", latest.Result.FormatScore()), badgeRight, y - 2, theme.Accent, theme, filled: true) - 6;
-            DrawPillAtEnd(g, res.GetLocalizedPowerTier(), badgeRight, y - 2, theme.Text, theme, filled: false);
-
-            y += 20f;
+            badgeRight = DrawPillAtEnd(g, F("Bench_Last", latest.Result.FormatScore()), badgeRight, rows.Badges, theme.Accent, theme, filled: true) - Px(6);
+            DrawPillAtEnd(g, res.GetLocalizedPowerTier(), badgeRight, rows.Badges, theme.Text, theme, filled: false);
 
             // Hero score + unit
             string scoreStr = res.FormatScore();
             var scoreSize = g.MeasureString(scoreStr, _fontHeroScore);
             using (var scoreBrush = new SolidBrush(theme.Accent))
-                DrawAtStart(g, scoreStr, _fontHeroScore, scoreBrush, pad - 2, y, _heroCard.Width);
+                DrawAtStart(g, scoreStr, _fontHeroScore, scoreBrush, pad - Px(2), rows.Score, _heroCard.Width);
 
             using (var unitBrush = new SolidBrush(theme.Text))
-                DrawAtStart(g, S("Bench_Apollo"), _fontHeroUnit, unitBrush, pad + scoreSize.Width + 2, y + 15, _heroCard.Width);
-
-            y += 46f;
+                DrawAtStart(g, S("Bench_Apollo"), _fontHeroUnit, unitBrush, pad + scoreSize.Width + Px(2), rows.Score + (_fontHeroScore.Height - _fontHeroUnit.Height) / 2f, _heroCard.Width);
 
             // CPU + core + samples detail line
             string cores = res.PhysicalCores > 0
@@ -764,23 +808,25 @@ namespace HotCPU
             string cpuLine = $"{res.CpuName}  ·  {cores}  ·  {res.DurationSecs:0.0}s  ·  {samplesText}";
             using (var textBrush = new SolidBrush(theme.Text))
             using (var sf = new StringFormat { Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap, Alignment = LocalizationService.IsRightToLeft ? StringAlignment.Far : StringAlignment.Near })
-                g.DrawString(cpuLine, _fontBody, textBrush, new RectangleF(pad, y, _heroCard.Width - pad * 2, 20), sf);
-
-            y += 26f;
+            {
+                var line = new RectangleF(pad, rows.Cpu, _heroCard.Width - pad * 2, _fontBody.Height + Px(2));
+                g.DrawString(cpuLine, _fontBody, textBrush, line, sf);
+                PaintedText?.Invoke(cpuLine, line);
+            }
 
             // Bottom telemetry pills (Thermals + Timestamp)
             float pillX = pad;
             if (latest.Thermals != null && latest.Thermals.SampleCount > 0)
             {
                 if (latest.Thermals.PeakCpuTempC > 0)
-                    pillX = DrawPillAtStart(g, F("Bench_PeakAvg", TemperatureFormat.Precise(latest.Thermals.PeakCpuTempC), TemperatureFormat.Precise(latest.Thermals.AvgCpuTempC)), pillX, y, theme.WarningText, theme) + 8;
+                    pillX = DrawPillAtStart(g, F("Bench_PeakAvg", TemperatureFormat.Precise(latest.Thermals.PeakCpuTempC), TemperatureFormat.Precise(latest.Thermals.AvgCpuTempC)), pillX, rows.Pills, theme.WarningText, theme) + Px(8);
                 if (latest.Thermals.PeakCpuPowerW > 0)
-                    pillX = DrawPillAtStart(g, F("Widget_Peak", $"{latest.Thermals.PeakCpuPowerW:0.0} W"), pillX, y, theme.Accent, theme) + 8;
+                    pillX = DrawPillAtStart(g, F("Widget_Peak", $"{latest.Thermals.PeakCpuPowerW:0.0} W"), pillX, rows.Pills, theme.Accent, theme) + Px(8);
             }
             else
             {
                 using var dimBrush = new SolidBrush(theme.DimText);
-                DrawAtStart(g, res.GetHeadlineSummary(), _fontSmall, dimBrush, pad, y + 3, _heroCard.Width);
+                DrawAtStart(g, res.GetHeadlineSummary(), _fontSmall, dimBrush, pad, rows.Pills + Px(3), _heroCard.Width);
             }
 
             string when = FormatTimestamp(res.FinishedAtUtc);
@@ -788,7 +834,7 @@ namespace HotCPU
             {
                 var wSize = g.MeasureString(when, _fontSmall);
                 using var dimBrush = new SolidBrush(theme.DimText);
-                DrawAtStart(g, when, _fontSmall, dimBrush, _heroCard.Width - pad - wSize.Width, y + 3, _heroCard.Width);
+                DrawAtStart(g, when, _fontSmall, dimBrush, _heroCard.Width - pad - wSize.Width, rows.Pills + Px(3), _heroCard.Width);
             }
         }
 
@@ -805,14 +851,14 @@ namespace HotCPU
             if (_history.Count == 0)
             {
                 using var dimBrush = new SolidBrush(theme.DimText);
-                DrawAtStart(g, S("Bench_HistoryEmpty"), _fontSmall, dimBrush, 14, 46, _historyCard.Width);
+                DrawAtStart(g, S("Bench_HistoryEmpty"), _fontSmall, dimBrush, Px(14), (_historyCard.Height - _fontSmall.Height) / 2f, _historyCard.Width);
                 return;
             }
 
             var bestRun = BenchmarkHistoryStore.GetBestRun(_history);
             int visibleCount = Math.Min(4, _history.Count);
-            float rowH = (_historyCard.Height - 12f) / 4f;
-            float pad = 12f;
+            float rowH = HistoryRowHeight;
+            float pad = Px(12);
 
             using var textBrush = new SolidBrush(theme.Text);
             using var dimBrush2 = new SolidBrush(theme.DimText);
@@ -823,7 +869,8 @@ namespace HotCPU
             {
                 var entry = _history[i];
                 var r = entry.Result;
-                float ry = 6f + i * rowH;
+                float ry = Px(6) + i * rowH;
+                float textY = ry + (rowH - _fontSmall.Height) / 2f;
 
                 if (i > 0)
                     g.DrawLine(divPen, pad, ry, _historyCard.Width - pad, ry);
@@ -831,31 +878,32 @@ namespace HotCPU
                 bool isBest = ReferenceEquals(entry, bestRun);
                 string prefix = isBest ? "★ " : "   ";
                 string scoreCol = $"{prefix}{r.FormatScore()} Apollo";
-                DrawAtStart(g, scoreCol, isBest ? _fontBadge : _fontSmall, isBest ? accentBrush : textBrush, pad, ry + 5, _historyCard.Width);
+                DrawAtStart(g, scoreCol, isBest ? _fontBadge : _fontSmall, isBest ? accentBrush : textBrush, pad, textY, _historyCard.Width);
 
                 string thermalCol = entry.Thermals != null && entry.Thermals.PeakCpuTempC > 0
                     ? (entry.Thermals.PeakCpuPowerW > 0
                         ? $"{TemperatureFormat.Precise(entry.Thermals.PeakCpuTempC)} · {entry.Thermals.PeakCpuPowerW:0.0} W"
                         : TemperatureFormat.Precise(entry.Thermals.PeakCpuTempC))
                     : $"{r.DurationSecs:0.0}s · {r.Samples / 1_000_000.0:0.0}M";
-                DrawAtStart(g, thermalCol, _fontSmall, dimBrush2, _historyCard.Width * 0.42f, ry + 5, _historyCard.Width);
+                DrawAtStart(g, thermalCol, _fontSmall, dimBrush2, _historyCard.Width * 0.42f, textY, _historyCard.Width);
 
                 string timeCol = FormatTimestamp(r.FinishedAtUtc);
                 var ts = g.MeasureString(timeCol, _fontSmall);
-                DrawAtStart(g, timeCol, _fontSmall, dimBrush2, _historyCard.Width - pad - ts.Width, ry + 5, _historyCard.Width);
+                DrawAtStart(g, timeCol, _fontSmall, dimBrush2, _historyCard.Width - pad - ts.Width, textY, _historyCard.Width);
             }
         }
 
-        private static void DrawCardSurface(Graphics g, RectangleF rect, AppTheme theme, bool highlightAccent)
+        private void DrawCardSurface(Graphics g, RectangleF rect, AppTheme theme, bool highlightAccent)
         {
-            using var path = CreateRoundedRect(rect, 5f);
+            float scale = Px(100) / 100f;
+            using var path = CreateRoundedRect(rect, 5f * scale);
             using (var bg = new SolidBrush(theme.Surface))
                 g.FillPath(bg, path);
 
             if (highlightAccent)
             {
                 using var bar = new SolidBrush(theme.Accent);
-                g.FillRectangle(bar, LocalizationService.IsRightToLeft ? rect.Right - 4 : rect.X + 1, rect.Y + 10, 3f, rect.Height - 20);
+                g.FillRectangle(bar, LocalizationService.IsRightToLeft ? rect.Right - 4 * scale : rect.X + 1, rect.Y + 10 * scale, 3f * scale, rect.Height - 20 * scale);
             }
 
             using var pen = new Pen(theme.Border, 1f);
@@ -865,8 +913,8 @@ namespace HotCPU
         private float DrawPillAtEnd(Graphics g, string text, float rightX, float y, Color color, AppTheme theme, bool filled)
         {
             var sz = g.MeasureString(text, _fontBadge);
-            float w = sz.Width + 12f;
-            float h = 20f;
+            float w = sz.Width + Px(12);
+            float h = PillHeight;
             DrawPill(g, new RectangleF(PillLeft(rightX - w, w), y, w, h), text, color, theme, filled);
             return rightX - w;
         }
@@ -874,8 +922,8 @@ namespace HotCPU
         private float DrawPillAtStart(Graphics g, string text, float leftX, float y, Color color, AppTheme theme)
         {
             var sz = g.MeasureString(text, _fontBadge);
-            float w = sz.Width + 12f;
-            float h = 20f;
+            float w = sz.Width + Px(12);
+            float h = PillHeight;
             DrawPill(g, new RectangleF(PillLeft(leftX, w), y, w, h), text, color, theme, filled: false);
             return leftX + w;
         }
@@ -886,7 +934,7 @@ namespace HotCPU
         private void DrawPill(Graphics g, RectangleF r, string text, Color color, AppTheme theme, bool filled)
         {
             var (fillCol, borderCol, textCol) = ThemeHelper.GetReadableBadgeColors(color, theme, theme.Surface);
-            using var path = CreateRoundedRect(r, 4f);
+            using var path = CreateRoundedRect(r, Px(4));
             using var bg = new SolidBrush(filled ? fillCol : ThemeHelper.CompositeOver(Color.FromArgb(theme.IsDark ? 20 : 14, color), theme.Surface));
             using var border = new Pen(borderCol, 1f);
             g.FillPath(bg, path);
@@ -895,6 +943,7 @@ namespace HotCPU
             using var brush = new SolidBrush(textCol);
             using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
             g.DrawString(RtlLayout.InReadingOrder(text), _fontBadge, brush, r, sf);
+            PaintedText?.Invoke(text, r);
         }
 
         private static GraphicsPath CreateRoundedRect(RectangleF rect, float radius)

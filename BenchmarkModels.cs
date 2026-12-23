@@ -229,9 +229,13 @@ namespace HotCPU
             WriteIndented = true,
         };
 
-        public static string DefaultHistoryPath => Path.Combine(
+        /// <summary>Can be redirected, so a test program never touches the user's results.</summary>
+        internal static string DataFolder { get; set; } = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "HotCPU",
+            "HotCPU");
+
+        public static string DefaultHistoryPath => Path.Combine(
+            DataFolder,
             "benchmark-history.json");
 
         public static BenchmarkResult? TryLoadLastResult(string path)

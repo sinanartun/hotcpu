@@ -52,8 +52,7 @@ namespace HotCPU
         /// JSON file written by the Rust benchmark after each race.
         /// </summary>
         public static string LastResultsPath => Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "HotCPU",
+            BenchmarkHistoryStore.DataFolder,
             "benchmark-last-result.json");
 
         /// <summary>

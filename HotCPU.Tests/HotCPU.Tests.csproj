@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\HotCPU.csproj" />
+    <ProjectReference Include="..\HotCPU.LayoutCheck\HotCPU.LayoutCheck.csproj" />
   </ItemGroup>
 
 </Project>

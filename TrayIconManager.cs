@@ -755,6 +755,7 @@ namespace HotCPU
                 hardware = _temperatureService.CurrentReading.AllTemps;
             }
  
+            using var scaling = Helpers.ScalingScope.MainMonitor();
             _currentSettingsForm = new SettingsForm(_settings, OnSettingsChanged, hardware, _temperatureService, ShowTestAlert, _hotkey.IsAvailable);
             _currentSettingsForm.FormClosed += (s, e) => _currentSettingsForm = null;
             _currentSettingsForm.Show();
@@ -762,6 +763,8 @@ namespace HotCPU
 
         private void OnSettingsChanged()
         {
+            // The Settings window calls this, and it may create widgets.
+            using var scaling = Helpers.ScalingScope.EachMonitor();
             TemperatureFormat.Apply(_settings);
             _temperatureService.UpdateInterval(_settings.RefreshIntervalMs);
             _loggerService.UpdateSettings();
