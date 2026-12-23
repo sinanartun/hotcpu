@@ -1,13 +1,5 @@
-use crate::result::{
-    round_score, SubScores, IMAGE_HEIGHT, IMAGE_WIDTH, SAMPLES_PER_PIXEL,
-};
+use crate::result::{BENCHMARK_DURATION_SECS, IMAGE_HEIGHT, IMAGE_WIDTH, SAMPLES_PER_PIXEL};
 use crate::scene::{HitRecord, Material, Ray, Scene, Vec3};
-use crate::workloads::{
-    run_ai_matrix_stage, run_integer_cache_stage, run_single_core_stage, BenchmarkStage,
-    BASELINE_AI_GFLOPS_OPS, BASELINE_INTEGER_CACHE_OPS, BASELINE_RAYTRACE_SAMPLES,
-    BASELINE_SINGLE_CORE_OPS, STAGE_AI_MATRIX_SECS, STAGE_INTEGER_CACHE_SECS,
-    STAGE_RAYTRACE_SECS, STAGE_SINGLE_CORE_SECS,
-};
 
 use rand::Rng;
 use rayon::prelude::*;
@@ -288,47 +280,24 @@ impl Camera {
 }
 
 pub enum RenderMessage {
-    StageStarted {
-        stage: BenchmarkStage,
-    },
-    StageProgress {
-        stage: BenchmarkStage,
-        fraction: f32,
-        ops: u64,
-    },
-    StageCompleted {
-        stage: BenchmarkStage,
-        score: f64,
-    },
     /// Double-buffered complete frame (eliminates square tile tearing on animated spheres).
     Frame {
         data: Vec<u8>,
         frame_index: u32,
         pixels_rendered: u64,
     },
-    /// Unified 4-stage suite finished.
+    /// The timed run finished.
     Done {
         duration: Duration,
         pixels_rendered: u64,
         samples_rendered: u64,
-        sub_scores: SubScores,
     },
 }
 
-/// Run the unified 4-stage CPU benchmark suite:
-/// 1. 3D Ray-Trace (Multi-Core FP, 8s)
-/// 2. Single-Core Burst (IPC & Boost, 4s)
-/// 3. AI Matrix Compute (SIMD / FP32 GEMM, 4s)
-/// 4. Integer & Cache (LZ Hash + SHA Mixing, 4s)
+/// Ray-traces the animated scene on every CPU thread for [`BENCHMARK_DURATION_SECS`].
 pub fn render(tx: Sender<RenderMessage>, _initial_scene: &Scene) {
-    let suite_start = Instant::now();
-
-    // --- Stage 1: Multi-Core 3D Ray-Trace ---
-    let _ = tx.send(RenderMessage::StageStarted {
-        stage: BenchmarkStage::RayTrace,
-    });
     let ray_start = Instant::now();
-    let ray_deadline = ray_start + Duration::from_secs(STAGE_RAYTRACE_SECS);
+    let ray_deadline = ray_start + Duration::from_secs(BENCHMARK_DURATION_SECS);
     let stop = Arc::new(AtomicBool::new(false));
     let pixels_total = Arc::new(AtomicU64::new(0));
 
@@ -393,75 +362,10 @@ pub fn render(tx: Sender<RenderMessage>, _initial_scene: &Scene) {
     stop.store(true, Ordering::Relaxed);
     let pixels_rendered = pixels_total.load(Ordering::Relaxed);
     let samples_rendered = pixels_rendered * SAMPLES_PER_PIXEL as u64;
-    let raytrace_score = round_score(samples_rendered as f64 / BASELINE_RAYTRACE_SAMPLES);
-    let _ = tx.send(RenderMessage::StageCompleted {
-        stage: BenchmarkStage::RayTrace,
-        score: raytrace_score,
-    });
-
-    // --- Stage 2: Single-Core Burst ---
-    let _ = tx.send(RenderMessage::StageStarted {
-        stage: BenchmarkStage::SingleCore,
-    });
-    let (sc_ops, _) = run_single_core_stage(Duration::from_secs(STAGE_SINGLE_CORE_SECS), |frac, ops| {
-        let _ = tx.send(RenderMessage::StageProgress {
-            stage: BenchmarkStage::SingleCore,
-            fraction: frac,
-            ops,
-        });
-    });
-    let single_core_score = round_score(sc_ops as f64 / BASELINE_SINGLE_CORE_OPS);
-    let _ = tx.send(RenderMessage::StageCompleted {
-        stage: BenchmarkStage::SingleCore,
-        score: single_core_score,
-    });
-
-    // --- Stage 3: AI Matrix Compute (FP32 GEMM) ---
-    let _ = tx.send(RenderMessage::StageStarted {
-        stage: BenchmarkStage::AiMatrix,
-    });
-    let (ai_flops, _) = run_ai_matrix_stage(Duration::from_secs(STAGE_AI_MATRIX_SECS), |frac, ops| {
-        let _ = tx.send(RenderMessage::StageProgress {
-            stage: BenchmarkStage::AiMatrix,
-            fraction: frac,
-            ops,
-        });
-    });
-    let ai_matrix_score = round_score(ai_flops as f64 / BASELINE_AI_GFLOPS_OPS);
-    let _ = tx.send(RenderMessage::StageCompleted {
-        stage: BenchmarkStage::AiMatrix,
-        score: ai_matrix_score,
-    });
-
-    // --- Stage 4: Integer & Cache ---
-    let _ = tx.send(RenderMessage::StageStarted {
-        stage: BenchmarkStage::IntegerCache,
-    });
-    let (int_ops, _) = run_integer_cache_stage(Duration::from_secs(STAGE_INTEGER_CACHE_SECS), |frac, ops| {
-        let _ = tx.send(RenderMessage::StageProgress {
-            stage: BenchmarkStage::IntegerCache,
-            fraction: frac,
-            ops,
-        });
-    });
-    let integer_cache_score = round_score(int_ops as f64 / BASELINE_INTEGER_CACHE_OPS);
-    let _ = tx.send(RenderMessage::StageCompleted {
-        stage: BenchmarkStage::IntegerCache,
-        score: integer_cache_score,
-    });
-
-    let sub_scores = SubScores {
-        raytrace: raytrace_score,
-        single_core: single_core_score,
-        ai_matrix: ai_matrix_score,
-        integer_cache: integer_cache_score,
-    };
-
     let _ = tx.send(RenderMessage::Done {
-        duration: suite_start.elapsed(),
+        duration: ray_start.elapsed(),
         pixels_rendered,
         samples_rendered,
-        sub_scores,
     });
 }
 

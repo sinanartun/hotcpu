@@ -101,6 +101,21 @@ namespace HotCPU.Tests
         }
 
         [Fact]
+        public void GetBestScore_IgnoresRunsOfOtherBenchmarkKinds()
+        {
+            static BenchmarkRunEntry Run(string kind, double score) =>
+                new(new BenchmarkResult { BenchmarkKind = kind, Score = score });
+
+            var history = new[]
+            {
+                Run("cpu-raytrace-mt-v5", 178.0),
+                Run("cpu-raytrace-mt-v5", 181.5),
+                Run("cpu-unified-v4", 745.7),
+            };
+            Assert.Equal(181.5, BenchmarkHistoryStore.GetBestScore(history));
+        }
+
+        [Fact]
         public void ThermalRecorder_ComputesPeakAndAverageTempAndPower()
         {
             var recorder = new BenchmarkThermalRecorder();

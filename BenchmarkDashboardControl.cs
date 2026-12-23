@@ -111,7 +111,7 @@ namespace HotCPU
 
             _subtitleLabel = new Label
             {
-                Text = "20-second 4-stage CPU suite (Ray-Trace, Single-Core, AI Matrix, Int/Cache) · 1.0k = 1,000 Apollo Computers.",
+                Text = "30-second multi-core 3D ray-trace · 1.0k = 1,000 Apollo Computers.",
                 Font = _fontSmall,
                 Location = new Point(x, y),
                 AutoSize = true,
@@ -633,14 +633,14 @@ namespace HotCPU
                 using var dimBrush = new SolidBrush(theme.DimText);
                 g.DrawString("No Benchmark Result Yet", _fontSection, titleBrush, 16, 44);
                 g.DrawString(
-                    "Click Run Benchmark to start a 15-second multi-threaded CPU race.\n" +
+                    "Click Run Benchmark to start a 30-second multi-threaded CPU race.\n" +
                     "HotCPU will automatically record your score, peak temperature, and CPU power.",
                     _fontBody, dimBrush, new RectangleF(16, 68, _heroCard.Width - 32, 60));
                 return;
             }
 
             var latest = _history[0];
-            var best = _history.OrderByDescending(h => h.Result.Score).First();
+            var best = BenchmarkHistoryStore.GetBestRun(_history)!;
             var res = best.Result;
 
             float pad = 16f;
@@ -681,16 +681,9 @@ namespace HotCPU
 
             y += 26f;
 
-            // Bottom telemetry pills (Sub-scores or Thermals + Timestamp)
+            // Bottom telemetry pills (Thermals + Timestamp)
             float pillX = pad;
-            if (res.SubScores != null)
-            {
-                pillX = DrawPillLeftAligned(g, $"Ray {res.SubScores.Raytrace:0.0}k", pillX, y, theme.Accent, theme) + 5;
-                pillX = DrawPillLeftAligned(g, $"1C {res.SubScores.SingleCore:0.0}k", pillX, y, theme.Text, theme) + 5;
-                pillX = DrawPillLeftAligned(g, $"AI {res.SubScores.AiMatrix:0.0}k", pillX, y, theme.WarningText, theme) + 5;
-                pillX = DrawPillLeftAligned(g, $"Int {res.SubScores.IntegerCache:0.0}k", pillX, y, theme.DimText, theme) + 5;
-            }
-            else if (latest.Thermals != null && latest.Thermals.SampleCount > 0)
+            if (latest.Thermals != null && latest.Thermals.SampleCount > 0)
             {
                 if (latest.Thermals.PeakCpuTempC > 0)
                     pillX = DrawPillLeftAligned(g, $"Peak {latest.Thermals.PeakCpuTempC:0.0}°C  (Avg {latest.Thermals.AvgCpuTempC:0.0}°C)", pillX, y, theme.WarningText, theme) + 8;
@@ -729,7 +722,7 @@ namespace HotCPU
                 return;
             }
 
-            double? bestScore = BenchmarkHistoryStore.GetBestScore(_history);
+            var bestRun = BenchmarkHistoryStore.GetBestRun(_history);
             int visibleCount = Math.Min(4, _history.Count);
             float rowH = (_historyCard.Height - 12f) / 4f;
             float pad = 12f;
@@ -748,7 +741,7 @@ namespace HotCPU
                 if (i > 0)
                     g.DrawLine(divPen, pad, ry, _historyCard.Width - pad, ry);
 
-                bool isBest = bestScore.HasValue && Math.Abs(r.Score - bestScore.Value) < 0.01;
+                bool isBest = ReferenceEquals(entry, bestRun);
                 string prefix = isBest ? "★ " : "   ";
                 string scoreCol = $"{prefix}{r.FormatScore()} Apollo";
                 g.DrawString(scoreCol, isBest ? _fontBadge : _fontSmall, isBest ? accentBrush : textBrush, pad, ry + 5);

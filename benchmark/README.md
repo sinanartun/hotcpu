@@ -26,23 +26,19 @@ cargo run --release -- --headless --output %LOCALAPPDATA%\HotCPU\benchmark-last-
 cargo run --release -- --auto-start --upload-url https://example.com/api/benchmarks --display-name "Alice"
 ```
 
-## Score (v3) — Raspberry Power
+## Score (v5): Apollo Power
 
-The race runs for a **fixed 15 seconds**. Score is **relative to one Raspberry Pi 5**:
+A multi-core 3D ray-trace runs for a **fixed 30 seconds** on every CPU thread:
 
 ```
-score = your_ray_samples / raspberry_pi5_baseline_samples
+score = your_ray_samples / APOLLO_KILO_SAMPLES
 ```
 
-| Value | Meaning |
-|-------|---------|
-| **1.0** | Same throughput as one **Raspberry Pi 5** |
-| **12.5** | About **12.5×** a Raspberry Pi 5 |
-| **76** | High-end desktop (roughly) |
+`1.0` = 1,000 Apollo Guidance Computers (1969), shown as `1k`.
 
-- Baseline constant: `RASPBERRY_PI5_SAMPLES_15S` in `src/result.rs` (ray samples a Pi 5 is expected to finish in 15s of this exact scene)
-- Image: **800×600**, **10 samples/pixel**, multi-threaded tiles (Rayon)
-- Kind: `cpu-raytrace-mt-v3` / `schemaVersion: 3`
+- Image: **800x600**, **10 samples/pixel**, multi-threaded rows (Rayon)
+- Kind: `cpu-raytrace-mt-v5` / `schemaVersion: 5`
+- Not comparable with the retired 4-stage suite (`cpu-unified-v4`)
 
 ## Result JSON
 
@@ -50,14 +46,14 @@ Written to `%LOCALAPPDATA%\HotCPU\benchmark-last-result.json` by default:
 
 | Field | Description |
 |-------|-------------|
-| `schemaVersion` | `3` |
-| `benchmarkKind` | `cpu-raytrace-mt-v3` |
-| `score` | Floating score (`1.0` = one Raspberry Pi 5) |
-| `scoreUnit` | `RPi5` |
-| `baselineDevice` | `Raspberry Pi 5` |
-| `baselineSamples` | Samples used for the Pi 5 baseline |
-| `durationMs` | Wall-clock time (≈ 15 000) |
-| `targetDurationSecs` | `15` |
+| `schemaVersion` | `5` |
+| `benchmarkKind` | `cpu-raytrace-mt-v5` |
+| `score` | Floating score (`1.0` = 1,000 Apollo Guidance Computers) |
+| `scoreUnit` | `kApollo` |
+| `baselineDevice` | `Apollo Moon Computer` |
+| `baselineSamples` | Samples that equal a score of `1.0` |
+| `durationMs` | Wall-clock time (≈ 30 000) |
+| `targetDurationSecs` | `30` |
 | `pixels` / `samples` | Work completed during the window |
 | `cpuName`, `logicalProcessors`, `physicalCores`, `totalMemoryMb` | System info |
 | `displayName` | Optional public name |

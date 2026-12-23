@@ -7,7 +7,6 @@ mod result;
 mod scene;
 mod ui;
 mod upload;
-mod workloads;
 
 use app::{optional_name, HotCpuApp};
 use config::Config;
@@ -56,20 +55,18 @@ fn run_headless(cfg: Config) -> eframe::Result<()> {
             duration,
             pixels_rendered,
             samples_rendered,
-            sub_scores,
         } = msg
         {
-            done = Some((duration, pixels_rendered, samples_rendered, sub_scores));
+            done = Some((duration, pixels_rendered, samples_rendered));
             break;
         }
     }
 
-    let (duration, pixels, samples, sub_scores) = done.unwrap_or_default();
-    let result = BenchmarkResult::from_suite_run(
+    let (duration, pixels, samples) = done.unwrap_or_default();
+    let result = BenchmarkResult::from_run(
         duration,
         pixels,
         samples,
-        Some(sub_scores),
         optional_name(&cfg.display_name),
         &cfg.app_version,
         started,

@@ -1,7 +1,6 @@
 //! Modern Dark Studio `egui` theme, cards, and race-track visuals for HotCPU Benchmark.
 
-use crate::result::{self, BenchmarkResult, SubScores};
-use crate::workloads::BenchmarkStage;
+use crate::result::{self, BenchmarkResult};
 use eframe::egui::{self, Color32, Margin, RichText, Rounding, Stroke, Vec2};
 use std::time::{Duration, Instant};
 
@@ -108,7 +107,7 @@ pub fn draw_status_pill(ui: &mut egui::Ui, text: &str, color: Color32) {
         });
 }
 
-/// Friendly results panel: big "Raspberry Power" hero card first, hardware details second.
+/// Friendly results panel: big "Apollo Power" hero card first, hardware details second.
 pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
     card_frame().show(ui, |ui| {
         ui.horizontal(|ui| {
@@ -154,11 +153,6 @@ pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
         draw_power_bars(ui, res.score);
     });
 
-    if let Some(sub) = &res.sub_scores {
-        ui.add_space(10.0);
-        draw_sub_scores_card(ui, sub);
-    }
-
     ui.add_space(10.0);
 
     // Hardware & workload details card
@@ -191,148 +185,34 @@ pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
     });
 }
 
-pub fn draw_stage_stepper(
-    ui: &mut egui::Ui,
-    active_stage: Option<BenchmarkStage>,
-    completed_scores: &[Option<f64>; 4],
-) {
-    let stages = [
-        BenchmarkStage::RayTrace,
-        BenchmarkStage::SingleCore,
-        BenchmarkStage::AiMatrix,
-        BenchmarkStage::IntegerCache,
-    ];
-
-    ui.horizontal_wrapped(|ui| {
-        for stage in stages {
-            let idx = stage.index();
-            if let Some(sc) = completed_scores[idx] {
-                draw_pill(
-                    ui,
-                    &format!("{} · {}k", stage.short_label(), result::format_score_number(sc)),
-                    ACCENT_GREEN,
-                );
-            } else if active_stage == Some(stage) {
-                draw_status_pill(ui, stage.short_label(), ACCENT_AMBER);
-            } else {
-                draw_pill(ui, stage.short_label(), TEXT_MUTED);
-            }
-        }
-    });
-}
-
-fn draw_sub_scores_card(ui: &mut egui::Ui, sub: &SubScores) {
-    let max_val = sub
-        .raytrace
-        .max(sub.single_core)
-        .max(sub.ai_matrix)
-        .max(sub.integer_cache)
-        .max(1.0);
-
-    card_frame().show(ui, |ui| {
-        ui.label(
-            RichText::new("WORKLOAD BREAKDOWN")
-                .small()
-                .strong()
-                .color(TEXT_MUTED),
-        );
-        ui.add_space(6.0);
-        draw_sub_bar(ui, "3D Ray-Trace (Multi)", sub.raytrace, max_val, ACCENT_AMBER);
-        draw_sub_bar(ui, "Single-Core (IPC)", sub.single_core, max_val, ACCENT_CYAN);
-        draw_sub_bar(ui, "AI Matrix (SIMD)", sub.ai_matrix, max_val, ACCENT_EMBER);
-        draw_sub_bar(ui, "Integer & Cache", sub.integer_cache, max_val, ACCENT_GREEN);
-    });
-}
-
-fn draw_sub_bar(ui: &mut egui::Ui, label: &str, score: f64, max_val: f64, color: Color32) {
-    ui.horizontal(|ui| {
-        ui.label(RichText::new(label).small().color(TEXT_MUTED));
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            ui.label(
-                RichText::new(format!("{}k", result::format_score_number(score)))
-                    .small()
-                    .strong()
-                    .color(TEXT_PRIMARY),
-            );
-        });
-    });
-    let frac = (score / max_val).clamp(0.0, 1.0) as f32;
-    let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 6.0), egui::Sense::hover());
-    ui.painter().rect_filled(rect, 2.0, Color32::from_rgb(16, 20, 30));
-    let fill_w = (rect.width() * frac).max(4.0);
-    ui.painter().rect_filled(
-        egui::Rect::from_min_size(rect.min, Vec2::new(fill_w, 6.0)),
-        2.0,
-        color,
-    );
-    ui.add_space(4.0);
-}
-
-pub fn draw_running_card(
-    ui: &mut egui::Ui,
-    start_time: Option<Instant>,
-    active_stage: BenchmarkStage,
-    stage_frac: f32,
-    stage_ops: u64,
-    completed_scores: &[Option<f64>; 4],
-) {
+pub fn draw_running_card(ui: &mut egui::Ui, start_time: Option<Instant>, rays: u64) {
     card_frame().show(ui, |ui| {
         ui.horizontal(|ui| {
             ui.spinner();
             ui.label(
-                RichText::new(format!("Stage {}/4", active_stage.index() + 1))
+                RichText::new("3D Ray-Trace (Multi-Core)")
                     .strong()
                     .size(15.0)
                     .color(ACCENT_AMBER),
             );
         });
-        ui.label(
-            RichText::new(active_stage.title())
-                .strong()
-                .size(13.5)
-                .color(TEXT_PRIMARY),
-        );
         ui.add_space(8.0);
 
-        if let Some(start) = start_time {
-            let elapsed = start.elapsed().as_secs_f32();
-            let total = result::BENCHMARK_DURATION_SECS as f32;
-            let left = (total - elapsed).max(0.0);
+        let total = result::BENCHMARK_DURATION_SECS as f32;
+        let elapsed = start_time.map_or(0.0, |s| s.elapsed().as_secs_f32()).min(total);
+        let frac = elapsed / total;
 
-            ui.horizontal(|ui| {
-                ui.label(RichText::new("Stage progress").small().color(TEXT_MUTED));
-                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    ui.label(RichText::new(format!("{:.0}%", stage_frac * 100.0)).small().strong().color(TEXT_PRIMARY));
-                });
+        ui.horizontal(|ui| {
+            ui.label(RichText::new("Progress").small().color(TEXT_MUTED));
+            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                ui.label(RichText::new(format!("{:.0}%", frac * 100.0)).small().strong().color(TEXT_PRIMARY));
             });
-            draw_gradient_bar(ui, stage_frac, 8.0);
-            ui.add_space(8.0);
+        });
+        draw_gradient_bar(ui, frac, 8.0);
+        ui.add_space(8.0);
 
-            detail_row(ui, "Suite Elapsed", &format!("{:.1}s / {:.0}s ({:.0}s left)", elapsed.min(total), total, left));
-            if stage_ops > 0 {
-                let unit_label = match active_stage {
-                    BenchmarkStage::RayTrace => format!("{:.1}M rays", stage_ops as f64 / 1_000_000.0),
-                    BenchmarkStage::SingleCore => format!("{:.1}M ops", stage_ops as f64 / 1_000_000.0),
-                    BenchmarkStage::AiMatrix => format!("{:.1} GFLOPs", stage_ops as f64 / 1_000_000_000.0),
-                    BenchmarkStage::IntegerCache => format!("{:.1}M blocks", stage_ops as f64 / 1_000_000.0),
-                };
-                detail_row(ui, "Stage Work", &unit_label);
-            }
-        }
-
-        // Show completed stage scores live as they finish
-        let any_done = completed_scores.iter().any(|s| s.is_some());
-        if any_done {
-            ui.add_space(10.0);
-            ui.label(RichText::new("COMPLETED STAGES").small().strong().color(TEXT_MUTED));
-            ui.add_space(4.0);
-            let names = ["3D Ray-Trace", "Single-Core", "AI Matrix", "Integer & Cache"];
-            for (i, sc) in completed_scores.iter().enumerate() {
-                if let Some(v) = sc {
-                    detail_row(ui, names[i], &format!("{}k Apollo", result::format_score_number(*v)));
-                }
-            }
-        }
+        detail_row(ui, "Elapsed", &format!("{elapsed:.1}s / {total:.0}s ({:.0}s left)", total - elapsed));
+        detail_row(ui, "Rays traced", &format!("{:.1}M", rays as f64 / 1_000_000.0));
     });
 }
 
@@ -353,9 +233,10 @@ pub fn draw_idle_card(ui: &mut egui::Ui, cpu_name: &str, logical_threads: usize)
         );
         ui.add_space(6.0);
         ui.label(
-            RichText::new(
-                "Runs a 20-second 4-stage CPU suite (3D Ray-Trace, Single-Core IPC, AI Matrix SIMD, and Integer/Cache) and scores your CPU in Apollo Moon Computers (1969 AGC).",
-            )
+            RichText::new(format!(
+                "Runs a {}-second 3D ray-trace on every CPU thread and scores your CPU in Apollo Moon Computers (1969 AGC).",
+                result::BENCHMARK_DURATION_SECS
+            ))
             .size(12.5)
             .color(TEXT_MUTED),
         );
@@ -363,7 +244,7 @@ pub fn draw_idle_card(ui: &mut egui::Ui, cpu_name: &str, logical_threads: usize)
         ui.add_space(10.0);
         detail_row(ui, "Processor", cpu_name);
         detail_row(ui, "Threads", &format!("{logical_threads} logical threads"));
-        detail_row(ui, "Suite", &format!("4 stages · {}s total", result::BENCHMARK_DURATION_SECS));
+        detail_row(ui, "Duration", &format!("{} seconds", result::BENCHMARK_DURATION_SECS));
 
         ui.add_space(10.0);
         ui.label(RichText::new("Reference Scale").small().strong().color(TEXT_PRIMARY));

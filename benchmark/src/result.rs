@@ -5,24 +5,14 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use sysinfo::{MemoryRefreshKind, RefreshKind, System};
 
 /// Schema version for remote leaderboard compatibility.
-pub const SCHEMA_VERSION: u32 = 4;
+pub const SCHEMA_VERSION: u32 = 5;
 
-/// Unified 4-stage CPU benchmark suite (Ray-Trace + Single-Core + AI Matrix + Integer/Cache).
-pub const BENCHMARK_KIND: &str = "cpu-unified-v4";
-pub const BENCHMARK_DURATION_SECS: u64 = crate::workloads::TOTAL_SUITE_SECS;
+/// Multi-core 3D ray-trace. Scores are not comparable with the 4-stage `cpu-unified-v4` kind.
+pub const BENCHMARK_KIND: &str = "cpu-raytrace-mt-v5";
+pub const BENCHMARK_DURATION_SECS: u64 = 30;
 pub const IMAGE_WIDTH: u32 = 800;
 pub const IMAGE_HEIGHT: u32 = 600;
 pub const SAMPLES_PER_PIXEL: i32 = 10;
-
-/// Sub-scores for each stage of the unified benchmark suite (all in kApollo).
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct SubScores {
-    pub raytrace: f64,
-    pub single_core: f64,
-    pub ai_matrix: f64,
-    pub integer_cache: f64,
-}
 
 /// Human label for the baseline device (1969 NASA Apollo Guidance Computer, public domain).
 pub const BASELINE_DEVICE: &str = "Apollo Moon Computer";
@@ -32,7 +22,7 @@ pub const BASELINE_DEVICE: &str = "Apollo Moon Computer";
 ///
 /// **Score definition:** `1.0` = `1,000` Apollo Moon Computers (`1k Apollo`).
 /// Example: score `316.2` means "about 316.2k (316,200) Apollo Moon Computers".
-pub const APOLLO_KILO_SAMPLES_15S: u64 = 2_500_000;
+pub const APOLLO_KILO_SAMPLES: u64 = 5_062_500;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -40,9 +30,9 @@ pub struct BenchmarkResult {
     pub schema_version: u32,
     pub benchmark_kind: String,
     pub app_version: String,
-    /// Relative power vs one Raspberry Pi 5 (`1.0` = one Pi 5).
+    /// Apollo Power (`1.0` = 1,000 Apollo Guidance Computers).
     pub score: f64,
-    /// Always `"RPi5"` so clients know the unit without hardcoding.
+    /// Always `"kApollo"` so clients know the unit without hardcoding.
     pub score_unit: String,
     pub baseline_device: String,
     /// Samples the baseline device would complete in the timed window.
@@ -68,8 +58,6 @@ pub struct BenchmarkResult {
     pub machine_id_hash: String,
     pub started_at_utc: String,
     pub finished_at_utc: String,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub sub_scores: Option<SubScores>,
 }
 
 impl BenchmarkResult {
@@ -77,26 +65,6 @@ impl BenchmarkResult {
         duration: Duration,
         pixels_rendered: u64,
         samples_rendered: u64,
-        display_name: Option<String>,
-        app_version: &str,
-        started_at_utc: String,
-    ) -> Self {
-        Self::from_suite_run(
-            duration,
-            pixels_rendered,
-            samples_rendered,
-            None,
-            display_name,
-            app_version,
-            started_at_utc,
-        )
-    }
-
-    pub fn from_suite_run(
-        duration: Duration,
-        pixels_rendered: u64,
-        samples_rendered: u64,
-        sub_scores: Option<SubScores>,
         display_name: Option<String>,
         app_version: &str,
         started_at_utc: String,
@@ -126,10 +94,7 @@ impl BenchmarkResult {
 
         let duration_ms = duration.as_millis() as u64;
         let duration_secs = duration.as_secs_f64();
-        let score = match &sub_scores {
-            Some(sub) => compute_unified_score(sub),
-            None => compute_score(samples_rendered),
-        };
+        let score = compute_score(samples_rendered);
 
         let finished_at_utc = utc_now_rfc3339();
         let machine_id_hash = machine_id_hash();
@@ -141,7 +106,7 @@ impl BenchmarkResult {
             score,
             score_unit: "kApollo".into(),
             baseline_device: BASELINE_DEVICE.into(),
-            baseline_samples: APOLLO_KILO_SAMPLES_15S,
+            baseline_samples: APOLLO_KILO_SAMPLES,
             duration_ms,
             duration_secs,
             target_duration_secs: BENCHMARK_DURATION_SECS,
@@ -161,7 +126,6 @@ impl BenchmarkResult {
             machine_id_hash,
             started_at_utc,
             finished_at_utc,
-            sub_scores,
         }
     }
 
@@ -202,31 +166,13 @@ impl BenchmarkResult {
     }
 }
 
-/// Weighted geometric mean across all 4 benchmark stages (SPEC / Geekbench style)
-/// so no single workload can artificially dominate the unified score.
-pub fn compute_unified_score(sub: &SubScores) -> f64 {
-    let r = sub.raytrace.max(0.01);
-    let s = sub.single_core.max(0.01);
-    let a = sub.ai_matrix.max(0.01);
-    let i = sub.integer_cache.max(0.01);
-    let geom = r.powf(0.35) * s.powf(0.25) * a.powf(0.20) * i.powf(0.20);
-    (geom * 100.0).round() / 100.0
-}
-
-pub fn round_score(raw: f64) -> f64 {
-    if !raw.is_finite() || raw <= 0.0 {
-        return 0.0;
-    }
-    (raw * 100.0).round() / 100.0
-}
-
-/// Relative Apollo Power: `samples / APOLLO_KILO_SAMPLES_15S`.
+/// Relative Apollo Power: `samples / APOLLO_KILO_SAMPLES`.
 /// `1.0` = 1,000 Apollo Moon Computers (1969 AGC). Rounded to 2 decimal places.
 pub fn compute_score(samples_rendered: u64) -> f64 {
-    if samples_rendered == 0 || APOLLO_KILO_SAMPLES_15S == 0 {
+    if samples_rendered == 0 || APOLLO_KILO_SAMPLES == 0 {
         return 0.0;
     }
-    let raw = samples_rendered as f64 / APOLLO_KILO_SAMPLES_15S as f64;
+    let raw = samples_rendered as f64 / APOLLO_KILO_SAMPLES as f64;
     (raw * 100.0).round() / 100.0
 }
 
@@ -366,20 +312,20 @@ mod tests {
 
     #[test]
     fn one_kilo_apollo_equals_score_one() {
-        assert!((compute_score(APOLLO_KILO_SAMPLES_15S) - 1.0).abs() < 0.001);
+        assert!((compute_score(APOLLO_KILO_SAMPLES) - 1.0).abs() < 0.001);
     }
 
     #[test]
     fn score_scales_linearly_with_work() {
-        let half = compute_score(APOLLO_KILO_SAMPLES_15S / 2);
-        let double = compute_score(APOLLO_KILO_SAMPLES_15S * 2);
+        let half = compute_score(APOLLO_KILO_SAMPLES / 2);
+        let double = compute_score(APOLLO_KILO_SAMPLES * 2);
         assert!((half - 0.5).abs() < 0.02);
         assert!((double - 2.0).abs() < 0.02);
     }
 
     #[test]
     fn high_end_desktop_is_many_apollos() {
-        let score = compute_score(191_000_000);
+        let score = compute_score(387_000_000);
         assert!(score > 50.0 && score < 120.0, "score was {score}");
     }
 

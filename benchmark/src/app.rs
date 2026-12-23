@@ -1,14 +1,13 @@
 //! Interactive `eframe::App` state machine for the HotCPU Benchmark GUI.
 //! Features progressive path-trace accumulation so the 3D showcase refines to
-//! studio-grade clarity throughout the 15-second race.
+//! studio-grade clarity throughout the race.
 
 use crate::config::Config;
 use crate::renderer::{render, RenderMessage};
-use crate::result::{self, BenchmarkResult, SubScores};
+use crate::result::{self, BenchmarkResult};
 use crate::scene::Scene;
 use crate::ui;
 use crate::upload::{upload_result, UploadOutcome};
-use crate::workloads::BenchmarkStage;
 use eframe::egui::{self, Color32, Margin, RichText, Rounding, Stroke};
 use std::sync::mpsc::{channel, Receiver, Sender};
 use std::thread;
@@ -36,11 +35,6 @@ pub struct HotCpuApp {
     upload_rx: Option<Receiver<UploadOutcome>>,
     pixels_processed: u64,
     frames_completed: u32,
-    active_stage: BenchmarkStage,
-    stage_started_at: Option<Instant>,
-    stage_fraction: f32,
-    stage_ops: u64,
-    completed_scores: [Option<f64>; 4],
     image_texture: Option<egui::TextureHandle>,
     racer_texture: Option<egui::TextureHandle>,
     displayed_image: egui::ColorImage,
@@ -84,11 +78,6 @@ impl HotCpuApp {
             upload_rx: None,
             pixels_processed: 0,
             frames_completed: 0,
-            active_stage: BenchmarkStage::RayTrace,
-            stage_started_at: None,
-            stage_fraction: 0.0,
-            stage_ops: 0,
-            completed_scores: [None; 4],
             image_texture: None,
             racer_texture: None,
             displayed_image: egui::ColorImage::new(
@@ -124,13 +113,8 @@ impl HotCpuApp {
         self.started_at_utc = Some(result::utc_now_rfc3339());
         self.pixels_processed = 0;
         self.frames_completed = 0;
-        self.active_stage = BenchmarkStage::RayTrace;
-        self.stage_started_at = Some(Instant::now());
-        self.stage_fraction = 0.0;
-        self.stage_ops = 0;
-        self.completed_scores = [None; 4];
         self.status_message = format!(
-            "Running 4-stage CPU suite ({}s) across {} threads…",
+            "Running multi-core benchmark ({}s) across {} threads…",
             result::BENCHMARK_DURATION_SECS,
             self.logical_threads
         );
@@ -188,7 +172,6 @@ impl HotCpuApp {
         duration: Duration,
         pixels_rendered: u64,
         samples_rendered: u64,
-        sub_scores: SubScores,
     ) {
         self.is_running = false;
         self.rx = None;
@@ -200,11 +183,10 @@ impl HotCpuApp {
             .clone()
             .unwrap_or_else(result::utc_now_rfc3339);
         let display = optional_name(&self.display_name_edit);
-        let mut res = BenchmarkResult::from_suite_run(
+        let mut res = BenchmarkResult::from_run(
             duration,
             pixels_rendered,
             samples_rendered,
-            Some(sub_scores),
             display,
             &self.cfg.app_version,
             started,
@@ -320,29 +302,10 @@ impl HotCpuApp {
         let Some(rx) = &self.rx else { return };
 
         let mut updated = false;
-        let mut done_summary: Option<(Duration, u64, u64, SubScores)> = None;
+        let mut done_summary: Option<(Duration, u64, u64)> = None;
 
         while let Ok(msg) = rx.try_recv() {
             match msg {
-                RenderMessage::StageStarted { stage } => {
-                    self.active_stage = stage;
-                    self.stage_started_at = Some(Instant::now());
-                    self.stage_fraction = 0.0;
-                    self.stage_ops = 0;
-                    self.status_message = format!("Stage {}/4 · {}", stage.index() + 1, stage.title());
-                    updated = true;
-                }
-                RenderMessage::StageProgress { stage, fraction, ops } => {
-                    self.active_stage = stage;
-                    self.stage_fraction = fraction;
-                    self.stage_ops = ops;
-                    updated = true;
-                }
-                RenderMessage::StageCompleted { stage, score } => {
-                    self.completed_scores[stage.index()] = Some(score);
-                    self.stage_fraction = 1.0;
-                    updated = true;
-                }
                 RenderMessage::Frame {
                     data,
                     frame_index,
@@ -364,17 +327,16 @@ impl HotCpuApp {
                     duration,
                     pixels_rendered,
                     samples_rendered,
-                    sub_scores,
                 } => {
-                    done_summary = Some((duration, pixels_rendered, samples_rendered, sub_scores));
+                    done_summary = Some((duration, pixels_rendered, samples_rendered));
                     updated = true;
                     break;
                 }
             }
         }
 
-        if let Some((d, px, samples, sub_scores)) = done_summary {
-            self.finish_run(ctx, d, px, samples, sub_scores);
+        if let Some((d, px, samples)) = done_summary {
+            self.finish_run(ctx, d, px, samples);
         }
 
         if updated {
@@ -520,22 +482,10 @@ impl HotCpuApp {
                             self.start_upload(ctx, to_upload);
                         }
                     } else if self.is_running {
-                        let (stage_frac, stage_ops) = if self.active_stage == BenchmarkStage::RayTrace {
-                            let el = self.stage_started_at.map(|s| s.elapsed().as_secs_f32()).unwrap_or(0.0);
-                            (
-                                (el / self.active_stage.duration_secs() as f32).clamp(0.0, 1.0),
-                                self.pixels_processed.saturating_mul(result::SAMPLES_PER_PIXEL as u64),
-                            )
-                        } else {
-                            (self.stage_fraction, self.stage_ops)
-                        };
                         ui::draw_running_card(
                             ui,
                             self.start_time,
-                            self.active_stage,
-                            stage_frac,
-                            stage_ops,
-                            &self.completed_scores,
+                            self.pixels_processed * result::SAMPLES_PER_PIXEL as u64,
                         );
                     } else {
                         ui::draw_idle_card(ui, &self.cpu_hint, self.logical_threads);
@@ -597,13 +547,6 @@ impl HotCpuApp {
                     live_rate_ms,
                 );
 
-                ui.add_space(6.0);
-                ui::draw_stage_stepper(
-                    ui,
-                    if self.is_running { Some(self.active_stage) } else { None },
-                    &self.completed_scores,
-                );
-
                 ui.add_space(8.0);
 
                 // Framed 3D Render Viewport (exact 4:3 aspect ratio)
@@ -656,7 +599,10 @@ impl HotCpuApp {
                                 ui.painter().text(
                                     rect.center() + egui::vec2(0.0, 14.0),
                                     egui::Align2::CENTER_CENTER,
-                                    "Press START RACE below to begin the 15-second CPU benchmark",
+                                    format!(
+                                        "Press START RACE below to begin the {}-second CPU benchmark",
+                                        result::BENCHMARK_DURATION_SECS
+                                    ),
                                     egui::FontId::proportional(13.0),
                                     ui::TEXT_MUTED,
                                 );
@@ -706,17 +652,10 @@ mod tests {
 
     fn finished_app(cpu: &str, score: f64) -> HotCpuApp {
         let mut app = HotCpuApp::new(Config::default());
-        let sub = SubScores {
-            raytrace: 180.18,
-            single_core: 179.94,
-            ai_matrix: 4606.46,
-            integer_cache: 4087.25,
-        };
-        let mut res = BenchmarkResult::from_suite_run(
-            Duration::from_secs(20),
-            24_000_000,
-            242_600_000,
-            Some(sub),
+        let mut res = BenchmarkResult::from_run(
+            Duration::from_secs(30),
+            91_000_000,
+            910_000_000,
             None,
             "test",
             result::utc_now_rfc3339(),
@@ -763,7 +702,7 @@ mod tests {
                 r.right()
             );
         }
-        assert!(texts > 8, "sidebar was not drawn");
+        assert!(texts > 5, "sidebar was not drawn");
     }
 
     /// Clicks the upload button and reports whether an upload started. The URL is empty, so
@@ -828,9 +767,7 @@ mod tests {
                     assert_sidebar_fits(&mut idle, width, scale);
                     idle.is_running = true;
                     idle.start_time = Some(Instant::now());
-                    idle.active_stage = BenchmarkStage::IntegerCache;
-                    idle.stage_ops = 987_654_321;
-                    idle.completed_scores = [Some(180.18), Some(179.94), Some(4606.46), None];
+                    idle.pixels_processed = 91_000_000;
                     assert_sidebar_fits(&mut idle, width, scale);
                 }
             }

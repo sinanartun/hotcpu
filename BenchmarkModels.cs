@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 
 namespace HotCPU
 {
+    /// <summary>Stage scores of runs made with the retired 4-stage suite (kept so saved history stays intact).</summary>
     internal sealed record BenchmarkSubScores
     {
         [JsonPropertyName("raytrace")] public double Raytrace { get; init; }
@@ -80,13 +81,6 @@ namespace HotCPU
                 $"CPU: {CpuName} ({PhysicalCores}C/{LogicalProcessors}T)",
                 $"Duration: {DurationSecs.ToString("0.0", CultureInfo.InvariantCulture)}s · Samples: {Samples:N0}",
             };
-
-            if (SubScores != null)
-            {
-                lines.Add(
-                    $"Stages: Ray-Trace {SubScores.Raytrace:0.0}k · Single-Core {SubScores.SingleCore:0.0}k · " +
-                    $"AI Matrix {SubScores.AiMatrix:0.0}k · Int/Cache {SubScores.IntegerCache:0.0}k");
-            }
 
             if (thermals != null && thermals.SampleCount > 0)
             {
@@ -298,11 +292,19 @@ namespace HotCPU
             }
         }
 
-        public static double? GetBestScore(IReadOnlyList<BenchmarkRunEntry> history)
+        /// <summary>
+        /// Best run of the same benchmark kind as the latest one. Scores of different kinds
+        /// (e.g. the retired 4-stage suite) are not comparable.
+        /// </summary>
+        public static BenchmarkRunEntry? GetBestRun(IReadOnlyList<BenchmarkRunEntry> history)
         {
             if (history == null || history.Count == 0) return null;
-            return history.Max(h => h.Result.Score);
+            string kind = history[0].Result.BenchmarkKind;
+            return history.Where(h => h.Result.BenchmarkKind == kind).MaxBy(h => h.Result.Score);
         }
+
+        public static double? GetBestScore(IReadOnlyList<BenchmarkRunEntry> history)
+            => GetBestRun(history)?.Result.Score;
 
         public static string? FormatDeltaPercent(double currentScore, double referenceScore)
         {

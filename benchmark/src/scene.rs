@@ -283,7 +283,7 @@ impl Scene {
 
     /// Dynamic, animated "HotCPU Neon Obsidian Studio" scene at elapsed time `t` (seconds).
     /// Orbiting crystal, chrome, and glowing neon energy spheres reflect off a dark
-    /// polished obsidian floor while pulsing smoothly throughout the 15-second benchmark.
+    /// polished obsidian floor while pulsing smoothly throughout the benchmark.
     pub fn for_time(t: f64) -> Self {
         let mut scene = Scene::new();
 
