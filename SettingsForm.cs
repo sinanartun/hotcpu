@@ -154,9 +154,17 @@ namespace HotCPU
 
         // Controls
         private TextBox _refreshIntervalNum = null!;
-        private NumericUpDown _warmThresholdNum = null!;
-        private NumericUpDown _hotThresholdNum = null!;
-        private NumericUpDown _criticalThresholdNum = null!;
+        private Panel _panelTemperature = null!;
+        private Button _btnTemperature = null!;
+        private ComboBox _temperatureUnitCombo = null!;
+        private LimitEditor _cpuLimits = null!;
+        private LimitEditor _gpuLimits = null!;
+        private CheckBox _alertCheck = null!;
+        private NumericUpDown _alertSecondsNum = null!;
+        private CheckBox _alertSoundCheck = null!;
+        private Button _alertTestButton = null!;
+        private readonly Action<bool>? _showTestAlert;
+        private readonly bool _origUseFahrenheit;
         private CheckBox _startWithWindowsCheck = null!;
         private CheckBox _showTrayTempCheck = null!;
         private BenchmarkDashboardControl _benchmarkDashboard = null!;
@@ -172,7 +180,6 @@ namespace HotCPU
         private Button _warmColorBtn = null!;
         private Button _hotColorBtn = null!;
         private Button _criticalColorBtn = null!;
-        private GradientThresholdSlider _gradientSlider = null!;
         private Button _saveButton = null!;
         private Button _cancelButton = null!;
         private ComboBox _languageCombo = null!;
@@ -187,8 +194,10 @@ namespace HotCPU
         private readonly TemperatureService? _tempService;
         private System.Windows.Forms.Timer? _refreshTimer;
 
-        public SettingsForm(AppSettings settings, Action onSettingsChanged, List<HardwareTemps> availableHardware, TemperatureService? tempService = null)
+        public SettingsForm(AppSettings settings, Action onSettingsChanged, List<HardwareTemps> availableHardware, TemperatureService? tempService = null, Action<bool>? showTestAlert = null)
         {
+            _showTestAlert = showTestAlert;
+            _origUseFahrenheit = settings.UseFahrenheit;
             _settings = settings;
             _onSettingsChanged = onSettingsChanged;
             _availableHardware = availableHardware;
@@ -445,6 +454,9 @@ namespace HotCPU
             _panelColors = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
             BuildColorsPanel(_panelColors);
 
+            _panelTemperature = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
+            BuildTemperaturePanel(_panelTemperature);
+
             _panelTray = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
             BuildTrayPanel(_panelTray);
 
@@ -461,12 +473,14 @@ namespace HotCPU
             // CheckedListBox) with sleek Fluent themed borders across all tabs.
             WrapModernInputs(_panelGeneral);
             WrapModernInputs(_panelColors);
+            WrapModernInputs(_panelTemperature);
             WrapModernInputs(_panelTray);
             WrapModernInputs(_panelWidgets);
             WrapModernInputs(_panelLogging);
             WrapModernInputs(_panelBenchmark);
 
             _btnGeneral   = CreateNavButton("SettingsForm_Tab_General",   "⚙",  navPanel, _panelGeneral);
+            _btnTemperature = CreateNavButton("SettingsForm_Tab_Temperature", "🌡", navPanel, _panelTemperature);
             _btnColors    = CreateNavButton("SettingsForm_Tab_Colors",    "🎨", navPanel, _panelColors);
             _btnTray      = CreateNavButton("SettingsForm_Tab_Tray",      "🖥", navPanel, _panelTray);
             _btnWidgets   = CreateNavButton("SettingsForm_Tab_Widgets",   "🧩", navPanel, _panelWidgets);
@@ -519,7 +533,7 @@ namespace HotCPU
 
             CancelButton = _cancelButton;
 
-            foreach (var panel in new[] { _panelGeneral, _panelColors, _panelTray, _panelLogging, _panelBenchmark })
+            foreach (var panel in new[] { _panelGeneral, _panelTemperature, _panelColors, _panelTray, _panelLogging, _panelBenchmark })
                 panel.AutoScroll = true;
         }
 
@@ -660,6 +674,7 @@ namespace HotCPU
             // Sync Left Sidebar Nav Buttons
             ResetNavButtons();
             if (_contentPanel.Controls.Contains(_panelGeneral)) HighlightButton(_btnGeneral);
+            else if (_contentPanel.Controls.Contains(_panelTemperature)) HighlightButton(_btnTemperature);
             else if (_contentPanel.Controls.Contains(_panelColors)) HighlightButton(_btnColors);
             else if (_contentPanel.Controls.Contains(_panelTray)) HighlightButton(_btnTray);
             else if (_contentPanel.Controls.Contains(_panelWidgets)) HighlightButton(_btnWidgets);
@@ -668,7 +683,7 @@ namespace HotCPU
 
             // Update All Content Panels (visible and hidden)
             _contentPanel.Invalidate();
-            foreach (var p in new[] { _panelGeneral, _panelColors, _panelTray, _panelWidgets, _panelLogging, _panelBenchmark })
+            foreach (var p in new[] { _panelGeneral, _panelTemperature, _panelColors, _panelTray, _panelWidgets, _panelLogging, _panelBenchmark })
             {
                 Helpers.ThemeHelper.ApplyScrollBarTheme(p, theme.IsDark);
                 UpdateControlTheme(p, surfaceColor, textColor, borderColor);
@@ -1011,6 +1026,7 @@ namespace HotCPU
             // Validate visual state of buttons
             ResetNavButtons();
             if (panel == _panelGeneral) HighlightButton(_btnGeneral);
+            else if (panel == _panelTemperature) HighlightButton(_btnTemperature);
             else if (panel == _panelColors) HighlightButton(_btnColors);
             else if (panel == _panelTray) HighlightButton(_btnTray);
             else if (panel == _panelWidgets) HighlightButton(_btnWidgets);
@@ -1027,7 +1043,7 @@ namespace HotCPU
             var theme = Helpers.ThemeHelper.GetTheme(_settings);
             _activeNavButton = null;
 
-            foreach (var btn in new[] { _btnGeneral, _btnColors, _btnTray, _btnWidgets, _btnLogging, _btnBenchmark })
+            foreach (var btn in new[] { _btnGeneral, _btnTemperature, _btnColors, _btnTray, _btnWidgets, _btnLogging, _btnBenchmark })
             {
                 btn.BackColor = theme.NavBackground;
                 btn.ForeColor = theme.DimText;
@@ -1403,53 +1419,12 @@ namespace HotCPU
             page.Controls.Add(_useGradientCheck);
             y += 40;
 
-            // === Gradient Slider ===
-            AddLabel(page, S("SettingsForm_Colors_Thresholds"), x, y);
-            y += 25;
-
-            _gradientSlider = new GradientThresholdSlider
-            {
-                Location = new Point(x, y),
-                Size = new Size(500, 40),
-                WarmThreshold = _settings.WarmThreshold,
-                HotThreshold = _settings.HotThreshold,
-                CriticalThreshold = _settings.CriticalThreshold,
-                CoolColor = _settings.GetCoolColorValue(),
-                WarmColor = _settings.GetWarmColorValue(),
-                HotColor = _settings.GetHotColorValue(),
-                CriticalColor = _settings.GetCriticalColorValue()
-            };
-            page.Controls.Add(_gradientSlider);
-            y += 70;
-
-            // === Threshold Inputs (Synced with Slider) ===
-            int colWidth = 120;
+            const int colWidth = 120;
             int col1 = x;
             int col2 = x + colWidth + 20;
             int col3 = x + (colWidth + 20) * 2;
             int col4 = x + (colWidth + 20) * 3;
-
-            // Header Labels
-            // AddLabel(page, S("SettingsForm_General_WarmThreshold"), col2, y);
-            // AddLabel(page, S("SettingsForm_General_HotThreshold"), col3, y);
-            
-            // Numeric Input Row
-            _warmThresholdNum = CreateNumericUpDown(page, col2, y, AppSettings.MinThreshold, AppSettings.MaxThreshold);
-            _warmThresholdNum.Width = 80;
-            
-            _hotThresholdNum = CreateNumericUpDown(page, col3, y, AppSettings.MinThreshold, AppSettings.MaxThreshold);
-            _hotThresholdNum.Width = 80;
-
-            _criticalThresholdNum = CreateNumericUpDown(page, col4, y, AppSettings.MinThreshold, AppSettings.MaxThreshold);
-            _criticalThresholdNum.Width = 80;
-            
-            // Labels for inputs
-             var l1 =  new Label { Text = S("SettingsForm_Colors_WarmAt"), Location = new Point(col2, y - 20), AutoSize = true };
-             var l2 =  new Label { Text = S("SettingsForm_Colors_HotAt"), Location = new Point(col3, y - 20), AutoSize = true };
-             var l3 =  new Label { Text = S("SettingsForm_Colors_CriticalAt"), Location = new Point(col4, y - 20), AutoSize = true };
-             page.Controls.Add(l1); page.Controls.Add(l2); page.Controls.Add(l3);
-
-            y += 60;
+            y += 20;
 
             // === Color Pickers Row ===
             
@@ -1475,23 +1450,171 @@ namespace HotCPU
 
             y += 50;
 
-            // === Event Wiring ===
-            _gradientSlider.ThresholdsChanged += (s, e) =>
+            // The limit sliders on the Temperature page show the same colors.
+            foreach (var button in new[] { _coolColorBtn, _warmColorBtn, _hotColorBtn, _criticalColorBtn })
+                button.BackColorChanged += (_, _) => UpdateLimitColors();
+        }
+
+        private void UpdateLimitColors()
+        {
+            foreach (var editor in new[] { _cpuLimits, _gpuLimits })
+                editor.SetColors(_coolColorBtn.BackColor, _warmColorBtn.BackColor, _hotColorBtn.BackColor, _criticalColorBtn.BackColor);
+        }
+
+        private void BuildTemperaturePanel(Panel page)
+        {
+            const int x = 20;
+            int y = 20;
+
+            string unitText = S("SettingsForm_Temp_Unit");
+            AddLabel(page, unitText, x, y);
+            _temperatureUnitCombo = CreateComboBox(page, Math.Max(170, x + TextRenderer.MeasureText(unitText, RegularUiFont).Width + 8), y - 3, 150);
+            _temperatureUnitCombo.Items.AddRange(new object[] { "Celsius (°C)", "Fahrenheit (°F)" });
+            _temperatureUnitCombo.SelectedIndexChanged += (_, _) =>
             {
-                _warmThresholdNum.Value = Math.Clamp(_gradientSlider.WarmThreshold, _warmThresholdNum.Minimum, _warmThresholdNum.Maximum);
-                _hotThresholdNum.Value = Math.Clamp(_gradientSlider.HotThreshold, _hotThresholdNum.Minimum, _hotThresholdNum.Maximum);
-                _criticalThresholdNum.Value = Math.Clamp(_gradientSlider.CriticalThreshold, _criticalThresholdNum.Minimum, _criticalThresholdNum.Maximum);
+                if (_isLoadingSettings) return;
+                _settings.UseFahrenheit = _temperatureUnitCombo.SelectedIndex == 1;
+                TemperatureFormat.Apply(_settings);
+                ShowTemperatureUnit();
+                RefreshWidgetPreview();
+                _onSettingsChanged();
             };
+            y += 42;
 
-            _warmThresholdNum.ValueChanged += (s, e) => _gradientSlider.SetThresholds((int)_warmThresholdNum.Value, _gradientSlider.HotThreshold, _gradientSlider.CriticalThreshold);
-            _hotThresholdNum.ValueChanged += (s, e) => _gradientSlider.SetThresholds(_gradientSlider.WarmThreshold, (int)_hotThresholdNum.Value, _gradientSlider.CriticalThreshold);
-            _criticalThresholdNum.ValueChanged += (s, e) => _gradientSlider.SetThresholds(_gradientSlider.WarmThreshold, _gradientSlider.HotThreshold, (int)_criticalThresholdNum.Value);
+            _cpuLimits = new LimitEditor(page, S("SettingsForm_Temp_CpuLimits"), BoldUiFont, x, y);
+            y += LimitEditor.Height + 14;
+            _gpuLimits = new LimitEditor(page, S("SettingsForm_Temp_GpuLimits"), BoldUiFont, x, y);
+            y += LimitEditor.Height + 18;
 
-            // Color Changes update slider
-            _coolColorBtn.BackColorChanged += (s, e) => { _gradientSlider.CoolColor = _coolColorBtn.BackColor; _gradientSlider.Invalidate(); };
-            _warmColorBtn.BackColorChanged += (s, e) => { _gradientSlider.WarmColor = _warmColorBtn.BackColor; _gradientSlider.Invalidate(); };
-            _hotColorBtn.BackColorChanged += (s, e) => { _gradientSlider.HotColor = _hotColorBtn.BackColor; _gradientSlider.Invalidate(); };
-            _criticalColorBtn.BackColorChanged += (s, e) => { _gradientSlider.CriticalColor = _criticalColorBtn.BackColor; _gradientSlider.Invalidate(); };
+            page.Controls.Add(new Label { Text = S("SettingsForm_Temp_Alert"), Font = BoldUiFont, Location = new Point(x, y), AutoSize = true });
+            y += 26;
+
+            CheckBox AddCheck(string key)
+            {
+                var box = new CheckBox { Text = S(key), Location = new Point(x, y), AutoSize = true, UseVisualStyleBackColor = true };
+                page.Controls.Add(box);
+                y += 28;
+                return box;
+            }
+
+            _alertCheck = AddCheck("SettingsForm_Temp_AlertEnable");
+            _alertCheck.CheckedChanged += (_, _) => UpdateAlertInputsEnabled();
+
+            string secondsText = S("SettingsForm_Temp_AlertSeconds");
+            AddLabel(page, secondsText, x, y + 3);
+            int secondsLeft = x + TextRenderer.MeasureText(secondsText, RegularUiFont).Width + 8;
+            _alertSecondsNum = CreateNumericUpDown(page, secondsLeft, y + 1, AppSettings.MinAlertSeconds, AppSettings.MaxAlertSeconds);
+            _alertSecondsNum.Increment = 5;
+            y += 36;
+
+            _alertSoundCheck = AddCheck("SettingsForm_Temp_AlertSound");
+
+            string testText = S("SettingsForm_Temp_AlertTest");
+            _alertTestButton = new Button
+            {
+                Text = testText,
+                Location = new Point(x, y + 2),
+                Size = new Size(Math.Max(130, TextRenderer.MeasureText(testText, RegularUiFont).Width + 24), 28),
+                Cursor = Cursors.Hand,
+            };
+            _alertTestButton.Click += (_, _) => _showTestAlert?.Invoke(_alertSoundCheck.Checked);
+            page.Controls.Add(_alertTestButton);
+        }
+
+        private void UpdateAlertInputsEnabled()
+        {
+            _alertSecondsNum.Enabled = _alertSoundCheck.Enabled = _alertCheck.Checked;
+            _alertTestButton.Enabled = _alertCheck.Checked && _showTestAlert != null;
+        }
+
+        private void ShowTemperatureUnit()
+        {
+            _cpuLimits.Fahrenheit = _gpuLimits.Fahrenheit = _settings.UseFahrenheit;
+            _traySensorsCheckList.Invalidate();
+            _logSensorsCheckList.Invalidate();
+            _benchmarkDashboard.RefreshStatus();
+        }
+
+        /// <summary>
+        /// One slider and three number boxes for the limits of a device. The
+        /// slider holds the limits in °C; the boxes show them in the chosen unit.
+        /// </summary>
+        private sealed class LimitEditor
+        {
+            public const int Height = 128;
+
+            private readonly GradientThresholdSlider _slider;
+            private readonly NumericUpDown[] _boxes = new NumericUpDown[3];
+            private readonly Label[] _labels = new Label[3];
+            private readonly string[] _names = { S("SettingsForm_Colors_WarmAt"), S("SettingsForm_Colors_HotAt"), S("SettingsForm_Colors_CriticalAt") };
+            private bool _fahrenheit;
+            private bool _updating;
+
+            public LimitEditor(Panel page, string title, Font titleFont, int x, int y)
+            {
+                page.Controls.Add(new Label { Text = title, Font = titleFont, Location = new Point(x, y), AutoSize = true });
+                _slider = new GradientThresholdSlider { Location = new Point(x, y + 22), Size = new Size(500, 36) };
+                page.Controls.Add(_slider);
+                for (int i = 0; i < 3; i++)
+                {
+                    int index = i, left = x + i * 170;
+                    _labels[i] = new Label { Location = new Point(left, y + 66), AutoSize = true };
+                    page.Controls.Add(_labels[i]);
+                    _boxes[i] = new NumericUpDown { Location = new Point(left, y + 90), Width = 90 };
+                    _boxes[i].ValueChanged += (_, _) => OnBoxChanged(index);
+                    page.Controls.Add(_boxes[i]);
+                }
+                _slider.ThresholdsChanged += (_, _) => ShowLimits();
+                ShowLimits();
+            }
+
+            public TemperatureLimits Limits
+            {
+                get => _slider.Limits;
+                set => _slider.SetLimits(value);
+            }
+
+            public bool Fahrenheit
+            {
+                set { _fahrenheit = value; ShowLimits(); }
+            }
+
+            public void SetColors(Color cool, Color warm, Color hot, Color critical)
+            {
+                (_slider.CoolColor, _slider.WarmColor, _slider.HotColor, _slider.CriticalColor) = (cool, warm, hot, critical);
+                _slider.Invalidate();
+            }
+
+            private void ShowLimits()
+            {
+                _updating = true;
+                var limits = new[] { Limits.Warm, Limits.Hot, Limits.Critical };
+                string unit = _fahrenheit ? "°F" : TemperatureFormat.CelsiusUnit;
+                for (int i = 0; i < 3; i++)
+                {
+                    decimal Shown(double celsius) => (decimal)Math.Round(TemperatureFormat.Convert(celsius, _fahrenheit));
+                    decimal value = Shown(limits[i]);
+                    // Set the range around the value first, so neither rejects the other.
+                    _boxes[i].Minimum = Math.Min(value, Shown(AppSettings.MinThreshold));
+                    _boxes[i].Maximum = Math.Max(value, Shown(AppSettings.MaxThreshold));
+                    _boxes[i].Value = value;
+                    _labels[i].Text = RtlLayout.InReadingOrder($"{_names[i]} ({unit})");
+                }
+                _updating = false;
+            }
+
+            private void OnBoxChanged(int index)
+            {
+                if (_updating) return;
+                double celsius = TemperatureFormat.ToCelsius((double)_boxes[index].Value, _fahrenheit);
+                var limits = Limits;
+                Limits = index switch
+                {
+                    0 => limits with { Warm = celsius },
+                    1 => limits with { Hot = celsius },
+                    _ => limits with { Critical = celsius },
+                };
+            }
         }
 
         private void BuildTrayPanel(Panel page)
@@ -2421,6 +2544,16 @@ namespace HotCPU
             return decimal.TryParse(normalized, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out seconds);
         }
 
+        private void ApplyTemperatureInputsToSettings()
+        {
+            _settings.UseFahrenheit = _temperatureUnitCombo.SelectedIndex == 1;
+            _settings.CpuLimits = _cpuLimits.Limits;
+            _settings.GpuLimits = _gpuLimits.Limits;
+            _settings.TemperatureAlertEnabled = _alertCheck.Checked;
+            _settings.TemperatureAlertSeconds = (int)_alertSecondsNum.Value;
+            _settings.TemperatureAlertSound = _alertSoundCheck.Checked;
+        }
+
         private void SaveCurrentSettings()
         {
             if (TryParseSeconds(_refreshIntervalNum.Text, out decimal refreshVal))
@@ -2431,9 +2564,7 @@ namespace HotCPU
             {
                 _settings.RefreshIntervalMs = 1000;
             }
-            _settings.WarmThreshold = (int)_warmThresholdNum.Value;
-            _settings.HotThreshold = (int)_hotThresholdNum.Value;
-            _settings.CriticalThreshold = (int)_criticalThresholdNum.Value;
+            ApplyTemperatureInputsToSettings();
             if (_fontSizeCombo.SelectedIndex >= 0 && _fontSizeCombo.SelectedIndex < FontSizes.Length)
                 _settings.FontSize = FontSizes[_fontSizeCombo.SelectedIndex];
             else
@@ -2496,9 +2627,14 @@ namespace HotCPU
             intervalSeconds = Math.Clamp(intervalSeconds, 0.1M, 60.0M);
             _refreshIntervalNum.Text = intervalSeconds.ToString("0.0", CultureInfo.InvariantCulture);
 
-            _warmThresholdNum.Value = _settings.WarmThreshold;
-            _hotThresholdNum.Value = _settings.HotThreshold;
-            _criticalThresholdNum.Value = _settings.CriticalThreshold;
+            _temperatureUnitCombo.SelectedIndex = _settings.UseFahrenheit ? 1 : 0;
+            _cpuLimits.Fahrenheit = _gpuLimits.Fahrenheit = _settings.UseFahrenheit;
+            _cpuLimits.Limits = _settings.CpuLimits;
+            _gpuLimits.Limits = _settings.GpuLimits;
+            _alertCheck.Checked = _settings.TemperatureAlertEnabled;
+            _alertSecondsNum.Value = _settings.TemperatureAlertSeconds;
+            _alertSoundCheck.Checked = _settings.TemperatureAlertSound;
+            UpdateAlertInputsEnabled();
 
             var fontIndex = Array.IndexOf(FontSizes, _settings.FontSize);
             _fontSizeCombo.SelectedIndex = fontIndex >= 0 ? fontIndex : Array.IndexOf(FontSizes, 14);
@@ -2749,9 +2885,12 @@ namespace HotCPU
                 if (Unit == "B/s")
                     return $"{Name} ({HotCPU.Helpers.StringHelper.FormatBytesPerSecond(Value)})";
 
+                if (Unit == TemperatureFormat.CelsiusUnit)
+                    return $"{Name} ({TemperatureFormat.Text(Value)})";
+
                 var rounded = (int)Math.Round(Value);
                 // If unit is small/integer based, round it. If float based like Volts, keep decimals
-                string valStr = Unit == "°C" || Unit == "RPM" || Unit == "%" ? rounded.ToString() : Value.ToString("F1");
+                string valStr = Unit == "RPM" || Unit == "%" ? rounded.ToString() : Value.ToString("F1");
 
                 // Fallback format if resource missing or minimal
                 return $"{Name} ({valStr}{Unit})";
@@ -2783,9 +2922,7 @@ namespace HotCPU
                 _settings.RefreshIntervalMs = 1000;
             }
 
-            _settings.WarmThreshold = (int)_warmThresholdNum.Value;
-            _settings.HotThreshold = (int)_hotThresholdNum.Value;
-            _settings.CriticalThreshold = (int)_criticalThresholdNum.Value;
+            ApplyTemperatureInputsToSettings();
 
             if (_fontSizeCombo.SelectedIndex >= 0 && _fontSizeCombo.SelectedIndex < FontSizes.Length)
                 _settings.FontSize = FontSizes[_fontSizeCombo.SelectedIndex];
@@ -2949,6 +3086,8 @@ namespace HotCPU
             // 2. Draw Sample Temp
             // Get current temp
             float currentTemp = 0;
+            bool sampleIsTemperature = false;
+            var sampleLimits = _settings.CpuLimits;
             if (_tempService?.CurrentReading != null && _settings.TraySensorIds.Count > 0) 
             {
                 // Try to find the first monitored sensor
@@ -2956,17 +3095,25 @@ namespace HotCPU
                 var sensor = _tempService.CurrentReading.AllTemps
                     .SelectMany(h => h.Sensors)
                     .FirstOrDefault(s => s.Identifier == targetId);
-                if (sensor != null) currentTemp = sensor.Value;
+                if (sensor != null)
+                {
+                    currentTemp = sensor.Value;
+                    sampleIsTemperature = sensor.Unit == TemperatureFormat.CelsiusUnit;
+                    sampleLimits = _settings.LimitsFor(_tempService.CurrentReading.AllTemps.First(h => h.Sensors.Contains(sensor)).Type);
+                }
             }
             
             // If no temp (or 0), show dummy
-            string sampleText = currentTemp > 0 ? $"{(int)Math.Round(currentTemp)}" : "88";
+            string sampleText = currentTemp > 0 ? $"{(int)Math.Round(sampleIsTemperature ? TemperatureFormat.ToDisplay(currentTemp) : currentTemp)}" : "88";
             
             // Determine Color
-            Color sampleColor = _settings.GetCoolColorValue();
-            if (currentTemp >= _settings.CriticalThreshold) sampleColor = _settings.GetCriticalColorValue();
-            else if (currentTemp >= _settings.HotThreshold) sampleColor = _settings.GetHotColorValue();
-            else if (currentTemp >= _settings.WarmThreshold) sampleColor = _settings.GetWarmColorValue();
+            Color sampleColor = sampleLimits.LevelOf(currentTemp) switch
+            {
+                TemperatureLevel.Critical => _settings.GetCriticalColorValue(),
+                TemperatureLevel.Hot => _settings.GetHotColorValue(),
+                TemperatureLevel.Warm => _settings.GetWarmColorValue(),
+                _ => _settings.GetCoolColorValue(),
+            };
 
             // Draw Sample
             using (var font = new Font(fontName, cmb.Font.Size + 2, FontStyle.Regular))
@@ -3011,13 +3158,15 @@ namespace HotCPU
                 bool changed = !string.Equals(_settings.ThemeMode, _origThemeMode, StringComparison.OrdinalIgnoreCase)
                             || !string.Equals(_settings.WidgetStyle, _origWidgetStyle, StringComparison.OrdinalIgnoreCase)
                             || Math.Abs(_settings.WidgetOpacity - _origWidgetOpacity) > 0.001
-                            || _settings.WidgetScalePercent != _origWidgetScalePercent;
+                            || _settings.WidgetScalePercent != _origWidgetScalePercent
+                            || _settings.UseFahrenheit != _origUseFahrenheit;
                 if (changed)
                 {
                     _settings.ThemeMode = _origThemeMode;
                     _settings.WidgetStyle = _origWidgetStyle;
                     _settings.WidgetOpacity = _origWidgetOpacity;
                     _settings.WidgetScalePercent = _origWidgetScalePercent;
+                    _settings.UseFahrenheit = _origUseFahrenheit;
                     _onSettingsChanged();
                 }
             }
@@ -3037,17 +3186,18 @@ namespace HotCPU
         {
             public event EventHandler? ThresholdsChanged;
 
-            public int WarmThreshold { get; set; } = 60;
-            public int HotThreshold { get; set; } = 80;
-            public int CriticalThreshold { get; set; } = 90;
+            private TemperatureLimits _limits = new(60, 80, 90);
+
+            /// <summary>The limits in °C.</summary>
+            internal TemperatureLimits Limits => _limits;
 
             public Color CoolColor { get; set; } = Color.White;
             public Color WarmColor { get; set; } = Color.Orange;
             public Color HotColor { get; set; } = Color.OrangeRed;
             public Color CriticalColor { get; set; } = Color.Red;
 
-            private int _min = 0;
-            private int _max = AppSettings.MaxThreshold;
+            private const int _min = AppSettings.MinThreshold;
+            private const int _max = AppSettings.MaxThreshold;
             private int _thumbSize = 12;
             private int _dragIndex = -1; // 0=Warm, 1=Hot, 2=Critical
 
@@ -3057,9 +3207,9 @@ namespace HotCPU
                 Cursor = Cursors.Hand;
             }
 
-            public void SetThresholds(int warm, int hot, int critical)
+            internal void SetLimits(TemperatureLimits limits)
             {
-                (WarmThreshold, HotThreshold, CriticalThreshold) = AppSettings.ClampThresholds(warm, hot, critical, _min);
+                _limits = limits.Clamp(_min);
                 Invalidate();
                 ThresholdsChanged?.Invoke(this, EventArgs.Empty);
             }
@@ -3085,9 +3235,9 @@ namespace HotCPU
                     blend.Colors = new[] { CoolColor, WarmColor, HotColor, CriticalColor };
                     
                     // Normalize positions to 0.0 - 1.0
-                    float posWarm = Normalize(WarmThreshold);
-                    float posHot = Normalize(HotThreshold);
-                    float posCrit = Normalize(CriticalThreshold);
+                    float posWarm = Normalize(_limits.Warm);
+                    float posHot = Normalize(_limits.Hot);
+                    float posCrit = Normalize(_limits.Critical);
                     
                     // Validate order for blend (must be strictly increasing)
                     // If squeezed, spread them slightly for rendering
@@ -3118,12 +3268,12 @@ namespace HotCPU
                 }
 
                 // Draw Thumbs
-                DrawThumb(g, trackRect, WarmThreshold, WarmColor);
-                DrawThumb(g, trackRect, HotThreshold, HotColor);
-                DrawThumb(g, trackRect, CriticalThreshold, CriticalColor);
+                DrawThumb(g, trackRect, _limits.Warm, WarmColor);
+                DrawThumb(g, trackRect, _limits.Hot, HotColor);
+                DrawThumb(g, trackRect, _limits.Critical, CriticalColor);
             }
 
-            private void DrawThumb(Graphics g, Rectangle trackRect, int value, Color color)
+            private void DrawThumb(Graphics g, Rectangle trackRect, double value, Color color)
             {
                 float normalized = Normalize(value);
                 int x = (int)(trackRect.X + (trackRect.Width * normalized));
@@ -3144,7 +3294,7 @@ namespace HotCPU
                     g.DrawEllipse(pen, thumbRect);
             }
 
-            private float Normalize(int val)
+            private float Normalize(double val)
             {
                 return Math.Clamp((float)(val - _min) / (_max - _min), 0f, 1f);
             }
@@ -3152,7 +3302,7 @@ namespace HotCPU
             private int CheckThumbHit(int mouseX, Rectangle trackRect)
             {
                 // Find closest thumb
-                int[] vals = { WarmThreshold, HotThreshold, CriticalThreshold };
+                double[] vals = { _limits.Warm, _limits.Hot, _limits.Critical };
                 for (int i = 0; i < 3; i++)
                 {
                     float norm = Normalize(vals[i]);
@@ -3187,15 +3337,15 @@ namespace HotCPU
 
                     if (_dragIndex == 0) // Warm
                     {
-                        WarmThreshold = Math.Clamp(val, _min, HotThreshold - 1);
+                        _limits = _limits with { Warm = Math.Min(val, _limits.Hot - 1) };
                     }
                     else if (_dragIndex == 1) // Hot
                     {
-                        HotThreshold = Math.Clamp(val, WarmThreshold + 1, CriticalThreshold - 1);
+                        _limits = _limits with { Hot = Math.Clamp(val, _limits.Warm + 1, _limits.Critical - 1) };
                     }
                     else if (_dragIndex == 2) // Crit
                     {
-                        CriticalThreshold = Math.Clamp(val, HotThreshold + 1, _max);
+                        _limits = _limits with { Critical = Math.Max(val, _limits.Hot + 1) };
                     }
                     
                     Invalidate();

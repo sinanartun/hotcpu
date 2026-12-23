@@ -946,4 +946,37 @@ HotCPU اسکور، زیادہ سے زیادہ درجہ حرارت اور CPU پ
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>سرور نے HTTP {0} واپس کیا: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>درجہ حرارت</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>درجہ حرارت کی اکائی:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU کی حدیں</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU کی حدیں</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>درجہ حرارت کا انتباہ</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>CPU یا GPU نازک سطح پر رہے تو مجھے مطلع کریں</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>نازک حد پر سیکنڈ:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>آواز بھی چلائیں</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>آزمائشی انتباہ بھیجیں</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>زیادہ درجہ حرارت: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} اپنی نازک حد پر برقرار ہے۔ کولنگ چیک کریں یا بھاری پروگرام بند کریں۔</value>
+  </data>
 </root>

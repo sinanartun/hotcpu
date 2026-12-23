@@ -946,4 +946,37 @@ HotCPU 會自動記錄分數、最高溫度和 CPU 功耗。</value>
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>伺服器傳回 HTTP {0}：{1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>溫度</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>溫度單位：</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU 門檻</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU 門檻</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>溫度警示</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>CPU 或 GPU 持續處於臨界溫度時通知我</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>達到臨界門檻的秒數：</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>同時播放音效</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>傳送測試警示</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>溫度過高：{0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} 持續處於臨界溫度。請檢查散熱或關閉高負載程式。</value>
+  </data>
 </root>

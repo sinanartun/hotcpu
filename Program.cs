@@ -82,6 +82,7 @@ namespace HotCPU
 
             AppSettings settings = AppSettings.Load();
             ApplyCulture(settings);
+            TemperatureFormat.Apply(settings);
 
             // Global Exception Handling — managed exceptions only. Native AVs
             // from LibreHardwareMonitor / NvAPI still tear down the process,

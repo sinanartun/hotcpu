@@ -946,6 +946,39 @@ HotCPU skorunuzu, en yüksek sıcaklığı ve CPU gücünü otomatik kaydeder.</
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>Sunucu HTTP {0} döndürdü: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Sıcaklık</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Sıcaklık birimi:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU sınırları</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU sınırları</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Sıcaklık uyarısı</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>CPU veya GPU kritik sıcaklıkta kalırsa bana bildir</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Kritik sınırda geçen saniye:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Ses de çal</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Deneme uyarısı gönder</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Yüksek sıcaklık: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} kritik sınırda kalmaya devam ediyor. Soğutmayı kontrol edin veya ağır programları kapatın.</value>
+  </data>
 </root>
 
 

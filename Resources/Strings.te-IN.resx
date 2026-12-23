@@ -784,4 +784,37 @@ HotCPU స్కోరు, గరిష్ఠ ఉష్ణోగ్రత, CPU �
     <value>బెంచ్‌మార్క్‌ను ప్రారంభించలేకపోయాం:
 {0}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>ఉష్ణోగ్రత</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>ఉష్ణోగ్రత యూనిట్:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU పరిమితులు</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU పరిమితులు</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>ఉష్ణోగ్రత హెచ్చరిక</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>CPU లేదా GPU ప్రమాదకర స్థాయిలో కొనసాగితే నాకు తెలియజేయి</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>ప్రమాదకర పరిమితి వద్ద సెకన్లు:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>శబ్దం కూడా ప్లే చేయి</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>పరీక్ష హెచ్చరిక పంపు</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>అధిక ఉష్ణోగ్రత: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} ప్రమాదకర పరిమితి వద్దే కొనసాగుతోంది. కూలింగ్‌ను తనిఖీ చేయండి లేదా భారీ ప్రోగ్రామ్‌లను మూసివేయండి.</value>
+  </data>
 </root>

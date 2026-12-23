@@ -836,7 +836,7 @@ namespace HotCPU
             y += 18 * k;
 
             // Hero telemetry row: TEMP | LOAD | FREQ | PWR
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Text(metrics.TemperatureC.Value) : "--";
             string loadStr = metrics.UsagePercent.HasValue ? $"{metrics.UsagePercent.Value:F0}%" : "--";
             string freqStr = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
                 ? (metrics.ClockMhz.Value >= 1000f ? $"{metrics.ClockMhz.Value / 1000f:F2}G" : $"{Math.Round(metrics.ClockMhz.Value)}M")
@@ -942,7 +942,7 @@ namespace HotCPU
                 g.FillEllipse(hubCore, cx - hubR * 0.45f, cy - hubR * 0.45f, hubR * 0.9f, hubR * 0.9f);
 
             // Digital readout centered inside dial (cleanly above the pivot hub)
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Text(metrics.TemperatureC.Value) : "--" + TemperatureFormat.Unit;
             var ts = g.MeasureString(tempStr, _fontBigValue);
             g.DrawString(tempStr, _fontBigValue, textBrush, cx - ts.Width / 2f, cy - 48 * k);
 
@@ -998,7 +998,7 @@ namespace HotCPU
             g.DrawString(loadVal, _fontHeroTemp, textBrush, padX - 1 * k, y);
             g.DrawString(TruncateToWidth(g, metrics.ModelName, _fontSmall, contentW * 0.58f), _fontSmall, dimBrush, padX, y + 36 * k);
 
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Text(metrics.TemperatureC.Value) : "--" + TemperatureFormat.Unit;
             var ts = g.MeasureString(tempStr, _fontBigValue);
             g.DrawString(tempStr, _fontBigValue, accentBrush, ViewWidth - padX - ts.Width, y + 4 * k);
 
@@ -1065,7 +1065,7 @@ namespace HotCPU
 
             // Col 1: Title + Hero Temp
             g.DrawString(TruncateToWidth(g, $"{metrics.Title} {LocalizationService.Upper("Widget_TempShort")}", _fontSmall, colW), _fontSmall, accentBrush, padX, yTop);
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Text(metrics.TemperatureC.Value) : "--" + TemperatureFormat.Unit;
             g.DrawString(tempStr, _fontBigValue, textBrush, padX, yTop + 17 * k);
             float tempPct = Math.Clamp(((_displayTemp ?? metrics.TemperatureC ?? 25f) - 25f) / 75f, 0f, 1f);
             DrawThinMiniBar(g, padX, ViewHeight - 16 * k, colW - 14 * k, 4 * k, tempPct, theme.TempChart, theme);
@@ -1139,7 +1139,7 @@ namespace HotCPU
             float tdp = (_settings.CpuTdp > 0 ? _settings.CpuTdp : 125f) * 1.4f;
             float pwrPct = metrics.PowerWatts.HasValue ? Math.Clamp(metrics.PowerWatts.Value / tdp, 0.02f, 1f) : 0f;
 
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°" : "--";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Number(metrics.TemperatureC.Value) + "°" : "--";
             string loadStr = metrics.UsagePercent.HasValue ? $"{metrics.UsagePercent.Value:F0}%" : "--";
             string clkStr = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
                 ? (metrics.ClockMhz.Value >= 1000f ? $"{metrics.ClockMhz.Value / 1000f:F1}G" : $"{Math.Round(metrics.ClockMhz.Value)}")
@@ -1213,7 +1213,7 @@ namespace HotCPU
             y += 10 * k;
 
             // Left: Big retro-tech temperature + Right: 10x5 LED equalizer for utilization
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°" : "--°";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Number(metrics.TemperatureC.Value) + "°" : "--°";
             g.DrawString(tempStr, _fontEditorialHero, textBrush, padX - 2 * k, y);
 
             // Animated vertical LED dot columns (8 columns x 6 rows)
@@ -1292,7 +1292,7 @@ namespace HotCPU
             float tdpMax = (_settings.CpuTdp > 0 ? _settings.CpuTdp : 125f) * 1.4f;
             float powerPct = metrics.PowerWatts.HasValue ? Math.Clamp(metrics.PowerWatts.Value / tdpMax, 0f, 1f) : 0f;
 
-            string tempTxt = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
+            string tempTxt = metrics.TemperatureC.HasValue ? TemperatureFormat.Text(metrics.TemperatureC.Value) : "--" + TemperatureFormat.Unit;
             string loadTxt = metrics.UsagePercent.HasValue ? $"{metrics.UsagePercent.Value:F1}%" : "--%";
             string clockTxt = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
                 ? (metrics.ClockMhz.Value >= 1000f ? $"{metrics.ClockMhz.Value / 1000f:F2} GHz" : $"{Math.Round(metrics.ClockMhz.Value)} MHz")
@@ -1365,7 +1365,7 @@ namespace HotCPU
                 ? Math.Clamp(u / 100f, 0.02f, 1f)
                 : 0f;
 
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Text(metrics.TemperatureC.Value) : "--";
             string loadStr = metrics.UsagePercent.HasValue ? $"{metrics.UsagePercent.Value:F0}%" : "--";
 
             DrawMiniDial(g, leftX, dialY, dialSize, tempNorm, tempStr, LocalizationService.Upper("Widget_TempShort"), theme.ClockChart, theme.TempChart, theme, k);
@@ -1432,7 +1432,7 @@ namespace HotCPU
             g.DrawString(metrics.Title, _fontHeader, accentBrush, padX, y);
             y += 22 * k;
 
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°" : "--°";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Number(metrics.TemperatureC.Value) + "°" : "--°";
             var ts = g.MeasureString(tempStr, _fontHeroTemp);
             g.DrawString(tempStr, _fontHeroTemp, textBrush, (ViewWidth - ts.Width) / 2f, y);
             y += 42 * k;
@@ -1446,7 +1446,7 @@ namespace HotCPU
             float tempPct = Math.Clamp(((_displayTemp ?? metrics.TemperatureC ?? 25f) - 25f) / 75f, 0.04f, 1f);
             float loadPct = Math.Clamp((_displayUsage ?? metrics.UsagePercent ?? 0f) / 100f, 0.02f, 1f);
 
-            DrawVerticalPillarBar(g, startX, y, pillarW, pillarH, tempPct, theme.TempChart, "°C", theme, k);
+            DrawVerticalPillarBar(g, startX, y, pillarW, pillarH, tempPct, theme.TempChart, TemperatureFormat.Unit, theme, k);
             DrawVerticalPillarBar(g, startX + pillarW + gap, y, pillarW, pillarH, loadPct, theme.LoadChart, "%", theme, k);
 
             y += pillarH + 22 * k;
@@ -1532,7 +1532,7 @@ namespace HotCPU
                 g.DrawLine(rulePen, padX, y, ViewWidth - padX, y);
             y += 8 * k;
 
-            string tempVal = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value),3}°C" : " --°C";
+            string tempVal = metrics.TemperatureC.HasValue ? $"{TemperatureFormat.Number(metrics.TemperatureC.Value),3}{TemperatureFormat.Unit}" : " --" + TemperatureFormat.Unit;
             float usage = Math.Clamp(metrics.UsagePercent ?? 0f, 0f, 100f);
             string loadVal = metrics.UsagePercent.HasValue ? $"{usage,5:F1}%" : "  --%";
             string clockVal = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
@@ -1593,7 +1593,7 @@ namespace HotCPU
             y += 20 * k;
 
             // Oversized editorial hero temperature + circular accent unit badge
-            string tempNum = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}" : "--";
+            string tempNum = metrics.TemperatureC.HasValue ? TemperatureFormat.Number(metrics.TemperatureC.Value) : "--";
             var numSize = g.MeasureString(tempNum, _fontEditorialHero);
             g.DrawString(tempNum, _fontEditorialHero, textBrush, padX - 2 * k, y);
 
@@ -1606,7 +1606,7 @@ namespace HotCPU
             using (var btBrush = new SolidBrush(badgeText))
             {
                 var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-                g.DrawString("°C", _fontHeader, btBrush, badgeRect, sf);
+                g.DrawString(TemperatureFormat.Unit, _fontHeader, btBrush, badgeRect, sf);
             }
 
             // Right side: 6x5 Dot-Matrix Utilization Grid (Swiss/Fintech style)
@@ -1677,7 +1677,7 @@ namespace HotCPU
 
             // Right top: big hero temperature (leave room for top-right 3-dot button)
             float rightEdge = ViewWidth - padX - 20 * k;
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Text(metrics.TemperatureC.Value) : "--" + TemperatureFormat.Unit;
             var tempSize = g.MeasureString(tempStr, _fontHeroTemp);
             g.DrawString(tempStr, _fontHeroTemp, textBrush, rightEdge - tempSize.Width + 2 * k, 6 * k);
 
@@ -1777,7 +1777,7 @@ namespace HotCPU
             }
 
             // Center temperature readout
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Text(metrics.TemperatureC.Value) : "--" + TemperatureFormat.Unit;
             var ts = g.MeasureString(tempStr, _fontHeroTemp);
             g.DrawString(tempStr, _fontHeroTemp, textBrush, (ViewWidth - ts.Width) / 2f, gy + gaugeSize * 0.34f);
 
@@ -1820,7 +1820,7 @@ namespace HotCPU
             using var tempBrush = new SolidBrush(theme.TempChart);
 
             // Left: bold hero temperature with glowing dot
-            string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°" : "--°";
+            string tempStr = metrics.TemperatureC.HasValue ? TemperatureFormat.Number(metrics.TemperatureC.Value) + "°" : "--°";
             var ts = g.MeasureString(tempStr, _fontHeroTemp);
             g.DrawString(tempStr, _fontHeroTemp, textBrush, padX, (ViewHeight - ts.Height) / 2f);
 
@@ -1876,8 +1876,8 @@ namespace HotCPU
             // Hero Temperature Pill (top-right): frosted badge + colored status
             // dot + crisp high-contrast text (avoids low-contrast red-on-brown).
             string tempStr = metrics.TemperatureC.HasValue
-                ? $"{Math.Round(metrics.TemperatureC.Value)}°C"
-                : "--°C";
+                ? TemperatureFormat.Text(metrics.TemperatureC.Value)
+                : "--" + TemperatureFormat.Unit;
             var tempSize = g.MeasureString(tempStr, _fontHeader);
             float dotSize = 6.5f * k;
             float dotGap = 5 * k;

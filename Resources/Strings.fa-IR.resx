@@ -946,4 +946,37 @@ HotCPU امتیاز، بیشینه دما و توان CPU را خودکار ثب
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>سرور HTTP {0} برگرداند: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>دما</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>واحد دما:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>محدوده‌های CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>محدوده‌های GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>هشدار دما</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>اگر CPU یا GPU در سطح بحرانی ماند به من اطلاع بده</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>ثانیه در حد بحرانی:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>پخش صدا</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>ارسال هشدار آزمایشی</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>دمای بالا: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} همچنان در حد بحرانی است. خنک‌کننده را بررسی کنید یا برنامه‌های سنگین را ببندید.</value>
+  </data>
 </root>

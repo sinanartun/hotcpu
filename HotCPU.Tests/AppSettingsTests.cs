@@ -70,8 +70,8 @@ namespace HotCPU.Tests
 
             // The slider in Settings used to throw for the same values.
             using var slider = new SettingsForm.GradientThresholdSlider();
-            slider.SetThresholds(warm, hot, critical);
-            Assert.True(slider.CriticalThreshold <= AppSettings.MaxThreshold);
+            slider.SetLimits(new(warm, hot, critical));
+            Assert.True(slider.Limits.Critical <= AppSettings.MaxThreshold);
         }
 
         [Fact]

@@ -95,7 +95,7 @@ namespace HotCPU
             if (thermals != null && thermals.SampleCount > 0)
             {
                 string thermalLine = $"{S("Widget_Temperature")}: " +
-                    LocalizationService.Format("Bench_PeakAvg", $"{thermals.PeakCpuTempC:0.0}°C", $"{thermals.AvgCpuTempC:0.0}°C");
+                    LocalizationService.Format("Bench_PeakAvg", TemperatureFormat.Precise(thermals.PeakCpuTempC), TemperatureFormat.Precise(thermals.AvgCpuTempC));
                 if (thermals.PeakCpuPowerW > 0)
                     thermalLine += $" · {S("Bench_CpuPower")}: " + LocalizationService.Format("Widget_Peak", $"{thermals.PeakCpuPowerW:0.0} W");
                 lines.Add(thermalLine);

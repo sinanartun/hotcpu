@@ -946,6 +946,39 @@ HotCPU сам сохранит результат, максимальную те
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>Сервер вернул HTTP {0}: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Температура</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Единица температуры:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Пороги CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Пороги GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Оповещение о температуре</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Уведомлять, если CPU или GPU остаётся на критическом уровне</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Секунд на критическом пороге:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Также воспроизводить звук</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Отправить тестовое оповещение</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Высокая температура: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} остаётся на критическом пороге. Проверьте охлаждение или закройте ресурсоёмкие программы.</value>
+  </data>
 </root>
 
 

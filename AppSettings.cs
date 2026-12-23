@@ -22,9 +22,50 @@ namespace HotCPU
         public const int MinThreshold = 30;
         public const int MaxThreshold = 99;
 
-        public int WarmThreshold { get; set; } = 55;
-        public int HotThreshold { get; set; } = 65;
-        public int CriticalThreshold { get; set; } = 78;
+        // CPU limits, also used for sensors that are neither CPU nor GPU. Always
+        // in °C; fractions come from limits that were typed in °F.
+        public double WarmThreshold { get; set; } = 55;
+        public double HotThreshold { get; set; } = 65;
+        public double CriticalThreshold { get; set; } = 78;
+
+        // GPU limits. Null in files from versions that had one set for both;
+        // Sanitize then copies the CPU values, so nothing changes on update.
+        public double? GpuWarmThreshold { get; set; }
+        public double? GpuHotThreshold { get; set; }
+        public double? GpuCriticalThreshold { get; set; }
+
+        internal TemperatureLimits CpuLimits
+        {
+            get => new(WarmThreshold, HotThreshold, CriticalThreshold);
+            set => (WarmThreshold, HotThreshold, CriticalThreshold) = (value.Warm, value.Hot, value.Critical);
+        }
+
+        internal TemperatureLimits GpuLimits
+        {
+            get => new(GpuWarmThreshold ?? WarmThreshold, GpuHotThreshold ?? HotThreshold, GpuCriticalThreshold ?? CriticalThreshold);
+            set => (GpuWarmThreshold, GpuHotThreshold, GpuCriticalThreshold) = (value.Warm, value.Hot, value.Critical);
+        }
+
+        /// <summary>Limits for a <see cref="HardwareTemps.Type"/> such as "Cpu" or "GpuNvidia".</summary>
+        internal TemperatureLimits LimitsFor(string? hardwareType) =>
+            hardwareType?.Contains("Gpu", StringComparison.OrdinalIgnoreCase) == true ? GpuLimits : CpuLimits;
+
+        /// <summary>Settings for a first start. GPUs normally run hotter than CPUs.</summary>
+        internal static AppSettings CreateDefault() => new()
+        {
+            GpuLimits = new(60, 75, 85),
+            UseFahrenheit = TemperatureFormat.IsFahrenheitRegion(System.Globalization.RegionInfo.CurrentRegion),
+        };
+
+        /// <summary>Show temperatures in °F. Only the display: every stored temperature is in °C.</summary>
+        public bool UseFahrenheit { get; set; } = false;
+
+        // Notification when the CPU or a GPU stays critical
+        public const int MinAlertSeconds = 5;
+        public const int MaxAlertSeconds = 600;
+        public bool TemperatureAlertEnabled { get; set; } = false;
+        public int TemperatureAlertSeconds { get; set; } = 30;
+        public bool TemperatureAlertSound { get; set; } = false;
         public bool StartWithWindows { get; set; } = false;
         public int FontSize { get; set; } = 14;
         public bool ShowTrayIconTemperature { get; set; } = true;
@@ -134,7 +175,7 @@ namespace HotCPU
         /// </summary>
         internal static AppSettings Load(string path)
         {
-            AppSettings settings = new();
+            AppSettings settings = CreateDefault();
             try
             {
                 if (File.Exists(path))
@@ -151,7 +192,7 @@ namespace HotCPU
             {
                 // Fall through to defaults — never throw on settings load.
                 DebugLog.Error("Settings", $"Loading settings from {path} failed; using defaults", ex);
-                settings = new AppSettings();
+                settings = CreateDefault();
             }
 
             settings.Sanitize();
@@ -284,22 +325,9 @@ namespace HotCPU
             BaseSystemOverheadWatts = Math.Clamp(BaseSystemOverheadWatts, 0, 300);
             Monitors = SanitizeMonitors(Monitors);
 
-            (WarmThreshold, HotThreshold, CriticalThreshold) =
-                ClampThresholds(WarmThreshold, HotThreshold, CriticalThreshold, MinThreshold);
-        }
-
-        /// <summary>
-        /// Keeps the thresholds strictly Warm &lt; Hot &lt; Critical (otherwise
-        /// TemperatureReading.Level skips levels and tray colors flicker) and
-        /// inside the range the Settings window can show. Each one leaves room
-        /// for those above it.
-        /// </summary>
-        internal static (int Warm, int Hot, int Critical) ClampThresholds(int warm, int hot, int critical, int min)
-        {
-            warm = Math.Clamp(warm, min, MaxThreshold - 2);
-            hot = Math.Clamp(hot, warm + 1, MaxThreshold - 1);
-            critical = Math.Clamp(critical, hot + 1, MaxThreshold);
-            return (warm, hot, critical);
+            TemperatureAlertSeconds = Math.Clamp(TemperatureAlertSeconds, MinAlertSeconds, MaxAlertSeconds);
+            GpuLimits = GpuLimits.Clamp(MinThreshold);
+            CpuLimits = CpuLimits.Clamp(MinThreshold);
         }
 
         private static List<MonitorPowerEntry> SanitizeMonitors(List<MonitorPowerEntry>? monitors)

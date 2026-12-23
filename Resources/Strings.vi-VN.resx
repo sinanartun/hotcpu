@@ -946,4 +946,37 @@ HotCPU sẽ tự ghi lại điểm, nhiệt độ cao nhất và công suất CP
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>Máy chủ trả về HTTP {0}: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Nhiệt độ</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Đơn vị nhiệt độ:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Ngưỡng CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Ngưỡng GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Cảnh báo nhiệt độ</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Thông báo khi CPU hoặc GPU duy trì ở mức nguy hiểm</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Số giây ở ngưỡng nguy hiểm:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Phát cả âm thanh</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Gửi cảnh báo thử</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Nhiệt độ cao: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} vẫn ở ngưỡng nguy hiểm. Hãy kiểm tra tản nhiệt hoặc đóng các chương trình nặng.</value>
+  </data>
 </root>

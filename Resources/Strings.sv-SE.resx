@@ -946,4 +946,37 @@ HotCPU sparar poäng, högsta temperatur och CPU-effekt automatiskt.</value>
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>Servern svarade HTTP {0}: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Temperaturenhet:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU-gränser</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU-gränser</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Temperaturvarning</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Meddela mig när CPU eller GPU förblir kritisk</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Sekunder vid den kritiska gränsen:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Spela även upp ett ljud</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Skicka en testvarning</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Hög temperatur: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} ligger kvar vid sin kritiska gräns. Kontrollera kylningen eller stäng krävande program.</value>
+  </data>
 </root>

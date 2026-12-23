@@ -946,4 +946,37 @@ HotCPU mencatat skor, suhu puncak, dan daya CPU secara otomatis.</value>
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>Server mengembalikan HTTP {0}: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Suhu</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Satuan suhu:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Batas CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Batas GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Peringatan suhu</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Beri tahu saya jika CPU atau GPU tetap kritis</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Detik pada batas kritis:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Putar suara juga</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Kirim peringatan uji</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Suhu tinggi: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} tetap berada di batas kritis. Periksa pendinginan atau tutup program berat.</value>
+  </data>
 </root>

@@ -946,4 +946,37 @@ HotCPU itarekodi alama, halijoto ya juu zaidi na nguvu ya CPU yenyewe.</value>
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>Seva imerudisha HTTP {0}: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Halijoto</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Kipimo cha halijoto:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Vikomo vya CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Vikomo vya GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Tahadhari ya halijoto</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Nijulishe CPU au GPU inapobaki katika hali hatari</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Sekunde katika kikomo hatari:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Cheza sauti pia</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Tuma tahadhari ya majaribio</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Halijoto ya juu: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} imebaki katika kikomo chake hatari. Kagua upoozaji au funga programu nzito.</value>
+  </data>
 </root>

@@ -784,4 +784,37 @@ HotCPU மதிப்பெண், உச்ச வெப்பநிலை, CP
     <value>பெஞ்ச்மார்க்கைத் தொடங்க முடியவில்லை:
 {0}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>வெப்பநிலை</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>வெப்பநிலை அலகு:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU வரம்புகள்</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU வரம்புகள்</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>வெப்பநிலை எச்சரிக்கை</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>CPU அல்லது GPU ஆபத்தான நிலையில் நீடித்தால் எனக்கு அறிவி</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>ஆபத்தான வரம்பில் வினாடிகள்:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>ஒலியையும் இயக்கு</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>சோதனை எச்சரிக்கை அனுப்பு</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>அதிக வெப்பநிலை: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} ஆபத்தான வரம்பில் நீடிக்கிறது. குளிரூட்டலைச் சரிபார்க்கவும் அல்லது கனமான நிரல்களை மூடவும்.</value>
+  </data>
 </root>

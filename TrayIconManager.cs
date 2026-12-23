@@ -46,6 +46,7 @@ namespace HotCPU
         private ToolStripMenuItem? _driverStatusItem;
         private ToolStripMenuItem? _retrySensorsItem;
         private bool _skippedHardwareShown;
+        private readonly TemperatureAlertMonitor _alertMonitor = new();
 
         public TrayIconManager(TemperatureService temperatureService, LoggerService loggerService, AppSettings settings, Action exitAction)
         {
@@ -814,13 +815,14 @@ namespace HotCPU
                 hardware = _temperatureService.CurrentReading.AllTemps;
             }
  
-            _currentSettingsForm = new SettingsForm(_settings, OnSettingsChanged, hardware, _temperatureService);
+            _currentSettingsForm = new SettingsForm(_settings, OnSettingsChanged, hardware, _temperatureService, ShowTestAlert);
             _currentSettingsForm.FormClosed += (s, e) => _currentSettingsForm = null;
             _currentSettingsForm.Show();
         }
 
         private void OnSettingsChanged()
         {
+            TemperatureFormat.Apply(_settings);
             _temperatureService.UpdateInterval(_settings.RefreshIntervalMs);
             _loggerService.UpdateSettings();
             Helpers.ThemeHelper.ApplyMenuTheme(_contextMenu, _settings);
@@ -865,6 +867,8 @@ namespace HotCPU
                 _powerTracker.RecordReading(reading);
                 _systemMetricsTracker.RecordReading(reading);
                 UpdateTrayIcons();
+                foreach (var alert in _alertMonitor.Update(reading, _settings, DateTime.UtcNow))
+                    ShowTemperatureAlert(alert, _settings.TemperatureAlertSound);
             }
             catch (Exception ex)
             {
@@ -946,6 +950,8 @@ namespace HotCPU
                 bool isThroughputSensor = false;
                 bool isNetworkHardware = false;
                 string? hardwareName = null;
+                string? hardwareType = null;
+                var limits = _settings.CpuLimits;
                 bool sensorMissing = false;
 
                 if (id == "DEFAULT_CPU")
@@ -968,6 +974,7 @@ namespace HotCPU
                     if (sensorHardwareInfo.TryGetValue(id, out var hwInfo))
                     {
                         hardwareName = hwInfo.Name;
+                        hardwareType = hwInfo.Type;
                         isNetworkHardware = string.Equals(hwInfo.Type, "Network", StringComparison.OrdinalIgnoreCase);
                     }
                     if (!isNetworkHardware && LooksLikeNetworkText(hardwareName))
@@ -986,9 +993,8 @@ namespace HotCPU
                     // A fan at 1200 RPM or a 4000 MHz clock must not render as Critical.
                     if (string.Equals(sensor.Type, "Temperature", StringComparison.OrdinalIgnoreCase))
                     {
-                        if (temp >= _settings.CriticalThreshold) level = TemperatureLevel.Critical;
-                        else if (temp >= _settings.HotThreshold) level = TemperatureLevel.Hot;
-                        else if (temp >= _settings.WarmThreshold) level = TemperatureLevel.Warm;
+                        limits = _settings.LimitsFor(hardwareType);
+                        level = limits.LevelOf(temp);
                     }
                     else
                     {
@@ -1022,6 +1028,10 @@ namespace HotCPU
                         {
                             text = FormatThroughputInline(selectedSensor, isNetworkHardware);
                         }
+                        else if (selectedSensor is null or { Unit: TemperatureFormat.CelsiusUnit })
+                        {
+                            text = TemperatureFormat.Number(temp);
+                        }
                         else
                         {
                             // Smart formatting for 16x16 icon
@@ -1051,7 +1061,8 @@ namespace HotCPU
                             level,
                             _settings,
                             suppressColorChange,
-                            renderBadge);
+                            renderBadge,
+                            limits);
                     }
                     oldIcon?.Dispose();
 
@@ -1142,6 +1153,34 @@ namespace HotCPU
                 _driverWarningShown = true;
                 ShowBalloon("Tray_Balloon_SensorTitle", "Tray_Balloon_SensorText");
             }
+        }
+
+        private void ShowTemperatureAlert(TemperatureAlert alert, bool sound)
+        {
+            DebugLog.Info("Tray", $"Temperature alert: {alert.DeviceName} at {alert.Celsius:0.0} C");
+            var host = _notifyIcons.Values.FirstOrDefault(i => i.Visible);
+            if (host != null)
+            {
+                try
+                {
+                    TrayNotification.ShowSilent(
+                        host,
+                        LocalizationService.Format("Alert_Title", TemperatureFormat.Text(alert.Celsius)),
+                        LocalizationService.Format("Alert_Text", alert.DeviceName),
+                        ToolTipIcon.Warning);
+                }
+                catch (Exception ex) { DebugLog.Error("Tray", "Showing the temperature alert failed", ex); }
+            }
+            // Played by the app, so it is heard even while Windows holds back
+            // notifications, for example during a game.
+            if (sound) System.Media.SystemSounds.Hand.Play();
+        }
+
+        /// <summary>A sample alert for the Test button in Settings.</summary>
+        private void ShowTestAlert(bool sound)
+        {
+            var reading = _temperatureService.CurrentReading;
+            ShowTemperatureAlert(new(reading.CpuName, Math.Max(_settings.CpuLimits.Critical, reading.Temperature)), sound);
         }
 
         private void ShowBalloon(string titleKey, string textKey)

@@ -946,6 +946,39 @@ O HotCPU registra a pontuação, a temperatura máxima e a potência da CPU auto
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>O servidor retornou HTTP {0}: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Temperatura</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Unidade de temperatura:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Limites da CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Limites da GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Alerta de temperatura</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Avisar quando a CPU ou a GPU continuar em nível crítico</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Segundos no limite crítico:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Tocar também um som</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Enviar um alerta de teste</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Temperatura alta: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} continua no limite crítico. Verifique a refrigeração ou feche programas pesados.</value>
+  </data>
 </root>
 
 

@@ -946,4 +946,37 @@ HotCPU legt je score, piektemperatuur en CPU-vermogen automatisch vast.</value>
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>De server gaf HTTP {0} terug: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Temperatuur</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Temperatuureenheid:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU-grenzen</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU-grenzen</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Temperatuurwaarschuwing</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Waarschuw me als de CPU of GPU kritiek blijft</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Seconden op de kritieke grens:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Ook een geluid afspelen</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Testwaarschuwing sturen</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Hoge temperatuur: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} blijft op de kritieke grens. Controleer de koeling of sluit zware programma's.</value>
+  </data>
 </root>

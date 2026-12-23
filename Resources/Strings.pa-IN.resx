@@ -784,4 +784,37 @@ HotCPU ਸਕੋਰ, ਵੱਧ ਤੋਂ ਵੱਧ ਤਾਪਮਾਨ ਅਤੇ 
     <value>ਬੈਂਚਮਾਰਕ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ:
 {0}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>ਤਾਪਮਾਨ</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>ਤਾਪਮਾਨ ਦੀ ਇਕਾਈ:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU ਸੀਮਾਵਾਂ</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU ਸੀਮਾਵਾਂ</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>ਤਾਪਮਾਨ ਚੇਤਾਵਨੀ</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>CPU ਜਾਂ GPU ਗੰਭੀਰ ਪੱਧਰ 'ਤੇ ਰਹੇ ਤਾਂ ਮੈਨੂੰ ਸੂਚਿਤ ਕਰੋ</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>ਗੰਭੀਰ ਸੀਮਾ 'ਤੇ ਸਕਿੰਟ:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>ਆਵਾਜ਼ ਵੀ ਚਲਾਓ</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>ਟੈਸਟ ਚੇਤਾਵਨੀ ਭੇਜੋ</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>ਵੱਧ ਤਾਪਮਾਨ: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} ਆਪਣੀ ਗੰਭੀਰ ਸੀਮਾ 'ਤੇ ਬਣਿਆ ਹੋਇਆ ਹੈ। ਕੂਲਿੰਗ ਜਾਂਚੋ ਜਾਂ ਭਾਰੀ ਪ੍ਰੋਗਰਾਮ ਬੰਦ ਕਰੋ।</value>
+  </data>
 </root>

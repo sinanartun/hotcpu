@@ -1163,13 +1163,7 @@ namespace HotCPU
                 if (float.IsNaN(Temperature) || float.IsInfinity(Temperature) || Temperature <= 0)
                     return TemperatureLevel.Cool;
 
-                return Temperature switch
-                {
-                    var t when t < s.WarmThreshold => TemperatureLevel.Cool,
-                    var t when t < s.HotThreshold => TemperatureLevel.Warm,
-                    var t when t < s.CriticalThreshold => TemperatureLevel.Hot,
-                    _ => TemperatureLevel.Critical
-                };
+                return s.CpuLimits.LevelOf(Temperature);
             }
         }
 
@@ -1180,7 +1174,7 @@ namespace HotCPU
             get
             {
                 string cpuPart = HasCpuTemperature
-                    ? $"{CpuName}: {RoundedTemperature}°C"
+                    ? $"{CpuName}: {TemperatureFormat.Text(RoundedTemperature)}"
                     : CpuStatus switch
                     {
                         CpuSensorStatus.DriverMissing     => $"{CpuName}: no sensor (PawnIO required)",
@@ -1193,7 +1187,7 @@ namespace HotCPU
 
                 var gpu = AllTemps.FirstOrDefault(h => h.Type.Contains("Gpu"));
                 if (gpu?.MaxTemp != null)
-                    parts.Add($"GPU: {(int)gpu.MaxTemp}°C");
+                    parts.Add($"GPU: {TemperatureFormat.Text(gpu.MaxTemp.Value)}");
 
                 return string.Join(" | ", parts);
             }
@@ -1223,7 +1217,9 @@ namespace HotCPU
                              ? sensor.RoundedValue.ToString() 
                              : sensor.Value.ToString("F1");
 
-                        lines.Add($"  {sensor.Name}: {val}{sensor.Unit}");
+                        lines.Add(sensor.Unit == TemperatureFormat.CelsiusUnit
+                            ? $"  {sensor.Name}: {TemperatureFormat.Text(sensor.Value)}"
+                            : $"  {sensor.Name}: {val}{sensor.Unit}");
                     }
                 }
 

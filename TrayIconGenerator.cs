@@ -13,7 +13,7 @@ namespace HotCPU
 {
     internal static class TrayIconGenerator
     {
-        public static Icon CreateIcon(string text, float value, TemperatureLevel level, AppSettings settings, bool forceDefaultTextColor = false, bool renderBadge = true)
+        public static Icon CreateIcon(string text, float value, TemperatureLevel level, AppSettings settings, bool forceDefaultTextColor = false, bool renderBadge = true, TemperatureLimits? limits = null)
         {
             var sizes = GetPreferredIconSizes();
             var bitmaps = new List<Bitmap>(sizes.Count);
@@ -21,7 +21,7 @@ namespace HotCPU
             {
                 foreach (var size in sizes)
                 {
-                    bitmaps.Add(RenderIconBitmap(size, text, value, level, settings, forceDefaultTextColor, renderBadge));
+                    bitmaps.Add(RenderIconBitmap(size, text, value, level, settings, forceDefaultTextColor, renderBadge, limits));
                 }
                 return CreateIconFromBitmaps(bitmaps);
             }
@@ -148,7 +148,7 @@ namespace HotCPU
             }
         }
 
-        private static Color GetTextColor(float value, TemperatureLevel level, AppSettings settings, bool forceDefaultTextColor)
+        private static Color GetTextColor(float value, TemperatureLevel level, AppSettings settings, bool forceDefaultTextColor, TemperatureLimits limits)
         {
             if (forceDefaultTextColor || !settings.UseGradientColors)
                 return GetDefaultTextColor(settings);
@@ -160,11 +160,11 @@ namespace HotCPU
                 TemperatureLevel.Warm => InterpolateColor(
                     settings.GetCoolColorValue(), 
                     settings.GetWarmColorValue(),
-                    value, settings.WarmThreshold - 10, settings.WarmThreshold),
+                    value, limits.Warm - 10, limits.Warm),
                 TemperatureLevel.Hot => InterpolateColor(
                     settings.GetWarmColorValue(), 
                     settings.GetHotColorValue(),
-                    value, settings.WarmThreshold, settings.HotThreshold),
+                    value, limits.Warm, limits.Hot),
                 TemperatureLevel.Critical => settings.GetCriticalColorValue(),
                 _ => Color.White
             };
@@ -176,14 +176,14 @@ namespace HotCPU
             return isDark ? settings.GetDarkTextColorValue() : settings.GetLightTextColorValue();
         }
 
-        private static Color InterpolateColor(Color from, Color to, float value, int min, int max)
+        private static Color InterpolateColor(Color from, Color to, float value, double min, double max)
         {
             if (value <= min) return from;
             if (value >= max) return to;
-            int span = max - min;
+            double span = max - min;
             if (span <= 0) return to;
 
-            float t = (float)(value - min) / span;
+            float t = (float)((value - min) / span);
             if (float.IsNaN(t) || float.IsInfinity(t)) return from;
             t = Math.Clamp(t, 0f, 1f);
             return Color.FromArgb(
@@ -193,7 +193,7 @@ namespace HotCPU
                 (int)(from.B + (to.B - from.B) * t));
         }
 
-        internal static Bitmap RenderIconBitmap(int iconSize, string text, float value, TemperatureLevel level, AppSettings settings, bool forceDefaultTextColor, bool renderBadge)
+        internal static Bitmap RenderIconBitmap(int iconSize, string text, float value, TemperatureLevel level, AppSettings settings, bool forceDefaultTextColor, bool renderBadge, TemperatureLimits? limits = null)
         {
             float scale = iconSize / 16f;
             var bmp = new Bitmap(iconSize, iconSize, PixelFormat.Format32bppArgb);
@@ -251,7 +251,7 @@ namespace HotCPU
                         TextFormatFlags.SingleLine;
 
             // Get color based on settings
-            var textColor = GetTextColor(value, level, settings, forceDefaultTextColor);
+            var textColor = GetTextColor(value, level, settings, forceDefaultTextColor, limits ?? settings.CpuLimits);
 
             if (!string.IsNullOrWhiteSpace(text))
             {

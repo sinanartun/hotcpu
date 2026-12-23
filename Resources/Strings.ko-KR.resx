@@ -946,6 +946,39 @@ HotCPU가 점수, 최고 온도, CPU 전력을 자동으로 기록합니다.</va
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>서버가 HTTP {0}을(를) 반환했습니다: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>온도</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>온도 단위:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU 임계값</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU 임계값</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>온도 경고</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>CPU 또는 GPU가 위험 온도에 머물면 알림</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>위험 임계값 유지 시간(초):</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>소리도 재생</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>테스트 경고 보내기</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>높은 온도: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0}이(가) 위험 임계값에 머물러 있습니다. 냉각 상태를 확인하거나 부하가 큰 프로그램을 닫으세요.</value>
+  </data>
 </root>
 
 

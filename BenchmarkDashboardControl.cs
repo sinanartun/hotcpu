@@ -773,7 +773,7 @@ namespace HotCPU
             if (latest.Thermals != null && latest.Thermals.SampleCount > 0)
             {
                 if (latest.Thermals.PeakCpuTempC > 0)
-                    pillX = DrawPillAtStart(g, F("Bench_PeakAvg", $"{latest.Thermals.PeakCpuTempC:0.0}°C", $"{latest.Thermals.AvgCpuTempC:0.0}°C"), pillX, y, theme.WarningText, theme) + 8;
+                    pillX = DrawPillAtStart(g, F("Bench_PeakAvg", TemperatureFormat.Precise(latest.Thermals.PeakCpuTempC), TemperatureFormat.Precise(latest.Thermals.AvgCpuTempC)), pillX, y, theme.WarningText, theme) + 8;
                 if (latest.Thermals.PeakCpuPowerW > 0)
                     pillX = DrawPillAtStart(g, F("Widget_Peak", $"{latest.Thermals.PeakCpuPowerW:0.0} W"), pillX, y, theme.Accent, theme) + 8;
             }
@@ -835,8 +835,8 @@ namespace HotCPU
 
                 string thermalCol = entry.Thermals != null && entry.Thermals.PeakCpuTempC > 0
                     ? (entry.Thermals.PeakCpuPowerW > 0
-                        ? $"{entry.Thermals.PeakCpuTempC:0.0}°C · {entry.Thermals.PeakCpuPowerW:0.0} W"
-                        : $"{entry.Thermals.PeakCpuTempC:0.0}°C")
+                        ? $"{TemperatureFormat.Precise(entry.Thermals.PeakCpuTempC)} · {entry.Thermals.PeakCpuPowerW:0.0} W"
+                        : TemperatureFormat.Precise(entry.Thermals.PeakCpuTempC))
                     : $"{r.DurationSecs:0.0}s · {r.Samples / 1_000_000.0:0.0}M";
                 DrawAtStart(g, thermalCol, _fontSmall, dimBrush2, _historyCard.Width * 0.42f, ry + 5, _historyCard.Width);
 

@@ -946,6 +946,39 @@ HotCPU enregistre automatiquement le score, la température maximale et la puiss
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>Le serveur a renvoyé HTTP {0} : {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Température</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Unité de température :</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Seuils du CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Seuils du GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Alerte de température</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>M'avertir si le CPU ou le GPU reste critique</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Secondes au seuil critique :</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Émettre aussi un son</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Envoyer une alerte de test</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Température élevée : {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} reste à son seuil critique. Vérifiez le refroidissement ou fermez les programmes exigeants.</value>
+  </data>
 </root>
 
 

@@ -946,4 +946,37 @@ HotCPU automaticky uloží skóre, nejvyšší teplotu a výkon CPU.</value>
   <data name="BenchWin_ServerError" xml:space="preserve">
     <value>Server vrátil HTTP {0}: {1}</value>
   </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Teplota</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Jednotka teploty:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Limity CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Limity GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Upozornění na teplotu</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Upozornit, když CPU nebo GPU zůstává v kritickém stavu</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Sekundy na kritickém limitu:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Přehrát také zvuk</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Odeslat zkušební upozornění</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Vysoká teplota: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} zůstává na kritickém limitu. Zkontrolujte chlazení nebo zavřete náročné programy.</value>
+  </data>
 </root>
