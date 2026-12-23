@@ -78,7 +78,7 @@ decline it stops asking; you can still use **Restart as Administrator** from the
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+HotCPU's source code is licensed under the [MIT License](LICENSE). Third-party music for Microsoft Store trailers has [separate licensing terms](store/trailer/licenses/README.md).
 
 ---
 
