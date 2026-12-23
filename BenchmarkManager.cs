@@ -1,3 +1,4 @@
+using HotCPU.Localization;
 using System;
 using HotCPU.Helpers;
 using System.Collections.Generic;
@@ -135,13 +136,12 @@ namespace HotCPU
                 string? benchmarkPath = FindBenchmarkExecutable();
                 if (string.IsNullOrEmpty(benchmarkPath))
                 {
-                    MessageBox.Show(
-                        "The HotCPU benchmark (Rust) was not found.\n\n" +
-                        "Build it with:\n" +
-                        "  cd benchmark\n" +
-                        "  cargo build --release\n\n" +
-                        "Then copy target\\release\\hotcpu-benchmark.exe into the app's benchmark\\ folder.",
-                        "Benchmark Not Found",
+                    RtlLayout.ShowMessage(
+                        LocalizationService.GetString("Bench_NotFound") + "\n\n" +
+                        "cd benchmark\n" +
+                        "cargo build --release\n" +
+                        "target\\release\\hotcpu-benchmark.exe \u2192 benchmark\\",
+                        LocalizationService.GetString("Bench_NotFound_Title"),
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
                     return false;
@@ -215,8 +215,8 @@ namespace HotCPU
             catch (Exception ex)
             {
                 DebugLog.Error("Benchmark", "Failed to start benchmark", ex);
-                MessageBox.Show(
-                    $"Failed to start benchmark:\n{ex.Message}",
+                RtlLayout.ShowMessage(
+                    LocalizationService.Format("Bench_StartFailed", ex.Message),
                     "HotCPU Benchmark",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
@@ -291,6 +291,7 @@ namespace HotCPU
                 "--thermals", LastThermalsPath,
                 "--upload-url", uploadUrl,
                 "--machine-id", machineId,
+                "--lang", LocalizationService.ResourceCultureCode,
                 "--theme", BuildThemeArg(ThemeHelper.GetTheme(settings)),
             };
 

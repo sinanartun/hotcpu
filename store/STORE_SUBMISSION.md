@@ -62,7 +62,7 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 - Every benchmark run is saved as soon as it finishes, with its own peak temperature and power
 - Fixed: Settings could fail to open when the temperature thresholds were set close to 99 °C
 - The session cost widget supports 31 currencies
-- 17 new languages: Bengali, Czech, Dutch, Indonesian, Italian, Marathi, Persian, Polish, Punjabi, Swahili, Swedish, Tamil, Telugu, Traditional Chinese, Ukrainian, Urdu and Vietnamese. Some screens, such as the widgets and the benchmark, are still in English
+- 17 new languages: Bengali, Czech, Dutch, Indonesian, Italian, Marathi, Persian, Polish, Punjabi, Swahili, Swedish, Tamil, Telugu, Traditional Chinese, Ukrainian, Urdu and Vietnamese. Widgets, menus and the benchmark are now translated too, and Arabic, Persian and Urdu read from right to left. The benchmark race window stays in English for Bengali, Hindi, Marathi, Punjabi, Tamil and Telugu
 
 ## Bu sürümde yenilikler (Türkçe)
 
@@ -72,7 +72,7 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 - Her benchmark sonucu, test biter bitmez kendi en yüksek sıcaklık ve güç değeriyle kaydediliyor
 - Düzeltildi: sıcaklık eşikleri 99 °C'ye yakın ayarlandığında Ayarlar açılmayabiliyordu
 - Oturum maliyeti widget'ı 31 para birimini destekliyor
-- 17 yeni dil: Bengalce, Çekçe, Endonezce, Farsça, Felemenkçe, Geleneksel Çince, İsveççe, İtalyanca, Lehçe, Marathi, Pencapça, Svahili, Tamilce, Telugu, Ukraynaca, Urduca ve Vietnamca. Widget'lar ve benchmark gibi bazı ekranlar hâlâ İngilizce
+- 17 yeni dil: Bengalce, Çekçe, Endonezce, Farsça, Felemenkçe, Geleneksel Çince, İsveççe, İtalyanca, Lehçe, Marathi, Pencapça, Svahili, Tamilce, Telugu, Ukraynaca, Urduca ve Vietnamca. Widget'lar, menüler ve benchmark da artık çevrildi; Arapça, Farsça ve Urduca sağdan sola gösteriliyor. Benchmark yarış penceresi Bengalce, Hintçe, Marathi, Pencapça, Tamilce ve Telugu için İngilizce kalıyor
 
 ---
 

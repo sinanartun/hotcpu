@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using HotCPU.Helpers;
+using HotCPU.Localization;
 
 namespace HotCPU
 {
@@ -78,14 +79,14 @@ namespace HotCPU
 
             Size = new Size(Px(BaseWidth), Px(BaseHeight));
 
-            _menu = new ContextMenuStrip();
+            _menu = new ContextMenuStrip { RightToLeft = RtlLayout.Direction };
 
-            var themeMenu = new ToolStripMenuItem("Theme");
+            var themeMenu = new ToolStripMenuItem(LocalizationService.GetString("Widget_Theme"));
             string activeThemeId = (_settings.ThemeMode ?? ThemeHelper.AutoThemeId).Trim();
             foreach (var themeId in ThemeHelper.SelectableThemeIds)
             {
                 var capturedId = themeId;
-                var item = new ToolStripMenuItem(ThemeHelper.GetDisplayLabel(capturedId))
+                var item = new ToolStripMenuItem(ThemeHelper.GetLocalizedLabel(capturedId))
                 {
                     Checked = string.Equals(capturedId, activeThemeId, StringComparison.OrdinalIgnoreCase),
                 };
@@ -100,7 +101,7 @@ namespace HotCPU
                 themeMenu.DropDownItems.Add(item);
             }
 
-            _topMostItem = new ToolStripMenuItem("Always on Top")
+            _topMostItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_AlwaysOnTop"))
             {
                 CheckOnClick = true,
                 Checked = _settings.WidgetTopMost,
@@ -113,7 +114,7 @@ namespace HotCPU
                 WidgetOptionsChanged?.Invoke();
             };
 
-            _lockItem = new ToolStripMenuItem("Lock Position")
+            _lockItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_LockPosition"))
             {
                 CheckOnClick = true,
                 Checked = _settings.WidgetLocked,
@@ -125,7 +126,7 @@ namespace HotCPU
                 WidgetOptionsChanged?.Invoke();
             };
 
-            var hideItem = new ToolStripMenuItem("Hide Widget");
+            var hideItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_Hide"));
             hideItem.Click += (_, _) =>
             {
                 _settings.ShowRamWidget = false;
@@ -134,13 +135,13 @@ namespace HotCPU
                 HiddenByUser?.Invoke();
             };
 
-            var styleMenu = new ToolStripMenuItem("Widget Style");
+            var styleMenu = new ToolStripMenuItem(LocalizationService.GetString("Widget_Style"));
             var currentStyle = DesktopWidgetForm.ParseStyle(_settings.WidgetStyle);
-            foreach (var (style, id, label) in DesktopWidgetForm.StyleCatalog)
+            foreach (var (style, id) in DesktopWidgetForm.StyleCatalog)
             {
                 var capturedStyle = style;
                 var capturedId = id;
-                var item = new ToolStripMenuItem(label)
+                var item = new ToolStripMenuItem(LocalizationService.GetString("Widget_Style_" + capturedId))
                 {
                     Checked = capturedStyle == currentStyle,
                 };
@@ -439,6 +440,7 @@ namespace HotCPU
                 string totStr = $"{_snapshot.TotalGb.ToString("0.0", CultureInfo.InvariantCulture)} GB";
                 var data = new MetricWidgetData(
                     Title: "RAM",
+                    Command: "ram",
                     Subtitle: $"{usedStr} / {totStr}",
                     HeroValue: $"{Math.Round(pct):0}%",
                     BadgeText: $"{_snapshot.UsedGb.ToString("0.0", CultureInfo.InvariantCulture)}/{_snapshot.TotalGb.ToString("0", CultureInfo.InvariantCulture)} GB",
@@ -446,11 +448,11 @@ namespace HotCPU
                     SecondaryColor: theme.ClockChart,
                     PrimaryPercent: pct,
                     SecondaryPercent: Math.Clamp(100f - pct, 0f, 100f),
-                    Stat1Label: "IN USE",
+                    Stat1Label: LocalizationService.Upper("Widget_InUse"),
                     Stat1Value: usedStr,
-                    Stat2Label: "FREE",
+                    Stat2Label: LocalizationService.Upper("Widget_Free"),
                     Stat2Value: freeStr,
-                    Stat3Label: "TOTAL",
+                    Stat3Label: LocalizationService.Upper("Widget_Total"),
                     Stat3Value: totStr,
                     PrimaryHistory: _snapshot.UsageHistory);
                 MetricWidgetStyleRenderer.Paint(g, style, theme, data, ClientRectangle, k, GetMenuButtonRect(), _menuHovered);
@@ -479,7 +481,7 @@ namespace HotCPU
             using (var accentBrush = new SolidBrush(theme.Accent))
                 g.FillRectangle(accentBrush, pad, y + 3 * k, 4 * k, 12 * k);
             using (var titleBrush = new SolidBrush(theme.Text))
-                g.DrawString("MEMORY · RAM", _fontHeader, titleBrush, pad + 10 * k, y);
+                g.DrawString($"{LocalizationService.Upper("Widget_Memory")} · RAM", _fontHeader, titleBrush, pad + 10 * k, y);
 
             y += 22 * k;
 
@@ -490,7 +492,7 @@ namespace HotCPU
 
             string capPill = _snapshot.TotalGb > 0
                 ? $"{_snapshot.UsedGb.ToString("0.0", CultureInfo.InvariantCulture)} / {_snapshot.TotalGb.ToString("0.0", CultureInfo.InvariantCulture)} GB"
-                : "Reading…";
+                : LocalizationService.GetString("Widget_Reading");
             var pillSz = g.MeasureString(capPill, _fontPill);
             float pillW = pillSz.Width + 14 * k;
             float pillH = 22 * k;
@@ -531,8 +533,8 @@ namespace HotCPU
             float gap = 8 * k;
             float tileW = (contentW - gap) / 2f;
             float tileH = 44 * k;
-            DrawTile(g, new RectangleF(pad, y, tileW, tileH), "In Use", $"{_snapshot.UsedGb.ToString("0.0", CultureInfo.InvariantCulture)} GB", theme, k);
-            DrawTile(g, new RectangleF(pad + tileW + gap, y, tileW, tileH), "Available", $"{_snapshot.AvailableGb.ToString("0.0", CultureInfo.InvariantCulture)} GB", theme, k);
+            DrawTile(g, new RectangleF(pad, y, tileW, tileH), LocalizationService.GetString("Widget_InUse"), $"{_snapshot.UsedGb.ToString("0.0", CultureInfo.InvariantCulture)} GB", theme, k);
+            DrawTile(g, new RectangleF(pad + tileW + gap, y, tileW, tileH), LocalizationService.GetString("Widget_Available"), $"{_snapshot.AvailableGb.ToString("0.0", CultureInfo.InvariantCulture)} GB", theme, k);
 
             y += tileH + 10 * k;
 
@@ -550,7 +552,7 @@ namespace HotCPU
             }
 
             using (var dimBrush = new SolidBrush(theme.DimText))
-                g.DrawString("Memory Trend", _fontSmall, dimBrush, sparkCard.X + 8 * k, sparkCard.Y + 4 * k);
+                g.DrawString(LocalizationService.GetString("Widget_MemoryTrend"), _fontSmall, dimBrush, sparkCard.X + 8 * k, sparkCard.Y + 4 * k);
 
             var graphRect = new RectangleF(
                 sparkCard.X + 8 * k,

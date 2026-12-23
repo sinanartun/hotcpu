@@ -31,7 +31,7 @@
     <value>लॉगिंग</value>
   </data>
   <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
-    <value>Benchmark</value>
+    <value>बेंचमार्क</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>सहेजें</value>
@@ -100,7 +100,7 @@
     <value>ठंडा रंग:</value>
   </data>
   <data name="SettingsForm_Colors_Warm" xml:space="preserve">
-    <value>गर्म रंग:</value>
+    <value>गुनगुना रंग:</value>
   </data>
   <data name="SettingsForm_Colors_Hot" xml:space="preserve">
     <value>गरम रंग:</value>

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using HotCPU.Helpers;
+using HotCPU.Localization;
 
 namespace HotCPU
 {
@@ -56,23 +57,23 @@ namespace HotCPU
 
         private const int BaseCornerRadius = 16;
 
-        internal static readonly IReadOnlyList<(DesktopWidgetStyle Style, string Id, string Label)> StyleCatalog = new[]
+        internal static readonly IReadOnlyList<(DesktopWidgetStyle Style, string Id)> StyleCatalog = new[]
         {
-            (DesktopWidgetStyle.Bento,      "Bento",      "Bento Card"),
-            (DesktopWidgetStyle.Gauge,      "Gauge",      "Radial Gauge"),
-            (DesktopWidgetStyle.Cockpit,    "Cockpit",    "Dual Cockpit"),
-            (DesktopWidgetStyle.RingMatrix, "RingMatrix", "Ring Matrix"),
-            (DesktopWidgetStyle.AnalogVu,   "AnalogVu",   "Analog Needle"),
-            (DesktopWidgetStyle.Histogram,  "Histogram",  "Histogram Card"),
-            (DesktopWidgetStyle.IStat,      "IStat",      "Stacked Bars"),
-            (DesktopWidgetStyle.Nothing,    "Nothing",    "Retro Dot"),
-            (DesktopWidgetStyle.Editorial,  "Editorial",  "Swiss Editorial"),
-            (DesktopWidgetStyle.SciFi,      "SciFi",      "Sci-Fi HUD"),
-            (DesktopWidgetStyle.Terminal,   "Terminal",   "Terminal"),
-            (DesktopWidgetStyle.WideBanner, "WideBanner", "Wide Banner"),
-            (DesktopWidgetStyle.Pillar,     "Pillar",     "Vertical Pillar"),
-            (DesktopWidgetStyle.Compact,    "Compact",    "Compact Strip"),
-            (DesktopWidgetStyle.Minimal,    "Minimal",    "Minimal HUD"),
+            (DesktopWidgetStyle.Bento,      "Bento"),
+            (DesktopWidgetStyle.Gauge,      "Gauge"),
+            (DesktopWidgetStyle.Cockpit,    "Cockpit"),
+            (DesktopWidgetStyle.RingMatrix, "RingMatrix"),
+            (DesktopWidgetStyle.AnalogVu,   "AnalogVu"),
+            (DesktopWidgetStyle.Histogram,  "Histogram"),
+            (DesktopWidgetStyle.IStat,      "IStat"),
+            (DesktopWidgetStyle.Nothing,    "Nothing"),
+            (DesktopWidgetStyle.Editorial,  "Editorial"),
+            (DesktopWidgetStyle.SciFi,      "SciFi"),
+            (DesktopWidgetStyle.Terminal,   "Terminal"),
+            (DesktopWidgetStyle.WideBanner, "WideBanner"),
+            (DesktopWidgetStyle.Pillar,     "Pillar"),
+            (DesktopWidgetStyle.Compact,    "Compact"),
+            (DesktopWidgetStyle.Minimal,    "Minimal"),
         };
 
         internal static DesktopWidgetStyle ParseStyle(string? style) => (style ?? "Bento").Trim().ToLowerInvariant() switch
@@ -145,7 +146,7 @@ namespace HotCPU
         private float? _targetUsage, _displayUsage;
         private float? _targetClock;
         private float? _targetPower;
-        private string _modelName = "Loading...";
+        private string _modelName = LocalizationService.GetString("Widget_Loading");
         private float[] _usageHistory = Array.Empty<float>();
 
         private bool _dragging;
@@ -200,8 +201,8 @@ namespace HotCPU
             _fontUnit          = new Font("Segoe UI", 8.5f, FontStyle.Regular);
             _fontSmall    = new Font("Segoe UI", 7.5f, FontStyle.Regular);
 
-            _menu = new ContextMenuStrip();
-            _topMostItem = new ToolStripMenuItem("Always on Top")
+            _menu = new ContextMenuStrip { RightToLeft = RtlLayout.Direction };
+            _topMostItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_AlwaysOnTop"))
             {
                 CheckOnClick = true,
                 Checked = _settings.WidgetTopMost,
@@ -214,7 +215,7 @@ namespace HotCPU
                 WidgetOptionsChanged?.Invoke();
             };
 
-            _lockItem = new ToolStripMenuItem("Lock Position")
+            _lockItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_LockPosition"))
             {
                 CheckOnClick = true,
                 Checked = _settings.WidgetLocked,
@@ -226,12 +227,12 @@ namespace HotCPU
                 WidgetOptionsChanged?.Invoke();
             };
 
-            var themeMenu = new ToolStripMenuItem("Theme");
+            var themeMenu = new ToolStripMenuItem(LocalizationService.GetString("Widget_Theme"));
             string activeThemeId = (_settings.ThemeMode ?? ThemeHelper.AutoThemeId).Trim();
             foreach (var themeId in ThemeHelper.SelectableThemeIds)
             {
                 var capturedId = themeId;
-                var item = new ToolStripMenuItem(ThemeHelper.GetDisplayLabel(capturedId))
+                var item = new ToolStripMenuItem(ThemeHelper.GetLocalizedLabel(capturedId))
                 {
                     Checked = string.Equals(capturedId, activeThemeId, StringComparison.OrdinalIgnoreCase),
                 };
@@ -246,7 +247,7 @@ namespace HotCPU
                 themeMenu.DropDownItems.Add(item);
             }
 
-            var hideItem = new ToolStripMenuItem("Hide Widget");
+            var hideItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_Hide"));
             hideItem.Click += (_, _) =>
             {
                 if (_kind == DesktopWidgetKind.Cpu) _settings.ShowCpuWidget = false;
@@ -256,13 +257,13 @@ namespace HotCPU
                 HiddenByUser?.Invoke(_kind);
             };
 
-            var styleMenu = new ToolStripMenuItem("Widget Style");
+            var styleMenu = new ToolStripMenuItem(LocalizationService.GetString("Widget_Style"));
             var currentStyle = ParseStyle(_settings.WidgetStyle);
-            foreach (var (style, id, label) in StyleCatalog)
+            foreach (var (style, id) in StyleCatalog)
             {
                 var capturedStyle = style;
                 var capturedId = id;
-                var item = new ToolStripMenuItem(label)
+                var item = new ToolStripMenuItem(LocalizationService.GetString("Widget_Style_" + capturedId))
                 {
                     Checked = capturedStyle == currentStyle,
                 };
@@ -723,7 +724,7 @@ namespace HotCPU
                     ClockMhz: _targetClock,
                     PowerWatts: _targetPower,
                     UsageHistory: _usageHistory)
-                : new WidgetMetrics(_kind == DesktopWidgetKind.Cpu ? "CPU" : "GPU", "Loading...", null, null, null, null, Array.Empty<float>());
+                : new WidgetMetrics(_kind == DesktopWidgetKind.Cpu ? "CPU" : "GPU", LocalizationService.GetString("Widget_Loading"), null, null, null, null, Array.Empty<float>());
 
             switch (ParseStyle(_settings.WidgetStyle))
             {
@@ -807,7 +808,7 @@ namespace HotCPU
             using var tempBrush = new SolidBrush(theme.TempChart);
 
             float y = pad + 4 * k;
-            g.DrawString($"SYS // {metrics.Title} TELEMETRY", _fontMonoBold, accentBrush, pad + 6 * k, y);
+            g.DrawString(TruncateToWidth(g, $"SYS // {LocalizationService.Format("Widget_Telemetry", metrics.Title).ToUpper(LocalizationService.CurrentCulture)}", _fontMonoBold, contentW - 26 * k), _fontMonoBold, accentBrush, pad + 6 * k, y);
             y += 18 * k;
             g.DrawString(TruncateToWidth(g, metrics.ModelName.ToUpperInvariant(), _fontSmall, contentW - 14 * k), _fontSmall, dimBrush, pad + 6 * k, y);
             y += 18 * k;
@@ -822,10 +823,10 @@ namespace HotCPU
 
             float colW = (contentW - 12 * k) / 4f;
             float cx = pad + 6 * k;
-            DrawHudCell(g, cx, y, "TEMP", tempStr, tempBrush, dimBrush);
-            DrawHudCell(g, cx + colW, y, "LOAD", loadStr, accentBrush, dimBrush);
-            DrawHudCell(g, cx + colW * 2, y, "FREQ", freqStr, textBrush, dimBrush);
-            DrawHudCell(g, cx + colW * 3, y, "PWR", pwrStr, textBrush, dimBrush);
+            DrawHudCell(g, cx, y, TruncateToWidth(g, LocalizationService.Upper("Widget_TempShort"), _fontSmall, colW), tempStr, tempBrush, dimBrush);
+            DrawHudCell(g, cx + colW, y, TruncateToWidth(g, LocalizationService.Upper("Widget_LoadShort"), _fontSmall, colW), loadStr, accentBrush, dimBrush);
+            DrawHudCell(g, cx + colW * 2, y, TruncateToWidth(g, LocalizationService.Upper("Widget_FreqShort"), _fontSmall, colW), freqStr, textBrush, dimBrush);
+            DrawHudCell(g, cx + colW * 3, y, TruncateToWidth(g, LocalizationService.Upper("Widget_PowerShort"), _fontSmall, colW), pwrStr, textBrush, dimBrush);
             y += 42 * k;
 
             // Segmented HUD bar (animated load)
@@ -864,7 +865,7 @@ namespace HotCPU
             using var accentBrush = new SolidBrush(theme.Accent);
 
             // Top label
-            g.DrawString($"{metrics.Title} ANALOG METER", _fontSmall, dimBrush, padX, 11 * k);
+            g.DrawString(LocalizationService.Format("Widget_AnalogMeter", metrics.Title).ToUpper(LocalizationService.CurrentCulture), _fontSmall, dimBrush, padX, 11 * k);
 
             // Semicircular VU dial (180° arc: 180° left to 360° right)
             float dialW = 204 * k;
@@ -933,7 +934,7 @@ namespace HotCPU
                 ? (metrics.ClockMhz.Value >= 1000f ? $"{metrics.ClockMhz.Value / 1000f:F2} GHz" : $"{Math.Round(metrics.ClockMhz.Value)} MHz")
                 : "-- GHz";
             string powerStr = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F0} W" : "-- W";
-            string footer = $"LOAD {loadStr}   ·   {clockStr}   ·   {powerStr}";
+            string footer = $"{LocalizationService.Upper("Widget_LoadShort")} {loadStr}   ·   {clockStr}   ·   {powerStr}";
             var fs = g.MeasureString(footer, _fontSmall);
             g.DrawString(footer, _fontSmall, dimBrush, (Width - fs.Width) / 2f, footY);
         }
@@ -951,7 +952,7 @@ namespace HotCPU
 
             // Top row: live green dot + "PROCESSOR // CPU" + Clock pill
             g.FillEllipse(loadBrush, padX, y + 4 * k, 6.5f * k, 6.5f * k);
-            g.DrawString($"{metrics.Title} // ACTIVITY", _fontSmall, dimBrush, padX + 11 * k, y + 1 * k);
+            g.DrawString($"{metrics.Title} // {LocalizationService.Upper("Widget_Activity")}", _fontSmall, dimBrush, padX + 11 * k, y + 1 * k);
 
             string clockStr = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
                 ? (metrics.ClockMhz.Value >= 1000f ? $"{metrics.ClockMhz.Value / 1000f:F2} GHz" : $"{Math.Round(metrics.ClockMhz.Value)} MHz")
@@ -1041,7 +1042,7 @@ namespace HotCPU
             }
 
             // Col 1: Title + Hero Temp
-            g.DrawString($"{metrics.Title} TEMP", _fontSmall, accentBrush, padX, yTop);
+            g.DrawString(TruncateToWidth(g, $"{metrics.Title} {LocalizationService.Upper("Widget_TempShort")}", _fontSmall, colW), _fontSmall, accentBrush, padX, yTop);
             string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
             g.DrawString(tempStr, _fontBigValue, textBrush, padX, yTop + 17 * k);
             float tempPct = Math.Clamp(((_displayTemp ?? metrics.TemperatureC ?? 25f) - 25f) / 75f, 0f, 1f);
@@ -1049,7 +1050,7 @@ namespace HotCPU
 
             // Col 2: Load %
             float c2 = padX + colW + 10 * k;
-            g.DrawString("LOAD", _fontSmall, dimBrush, c2, yTop);
+            g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_Load"), _fontSmall, colW - 8 * k), _fontSmall, dimBrush, c2, yTop);
             string loadStr = metrics.UsagePercent.HasValue ? $"{metrics.UsagePercent.Value:F1}%" : "--%";
             g.DrawString(loadStr, _fontBigValue, textBrush, c2, yTop + 17 * k);
             float loadPct = Math.Clamp((_displayUsage ?? metrics.UsagePercent ?? 0f) / 100f, 0f, 1f);
@@ -1057,7 +1058,7 @@ namespace HotCPU
 
             // Col 3: Clock
             float c3 = padX + colW * 2 + 10 * k;
-            g.DrawString("CLOCK", _fontSmall, dimBrush, c3, yTop);
+            g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_Clock"), _fontSmall, colW - 8 * k), _fontSmall, dimBrush, c3, yTop);
             string clockStr = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
                 ? (metrics.ClockMhz.Value >= 1000f ? $"{metrics.ClockMhz.Value / 1000f:F2}" : $"{Math.Round(metrics.ClockMhz.Value)}")
                 : "--";
@@ -1067,7 +1068,7 @@ namespace HotCPU
 
             // Col 4: Power
             float c4 = padX + colW * 3 + 10 * k;
-            g.DrawString("POWER", _fontSmall, dimBrush, c4, yTop);
+            g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_Power"), _fontSmall, colW - 12 * k), _fontSmall, dimBrush, c4, yTop);
             string powerStr = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F0}W" : "--W";
             g.DrawString(powerStr, _fontBigValue, textBrush, c4, yTop + 17 * k);
             g.DrawString(TruncateToWidth(g, metrics.ModelName, _fontSmall, colW - 12 * k), _fontSmall, dimBrush, c4, Height - 20 * k);
@@ -1123,10 +1124,10 @@ namespace HotCPU
                 : "--";
             string pwrStr = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F0}W" : "--";
 
-            DrawRingTile(g, new RectangleF(padX, topY, tileW, tileH), tempPct, tempStr, "TEMP", theme.TempChart, cardSurface, cardRim, theme, k);
-            DrawRingTile(g, new RectangleF(padX + tileW + gap, topY, tileW, tileH), loadPct, loadStr, "LOAD", theme.LoadChart, cardSurface, cardRim, theme, k);
-            DrawRingTile(g, new RectangleF(padX, topY + tileH + gap, tileW, tileH), clkPct, clkStr, "CLOCK", theme.ClockChart, cardSurface, cardRim, theme, k);
-            DrawRingTile(g, new RectangleF(padX + tileW + gap, topY + tileH + gap, tileW, tileH), pwrPct, pwrStr, "POWER", theme.PowerChart, cardSurface, cardRim, theme, k);
+            DrawRingTile(g, new RectangleF(padX, topY, tileW, tileH), tempPct, tempStr, LocalizationService.Upper("Widget_TempShort"), theme.TempChart, cardSurface, cardRim, theme, k);
+            DrawRingTile(g, new RectangleF(padX + tileW + gap, topY, tileW, tileH), loadPct, loadStr, LocalizationService.Upper("Widget_Load"), theme.LoadChart, cardSurface, cardRim, theme, k);
+            DrawRingTile(g, new RectangleF(padX, topY + tileH + gap, tileW, tileH), clkPct, clkStr, LocalizationService.Upper("Widget_Clock"), theme.ClockChart, cardSurface, cardRim, theme, k);
+            DrawRingTile(g, new RectangleF(padX + tileW + gap, topY + tileH + gap, tileW, tileH), pwrPct, pwrStr, LocalizationService.Upper("Widget_Power"), theme.PowerChart, cardSurface, cardRim, theme, k);
         }
 
         private void DrawRingTile(Graphics g, RectangleF tile, float pct, string val, string label, Color ringColor, Color surface, Color rim, AppTheme theme, float k)
@@ -1179,7 +1180,7 @@ namespace HotCPU
 
             // Header: red live dot + monospaced "[ CPU ]" tag
             g.FillEllipse(redDotBrush, padX, y + 4 * k, 7 * k, 7 * k);
-            g.DrawString($"{metrics.Title} // LIVE", _fontMonoBold, textBrush, padX + 12 * k, y);
+            g.DrawString($"{metrics.Title} // {LocalizationService.Upper("Widget_Live")}", _fontMonoBold, textBrush, padX + 12 * k, y);
             y += 20 * k;
             g.DrawString(TruncateToWidth(g, metrics.ModelName, _fontMono, contentW), _fontMono, dimBrush, padX, y);
             y += 22 * k;
@@ -1235,13 +1236,13 @@ namespace HotCPU
             string powerStr = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F0}W" : "--";
 
             float colW = contentW / 3f;
-            g.DrawString("LOAD", _fontSmall, dimBrush, padX, y);
+            g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_LoadShort"), _fontSmall, colW), _fontSmall, dimBrush, padX, y);
             g.DrawString(loadStr, _fontMonoBold, accentBrush, padX, y + 14 * k);
 
-            g.DrawString("CLK", _fontSmall, dimBrush, padX + colW, y);
+            g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_FreqShort"), _fontSmall, colW), _fontSmall, dimBrush, padX + colW, y);
             g.DrawString(clockStr, _fontMonoBold, textBrush, padX + colW, y + 14 * k);
 
-            g.DrawString("PWR", _fontSmall, dimBrush, padX + colW * 2, y);
+            g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_PowerShort"), _fontSmall, colW), _fontSmall, dimBrush, padX + colW * 2, y);
             g.DrawString(powerStr, _fontMonoBold, textBrush, padX + colW * 2, y + 14 * k);
         }
 
@@ -1276,13 +1277,13 @@ namespace HotCPU
                 : "--";
             string powerTxt = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F1} W" : "--";
 
-            DrawIStatBarRow(g, padX, y, contentW, "Temperature", tempTxt, tempPct, theme.TempChart, theme, k);
+            DrawIStatBarRow(g, padX, y, contentW, LocalizationService.GetString("Widget_Temperature"), tempTxt, tempPct, theme.TempChart, theme, k);
             y += 32 * k;
-            DrawIStatBarRow(g, padX, y, contentW, "Utilization", loadTxt, loadPct, theme.LoadChart, theme, k);
+            DrawIStatBarRow(g, padX, y, contentW, LocalizationService.GetString("Widget_Utilization"), loadTxt, loadPct, theme.LoadChart, theme, k);
             y += 32 * k;
-            DrawIStatBarRow(g, padX, y, contentW, "Clock Speed", clockTxt, clockPct, theme.ClockChart, theme, k);
+            DrawIStatBarRow(g, padX, y, contentW, LocalizationService.GetString("Widget_ClockSpeed"), clockTxt, clockPct, theme.ClockChart, theme, k);
             y += 32 * k;
-            DrawIStatBarRow(g, padX, y, contentW, "Package Power", powerTxt, powerPct, theme.PowerChart, theme, k);
+            DrawIStatBarRow(g, padX, y, contentW, LocalizationService.GetString("Widget_PackagePower"), powerTxt, powerPct, theme.PowerChart, theme, k);
             y += 36 * k;
 
             // Compact bottom sparkline
@@ -1345,8 +1346,8 @@ namespace HotCPU
             string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--";
             string loadStr = metrics.UsagePercent.HasValue ? $"{metrics.UsagePercent.Value:F0}%" : "--";
 
-            DrawMiniDial(g, leftX, dialY, dialSize, tempNorm, tempStr, "TEMP", theme.ClockChart, theme.TempChart, theme, k);
-            DrawMiniDial(g, rightX, dialY, dialSize, loadNorm, loadStr, "LOAD", theme.ClockChart, theme.LoadChart, theme, k);
+            DrawMiniDial(g, leftX, dialY, dialSize, tempNorm, tempStr, LocalizationService.Upper("Widget_TempShort"), theme.ClockChart, theme.TempChart, theme, k);
+            DrawMiniDial(g, rightX, dialY, dialSize, loadNorm, loadStr, LocalizationService.Upper("Widget_Load"), theme.ClockChart, theme.LoadChart, theme, k);
 
             // Bottom frosted pill bar: Clock · Power
             Color cardSurface = theme.HasGradient
@@ -1429,7 +1430,7 @@ namespace HotCPU
             y += pillarH + 22 * k;
 
             // Stacked crisp footer stats
-            string loadStr = metrics.UsagePercent.HasValue ? $"{metrics.UsagePercent.Value:F0}% Load" : "--%";
+            string loadStr = metrics.UsagePercent.HasValue ? LocalizationService.Format("Widget_LoadPercent", $"{metrics.UsagePercent.Value:F0}%") : "--%";
             string clockStr = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
                 ? (metrics.ClockMhz.Value >= 1000f ? $"{metrics.ClockMhz.Value / 1000f:F2} GHz" : $"{Math.Round(metrics.ClockMhz.Value)} MHz")
                 : "-- GHz";
@@ -1518,15 +1519,15 @@ namespace HotCPU
             string powerVal = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value,5:F1} W" : "   -- W";
 
             // Key-value monospace rows
-            g.DrawString("TEMP", _fontMono, dimBrush, padX, y);
+            g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_TempShort"), _fontMono, 52 * k), _fontMono, dimBrush, padX, y);
             g.DrawString(tempVal, _fontMonoBold, tempBrush, padX + 52 * k, y);
-            g.DrawString("LOAD", _fontMono, dimBrush, padX + 126 * k, y);
+            g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_LoadShort"), _fontMono, 50 * k), _fontMono, dimBrush, padX + 126 * k, y);
             g.DrawString(loadVal, _fontMonoBold, loadBrush, padX + 174 * k, y);
             y += 19 * k;
 
-            g.DrawString("FREQ", _fontMono, dimBrush, padX, y);
+            g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_FreqShort"), _fontMono, 48 * k), _fontMono, dimBrush, padX, y);
             g.DrawString(clockVal, _fontMonoBold, textBrush, padX + 46 * k, y);
-            g.DrawString("PWR", _fontMono, dimBrush, padX + 134 * k, y);
+            g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_PowerShort"), _fontMono, 38 * k), _fontMono, dimBrush, padX + 134 * k, y);
             g.DrawString(powerVal, _fontMonoBold, textBrush, padX + 170 * k, y);
             y += 22 * k;
 
@@ -1564,7 +1565,7 @@ namespace HotCPU
             using var dimBrush = new SolidBrush(theme.DimText);
 
             // Top micro label + model
-            g.DrawString($"{metrics.Title} Telemetry", _fontLabel, dimBrush, padX, y);
+            g.DrawString(LocalizationService.Format("Widget_Telemetry", metrics.Title), _fontLabel, dimBrush, padX, y);
             y += 16 * k;
             g.DrawString(TruncateToWidth(g, metrics.ModelName, _fontSmall, Width - padX * 2), _fontSmall, dimBrush, padX, y);
             y += 20 * k;
@@ -1627,13 +1628,13 @@ namespace HotCPU
                 : "--";
             string powerStr = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F1} W" : "--";
 
-            g.DrawString("Load", _fontSmall, dimBrush, padX, y);
+            g.DrawString(TruncateToWidth(g, LocalizationService.GetString("Widget_Load"), _fontSmall, colW), _fontSmall, dimBrush, padX, y);
             g.DrawString(loadStr, _fontHeader, textBrush, padX, y + 16 * k);
 
-            g.DrawString("Clock", _fontSmall, dimBrush, padX + colW, y);
+            g.DrawString(TruncateToWidth(g, LocalizationService.GetString("Widget_Clock"), _fontSmall, colW), _fontSmall, dimBrush, padX + colW, y);
             g.DrawString(clockStr, _fontHeader, textBrush, padX + colW, y + 16 * k);
 
-            g.DrawString("Power", _fontSmall, dimBrush, padX + colW * 2, y);
+            g.DrawString(TruncateToWidth(g, LocalizationService.GetString("Widget_Power"), _fontSmall, colW), _fontSmall, dimBrush, padX + colW * 2, y);
             g.DrawString(powerStr, _fontHeader, textBrush, padX + colW * 2, y + 16 * k);
         }
 
@@ -1758,7 +1759,7 @@ namespace HotCPU
             var ts = g.MeasureString(tempStr, _fontHeroTemp);
             g.DrawString(tempStr, _fontHeroTemp, textBrush, (Width - ts.Width) / 2f, gy + gaugeSize * 0.34f);
 
-            string loadStr = metrics.UsagePercent.HasValue ? $"{metrics.UsagePercent.Value:F0}% Load" : "--% Load";
+            string loadStr = metrics.UsagePercent.HasValue ? LocalizationService.Format("Widget_LoadPercent", $"{metrics.UsagePercent.Value:F0}%") : LocalizationService.Format("Widget_LoadPercent", "--%");
             var ls = g.MeasureString(loadStr, _fontLabel);
             g.DrawString(loadStr, _fontLabel, accentBrush, (Width - ls.Width) / 2f, gy + gaugeSize * 0.62f);
 
@@ -1775,7 +1776,7 @@ namespace HotCPU
 
             var leftCard = new RectangleF(padX, statsY, halfW, statsH);
             DrawFrostedCard(g, leftCard, 10 * k, cardSurface, cardRim);
-            g.DrawString("Clock", _fontSmall, dimBrush, leftCard.X + 10 * k, leftCard.Y + 6 * k);
+            g.DrawString(LocalizationService.GetString("Widget_Clock"), _fontSmall, dimBrush, leftCard.X + 10 * k, leftCard.Y + 6 * k);
             string clockVal = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
                 ? (metrics.ClockMhz.Value >= 1000f ? $"{metrics.ClockMhz.Value / 1000f:F2} GHz" : $"{Math.Round(metrics.ClockMhz.Value)} MHz")
                 : "--";
@@ -1783,7 +1784,7 @@ namespace HotCPU
 
             var rightCard = new RectangleF(padX + halfW + gap, statsY, halfW, statsH);
             DrawFrostedCard(g, rightCard, 10 * k, cardSurface, cardRim);
-            g.DrawString("Power", _fontSmall, dimBrush, rightCard.X + 10 * k, rightCard.Y + 6 * k);
+            g.DrawString(LocalizationService.GetString("Widget_Power"), _fontSmall, dimBrush, rightCard.X + 10 * k, rightCard.Y + 6 * k);
             string powerVal = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F1} W" : "--";
             g.DrawString(powerVal, _fontHeader, textBrush, rightCard.X + 10 * k, rightCard.Y + 23 * k);
         }
@@ -1894,7 +1895,7 @@ namespace HotCPU
             float usage = Math.Clamp(metrics.UsagePercent ?? 0f, 0f, 100f);
             string usageText = metrics.UsagePercent.HasValue ? $"{usage:F1}%" : "--%";
 
-            g.DrawString(_kind == DesktopWidgetKind.Cpu ? "Utilization" : "GPU Load", _fontLabel, dimBrush, usageCard.X + innerPad, usageCard.Y + 9 * k);
+            g.DrawString(_kind == DesktopWidgetKind.Cpu ? LocalizationService.GetString("Widget_Utilization") : LocalizationService.GetString("Widget_GpuLoad"), _fontLabel, dimBrush, usageCard.X + innerPad, usageCard.Y + 9 * k);
             var uSize = g.MeasureString(usageText, _fontHeader);
             g.DrawString(usageText, _fontHeader, textBrush, usageCard.Right - innerPad - uSize.Width, usageCard.Y + 7 * k);
 
@@ -1931,7 +1932,7 @@ namespace HotCPU
             var clockCard = new RectangleF(padX, y, halfW, metricCardH);
             DrawFrostedCard(g, clockCard, 10 * k, cardSurface, cardRim);
             DrawGaugeIcon(g, clockCard.X + innerPad, clockCard.Y + 10 * k, 11 * k, theme.ClockChart);
-            g.DrawString("Clock", _fontLabel, dimBrush, clockCard.X + innerPad + 15 * k, clockCard.Y + 8 * k);
+            g.DrawString(LocalizationService.GetString("Widget_Clock"), _fontLabel, dimBrush, clockCard.X + innerPad + 15 * k, clockCard.Y + 8 * k);
             if (metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0)
             {
                 if (metrics.ClockMhz.Value >= 1000f)
@@ -1947,7 +1948,7 @@ namespace HotCPU
             var powerCard = new RectangleF(padX + halfW + gap, y, halfW, metricCardH);
             DrawFrostedCard(g, powerCard, 10 * k, cardSurface, cardRim);
             DrawBoltIcon(g, powerCard.X + innerPad, powerCard.Y + 9 * k, 11 * k, theme.PowerChart);
-            g.DrawString("Power", _fontLabel, dimBrush, powerCard.X + innerPad + 14 * k, powerCard.Y + 8 * k);
+            g.DrawString(LocalizationService.GetString("Widget_Power"), _fontLabel, dimBrush, powerCard.X + innerPad + 14 * k, powerCard.Y + 8 * k);
             if (metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0)
                 DrawValueWithUnit(g, metrics.PowerWatts.Value.ToString("F1"), "W", powerCard.X + innerPad, powerCard.Y + 28 * k, textBrush, dimBrush);
             else
@@ -1960,7 +1961,7 @@ namespace HotCPU
             var graphCard = new RectangleF(padX, y, contentW, graphCardH);
             DrawFrostedCard(g, graphCard, 10 * k, cardSurface, cardRim);
 
-            g.DrawString("Activity", _fontSmall, dimBrush, graphCard.X + innerPad, graphCard.Y + 7 * k);
+            g.DrawString(LocalizationService.GetString("Widget_Activity"), _fontSmall, dimBrush, graphCard.X + innerPad, graphCard.Y + 7 * k);
             var label100 = g.MeasureString("100%", _fontSmall);
             g.DrawString("100%", _fontSmall, dimBrush, graphCard.Right - innerPad - label100.Width, graphCard.Y + 7 * k);
 
@@ -2169,7 +2170,7 @@ namespace HotCPU
             }
         }
 
-        private static string TruncateToWidth(Graphics g, string text, Font font, float maxWidth)
+        internal static string TruncateToWidth(Graphics g, string text, Font font, float maxWidth)
         {
             if (string.IsNullOrEmpty(text)) return string.Empty;
             if (g.MeasureString(text, font).Width <= maxWidth) return text;

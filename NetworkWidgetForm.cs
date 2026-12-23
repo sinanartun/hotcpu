@@ -5,6 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using HotCPU.Helpers;
+using HotCPU.Localization;
 
 namespace HotCPU
 {
@@ -75,9 +76,9 @@ namespace HotCPU
 
             Size = new Size(Px(BaseWidth), Px(BaseHeight));
 
-            _menu = new ContextMenuStrip();
+            _menu = new ContextMenuStrip { RightToLeft = RtlLayout.Direction };
 
-            var resetItem = new ToolStripMenuItem("Reset Session Traffic");
+            var resetItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_ResetTraffic"));
             resetItem.Click += (_, _) =>
             {
                 _tracker.ResetNetworkSession();
@@ -85,12 +86,12 @@ namespace HotCPU
                 Invalidate();
             };
 
-            var themeMenu = new ToolStripMenuItem("Theme");
+            var themeMenu = new ToolStripMenuItem(LocalizationService.GetString("Widget_Theme"));
             string activeThemeId = (_settings.ThemeMode ?? ThemeHelper.AutoThemeId).Trim();
             foreach (var themeId in ThemeHelper.SelectableThemeIds)
             {
                 var capturedId = themeId;
-                var item = new ToolStripMenuItem(ThemeHelper.GetDisplayLabel(capturedId))
+                var item = new ToolStripMenuItem(ThemeHelper.GetLocalizedLabel(capturedId))
                 {
                     Checked = string.Equals(capturedId, activeThemeId, StringComparison.OrdinalIgnoreCase),
                 };
@@ -105,7 +106,7 @@ namespace HotCPU
                 themeMenu.DropDownItems.Add(item);
             }
 
-            _topMostItem = new ToolStripMenuItem("Always on Top")
+            _topMostItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_AlwaysOnTop"))
             {
                 CheckOnClick = true,
                 Checked = _settings.WidgetTopMost,
@@ -118,7 +119,7 @@ namespace HotCPU
                 WidgetOptionsChanged?.Invoke();
             };
 
-            _lockItem = new ToolStripMenuItem("Lock Position")
+            _lockItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_LockPosition"))
             {
                 CheckOnClick = true,
                 Checked = _settings.WidgetLocked,
@@ -130,7 +131,7 @@ namespace HotCPU
                 WidgetOptionsChanged?.Invoke();
             };
 
-            var hideItem = new ToolStripMenuItem("Hide Widget");
+            var hideItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_Hide"));
             hideItem.Click += (_, _) =>
             {
                 _settings.ShowNetworkWidget = false;
@@ -139,13 +140,13 @@ namespace HotCPU
                 HiddenByUser?.Invoke();
             };
 
-            var styleMenu = new ToolStripMenuItem("Widget Style");
+            var styleMenu = new ToolStripMenuItem(LocalizationService.GetString("Widget_Style"));
             var currentStyle = DesktopWidgetForm.ParseStyle(_settings.WidgetStyle);
-            foreach (var (style, id, label) in DesktopWidgetForm.StyleCatalog)
+            foreach (var (style, id) in DesktopWidgetForm.StyleCatalog)
             {
                 var capturedStyle = style;
                 var capturedId = id;
-                var item = new ToolStripMenuItem(label)
+                var item = new ToolStripMenuItem(LocalizationService.GetString("Widget_Style_" + capturedId))
                 {
                     Checked = capturedStyle == currentStyle,
                 };
@@ -409,19 +410,20 @@ namespace HotCPU
                 string upStr = SessionSystemMetricsTracker.FormatSpeed(_snapshot.UploadBytesPerSec);
                 string totStr = $"↓ {SessionSystemMetricsTracker.FormatDataSize(_snapshot.SessionDownloadedBytes)} · ↑ {SessionSystemMetricsTracker.FormatDataSize(_snapshot.SessionUploadedBytes)}";
                 var data = new MetricWidgetData(
-                    Title: "NETWORK",
-                    Subtitle: _snapshot.AdapterName,
+                    Title: LocalizationService.Upper("Widget_NetworkShort"),
+                    Command: "network",
+                    Subtitle: AdapterLabel,
                     HeroValue: style == DesktopWidgetStyle.Minimal ? $"↓ {downStr}" : downStr,
                     BadgeText: $"↑ {upStr}",
                     AccentColor: theme.ClockChart,
                     SecondaryColor: theme.Accent,
                     PrimaryPercent: downPct,
                     SecondaryPercent: upPct,
-                    Stat1Label: "DOWN",
+                    Stat1Label: LocalizationService.Upper("Widget_Down"),
                     Stat1Value: downStr,
-                    Stat2Label: "UP",
+                    Stat2Label: LocalizationService.Upper("Widget_Up"),
                     Stat2Value: upStr,
-                    Stat3Label: "SESSION",
+                    Stat3Label: LocalizationService.Upper("Widget_Session"),
                     Stat3Value: totStr,
                     PrimaryHistory: _snapshot.DownloadHistory,
                     SecondaryHistory: _snapshot.UploadHistory);
@@ -451,11 +453,11 @@ namespace HotCPU
             using (var accentBrush = new SolidBrush(theme.Accent))
                 g.FillRectangle(accentBrush, pad, y + 3 * k, 4 * k, 12 * k);
             using (var titleBrush = new SolidBrush(theme.Text))
-                g.DrawString("NETWORK", _fontHeader, titleBrush, pad + 10 * k, y);
+                g.DrawString(LocalizationService.Upper("Widget_NetworkShort"), _fontHeader, titleBrush, pad + 10 * k, y);
 
             y += 18 * k;
             using (var subBrush = new SolidBrush(theme.DimText))
-                g.DrawString(_snapshot.AdapterName, _fontSmall, subBrush, pad, y);
+                g.DrawString(AdapterLabel, _fontSmall, subBrush, pad, y);
 
             y += 20 * k;
 
@@ -470,9 +472,9 @@ namespace HotCPU
             DrawSpeedTile(
                 g,
                 new RectangleF(pad, y, tileW, tileH),
-                "↓ DOWNLOAD",
+                "↓ " + LocalizationService.Upper("Widget_Download"),
                 SessionSystemMetricsTracker.FormatSpeed(_snapshot.DownloadBytesPerSec),
-                $"Session {SessionSystemMetricsTracker.FormatDataSize(_snapshot.SessionDownloadedBytes)}",
+                LocalizationService.Format("Widget_SessionTotal", SessionSystemMetricsTracker.FormatDataSize(_snapshot.SessionDownloadedBytes)),
                 downCol,
                 theme,
                 k);
@@ -480,9 +482,9 @@ namespace HotCPU
             DrawSpeedTile(
                 g,
                 new RectangleF(pad + tileW + gap, y, tileW, tileH),
-                "↑ UPLOAD",
+                "↑ " + LocalizationService.Upper("Widget_Upload"),
                 SessionSystemMetricsTracker.FormatSpeed(_snapshot.UploadBytesPerSec),
-                $"Session {SessionSystemMetricsTracker.FormatDataSize(_snapshot.SessionUploadedBytes)}",
+                LocalizationService.Format("Widget_SessionTotal", SessionSystemMetricsTracker.FormatDataSize(_snapshot.SessionUploadedBytes)),
                 upCol,
                 theme,
                 k);
@@ -504,8 +506,8 @@ namespace HotCPU
 
             using (var dimBrush = new SolidBrush(theme.DimText))
             {
-                g.DrawString("Traffic Trend", _fontSmall, dimBrush, sparkCard.X + 8 * k, sparkCard.Y + 5 * k);
-                string peakText = $"Peak {SessionSystemMetricsTracker.FormatSpeed(_snapshot.PeakDownloadBytesPerSec)}";
+                g.DrawString(LocalizationService.GetString("Widget_TrafficTrend"), _fontSmall, dimBrush, sparkCard.X + 8 * k, sparkCard.Y + 5 * k);
+                string peakText = LocalizationService.Format("Widget_Peak", SessionSystemMetricsTracker.FormatSpeed(_snapshot.PeakDownloadBytesPerSec));
                 var pkSz = g.MeasureString(peakText, _fontSmall);
                 g.DrawString(peakText, _fontSmall, dimBrush, sparkCard.Right - 8 * k - pkSz.Width, sparkCard.Y + 5 * k);
             }
@@ -519,6 +521,11 @@ namespace HotCPU
 
             DrawMenuButton(g, theme, k);
         }
+
+        // "Network" is the tracker's placeholder until it knows the adapter's own name.
+        private string AdapterLabel => _snapshot.AdapterName == "Network"
+            ? LocalizationService.GetString("Widget_NetworkShort")
+            : _snapshot.AdapterName;
 
         private void DrawSpeedTile(Graphics g, RectangleF rect, string label, string speed, string session, Color accent, AppTheme theme, float k)
         {
@@ -537,7 +544,7 @@ namespace HotCPU
             using var sb = new SolidBrush(theme.Text);
             using var db = new SolidBrush(theme.DimText);
 
-            g.DrawString(label, _fontBadge, lb, rect.X + 8 * k, rect.Y + 6 * k);
+            g.DrawString(DesktopWidgetForm.TruncateToWidth(g, label, _fontBadge, rect.Width - 9 * k), _fontBadge, lb, rect.X + 8 * k, rect.Y + 6 * k);
             g.DrawString(speed, _fontSpeed, sb, rect.X + 8 * k, rect.Y + 22 * k);
             g.DrawString(session, _fontSmall, db, rect.X + 8 * k, rect.Y + 46 * k);
         }

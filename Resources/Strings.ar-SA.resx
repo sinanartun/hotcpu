@@ -31,7 +31,7 @@
     <value>السجلات</value>
   </data>
   <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
-    <value>Benchmark</value>
+    <value>اختبار الأداء</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>حفظ</value>
@@ -52,19 +52,19 @@
     <value>1 ثانية</value>
   </data>
   <data name="SettingsForm_General_Interval_2" xml:space="preserve">
-    <value>2 ثانية</value>
+    <value>ثانيتان</value>
   </data>
   <data name="SettingsForm_General_Interval_5" xml:space="preserve">
     <value>5 ثوانٍ</value>
   </data>
   <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
-    <value>حد دافئ (°م):</value>
+    <value>حد دافئ (°C):</value>
   </data>
   <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
-    <value>حد ساخن (°م):</value>
+    <value>حد ساخن (°C):</value>
   </data>
   <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
-    <value>حد حرج (°م):</value>
+    <value>حد حرج (°C):</value>
   </data>
   <data name="SettingsForm_General_FontSize" xml:space="preserve">
     <value>حجم الخط:</value>
@@ -82,7 +82,7 @@
     <value>البدء مع ويندوز</value>
   </data>
   <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
-    <value>عرض الحرارة في أيقونة العلبة</value>
+    <value>عرض الحرارة في أيقونة علبة النظام</value>
   </data>
   <data name="SettingsForm_General_Language" xml:space="preserve">
     <value>اللغة:</value>
@@ -206,11 +206,11 @@
   </data>
   <data name="Tray_Balloon_SensorText" xml:space="preserve">
     <value>تعذّر على HotCPU قراءة حرارة المعالج. ثبّت برنامج التشغيل المجاني PawnIO لتفعيل قراءات Ryzen/Intel.
-انقر بزر الماوس الأيمن على أيقونة شريط المهام لتثبيته.</value>
+انقر بزر الماوس الأيمن على أيقونة علبة النظام لتثبيته.</value>
   </data>
   <data name="App_AlreadyRunning" xml:space="preserve">
     <value>HotCPU قيد التشغيل بالفعل.
-تحقق من شريط النظام.</value>
+تحقق من علبة النظام.</value>
   </data>
   <data name="SettingsForm_General_RestartNow" xml:space="preserve">
     <value>هل تريد إعادة تشغيل HotCPU الآن؟</value>
@@ -222,13 +222,13 @@
     <value>⚠  يلزم امتلاك صلاحيات المسؤول</value>
   </data>
   <data name="Hover_AdminRequired_Hint" xml:space="preserve">
-    <value>يقصر PawnIO الوصول على المسؤولين (انقر بزر الماوس الأيمن على أيقونة شريط المهام ← إعادة التشغيل كمسؤول)</value>
+    <value>يقصر PawnIO الوصول على المسؤولين (انقر بزر الماوس الأيمن على أيقونة علبة النظام ← إعادة التشغيل كمسؤول)</value>
   </data>
   <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
     <value>⚠  حرارة المعالج غير متاحة</value>
   </data>
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
-    <value>ثبّت PawnIO لتفعيل مستشعرات Ryzen / Intel (انقر بزر الماوس الأيمن على أيقونة شريط المهام ← تثبيت PawnIO...)</value>
+    <value>ثبّت PawnIO لتفعيل مستشعرات Ryzen / Intel (انقر بزر الماوس الأيمن على أيقونة علبة النظام ← تثبيت PawnIO...)</value>
   </data>
   <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
     <value>تم تثبيت PawnIO وهو يعمل.

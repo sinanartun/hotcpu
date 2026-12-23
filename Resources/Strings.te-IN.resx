@@ -313,7 +313,7 @@ HotCPUని ఇప్పుడే నిర్వాహకుడిగా ప�
     <value>అదనపు (W):</value>
   </data>
   <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
-    <value>PSU సామర్థ్యం:</value>
+    <value>PSU దక్షత:</value>
   </data>
   <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
     <value>మానిటర్లు:</value>

@@ -64,7 +64,7 @@
     <value>ਗਰਮ ਸੀਮਾ (°C):</value>
   </data>
   <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
-    <value>ਨਾਜ਼ੁਕ ਸੀਮਾ (°C):</value>
+    <value>ਖ਼ਤਰਨਾਕ ਸੀਮਾ (°C):</value>
   </data>
   <data name="SettingsForm_General_FontSize" xml:space="preserve">
     <value>ਫੌਂਟ ਆਕਾਰ:</value>
@@ -127,7 +127,7 @@
     <value>ਗਰਮ ਰੰਗ:</value>
   </data>
   <data name="SettingsForm_Colors_Critical" xml:space="preserve">
-    <value>ਨਾਜ਼ੁਕ ਰੰਗ:</value>
+    <value>ਖ਼ਤਰਨਾਕ ਰੰਗ:</value>
   </data>
   <data name="SettingsForm_Sensors_Title" xml:space="preserve">
     <value>ਟੂਲਟਿੱਪ ਵਿੱਚ ਦਿਖਾਉਣ ਲਈ ਸੈਂਸਰ ਚੁਣੋ:</value>
@@ -274,7 +274,7 @@ PawnIO ਸਿਰਫ਼ ਪ੍ਰਸ਼ਾਸਕ ਪ੍ਰਕਿਰਿਆਵਾ�
     <value>ਗਰਮ</value>
   </data>
   <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
-    <value>ਗੰਭੀਰ</value>
+    <value>ਖ਼ਤਰਨਾਕ</value>
   </data>
   <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
     <value>ਵਿਜੇਟ ਦੀ ਸ਼ੈਲੀ ਚੁਣੋ (ਲਾਈਵ ਦੇਖਣ ਲਈ ਕਲਿੱਕ ਕਰੋ):</value>
@@ -539,7 +539,7 @@ Task Manager → Startup apps ਖੋਲ੍ਹ ਕੇ HotCPU ਚਾਲੂ ਕਰ�
     <value>"Windows ਨਾਲ ਸ਼ੁਰੂ ਕਰੋ" ਚਾਲੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ ਇਸਨੂੰ Windows Settings → Apps → Startup ਵਿੱਚ ਆਪ ਸੈੱਟ ਕਰੋ।</value>
   </data>
   <data name="App_StartFailed" xml:space="preserve">
-    <value>HotCPU ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਵੇਰਵੇ ਲਾਗ ਵਿੱਚ ਲਿਖੇ ਗਏ ਹਨ: {0}</value>
+    <value>HotCPU ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਵੇਰਵੇ ਲੌਗ ਵਿੱਚ ਲਿਖੇ ਗਏ ਹਨ: {0}</value>
   </data>
   <data name="PawnIO_NotResponding_Title" xml:space="preserve">
     <value>PawnIO ਡਰਾਈਵਰ ਜਵਾਬ ਨਹੀਂ ਦੇ ਰਿਹਾ</value>

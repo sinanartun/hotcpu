@@ -367,6 +367,18 @@ namespace HotCPU.Helpers
             return GetSystemIsLightTheme() ? LightTheme : DarkTheme;
         }
 
+        public static string GetLocalizedLabel(string? themeId)
+        {
+            var id = (themeId ?? AutoThemeId).Trim().ToLowerInvariant();
+            return id switch
+            {
+                "auto"  => Localization.LocalizationService.GetString("SettingsForm_General_Theme_Auto"),
+                "light" => Localization.LocalizationService.GetString("SettingsForm_General_Theme_Light"),
+                "dark"  => Localization.LocalizationService.GetString("SettingsForm_General_Theme_Dark"),
+                _       => GetDisplayLabel(themeId),
+            };
+        }
+
         public static string GetDisplayLabel(string? themeId)
         {
             var id = (themeId ?? AutoThemeId).Trim();
@@ -556,28 +568,22 @@ namespace HotCPU.Helpers
         public static void ApplyScrollBarTheme(Control control, bool isDark)
         {
             if (control.IsDisposed) return;
-            void apply()
-            {
-                if (control.IsDisposed || !control.IsHandleCreated) return;
-                try { SetWindowTheme(control.Handle, isDark ? "DarkMode_Explorer" : "Explorer", null); }
-                catch { /* unsupported Windows build */ }
-            }
+            // Windows forgets the theme when a control gets a new handle, for example when its
+            // reading direction changes, so it is applied again for every handle.
+            if (!_scrollBarIsDark.TryGetValue(control, out _))
+                control.HandleCreated += (_, _) => SetScrollBarTheme(control);
+            _scrollBarIsDark.AddOrUpdate(control, isDark);
+            SetScrollBarTheme(control);
+        }
 
-            if (control.IsHandleCreated)
-            {
-                apply();
-            }
-            else
-            {
-                control.HandleCreated -= OnHandleCreated;
-                control.HandleCreated += OnHandleCreated;
-            }
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Control, object> _scrollBarIsDark = new();
 
-            void OnHandleCreated(object? sender, EventArgs e)
-            {
-                control.HandleCreated -= OnHandleCreated;
-                apply();
-            }
+        private static void SetScrollBarTheme(Control control)
+        {
+            if (control.IsDisposed || !control.IsHandleCreated) return;
+            bool isDark = _scrollBarIsDark.TryGetValue(control, out var value) && value is true;
+            try { SetWindowTheme(control.Handle, isDark ? "DarkMode_Explorer" : "Explorer", null); }
+            catch { /* unsupported Windows build */ }
         }
 
         private const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;

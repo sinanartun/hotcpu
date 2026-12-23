@@ -1,3 +1,4 @@
+using HotCPU.Localization;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -290,7 +291,7 @@ namespace HotCPU
 
         private ContextMenuStrip CreateContextMenu()
         {
-            var menu = new ContextMenuStrip();
+            var menu = new ContextMenuStrip { RightToLeft = RtlLayout.Direction };
 
             menu.Opened += (_, _) => DebugLog.Info("Menu", "Opened");
             menu.Closed += (_, e) => DebugLog.Info("Menu", $"Closed reason={e.CloseReason}");
@@ -355,8 +356,8 @@ namespace HotCPU
                 }
             };
 
-            var widgetsMenu = new ToolStripMenuItem("Desktop Widgets");
-            _cpuWidgetMenuItem = new ToolStripMenuItem("CPU Widget")
+            var widgetsMenu = new ToolStripMenuItem(S("Widget_Desktop"));
+            _cpuWidgetMenuItem = new ToolStripMenuItem(S("Widget_Cpu"))
             {
                 CheckOnClick = true,
                 Checked = _settings.ShowCpuWidget,
@@ -366,7 +367,7 @@ namespace HotCPU
                 SetWidgetVisible(DesktopWidgetKind.Cpu, _cpuWidgetMenuItem.Checked);
             };
 
-            _gpuWidgetMenuItem = new ToolStripMenuItem("GPU Widget")
+            _gpuWidgetMenuItem = new ToolStripMenuItem(S("Widget_Gpu"))
             {
                 CheckOnClick = true,
                 Checked = _settings.ShowGpuWidget,
@@ -376,7 +377,7 @@ namespace HotCPU
                 SetWidgetVisible(DesktopWidgetKind.Gpu, _gpuWidgetMenuItem.Checked);
             };
 
-            _costWidgetMenuItem = new ToolStripMenuItem("Session Cost Widget")
+            _costWidgetMenuItem = new ToolStripMenuItem(S("Widget_Cost"))
             {
                 CheckOnClick = true,
                 Checked = _settings.ShowCostWidget,
@@ -386,7 +387,7 @@ namespace HotCPU
                 SetCostWidgetVisible(_costWidgetMenuItem.Checked);
             };
 
-            _ramWidgetMenuItem = new ToolStripMenuItem("RAM Widget")
+            _ramWidgetMenuItem = new ToolStripMenuItem(S("Widget_Ram"))
             {
                 CheckOnClick = true,
                 Checked = _settings.ShowRamWidget,
@@ -396,7 +397,7 @@ namespace HotCPU
                 SetRamWidgetVisible(_ramWidgetMenuItem.Checked);
             };
 
-            _networkWidgetMenuItem = new ToolStripMenuItem("Network Widget")
+            _networkWidgetMenuItem = new ToolStripMenuItem(S("Widget_Network"))
             {
                 CheckOnClick = true,
                 Checked = _settings.ShowNetworkWidget,
@@ -532,10 +533,9 @@ namespace HotCPU
                 // Still no CPU temperature even though \\.\PawnIO opened: LHM
                 // may have cached PawnIo.IsInstalled=false before the driver was
                 // installed, or the driver needs a fresh install.
-                var readyChoice = MessageBox.Show(
-                    "PawnIO appears to be installed, but HotCPU still cannot read your CPU temperature.\n\n" +
-                    "Choose Yes to restart HotCPU now, No to reinstall PawnIO, or Cancel to close.",
-                    "PawnIO driver not responding",
+                var readyChoice = RtlLayout.ShowMessage(
+                    S("PawnIO_NotResponding_Text"),
+                    S("PawnIO_NotResponding_Title"),
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Information,
                     MessageBoxDefaultButton.Button1);
@@ -555,18 +555,13 @@ namespace HotCPU
             {
                 string statePrefix = driverState switch
                 {
-                    PawnIoDriverState.NotRunning =>
-                        "A PawnIO driver entry was found on this PC, but the driver service is not running (stopped or incomplete install).\n\n",
+                    PawnIoDriverState.NotRunning => S("PawnIO_NotRunning") + "\n\n",
                     _ => string.Empty
                 };
 
-                var choice = MessageBox.Show(
-                    statePrefix +
-                    "HotCPU will download the official PawnIO driver (PawnIO_setup.exe, ~3 MB) from github.com/namazso/PawnIO.Setup and install it silently.\n\n" +
-                    "HotCPU checks the download's SHA-256 and its digital signature before running it. Windows will ask you once to approve the driver installation - no wizard windows to click through.\n\n" +
-                    "Choose No to open the PawnIO download page and install it yourself.\n\n" +
-                    "Continue?",
-                    "Install PawnIO driver",
+                var choice = RtlLayout.ShowMessage(
+                    statePrefix + S("PawnIO_Install_Text"),
+                    S("PawnIO_Install_Title"),
                     MessageBoxButtons.YesNoCancel,
                     MessageBoxIcon.Information,
                     MessageBoxDefaultButton.Button1);
@@ -626,9 +621,8 @@ namespace HotCPU
 
                     if (result.ExitCode == ErrorSuccessRebootRequired)
                     {
-                        MessageBox.Show(
-                            "PawnIO was installed, but Windows requires a reboot to finish activating the driver.\n\n" +
-                            "CPU temperatures will appear automatically after you restart Windows.",
+                        RtlLayout.ShowMessage(
+                            S("PawnIO_Reboot"),
                             "HotCPU",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information);
@@ -638,7 +632,7 @@ namespace HotCPU
                     var postInstallState = CpuDriverHelper.GetPawnIoDriverState();
                     if (postInstallState == PawnIoDriverState.AccessDenied && !CpuDriverHelper.IsRunningAsAdministrator())
                     {
-                        var elevate = MessageBox.Show(
+                        var elevate = RtlLayout.ShowMessage(
                             S("Tray_Dialog_RestartAsAdminAfterInstall"),
                             "HotCPU",
                             MessageBoxButtons.YesNo,
@@ -658,8 +652,8 @@ namespace HotCPU
 
                     if (_temperatureService.CurrentReading.HasCpuTemperature)
                     {
-                        MessageBox.Show(
-                            "PawnIO is installed and CPU temperature readings are now active.",
+                        RtlLayout.ShowMessage(
+                            S("PawnIO_Active"),
                             "HotCPU",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Information);
@@ -669,9 +663,8 @@ namespace HotCPU
                         // LibreHardwareMonitor caches PawnIo.IsInstalled in a
                         // static constructor on startup; restarting HotCPU
                         // lets it re-evaluate the newly installed driver.
-                        var restart = MessageBox.Show(
-                            "PawnIO is installed, but HotCPU needs to restart to activate the driver.\n\n" +
-                            "Restart HotCPU now?",
+                        var restart = RtlLayout.ShowMessage(
+                            S("PawnIO_NeedRestart"),
                             "HotCPU",
                             MessageBoxButtons.YesNo,
                             MessageBoxIcon.Information,
@@ -689,10 +682,10 @@ namespace HotCPU
                     break;
 
                 case PawnIoInstallOutcome.HashMismatch:
-                    MessageBox.Show(
-                        "The downloaded PawnIO installer failed verification and was discarded." +
-                        (result.Detail != null ? $"\nReason: {result.Detail}" : string.Empty) +
-                        "\n\nPlease install it manually from the official page.",
+                    RtlLayout.ShowMessage(
+                        S("PawnIO_VerifyFailed") +
+                        (result.Detail != null ? "\n" + LocalizationService.Format("PawnIO_Reason", result.Detail) : string.Empty) +
+                        "\n\n" + S("PawnIO_InstallManually"),
                         "HotCPU",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
@@ -701,9 +694,10 @@ namespace HotCPU
 
                 case PawnIoInstallOutcome.DownloadFailed:
                 case PawnIoInstallOutcome.NotAvailable:
-                    MessageBox.Show(
-                        $"Could not download the PawnIO installer.{(result.Detail != null ? $"\nReason: {result.Detail}" : string.Empty)}\n\n" +
-                        "You can install it manually from the official page.",
+                    RtlLayout.ShowMessage(
+                        S("PawnIO_DownloadFailed") +
+                        (result.Detail != null ? "\n" + LocalizationService.Format("PawnIO_Reason", result.Detail) : string.Empty) +
+                        "\n\n" + S("PawnIO_InstallManually"),
                         "HotCPU",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
@@ -718,12 +712,12 @@ namespace HotCPU
                     // looking up the exit code in `net helpmsg <code>` gives
                     // a human-readable explanation.
                     var exitInfo = result.ExitCode.HasValue
-                        ? $"Exit code: {result.ExitCode.Value} (0x{result.ExitCode.Value:X})"
-                        : "No exit code reported";
-                    MessageBox.Show(
-                        $"The PawnIO installer reported an error.\n\n{exitInfo}" +
+                        ? LocalizationService.Format("PawnIO_ExitCode", $"{result.ExitCode.Value} (0x{result.ExitCode.Value:X})")
+                        : S("PawnIO_NoExitCode");
+                    RtlLayout.ShowMessage(
+                        S("PawnIO_InstallerError") + "\n\n" + exitInfo +
                         (result.Detail != null ? $"\n{result.Detail}" : string.Empty) +
-                        "\n\nYou can retry or install it manually from the official page.",
+                        "\n\n" + S("PawnIO_Retry"),
                         "HotCPU",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);

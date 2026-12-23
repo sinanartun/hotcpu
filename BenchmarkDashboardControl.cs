@@ -8,6 +8,7 @@ using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using HotCPU.Helpers;
+using HotCPU.Localization;
 
 namespace HotCPU
 {
@@ -39,9 +40,16 @@ namespace HotCPU
         private readonly Label _nameLabel;
         private readonly TextBox _nameBox;
         private readonly Panel _nameWrap;
+        private readonly Panel _bottomSpacer;
 
-        private const string PublishHint = "Publish shares your score to hotcpu.github.rocks/leaderboard using an anonymous hardware ID.";
-        private const string RetiredHint = "Your latest result is from an older benchmark that is no longer ranked. Run the benchmark again to publish.";
+        private const string SiteName = "hotcpu.github.rocks";
+
+        private static string S(string key) => LocalizationService.GetString(key);
+        private static string F(string key, params object[] args) => LocalizationService.Format(key, args);
+
+        private static string PublishHint => F("Bench_PublishHint", SiteName + "/leaderboard");
+        private static string RetiredHint => S("Bench_RetiredHint");
+        private static string LeaderboardText => S("Bench_Leaderboard") + (LocalizationService.IsRightToLeft ? " \u2196" : " \u2197");
 
         private string? _hintShownFor;
 
@@ -87,7 +95,7 @@ namespace HotCPU
                 _copyFeedbackTimer.Stop();
                 _copyFeedback = null;
                 if (_copyButton != null && !_copyButton.IsDisposed)
-                    _copyButton.Text = "Copy";
+                    _copyButton.Text = S("Common_Copy");
             };
 
             int x = 16;
@@ -96,7 +104,7 @@ namespace HotCPU
             // Header row
             _titleLabel = new Label
             {
-                Text = "CPU Benchmark",
+                Text = S("Bench_Title"),
                 Font = _fontTitle,
                 Location = new Point(x, y),
                 AutoSize = true,
@@ -105,7 +113,7 @@ namespace HotCPU
 
             _statusPill = new Label
             {
-                Text = "Checking engine…",
+                Text = S("Bench_Checking"),
                 Font = _fontBadge,
                 AutoSize = true,
                 Padding = new Padding(8, 3, 8, 3),
@@ -116,7 +124,7 @@ namespace HotCPU
 
             _subtitleLabel = new Label
             {
-                Text = "30-second multi-core 3D ray-trace · 1.0k = 1,000 Apollo Computers.",
+                Text = S("Bench_Subtitle"),
                 Font = _fontSmall,
                 Location = new Point(x, y),
                 AutoSize = true,
@@ -135,23 +143,23 @@ namespace HotCPU
             y += 158;
 
             // Action Buttons row 1: Primary workflow
-            _runButton = CreateActionButton("Run Benchmark", x, y, 134);
+            _runButton = CreateActionButton(S("Bench_Run"), x, y, 134);
             _runButton.Click += OnRunClicked;
             Controls.Add(_runButton);
 
-            _publishButton = CreateActionButton("Publish Score", x + 142, y, 118);
+            _publishButton = CreateActionButton(S("Bench_Publish"), x + 142, y, 118);
             _publishButton.Click += OnPublishClicked;
             Controls.Add(_publishButton);
 
-            _leaderboardButton = CreateActionButton("Leaderboard ↗", x + 268, y, 118);
+            _leaderboardButton = CreateActionButton(LeaderboardText, x + 268, y, 118);
             _leaderboardButton.Click += (_, _) => OpenLeaderboardPage();
             Controls.Add(_leaderboardButton);
 
-            _copyButton = CreateActionButton("Copy", x + 394, y, 66);
+            _copyButton = CreateActionButton(S("Common_Copy"), x + 394, y, 66);
             _copyButton.Click += OnCopyClicked;
             Controls.Add(_copyButton);
 
-            _openFolderButton = CreateActionButton("Folder", x + 466, y, 60);
+            _openFolderButton = CreateActionButton(S("Common_Folder"), x + 466, y, 60);
             _openFolderButton.Click += (_, _) => OpenResultsFolder();
             Controls.Add(_openFolderButton);
             y += 36;
@@ -169,14 +177,14 @@ namespace HotCPU
             // Recent Runs Card
             _historyHeading = new Label
             {
-                Text = "Recent Runs",
+                Text = S("Bench_RecentRuns"),
                 Font = _fontSection,
                 Location = new Point(x, y),
                 AutoSize = true,
             };
             Controls.Add(_historyHeading);
 
-            _clearHistoryButton = CreateActionButton("Clear", x + 460, y - 4, 66);
+            _clearHistoryButton = CreateActionButton(S("Common_Clear"), x + 460, y - 4, 66);
             _clearHistoryButton.Height = 24;
             _clearHistoryButton.Click += OnClearHistoryClicked;
             Controls.Add(_clearHistoryButton);
@@ -194,7 +202,7 @@ namespace HotCPU
             // Leaderboard Configuration
             _leaderboardHeading = new Label
             {
-                Text = "Leaderboard Profile (hotcpu.github.rocks)",
+                Text = $"{S("Bench_Profile")} ({SiteName})",
                 Font = _fontSection,
                 Location = new Point(x, y),
                 AutoSize = true,
@@ -204,7 +212,7 @@ namespace HotCPU
 
             _nameLabel = new Label
             {
-                Text = "Display Name (asked automatically on first upload if left blank)",
+                Text = S("Bench_DisplayName"),
                 Font = _fontSmall,
                 Location = new Point(x, y),
                 AutoSize = true,
@@ -212,11 +220,12 @@ namespace HotCPU
             Controls.Add(_nameLabel);
             y += 18;
 
-            (_nameWrap, _nameBox) = CreateThemedInput(new Point(x, y), 280, "e.g. Sinan-PC");
+            (_nameWrap, _nameBox) = CreateThemedInput(new Point(x, y), 280, F("Bench_NameExample", "Gaming-PC"));
             Controls.Add(_nameWrap);
 
             // Bottom spacer so scrolling clears the last input cleanly
-            Controls.Add(new Panel { Location = new Point(x, y + 36), Size = new Size(10, 12), BackColor = Color.Transparent });
+            _bottomSpacer = new Panel { Location = new Point(x, y + 36), Size = new Size(10, 12), BackColor = Color.Transparent };
+            Controls.Add(_bottomSpacer);
 
             Resize += (_, _) => LayoutResponsiveWidths();
 
@@ -226,6 +235,10 @@ namespace HotCPU
             RefreshStatus();
             ApplyTheme();
             LayoutResponsiveWidths();
+
+            // These labels grow with their text; keep them on their side of the card.
+            _statusPill.SizeChanged += (_, _) => LayoutResponsiveWidths();
+            _publishStatusLabel.SizeChanged += (_, _) => LayoutResponsiveWidths();
         }
 
         private Button CreateActionButton(string text, int x, int y, int width) => new()
@@ -285,19 +298,75 @@ namespace HotCPU
 
         private void LayoutResponsiveWidths()
         {
-            int x = 16;
-            int availW = Math.Max(360, ClientSize.Width - (x * 2) - 4);
+            // The form's DPI scaling reaches the buttons too; their height tells by how much.
+            float k = _runButton.Height / 30f;
+            int x = (int)(16 * k);
+            int availW = Math.Max((int)(360 * k), ClientSize.Width - (x * 2) - (int)(4 * k));
 
             _heroCard.Width = availW;
             _historyCard.Width = availW;
-            _statusPill.Left = Math.Max(x + 150, x + availW - _statusPill.Width);
-            _clearHistoryButton.Left = Math.Max(x + 150, x + availW - _clearHistoryButton.Width);
             _publishStatusLabel.MaximumSize = new Size(availW, 0);
-
+            _subtitleLabel.MaximumSize = new Size(availW, 0);
             _nameWrap.Width = Math.Clamp(availW * 55 / 100, 180, 320);
+
+            // The primary buttons share one row: as wide as their texts need, never past the card.
+            int TextW(params string[] texts) => texts.Max(t => TextRenderer.MeasureText(t, _fontBody).Width);
+            var row = new (Button Button, int Base, int Text)[]
+            {
+                (_runButton, 134, TextW(S("Bench_Run"), S("Bench_Open"))),
+                (_publishButton, 118, TextW(S("Bench_Publish"), S("Bench_Publishing"))),
+                (_leaderboardButton, 118, TextW(LeaderboardText)),
+                (_copyButton, 66, TextW(S("Common_Copy"), S("Common_Copied"))),
+                (_openFolderButton, 60, TextW(S("Common_Folder"))),
+            };
+            int gap = (int)(6 * k);
+            int room = availW - gap * (row.Length - 1);
+            var widths = row.Select(b => Math.Max((int)(b.Base * k), b.Text + (int)(16 * k))).ToArray();
+            int excess = widths.Sum() - room;
+            if (excess > 0)
+            {
+                // Take the space back from buttons that have more than their text needs.
+                var spare = row.Select((b, n) => Math.Max(0, widths[n] - b.Text - (int)(6 * k))).ToArray();
+                int totalSpare = Math.Max(1, spare.Sum());
+                for (int n = 0; n < widths.Length; n++)
+                    widths[n] -= (int)Math.Ceiling(Math.Min(excess, totalSpare) * (double)spare[n] / totalSpare);
+            }
+            int left = x;
+            for (int n = 0; n < row.Length; n++)
+            {
+                row[n].Button.Width = widths[n];
+                Place(row[n].Button, left);
+                left += widths[n] + gap;
+            }
+
+            _clearHistoryButton.Width = Math.Max((int)(66 * k), TextW(S("Common_Clear")) + (int)(16 * k));
+            foreach (var c in new Control[] { _titleLabel, _subtitleLabel, _heroCard, _publishStatusLabel, _historyHeading, _historyCard, _leaderboardHeading, _nameLabel, _nameWrap })
+                Place(c, x);
+            Place(_statusPill, Math.Max(x + 150, x + availW - _statusPill.Width));
+            Place(_clearHistoryButton, Math.Max(x + 150, x + availW - _clearHistoryButton.Width));
+
+            // The status text above the history may take a second line.
+            int move = _publishStatusLabel.Bottom + (int)(9 * k) - _historyHeading.Top;
+            if (move != 0)
+            {
+                foreach (var c in new Control[] { _historyHeading, _clearHistoryButton, _historyCard, _leaderboardHeading, _nameLabel, _nameWrap, _bottomSpacer })
+                    c.Top += move;
+            }
 
             _heroCard.Invalidate();
             _historyCard.Invalidate();
+        }
+
+        /// <summary>Sets the distance from the edge where reading starts.</summary>
+        private void Place(Control control, int start) =>
+            control.Left = LocalizationService.IsRightToLeft ? ClientSize.Width - start - control.Width : start;
+
+        /// <summary>Draws text at a distance from the edge where reading starts.</summary>
+        private static void DrawAtStart(Graphics g, string text, Font font, Brush brush, float start, float y, float cardWidth)
+        {
+            text = RtlLayout.InReadingOrder(text);
+            float x = LocalizationService.IsRightToLeft ? cardWidth - start - g.MeasureString(text, font).Width : start;
+            g.DrawString(text, font, brush, x, y);
         }
 
         public void RefreshStatus()
@@ -372,15 +441,15 @@ namespace HotCPU
 
             if (_isRunning)
             {
-                _statusPill.Text = "● Benchmark Open";
+                _statusPill.Text = "● " + S("Bench_Open");
                 var (fill, _, text) = ThemeHelper.GetReadableBadgeColors(theme.Accent, theme, theme.Background);
                 _statusPill.ForeColor = text;
                 _statusPill.BackColor = fill;
-                _toolTip.SetToolTip(_statusPill, "The benchmark window is open. Each result appears here as soon as its race finishes.");
+                _toolTip.SetToolTip(_statusPill, S("Bench_OpenTip"));
             }
             else if (hasEngine)
             {
-                _statusPill.Text = "● Engine Ready";
+                _statusPill.Text = "● " + S("Bench_EngineReady");
                 Color green = theme.IsDark ? Color.FromArgb(74, 222, 128) : Color.FromArgb(16, 124, 65);
                 var (fill, _, text) = ThemeHelper.GetReadableBadgeColors(green, theme, theme.Background);
                 _statusPill.ForeColor = text;
@@ -389,22 +458,22 @@ namespace HotCPU
             }
             else
             {
-                _statusPill.Text = "● Engine Missing";
+                _statusPill.Text = "● " + S("Bench_EngineMissing");
                 Color red = theme.IsDark ? Color.FromArgb(248, 113, 113) : Color.FromArgb(185, 28, 28);
                 var (fill, _, text) = ThemeHelper.GetReadableBadgeColors(red, theme, theme.Background);
                 _statusPill.ForeColor = text;
                 _statusPill.BackColor = fill;
-                _toolTip.SetToolTip(_statusPill, "Build hotcpu-benchmark.exe in the benchmark folder (cargo build --release).");
+                _toolTip.SetToolTip(_statusPill, F("Bench_EngineMissingTip", "cargo build --release"));
             }
 
             _runButton.Enabled = hasEngine && !_isRunning;
-            _runButton.Text = _isRunning ? "Benchmark Open" : "Run Benchmark";
+            _runButton.Text = _isRunning ? S("Bench_Open") : S("Bench_Run");
             _publishButton.Enabled = LatestIsRanked && !_isPublishing;
-            _publishButton.Text = _isPublishing ? "Publishing…" : "Publish Score";
+            _publishButton.Text = _isPublishing ? S("Bench_Publishing") : S("Bench_Publish");
             _copyButton.Enabled = _history.Count > 0;
             _clearHistoryButton.Enabled = _history.Count > 0;
             if (_copyFeedback == null)
-                _copyButton.Text = "Copy";
+                _copyButton.Text = S("Common_Copy");
         }
 
         private void OnRunClicked(object? sender, EventArgs e)
@@ -431,7 +500,7 @@ namespace HotCPU
 
             _isPublishing = true;
             UpdateStatusControls();
-            _publishStatusLabel.Text = "Checking machine registration on hotcpu.github.rocks…";
+            _publishStatusLabel.Text = F("Bench_CheckingMachine", SiteName);
 
             try
             {
@@ -449,7 +518,7 @@ namespace HotCPU
                         _settings.BenchmarkDisplayName = status.DisplayName;
                         _settings.Save();
                     }
-                    _publishStatusLabel.Text = $"Updating score for {status.DisplayName ?? nameToSend}…";
+                    _publishStatusLabel.Text = F("Bench_UpdatingScore", status.DisplayName ?? nameToSend);
                 }
                 else if (string.IsNullOrWhiteSpace(nameToSend))
                 {
@@ -457,7 +526,7 @@ namespace HotCPU
                     string? prompted = PromptForDisplayName();
                     if (string.IsNullOrWhiteSpace(prompted))
                     {
-                        _publishStatusLabel.Text = "Publish cancelled.";
+                        _publishStatusLabel.Text = S("Bench_PublishCancelled");
                         return;
                     }
                     nameToSend = prompted.Trim();
@@ -466,7 +535,7 @@ namespace HotCPU
                     _settings.Save();
                 }
 
-                _publishStatusLabel.Text = "Uploading score to hotcpu.github.rocks…";
+                _publishStatusLabel.Text = F("Bench_Uploading", SiteName);
                 var res = await BenchmarkLeaderboardClient.SubmitAsync(apiUrl, latest, machineId, nameToSend);
 
                 if (res.NeedsDisplayName)
@@ -474,7 +543,7 @@ namespace HotCPU
                     string? prompted = PromptForDisplayName();
                     if (string.IsNullOrWhiteSpace(prompted))
                     {
-                        _publishStatusLabel.Text = "Publish cancelled.";
+                        _publishStatusLabel.Text = S("Bench_PublishCancelled");
                         return;
                     }
                     nameToSend = prompted.Trim();
@@ -486,20 +555,20 @@ namespace HotCPU
 
                 if (res.Ok)
                 {
-                    string verb = res.Updated ? "Updated" : "Published";
-                    _publishStatusLabel.Text = $"{verb} as {res.DisplayName} · Rank #{res.Rank} · Best {res.BestScore:0.0}k · Last {latest.Result.Score:0.0}k Apollo";
+                    _publishStatusLabel.Text = F(res.Updated ? "Bench_UpdatedAs" : "Bench_PublishedAs",
+                        res.DisplayName ?? nameToSend ?? "", res.Rank, $"{res.BestScore:0.0}", $"{latest.Result.Score:0.0}");
                     var theme = ThemeHelper.GetTheme(_settings);
                     _publishStatusLabel.ForeColor = theme.IsDark ? Color.FromArgb(110, 231, 183) : Color.FromArgb(16, 124, 65);
                 }
                 else
                 {
-                    _publishStatusLabel.Text = $"Upload failed: {res.Error}";
+                    _publishStatusLabel.Text = F("Bench_UploadFailed", res.Error ?? "");
                     _publishStatusLabel.ForeColor = Color.OrangeRed;
                 }
             }
             catch (Exception ex)
             {
-                _publishStatusLabel.Text = $"Upload failed: {ex.Message}";
+                _publishStatusLabel.Text = F("Bench_UploadFailed", ex.Message);
                 _publishStatusLabel.ForeColor = Color.OrangeRed;
             }
             finally
@@ -514,7 +583,9 @@ namespace HotCPU
             var theme = ThemeHelper.GetTheme(_settings);
             using var dlg = new Form
             {
-                Text = "Choose Leaderboard Username",
+                Text = S("Bench_ChooseName"),
+                RightToLeft = RtlLayout.Direction,
+                RightToLeftLayout = LocalizationService.IsRightToLeft,
                 FormBorderStyle = FormBorderStyle.FixedDialog,
                 StartPosition = FormStartPosition.CenterParent,
                 ClientSize = new Size(360, 146),
@@ -526,7 +597,7 @@ namespace HotCPU
 
             var lbl = new Label
             {
-                Text = "First time publishing from this PC!\nEnter a username to appear on hotcpu.github.rocks:",
+                Text = F("Bench_FirstTime", SiteName),
                 Location = new Point(16, 14),
                 AutoSize = true,
                 ForeColor = theme.Text,
@@ -539,11 +610,11 @@ namespace HotCPU
                 BackColor = theme.Surface,
                 ForeColor = theme.Text,
                 BorderStyle = BorderStyle.FixedSingle,
-                PlaceholderText = "e.g. Sinan-PC",
+                PlaceholderText = F("Bench_NameExample", "Gaming-PC"),
             };
             var okBtn = new Button
             {
-                Text = "Publish",
+                Text = S("Bench_PublishButton"),
                 DialogResult = DialogResult.OK,
                 Location = new Point(178, 98),
                 Size = new Size(80, 30),
@@ -555,7 +626,7 @@ namespace HotCPU
 
             var cancelBtn = new Button
             {
-                Text = "Cancel",
+                Text = S("Common_Cancel"),
                 DialogResult = DialogResult.Cancel,
                 Location = new Point(264, 98),
                 Size = new Size(80, 30),
@@ -566,6 +637,8 @@ namespace HotCPU
             cancelBtn.FlatAppearance.BorderColor = theme.Border;
 
             dlg.Controls.AddRange(new Control[] { lbl, box, okBtn, cancelBtn });
+            if (LocalizationService.IsRightToLeft)
+                RtlLayout.MirrorChildren(dlg);
             dlg.AcceptButton = okBtn;
             dlg.CancelButton = cancelBtn;
 
@@ -592,8 +665,8 @@ namespace HotCPU
             {
                 var latest = _history[0];
                 Clipboard.SetText(latest.Result.FormatClipboardSummary(latest.Thermals));
-                _copyFeedback = "Copied!";
-                _copyButton.Text = "Copied!";
+                _copyFeedback = S("Common_Copied");
+                _copyButton.Text = _copyFeedback;
                 _copyFeedbackTimer.Stop();
                 _copyFeedbackTimer.Start();
             }
@@ -647,11 +720,9 @@ namespace HotCPU
             {
                 using var titleBrush = new SolidBrush(theme.Text);
                 using var dimBrush = new SolidBrush(theme.DimText);
-                g.DrawString("No Benchmark Result Yet", _fontSection, titleBrush, 16, 44);
-                g.DrawString(
-                    "Click Run Benchmark to start a 30-second multi-threaded CPU race.\n" +
-                    "HotCPU will automatically record your score, peak temperature, and CPU power.",
-                    _fontBody, dimBrush, new RectangleF(16, 68, _heroCard.Width - 32, 60));
+                DrawAtStart(g, S("Bench_NoResult"), _fontSection, titleBrush, 16, 44, _heroCard.Width);
+                using var format = new StringFormat(LocalizationService.IsRightToLeft ? StringFormatFlags.DirectionRightToLeft : 0);
+                g.DrawString(S("Bench_NoResultText"), _fontBody, dimBrush, new RectangleF(16, 68, _heroCard.Width - 32, 76), format);
                 return;
             }
 
@@ -664,11 +735,11 @@ namespace HotCPU
 
             // Top micro label + badges (always lead with Personal Best, show Last right alongside)
             using (var accentBrush = new SolidBrush(theme.Accent))
-                g.DrawString("★ BEST APOLLO POWER", _fontBadge, accentBrush, pad, y);
+                DrawAtStart(g, "★ " + LocalizationService.Upper("Bench_BestPower"), _fontBadge, accentBrush, pad, y, _heroCard.Width);
 
             float badgeRight = _heroCard.Width - pad;
-            badgeRight = DrawPillRightAligned(g, $"Last: {latest.Result.FormatScore()}", badgeRight, y - 2, theme.Accent, theme, filled: true) - 6;
-            DrawPillRightAligned(g, res.GetPowerTier(), badgeRight, y - 2, theme.Text, theme, filled: false);
+            badgeRight = DrawPillAtEnd(g, F("Bench_Last", latest.Result.FormatScore()), badgeRight, y - 2, theme.Accent, theme, filled: true) - 6;
+            DrawPillAtEnd(g, res.GetLocalizedPowerTier(), badgeRight, y - 2, theme.Text, theme, filled: false);
 
             y += 20f;
 
@@ -676,10 +747,10 @@ namespace HotCPU
             string scoreStr = res.FormatScore();
             var scoreSize = g.MeasureString(scoreStr, _fontHeroScore);
             using (var scoreBrush = new SolidBrush(theme.Accent))
-                g.DrawString(scoreStr, _fontHeroScore, scoreBrush, pad - 2, y);
+                DrawAtStart(g, scoreStr, _fontHeroScore, scoreBrush, pad - 2, y, _heroCard.Width);
 
             using (var unitBrush = new SolidBrush(theme.Text))
-                g.DrawString($"{res.BaselineName}s", _fontHeroUnit, unitBrush, pad + scoreSize.Width + 2, y + 15);
+                DrawAtStart(g, S("Bench_Apollo"), _fontHeroUnit, unitBrush, pad + scoreSize.Width + 2, y + 15, _heroCard.Width);
 
             y += 46f;
 
@@ -688,11 +759,11 @@ namespace HotCPU
                 ? $"{res.PhysicalCores}C/{res.LogicalProcessors}T"
                 : $"{res.LogicalProcessors}T";
             string samplesText = res.Samples >= 1_000_000
-                ? $"{res.Samples / 1_000_000.0:0.0}M samples"
-                : $"{res.Samples:N0} samples";
+                ? F("Bench_Samples", $"{res.Samples / 1_000_000.0:0.0}M")
+                : F("Bench_Samples", $"{res.Samples:N0}");
             string cpuLine = $"{res.CpuName}  ·  {cores}  ·  {res.DurationSecs:0.0}s  ·  {samplesText}";
             using (var textBrush = new SolidBrush(theme.Text))
-            using (var sf = new StringFormat { Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap })
+            using (var sf = new StringFormat { Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap, Alignment = LocalizationService.IsRightToLeft ? StringAlignment.Far : StringAlignment.Near })
                 g.DrawString(cpuLine, _fontBody, textBrush, new RectangleF(pad, y, _heroCard.Width - pad * 2, 20), sf);
 
             y += 26f;
@@ -702,14 +773,14 @@ namespace HotCPU
             if (latest.Thermals != null && latest.Thermals.SampleCount > 0)
             {
                 if (latest.Thermals.PeakCpuTempC > 0)
-                    pillX = DrawPillLeftAligned(g, $"Peak {latest.Thermals.PeakCpuTempC:0.0}°C  (Avg {latest.Thermals.AvgCpuTempC:0.0}°C)", pillX, y, theme.WarningText, theme) + 8;
+                    pillX = DrawPillAtStart(g, F("Bench_PeakAvg", $"{latest.Thermals.PeakCpuTempC:0.0}°C", $"{latest.Thermals.AvgCpuTempC:0.0}°C"), pillX, y, theme.WarningText, theme) + 8;
                 if (latest.Thermals.PeakCpuPowerW > 0)
-                    pillX = DrawPillLeftAligned(g, $"Peak {latest.Thermals.PeakCpuPowerW:0.0} W", pillX, y, theme.Accent, theme) + 8;
+                    pillX = DrawPillAtStart(g, F("Widget_Peak", $"{latest.Thermals.PeakCpuPowerW:0.0} W"), pillX, y, theme.Accent, theme) + 8;
             }
             else
             {
                 using var dimBrush = new SolidBrush(theme.DimText);
-                g.DrawString(res.GetHeadlineSummary(), _fontSmall, dimBrush, pad, y + 3);
+                DrawAtStart(g, res.GetHeadlineSummary(), _fontSmall, dimBrush, pad, y + 3, _heroCard.Width);
             }
 
             string when = FormatTimestamp(res.FinishedAtUtc);
@@ -717,7 +788,7 @@ namespace HotCPU
             {
                 var wSize = g.MeasureString(when, _fontSmall);
                 using var dimBrush = new SolidBrush(theme.DimText);
-                g.DrawString(when, _fontSmall, dimBrush, _heroCard.Width - pad - wSize.Width, y + 3);
+                DrawAtStart(g, when, _fontSmall, dimBrush, _heroCard.Width - pad - wSize.Width, y + 3, _heroCard.Width);
             }
         }
 
@@ -734,7 +805,7 @@ namespace HotCPU
             if (_history.Count == 0)
             {
                 using var dimBrush = new SolidBrush(theme.DimText);
-                g.DrawString("Run history will appear here after your first benchmark.", _fontSmall, dimBrush, 14, 46);
+                DrawAtStart(g, S("Bench_HistoryEmpty"), _fontSmall, dimBrush, 14, 46, _historyCard.Width);
                 return;
             }
 
@@ -760,18 +831,18 @@ namespace HotCPU
                 bool isBest = ReferenceEquals(entry, bestRun);
                 string prefix = isBest ? "★ " : "   ";
                 string scoreCol = $"{prefix}{r.FormatScore()} Apollo";
-                g.DrawString(scoreCol, isBest ? _fontBadge : _fontSmall, isBest ? accentBrush : textBrush, pad, ry + 5);
+                DrawAtStart(g, scoreCol, isBest ? _fontBadge : _fontSmall, isBest ? accentBrush : textBrush, pad, ry + 5, _historyCard.Width);
 
                 string thermalCol = entry.Thermals != null && entry.Thermals.PeakCpuTempC > 0
                     ? (entry.Thermals.PeakCpuPowerW > 0
                         ? $"{entry.Thermals.PeakCpuTempC:0.0}°C · {entry.Thermals.PeakCpuPowerW:0.0} W"
                         : $"{entry.Thermals.PeakCpuTempC:0.0}°C")
                     : $"{r.DurationSecs:0.0}s · {r.Samples / 1_000_000.0:0.0}M";
-                g.DrawString(thermalCol, _fontSmall, dimBrush2, _historyCard.Width * 0.42f, ry + 5);
+                DrawAtStart(g, thermalCol, _fontSmall, dimBrush2, _historyCard.Width * 0.42f, ry + 5, _historyCard.Width);
 
                 string timeCol = FormatTimestamp(r.FinishedAtUtc);
                 var ts = g.MeasureString(timeCol, _fontSmall);
-                g.DrawString(timeCol, _fontSmall, dimBrush2, _historyCard.Width - pad - ts.Width, ry + 5);
+                DrawAtStart(g, timeCol, _fontSmall, dimBrush2, _historyCard.Width - pad - ts.Width, ry + 5, _historyCard.Width);
             }
         }
 
@@ -784,32 +855,33 @@ namespace HotCPU
             if (highlightAccent)
             {
                 using var bar = new SolidBrush(theme.Accent);
-                g.FillRectangle(bar, rect.X + 1, rect.Y + 10, 3f, rect.Height - 20);
+                g.FillRectangle(bar, LocalizationService.IsRightToLeft ? rect.Right - 4 : rect.X + 1, rect.Y + 10, 3f, rect.Height - 20);
             }
 
             using var pen = new Pen(theme.Border, 1f);
             g.DrawPath(pen, path);
         }
 
-        private float DrawPillRightAligned(Graphics g, string text, float rightX, float y, Color color, AppTheme theme, bool filled)
+        private float DrawPillAtEnd(Graphics g, string text, float rightX, float y, Color color, AppTheme theme, bool filled)
         {
             var sz = g.MeasureString(text, _fontBadge);
             float w = sz.Width + 12f;
             float h = 20f;
-            var r = new RectangleF(rightX - w, y, w, h);
-            DrawPill(g, r, text, color, theme, filled);
-            return r.X;
+            DrawPill(g, new RectangleF(PillLeft(rightX - w, w), y, w, h), text, color, theme, filled);
+            return rightX - w;
         }
 
-        private float DrawPillLeftAligned(Graphics g, string text, float leftX, float y, Color color, AppTheme theme)
+        private float DrawPillAtStart(Graphics g, string text, float leftX, float y, Color color, AppTheme theme)
         {
             var sz = g.MeasureString(text, _fontBadge);
             float w = sz.Width + 12f;
             float h = 20f;
-            var r = new RectangleF(leftX, y, w, h);
-            DrawPill(g, r, text, color, theme, filled: false);
-            return r.Right;
+            DrawPill(g, new RectangleF(PillLeft(leftX, w), y, w, h), text, color, theme, filled: false);
+            return leftX + w;
         }
+
+        private float PillLeft(float start, float width) =>
+            LocalizationService.IsRightToLeft ? _heroCard.Width - start - width : start;
 
         private void DrawPill(Graphics g, RectangleF r, string text, Color color, AppTheme theme, bool filled)
         {
@@ -822,7 +894,7 @@ namespace HotCPU
 
             using var brush = new SolidBrush(textCol);
             using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
-            g.DrawString(text, _fontBadge, brush, r, sf);
+            g.DrawString(RtlLayout.InReadingOrder(text), _fontBadge, brush, r, sf);
         }
 
         private static GraphicsPath CreateRoundedRect(RectangleF rect, float radius)
@@ -848,7 +920,7 @@ namespace HotCPU
             if (string.IsNullOrWhiteSpace(utcString)) return "";
             if (DateTimeOffset.TryParse(utcString, CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var dto))
             {
-                return dto.ToLocalTime().ToString("MMM dd, HH:mm", CultureInfo.InvariantCulture);
+                return dto.ToLocalTime().ToString(LocalizationService.ResourceCultureCode == "en-US" ? "MMM dd, HH:mm" : "d MMM, HH:mm", LocalizationService.DisplayDateCulture);
             }
             return utcString;
         }

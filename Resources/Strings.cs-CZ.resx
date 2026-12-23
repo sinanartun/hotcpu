@@ -262,7 +262,7 @@ Restartovat HotCPU jako správce nyní?</value>
     <value>Cena relace</value>
   </data>
   <data name="SettingsForm_General_TrayFont" xml:space="preserve">
-    <value>Písmo v oznamovací oblasti</value>
+    <value>Písmo na liště</value>
   </data>
   <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
     <value>Teplotní prahy</value>

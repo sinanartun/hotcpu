@@ -108,10 +108,47 @@ namespace HotCPU.Localization
             return result ?? key;
         }
 
+        /// <summary>The text in capitals, for headings and gauge labels.</summary>
+        public static string Upper(string key) => GetString(key).ToUpper(_currentCulture);
+
+        /// <summary>True when the texts shown are in a right-to-left language.</summary>
+        /// <summary>
+        /// The current culture for writing dates. Our Arabic is used in many countries, and
+        /// Windows' ar-SA default would show Hijri dates in all of them.
+        /// </summary>
+        public static CultureInfo DisplayDateCulture
+        {
+            get
+            {
+                var culture = CurrentCulture;
+                if (culture.TwoLetterISOLanguageName != "ar") return culture;
+                var gregorian = (CultureInfo)culture.Clone();
+                gregorian.DateTimeFormat.Calendar = new GregorianCalendar();
+                return gregorian;
+            }
+        }
+
+        public static bool IsRightToLeft => IsRightToLeftCulture(_resourceCulture);
+
+        internal static bool IsRightToLeftCulture(CultureInfo resourceCulture) =>
+            resourceCulture.TextInfo.IsRightToLeft && SupportedCultures.Contains(resourceCulture.Name);
+
+        /// <summary>Code of the translation in use, such as "de-DE" for a de-AT system.</summary>
+        internal static string ResourceCultureCode => _resourceCulture.Name;
+
         public static string Format(string key, params object[] args)
         {
             var format = GetString(key);
+            if (IsRightToLeft)
+                args = args.Select(a => (object)KeepTogether(Convert.ToString(a, _currentCulture) ?? "")).ToArray();
             return string.Format(_currentCulture, format, args);
         }
+
+        /// <summary>
+        /// Marks a value such as "12 GB" so that right-to-left text around it does not
+        /// pull the number and its unit apart. Unchanged in left-to-right languages.
+        /// </summary>
+        public static string KeepTogether(string value) =>
+            IsRightToLeft && value.Length > 0 && !char.IsLetter(value[0]) ? "\u200E" + value + "\u200E" : value;
     }
 }

@@ -313,13 +313,13 @@ PawnIO फक्त प्रशासक प्रक्रियांना �
     <value>अतिरिक्त (W):</value>
   </data>
   <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
-    <value>PSU क्षमता:</value>
+    <value>PSU कार्यक्षमता:</value>
   </data>
   <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
     <value>मॉनिटर:</value>
   </data>
   <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
-    <value>रीफ्रेश</value>
+    <value>रिफ्रेश</value>
   </data>
   <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
     <value>मॉनिटर आढळला नाही</value>

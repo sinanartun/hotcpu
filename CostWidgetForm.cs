@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using HotCPU.Helpers;
+using HotCPU.Localization;
 
 namespace HotCPU
 {
@@ -96,9 +97,9 @@ namespace HotCPU
             _fontTileValueCompact = new Font("Segoe UI Semibold", 9f, FontStyle.Bold);
             _fontSmall     = new Font("Segoe UI", 7.5f, FontStyle.Regular);
 
-            _menu = new ContextMenuStrip();
+            _menu = new ContextMenuStrip { RightToLeft = RtlLayout.Direction };
 
-            var resetItem = new ToolStripMenuItem("Reset Session");
+            var resetItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_ResetSession"));
             resetItem.Click += (_, _) =>
             {
                 _tracker.Reset();
@@ -106,12 +107,12 @@ namespace HotCPU
                 Invalidate();
             };
 
-            var themeMenu = new ToolStripMenuItem("Theme");
+            var themeMenu = new ToolStripMenuItem(LocalizationService.GetString("Widget_Theme"));
             string activeThemeId = (_settings.ThemeMode ?? ThemeHelper.AutoThemeId).Trim();
             foreach (var themeId in ThemeHelper.SelectableThemeIds)
             {
                 var capturedId = themeId;
-                var item = new ToolStripMenuItem(ThemeHelper.GetDisplayLabel(capturedId))
+                var item = new ToolStripMenuItem(ThemeHelper.GetLocalizedLabel(capturedId))
                 {
                     Checked = string.Equals(capturedId, activeThemeId, StringComparison.OrdinalIgnoreCase),
                 };
@@ -126,7 +127,7 @@ namespace HotCPU
                 themeMenu.DropDownItems.Add(item);
             }
 
-            _topMostItem = new ToolStripMenuItem("Always on Top")
+            _topMostItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_AlwaysOnTop"))
             {
                 CheckOnClick = true,
                 Checked = _settings.WidgetTopMost,
@@ -139,7 +140,7 @@ namespace HotCPU
                 WidgetOptionsChanged?.Invoke();
             };
 
-            _lockItem = new ToolStripMenuItem("Lock Position")
+            _lockItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_LockPosition"))
             {
                 CheckOnClick = true,
                 Checked = _settings.WidgetLocked,
@@ -151,7 +152,7 @@ namespace HotCPU
                 WidgetOptionsChanged?.Invoke();
             };
 
-            var hideItem = new ToolStripMenuItem("Hide Widget");
+            var hideItem = new ToolStripMenuItem(LocalizationService.GetString("Widget_Hide"));
             hideItem.Click += (_, _) =>
             {
                 _settings.ShowCostWidget = false;
@@ -160,13 +161,13 @@ namespace HotCPU
                 HiddenByUser?.Invoke();
             };
 
-            var styleMenu = new ToolStripMenuItem("Widget Style");
+            var styleMenu = new ToolStripMenuItem(LocalizationService.GetString("Widget_Style"));
             var currentStyle = DesktopWidgetForm.ParseStyle(_settings.WidgetStyle);
-            foreach (var (style, id, label) in DesktopWidgetForm.StyleCatalog)
+            foreach (var (style, id) in DesktopWidgetForm.StyleCatalog)
             {
                 var capturedStyle = style;
                 var capturedId = id;
-                var item = new ToolStripMenuItem(label)
+                var item = new ToolStripMenuItem(LocalizationService.GetString("Widget_Style_" + capturedId))
                 {
                     Checked = capturedStyle == currentStyle,
                 };
@@ -471,9 +472,10 @@ namespace HotCPU
                 string costStr = $"{cur}{_snapshot.SessionCost.ToString(_snapshot.SessionCost < 0.10 ? "0.000" : "0.00", CultureInfo.InvariantCulture)}";
                 string wallStr = $"{Math.Round(_snapshot.CurrentWallWatts):0} W";
                 string kwhStr = $"{_snapshot.SessionKwh.ToString("0.000", CultureInfo.InvariantCulture)} kWh";
-                string perHourStr = $"{cur}{_snapshot.HourlyCost.ToString("0.00", CultureInfo.InvariantCulture)}/h";
+                string perHourStr = LocalizationService.Format("Widget_PerHour", $"{cur}{_snapshot.HourlyCost.ToString("0.00", CultureInfo.InvariantCulture)}");
                 var data = new MetricWidgetData(
-                    Title: "COST",
+                    Title: LocalizationService.Upper("Widget_CostShort"),
+                    Command: "cost",
                     Subtitle: $"{wallStr} · {_snapshot.SessionDuration:hh\\:mm\\:ss}",
                     HeroValue: costStr,
                     BadgeText: wallStr,
@@ -481,11 +483,11 @@ namespace HotCPU
                     SecondaryColor: theme.Accent,
                     PrimaryPercent: powerPct,
                     SecondaryPercent: gpuSharePct,
-                    Stat1Label: "WALL",
+                    Stat1Label: LocalizationService.Upper("Widget_Wall"),
                     Stat1Value: wallStr,
-                    Stat2Label: "ENERGY",
+                    Stat2Label: LocalizationService.Upper("Widget_Energy"),
                     Stat2Value: kwhStr,
-                    Stat3Label: "RATE",
+                    Stat3Label: LocalizationService.Upper("Widget_Rate"),
                     Stat3Value: perHourStr,
                     PrimaryHistory: _snapshot.WallPowerHistory);
                 MetricWidgetStyleRenderer.Paint(g, style, theme, data, ClientRectangle, k, GetMenuButtonRect(), _menuHovered);
@@ -532,7 +534,7 @@ namespace HotCPU
             // 2. Header row: bolt icon + SESSION COST + session timer
             DrawBoltGlyph(g, pad, y + 1 * k, 13 * k, theme.Accent);
             using (var titleBrush = new SolidBrush(theme.Text))
-                g.DrawString("SESSION COST", _fontHeader, titleBrush, pad + 16 * k, y);
+                g.DrawString(DesktopWidgetForm.TruncateToWidth(g, LocalizationService.Upper("Widget_SessionCost"), _fontHeader, contentW - 84 * k), _fontHeader, titleBrush, pad + 16 * k, y);
 
             string durationText = SessionPowerTracker.FormatDuration(_snapshot.SessionDuration);
             var durSize = g.MeasureString(durationText, _fontSmall);
@@ -542,8 +544,8 @@ namespace HotCPU
             y += 18 * k;
 
             string sourceSub = _snapshot.IsEstimated
-                ? $"Est. Wall Draw · {_snapshot.PsuEfficiencyPercent}% PSU"
-                : "Direct PSU Sensor";
+                ? LocalizationService.Format("Widget_EstWallDraw", _snapshot.PsuEfficiencyPercent)
+                : LocalizationService.GetString("Widget_DirectPsu");
             using (var subBrush = new SolidBrush(theme.DimText))
                 g.DrawString(sourceSub, _fontSmall, subBrush, pad, y);
 
@@ -554,7 +556,7 @@ namespace HotCPU
             using (var heroBrush = new SolidBrush(theme.Text))
                 g.DrawString(costText, _fontHero, heroBrush, pad - 2 * k, y);
 
-            string ratePill = $"{SessionPowerTracker.FormatCost(_snapshot.HourlyCost, _snapshot.CurrencySymbol)}/hr";
+            string ratePill = LocalizationService.Format("Widget_PerHour", SessionPowerTracker.FormatCost(_snapshot.HourlyCost, _snapshot.CurrencySymbol));
             var pillTextSize = g.MeasureString(ratePill, _fontPill);
             float pillW = pillTextSize.Width + 14 * k;
             float pillH = 22 * k;
@@ -574,7 +576,7 @@ namespace HotCPU
             }
 
             // Projected daily cost at the session's average draw, right-aligned under the pill.
-            string dailyText = $"≈ {SessionPowerTracker.FormatCost(_snapshot.DailyCost, _snapshot.CurrencySymbol)}/day";
+            string dailyText = "≈ " + LocalizationService.Format("Widget_PerDay", SessionPowerTracker.FormatCost(_snapshot.DailyCost, _snapshot.CurrencySymbol));
             var dailyRect = new RectangleF(pad, pillRect.Bottom + 2 * k, pillRect.Right - 2 * k - pad, 14 * k);
             using (var dailyBrush = new SolidBrush(theme.DimText))
             using (var sf = new StringFormat(StringFormatFlags.NoWrap) { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Near })
@@ -586,7 +588,7 @@ namespace HotCPU
 
             // 4. Live Wall Power + Session kWh + animated bar
             using (var lblBrush = new SolidBrush(theme.DimText))
-                g.DrawString("Wall Power", _fontLabel, lblBrush, pad, y);
+                g.DrawString(LocalizationService.GetString("Widget_WallPower"), _fontLabel, lblBrush, pad, y);
 
             string powerRight = $"{Math.Round(_snapshot.CurrentWallWatts):0} W  ·  {_snapshot.SessionKwh:F3} kWh";
             var prSize = g.MeasureString(powerRight, _fontValue);
@@ -629,9 +631,9 @@ namespace HotCPU
             float tileH = 44 * k;
             DrawBreakdownTile(g, new RectangleF(pad, y, tileW, tileH), "CPU", $"{Math.Round(_snapshot.CpuWatts):0} W", theme, k);
             DrawBreakdownTile(g, new RectangleF(pad + tileW + gap, y, tileW, tileH), "GPU", $"{Math.Round(_snapshot.GpuWatts):0} W", theme, k);
-            DrawBreakdownTile(g, new RectangleF(pad + (tileW + gap) * 2, y, tileW, tileH), "System", $"{Math.Round(_snapshot.OverheadWatts):0} W", theme, k);
+            DrawBreakdownTile(g, new RectangleF(pad + (tileW + gap) * 2, y, tileW, tileH), LocalizationService.GetString("Widget_System"), $"{Math.Round(_snapshot.OverheadWatts):0} W", theme, k);
             if (showDisplay)
-                DrawBreakdownTile(g, new RectangleF(pad + (tileW + gap) * 3, y, tileW, tileH), "Display", $"{Math.Round(_snapshot.MonitorWatts):0} W", theme, k);
+                DrawBreakdownTile(g, new RectangleF(pad + (tileW + gap) * 3, y, tileW, tileH), LocalizationService.GetString("Widget_Display"), $"{Math.Round(_snapshot.MonitorWatts):0} W", theme, k);
 
             y += tileH + 10 * k;
 
@@ -650,8 +652,8 @@ namespace HotCPU
 
             using (var dimBrush = new SolidBrush(theme.DimText))
             {
-                g.DrawString("Power Trend", _fontSmall, dimBrush, sparkCard.X + 8 * k, sparkCard.Y + 5 * k);
-                string peakText = $"Peak {Math.Round(_snapshot.PeakWallWatts):0} W";
+                g.DrawString(LocalizationService.GetString("Widget_PowerTrend"), _fontSmall, dimBrush, sparkCard.X + 8 * k, sparkCard.Y + 5 * k);
+                string peakText = LocalizationService.Format("Widget_Peak", $"{Math.Round(_snapshot.PeakWallWatts):0} W");
                 var pkSize = g.MeasureString(peakText, _fontSmall);
                 g.DrawString(peakText, _fontSmall, dimBrush, sparkCard.Right - 8 * k - pkSize.Width, sparkCard.Y + 5 * k);
             }
@@ -682,7 +684,7 @@ namespace HotCPU
 
             using var lblBrush = new SolidBrush(theme.DimText);
             using var valBrush = new SolidBrush(theme.Text);
-            g.DrawString(label, _fontSmall, lblBrush, rect.X + 8 * k, rect.Y + 5 * k);
+            g.DrawString(DesktopWidgetForm.TruncateToWidth(g, label, _fontSmall, rect.Width - 9 * k), _fontSmall, lblBrush, rect.X + 8 * k, rect.Y + 5 * k);
             // Narrow (4-tile) layouts fall back to a slightly smaller value font when "1000 W"-style text would clip.
             var valueFont = g.MeasureString(value, _fontTileValue).Width > rect.Width - 10 * k ? _fontTileValueCompact : _fontTileValue;
             g.DrawString(value, valueFont, valBrush, rect.X + 8 * k, rect.Y + 19 * k);

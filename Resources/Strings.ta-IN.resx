@@ -40,7 +40,7 @@
     <value>ரத்துசெய்</value>
   </data>
   <data name="SettingsForm_SelectAll" xml:space="preserve">
-    <value>அனைத்தையும் தேர்ந்தெடு</value>
+    <value>அனைத்தும்</value>
   </data>
   <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
     <value>புதுப்பிப்பு:</value>
@@ -109,7 +109,7 @@
     <value>Windows மொழி</value>
   </data>
   <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
-    <value>பயன்பாட்டை மறுதொடக்கம் செய்த பிறகு மொழி மாற்றம் நடைமுறைக்கு வரும்.</value>
+    <value>மறுதொடக்கத்திற்குப் பிறகு மொழி மாற்றம் நடைமுறைக்கு வரும்.</value>
   </data>
   <data name="SettingsForm_General_RestartNow" xml:space="preserve">
     <value>HotCPU-ஐ இப்போது மறுதொடக்கம் செய்யவா?</value>
@@ -313,7 +313,7 @@ HotCPU-ஐ இப்போது நிர்வாகியாக மறுத�
     <value>கூடுதல் (W):</value>
   </data>
   <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
-    <value>PSU திறன்:</value>
+    <value>PSU செயல்திறன்:</value>
   </data>
   <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
     <value>திரைகள்:</value>
@@ -403,7 +403,7 @@ HotCPU-ஐ இப்போது நிர்வாகியாக மறுத�
     <value>சுமை</value>
   </data>
   <data name="Widget_Clock" xml:space="preserve">
-    <value>கடிகாரம்</value>
+    <value>வேகம்</value>
   </data>
   <data name="Widget_Power" xml:space="preserve">
     <value>மின்சக்தி</value>
@@ -626,7 +626,7 @@ HotCPU-ஐ இப்போது மறுதொடக்கம் செய்�
     <value>எல்லா கோர்களிலும் 30 விநாடி 3D ரே டிரேசிங் · 1.0k = 1,000 அப்போலோ கணினிகள்.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
-    <value>சோதனையைத் தொடங்கு</value>
+    <value>தொடங்கு</value>
   </data>
   <data name="Bench_Publish" xml:space="preserve">
     <value>வெளியிடு</value>
@@ -665,7 +665,7 @@ HotCPU-ஐ இப்போது மறுதொடக்கம் செய்�
     <value>எ.கா. {0}</value>
   </data>
   <data name="Bench_Open" xml:space="preserve">
-    <value>பெஞ்ச்மார்க் திறந்துள்ளது</value>
+    <value>திறந்துள்ளது</value>
   </data>
   <data name="Bench_OpenTip" xml:space="preserve">
     <value>பெஞ்ச்மார்க் சாளரம் திறந்துள்ளது. பந்தயம் முடிந்தவுடன் ஒவ்வொரு முடிவும் இங்கே தோன்றும்.</value>
@@ -680,7 +680,7 @@ HotCPU-ஐ இப்போது மறுதொடக்கம் செய்�
     <value>benchmark கோப்புறையில் hotcpu-benchmark.exe உருவாக்கவும் ({0}).</value>
   </data>
   <data name="Bench_Publishing" xml:space="preserve">
-    <value>வெளியிடுகிறது…</value>
+    <value>அனுப்புகிறது…</value>
   </data>
   <data name="Bench_CheckingMachine" xml:space="preserve">
     <value>{0} இல் இந்த PC பதிவைச் சரிபார்க்கிறது…</value>
@@ -717,7 +717,7 @@ HotCPU-ஐ இப்போது மறுதொடக்கம் செய்�
     <value>இன்னும் முடிவு இல்லை</value>
   </data>
   <data name="Bench_NoResultText" xml:space="preserve">
-    <value>எல்லா த்ரெட்களிலும் 30 விநாடி CPU பந்தயத்தைத் தொடங்க "சோதனையைத் தொடங்கு" கிளிக் செய்யவும்.
+    <value>எல்லா த்ரெட்களிலும் 30 விநாடி CPU பந்தயத்தைத் தொடங்க "தொடங்கு" கிளிக் செய்யவும்.
 HotCPU மதிப்பெண், உச்ச வெப்பநிலை, CPU மின்சக்தியைத் தானாகப் பதிவுசெய்யும்.</value>
   </data>
   <data name="Bench_BestPower" xml:space="preserve">

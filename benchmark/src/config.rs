@@ -18,6 +18,8 @@ pub struct Config {
     pub app_version: String,
     /// Color palette, see [`crate::theme::Theme::parse`].
     pub theme: Option<String>,
+    /// Language of the window, e.g. `de-DE`. English when missing or unknown.
+    pub lang: Option<String>,
 }
 
 pub const DEFAULT_UPLOAD_URL: &str = "https://hotcpu.github.rocks/api/benchmarks";
@@ -36,6 +38,7 @@ impl Default for Config {
             thermals_path: None,
             app_version: env!("CARGO_PKG_VERSION").to_string(),
             theme: None,
+            lang: None,
         }
     }
 }
@@ -94,6 +97,7 @@ impl Config {
                     }
                 }
                 "--theme" => cfg.theme = args.next(),
+                "--lang" => cfg.lang = args.next(),
                 "--help" | "-h" => {
                     print_help();
                     std::process::exit(0);
@@ -144,6 +148,7 @@ OPTIONS:
   --thermals <PATH>       Peak temperature and power of the last run, written by HotCPU
   --app-version <VER>     HotCPU app version string embedded in the payload
   --theme <PALETTE>       Window colors, e.g. dark=1,background=202020,accent=FFA500
+  --lang <CODE>           Window language, e.g. de-DE (default: English)
   -h, --help              Show this help
 
 ENV:

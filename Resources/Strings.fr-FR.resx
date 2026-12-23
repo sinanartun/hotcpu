@@ -25,7 +25,7 @@
     <value>Capteurs</value>
   </data>
   <data name="SettingsForm_Tab_Tray" xml:space="preserve">
-    <value>Icône de zone</value>
+    <value>Icône système</value>
   </data>
   <data name="SettingsForm_Tab_Logging" xml:space="preserve">
     <value>Journal</value>
@@ -43,7 +43,7 @@
     <value>Tout sélectionner</value>
   </data>
   <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
-    <value>Intervalle de rafraîchissement :</value>
+    <value>Actualisation :</value>
   </data>
   <data name="SettingsForm_General_Interval_05" xml:space="preserve">
     <value>0,5 seconde</value>

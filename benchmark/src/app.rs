@@ -3,6 +3,7 @@
 //! studio-grade clarity throughout the race.
 
 use crate::config::Config;
+use crate::i18n::{self, t, tf, upper, vis};
 use crate::renderer::{render, RenderMessage};
 use crate::result::{self, BenchmarkResult};
 use crate::scene::Scene;
@@ -89,7 +90,7 @@ impl HotCpuApp {
             started_at_utc: None,
             final_duration: None,
             last_result: None,
-            status_message: format!("Ready · {cpu_hint}"),
+            status_message: format!("{} · {cpu_hint}", t("BenchWin_Ready")),
             auto_started: false,
             display_name_edit,
             confetti: ui::ConfettiSystem::new(),
@@ -114,10 +115,9 @@ impl HotCpuApp {
         self.started_at_utc = Some(result::utc_now_rfc3339());
         self.pixels_processed = 0;
         self.frames_completed = 0;
-        self.status_message = format!(
-            "Running multi-core benchmark ({}s) across {} threads…",
-            result::BENCHMARK_DURATION_SECS,
-            self.logical_threads
+        self.status_message = tf(
+            "BenchWin_Running",
+            &[&result::BENCHMARK_DURATION_SECS.to_string(), &self.logical_threads.to_string()],
         );
 
         self.displayed_image = egui::ColorImage::new(
@@ -198,15 +198,14 @@ impl HotCpuApp {
 
         match res.save_to_file(&self.cfg.output_path) {
             Ok(()) => {
-                self.status_message = format!(
-                    "Finished · {} · {:.1}s · saved",
-                    res.score_label(),
-                    res.duration_secs,
+                self.status_message = tf(
+                    "BenchWin_Saved",
+                    &[&format!("{} · {:.1}s", res.score_label(), res.duration_secs)],
                 );
             }
             Err(e) => {
                 self.status_message =
-                    format!("Finished · {} · save failed: {e}", res.score_label());
+                    tf("BenchWin_SaveFailed", &[&res.score_label(), &e]);
             }
         }
 
@@ -214,7 +213,7 @@ impl HotCpuApp {
             if res.display_name.is_some() {
                 self.start_upload(ctx, res.clone());
             } else {
-                self.status_message = "Enter a username to upload this result.".into();
+                self.status_message = t("BenchWin_NeedName").into();
             }
         }
 
@@ -229,7 +228,7 @@ impl HotCpuApp {
         let thermals = self.cfg.thermals_path.clone();
         let (tx, rx) = channel();
         self.upload_rx = Some(rx);
-        self.status_message = "Uploading benchmark result…".into();
+        self.status_message = t("BenchWin_UploadingResult").into();
         let ctx_clone = ctx.clone();
 
         thread::spawn(move || {
@@ -267,10 +266,11 @@ impl HotCpuApp {
                             .and_then(|x| x.as_str())
                             .unwrap_or("https://hotcpu.github.rocks/leaderboard")
                             .to_string();
-                        let verb = if updated { "Updated" } else { "Published" };
+                        let key = if updated { "BenchWin_Updated" } else { "BenchWin_Published" };
                         if rank > 0 {
-                            self.status_message = format!(
-                                "{verb} on hotcpu.github.rocks · Rank #{rank} · Best {best:.1}k Apollo"
+                            self.status_message = tf(
+                                key,
+                                &["hotcpu.github.rocks", &rank.to_string(), &format!("{best:.1}k Apollo")],
                             );
                             self.celebration = Some(ui::CelebrationInfo {
                                 rank,
@@ -284,10 +284,10 @@ impl HotCpuApp {
                             self.confetti.burst(ctx.screen_rect());
                             ctx.request_repaint();
                         } else {
-                            self.status_message = format!("Uploaded successfully (HTTP {status}).");
+                            self.status_message = format!("{} (HTTP {status})", t("BenchWin_UploadOk"));
                         }
                     } else {
-                        self.status_message = format!("Uploaded successfully (HTTP {status}).");
+                        self.status_message = format!("{} (HTTP {status})", t("BenchWin_UploadOk"));
                     }
                 }
                 UploadOutcome::Skipped { reason } => {
@@ -390,7 +390,7 @@ impl HotCpuApp {
                     .inner_margin(Margin::symmetric(16.0, 10.0)),
             )
             .show(ctx, |ui| {
-                ui.horizontal(|ui| {
+                i18n::row(ui, |ui| {
                     if let Some(tex) = &self.racer_texture {
                         ui.image((tex.id(), egui::vec2(22.0, 22.0)));
                     }
@@ -407,15 +407,15 @@ impl HotCpuApp {
                         theme().info,
                     );
 
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    ui.with_layout(i18n::row_end(), |ui| {
                         let (status_label, status_col) = if self.is_running {
-                            ("RACING", theme().accent)
+                            (upper("BenchWin_Racing"), theme().accent)
                         } else if self.last_result.is_some() {
-                            ("COMPLETE", theme().good)
+                            (upper("BenchWin_Complete"), theme().good)
                         } else {
-                            ("READY", theme().muted)
+                            (upper("BenchWin_Ready"), theme().muted)
                         };
-                        ui::draw_status_pill(ui, status_label, status_col);
+                        ui::draw_status_pill(ui, &status_label, status_col);
                     });
                 });
             });
@@ -423,7 +423,8 @@ impl HotCpuApp {
         // --- Right Results Sidebar (capped to ~36% of window so the 3D stage is never crushed) ---
         let win_w = ctx.screen_rect().width();
         let side_w = (win_w * 0.36).clamp(350.0, 440.0);
-        egui::SidePanel::right("results")
+        let side = if i18n::is_rtl() { egui::SidePanel::left("results") } else { egui::SidePanel::right("results") };
+        side
             .frame(
                 egui::Frame::none()
                     .fill(theme().panel)
@@ -437,7 +438,7 @@ impl HotCpuApp {
                 egui::Frame::none().inner_margin(Margin::same(ui::SIDE_MARGIN)).show(ui, |ui| {
                 egui::ScrollArea::vertical()
                     .auto_shrink([false, false])
-                    .show(ui, |ui| {
+                    .show(ui, |ui| i18n::column(ui, |ui| {
                     let finished = self.last_result.clone();
                     if let Some(res) = finished {
                         ui::draw_result_card(ui, &res);
@@ -445,37 +446,52 @@ impl HotCpuApp {
                         ui.add_space(12.0);
                         let has_name = optional_name(&self.display_name_edit).is_some();
                         ui.label(
-                            RichText::new("USERNAME")
+                            RichText::new(vis(&upper("BenchWin_Username")))
                                 .small()
                                 .strong()
                                 .color(theme().muted),
                         );
-                        ui.add(
-                            egui::TextEdit::singleline(&mut self.display_name_edit)
-                                .desired_width(ui.available_width())
-                                .margin(egui::vec2(10.0, 7.0))
-                                .char_limit(MAX_NAME_CHARS)
-                                .hint_text(RichText::new("Enter your username").color(theme().muted)),
-                        );
+                        let rtl = i18n::is_rtl();
+                        let hint = vis(t("BenchWin_NameHint"));
+                        let mut edit = egui::TextEdit::singleline(&mut self.display_name_edit)
+                            .desired_width(ui.available_width())
+                            .margin(egui::vec2(10.0, 7.0))
+                            .char_limit(MAX_NAME_CHARS);
+                        edit = if rtl {
+                            edit.horizontal_align(egui::Align::Max)
+                        } else {
+                            edit.hint_text(RichText::new(&hint).color(theme().muted))
+                        };
+                        let field = ui.add(edit).rect;
+                        // egui always starts its hint on the left.
+                        if rtl && self.display_name_edit.is_empty() {
+                            ui.painter().text(
+                                field.right_center() - egui::vec2(10.0, 0.0),
+                                egui::Align2::RIGHT_CENTER,
+                                hint,
+                                egui::TextStyle::Body.resolve(ui.style()),
+                                theme().muted,
+                            );
+                        }
                         if !has_name {
                             ui.label(
-                                RichText::new("A username is required to upload your result.")
+                                RichText::new(i18n::wrapped(ui, t("BenchWin_NameRequired"), ui::SMALL))
                                     .small()
                                     .color(theme().warning),
                             );
                         }
 
                         let upload_label = if self.is_upload_busy() {
-                            "Uploading…"
+                            t("BenchWin_Uploading")
                         } else if self.cfg.upload_url.trim().is_empty() {
-                            "Upload (not configured)"
+                            t("BenchWin_NotConfigured")
                         } else {
-                            "Upload Result"
+                            t("BenchWin_UploadResult")
                         };
                         let size = egui::vec2(ui.available_width(), 38.0);
                         let clicked = ui
                             .add_enabled_ui(has_name && !self.is_upload_busy(), |ui| {
-                                ui.add_sized(size, egui::Button::new(upload_label)).clicked()
+                                ui.add_sized(size, egui::Button::new(vis(upload_label))).clicked()
                             })
                             .inner;
                         if clicked {
@@ -495,11 +511,11 @@ impl HotCpuApp {
 
                     ui.add_space(10.0);
                     ui.label(
-                        RichText::new(&self.status_message)
+                        RichText::new(i18n::wrapped(ui, &self.status_message, ui::SMALL))
                             .small()
                             .color(theme().muted),
                     );
-                });
+                }));
                 });
             });
 
@@ -594,17 +610,17 @@ impl HotCpuApp {
                                 ui.painter().text(
                                     rect.center() - egui::vec2(0.0, 12.0),
                                     egui::Align2::CENTER_CENTER,
-                                    "3D Ray-Trace Showcase",
+                                    vis(t("BenchWin_Showcase")),
                                     egui::FontId::proportional(20.0),
                                     theme().text,
                                 );
                                 ui.painter().text(
                                     rect.center() + egui::vec2(0.0, 14.0),
                                     egui::Align2::CENTER_CENTER,
-                                    format!(
-                                        "Press START RACE below to begin the {}-second CPU benchmark",
-                                        result::BENCHMARK_DURATION_SECS
-                                    ),
+                                    vis(&tf(
+                                        "BenchWin_PressStart",
+                                        &[&upper("BenchWin_StartRace"), &result::BENCHMARK_DURATION_SECS.to_string()],
+                                    )),
                                     egui::FontId::proportional(13.0),
                                     theme().muted,
                                 );
@@ -616,12 +632,12 @@ impl HotCpuApp {
                     ui.add_space(12.0);
                     ui.vertical_centered(|ui| {
                         let label = if self.last_result.is_some() {
-                            "RUN AGAIN"
+                            upper("BenchWin_RunAgain")
                         } else {
-                            "START RACE"
+                            upper("BenchWin_StartRace")
                         };
                         let btn = egui::Button::new(
-                            RichText::new(label)
+                            RichText::new(vis(&label))
                                 .size(17.0)
                                 .strong()
                                 .color(theme().on_accent()),
@@ -687,20 +703,37 @@ mod tests {
         for s in &shapes {
             let r = s.shape.visual_bounding_rect();
             // Sidebar content only: skip the header, the panel background and the main stage.
-            if !r.is_finite() || r.left() < panel_left + 8.0 || r.top() < 60.0 {
+            if !r.is_finite() || r.top() < 60.0 {
+                continue;
+            }
+            // Right-to-left languages have the sidebar on the left: measure it mirrored.
+            let r = if i18n::is_rtl() {
+                egui::Rect::from_min_max(
+                    egui::pos2(width - r.right(), r.top()),
+                    egui::pos2(width - r.left(), r.bottom()),
+                )
+            } else {
+                r
+            };
+            if r.left() < panel_left + 8.0 {
                 continue;
             }
             // Card text also has to respect the card's own 16 px padding.
             let (limit, what) = match &s.shape {
-                egui::Shape::Text(t) => {
+                egui::Shape::Text(shape) => {
                     texts += 1;
-                    (width - ui::SIDE_MARGIN - 16.0, t.galley.text().to_owned())
+                    let text = shape.galley.text().to_owned();
+                    // The status line and the hint in the name field are outside the cards.
+                    let outside = text == app.status_message || text == vis(t("BenchWin_NameHint"));
+                    let padding = if outside { 0.0 } else { 16.0 };
+                    (width - ui::SIDE_MARGIN - padding, text)
                 }
-                _ => (width - ui::SIDE_MARGIN, "shape".to_owned()),
+                other => (width - ui::SIDE_MARGIN, format!("{other:?}").chars().take(300).collect()),
             };
             assert!(
                 r.right() <= limit + 1.5,
-                "{what:?} ends at {} (limit {limit}) at width {width}, scale {scale}",
+                "{}: {what:?} ends at {} (limit {limit}) at width {width}, scale {scale}",
+                i18n::language(),
                 r.right()
             );
         }
@@ -747,6 +780,28 @@ mod tests {
         assert!(!upload_starts_with_name(""));
         assert!(!upload_starts_with_name("   "));
         assert!(upload_starts_with_name("synan"));
+    }
+
+    #[test]
+    fn sidebar_fits_in_every_language() {
+        for (lang, _) in i18n::LANGUAGES {
+            i18n::set_for_test(lang);
+            for (width, scale) in [(940.0, 1.0), (940.0, 1.5), (1180.0, 1.0)] {
+                for score in [0.85, 7.5, 24.0, 59.0, 120.0, 12345.67] {
+                    let mut app = finished_app("AMD Ryzen 9 9950X3D 16-Core Processor", score);
+                    app.status_message = t("BenchWin_FirstUpload").into();
+                    assert_sidebar_fits(&mut app, width, scale);
+                    app.display_name_edit.clear();
+                    assert_sidebar_fits(&mut app, width, scale);
+                }
+                let mut idle = finished_app("AMD Ryzen 9 9950X3D 16-Core Processor", 1.0);
+                idle.last_result = None;
+                assert_sidebar_fits(&mut idle, width, scale);
+                idle.is_running = true;
+                idle.start_time = Some(Instant::now());
+                assert_sidebar_fits(&mut idle, width, scale);
+            }
+        }
     }
 
     #[test]

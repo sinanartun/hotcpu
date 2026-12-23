@@ -403,7 +403,7 @@ Czy uruchomić teraz HotCPU ponownie jako administrator?</value>
     <value>Obciążenie</value>
   </data>
   <data name="Widget_Clock" xml:space="preserve">
-    <value>Zegar</value>
+    <value>Taktowanie</value>
   </data>
   <data name="Widget_Power" xml:space="preserve">
     <value>Moc</value>

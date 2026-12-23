@@ -64,7 +64,7 @@
     <value>گرم کی حد (°C):</value>
   </data>
   <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
-    <value>نازک حد (°C):</value>
+    <value>خطرناک حد (°C):</value>
   </data>
   <data name="SettingsForm_General_FontSize" xml:space="preserve">
     <value>فونٹ کا سائز:</value>
@@ -127,7 +127,7 @@
     <value>گرم رنگ:</value>
   </data>
   <data name="SettingsForm_Colors_Critical" xml:space="preserve">
-    <value>نازک رنگ:</value>
+    <value>خطرناک رنگ:</value>
   </data>
   <data name="SettingsForm_Sensors_Title" xml:space="preserve">
     <value>ٹول ٹپ میں دکھانے کے لیے سینسر منتخب کریں:</value>

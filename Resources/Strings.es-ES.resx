@@ -109,10 +109,10 @@
     <value>Color crítico:</value>
   </data>
   <data name="SettingsForm_Sensors_Title" xml:space="preserve">
-    <value>Seleccione los sensores para mostrar en la información emergente:</value>
+    <value>Selecciona los sensores para mostrar en la información emergente:</value>
   </data>
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
-    <value>Seleccione los sensores para mostrar en la bandeja del sistema:</value>
+    <value>Selecciona los sensores para mostrar en la bandeja del sistema:</value>
   </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Habilitar registro</value>
@@ -151,7 +151,7 @@
     <value>Máx</value>
   </data>
   <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
-    <value>Seleccione los sensores a registrar:</value>
+    <value>Selecciona los sensores a registrar:</value>
   </data>
   <data name="SensorItem_Format" xml:space="preserve">
     <value>{0} ({1}°C)</value>
@@ -403,7 +403,7 @@ Como PawnIO limita el acceso al hardware a los procesos de administrador, HotCPU
     <value>Carga</value>
   </data>
   <data name="Widget_Clock" xml:space="preserve">
-    <value>Reloj</value>
+    <value>Frecuencia</value>
   </data>
   <data name="Widget_Power" xml:space="preserve">
     <value>Potencia</value>

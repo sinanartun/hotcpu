@@ -93,7 +93,7 @@ namespace HotCPU
 
                     long? contentLength = resp.Content.Headers.ContentLength;
                     if (contentLength is > MaxInstallerBytes)
-                        return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: "Download size exceeds cap");
+                        return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: Localization.LocalizationService.GetString("PawnIO_TooBig"));
 
                     using var netStream = await resp.Content.ReadAsStreamAsync(cancellationToken);
                     using var fileStream = new FileStream(tempPath, FileMode.Create, FileAccess.Write, FileShare.None);
@@ -105,7 +105,7 @@ namespace HotCPU
                     {
                         totalRead += read;
                         if (totalRead > MaxInstallerBytes)
-                            return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: "Download exceeded cap mid-stream");
+                            return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: Localization.LocalizationService.GetString("PawnIO_TooBig"));
 
                         await fileStream.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
 
@@ -123,21 +123,21 @@ namespace HotCPU
                 // without a published digest is refused: a size check alone
                 // is not enough for something we are about to run elevated.
                 if (string.IsNullOrEmpty(expectedSha256))
-                    return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: "The release did not publish a SHA-256 digest");
+                    return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: Localization.LocalizationService.GetString("PawnIO_NoDigest"));
 
                 var actual = ComputeSha256(lockHandle);
                 if (!string.Equals(actual, expectedSha256, StringComparison.OrdinalIgnoreCase))
                     return new PawnIoInstallResult(PawnIoInstallOutcome.HashMismatch);
 
                 if (expectedSize > 0 && lockHandle.Length != expectedSize)
-                    return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: "File size mismatch");
+                    return new PawnIoInstallResult(PawnIoInstallOutcome.DownloadFailed, Detail: Localization.LocalizationService.GetString("PawnIO_SizeMismatch"));
 
                 // 3b. The digest comes from the same API response as the URL,
                 // so it only proves the download is intact. Also require a
                 // valid Authenticode signature that chains to a trusted root,
                 // which a swapped or tampered release would not have.
                 if (!AuthenticodeVerifier.IsSignatureTrusted(tempPath, out var signer))
-                    return new PawnIoInstallResult(PawnIoInstallOutcome.HashMismatch, Detail: "The installer is not validly signed");
+                    return new PawnIoInstallResult(PawnIoInstallOutcome.HashMismatch, Detail: Localization.LocalizationService.GetString("PawnIO_NotSigned"));
 
                 DebugLog.Info("PawnIO", $"Installer signature OK; signer = {signer}");
 
@@ -189,7 +189,7 @@ namespace HotCPU
                 // synchronously this will flip us to Installed.
                 return CpuDriverHelper.IsPawnIoInstalled()
                     ? new PawnIoInstallResult(PawnIoInstallOutcome.Installed, ExitCode: exit)
-                    : new PawnIoInstallResult(PawnIoInstallOutcome.InstallerFailed, ExitCode: exit, Detail: "Installer exited 0 but PawnIO still not detected");
+                    : new PawnIoInstallResult(PawnIoInstallOutcome.InstallerFailed, ExitCode: exit, Detail: Localization.LocalizationService.GetString("PawnIO_NotDetected"));
             }
             catch (OperationCanceledException)
             {

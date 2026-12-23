@@ -208,11 +208,11 @@
     <value>Kihisi cha CPU hakipatikani</value>
   </data>
   <data name="Tray_Balloon_SensorText" xml:space="preserve">
-    <value>HotCPU haikuweza kusoma halijoto ya CPU yako. Sakinisha kiendeshi cha bila malipo cha PawnIO ili kuwezesha usomaji wa Ryzen/Intel.
+    <value>HotCPU haikuweza kusoma halijoto ya CPU yako. Sakinisha kiendeshi cha PawnIO kisicholipishwa ili kuwezesha usomaji wa Ryzen/Intel.
 Bofya kulia aikoni ya trei ili kukisakinisha.</value>
   </data>
   <data name="App_AlreadyRunning" xml:space="preserve">
-    <value>HotCPU tayari inaendeshwa.
+    <value>HotCPU tayari inafanya kazi.
 Angalia trei ya mfumo wako.</value>
   </data>
   <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
@@ -280,7 +280,7 @@ Washa HotCPU upya kama Msimamizi sasa?</value>
     <value>Chagua mtindo wa wijeti (bofya kuona moja kwa moja):</value>
   </data>
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
-    <value>Uwazi:</value>
+    <value>Ukolezo:</value>
   </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>Weka upya nafasi</value>
@@ -349,7 +349,7 @@ Washa HotCPU upya kama Msimamizi sasa?</value>
     <value>Kipimo cha Mviringo</value>
   </data>
   <data name="Widget_Style_Cockpit" xml:space="preserve">
-    <value>Rubani Wawili</value>
+    <value>Vipimo Viwili</value>
   </data>
   <data name="Widget_Style_RingMatrix" xml:space="preserve">
     <value>Matriki ya Pete</value>

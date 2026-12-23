@@ -4,11 +4,13 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Text;
 using System.Linq;
 using HotCPU.Helpers;
+using HotCPU.Localization;
 
 namespace HotCPU
 {
     internal sealed record MetricWidgetData(
         string Title,
+        string Command,
         string Subtitle,
         string HeroValue,
         string BadgeText,
@@ -327,8 +329,8 @@ namespace HotCPU
             }
 
             using var fFoot = new Font("Segoe UI Semibold", 8.0f, FontStyle.Bold);
-            DrawLeftText(g, $"{d.Stat1Label}: {d.Stat1Value}", fFoot, theme.DimText, new RectangleF(pad, h - 34 * k, (w - pad * 2) * 0.52f, 22 * k));
-            DrawRightText(g, $"{d.Stat2Label}: {d.Stat2Value}", fFoot, accent, new RectangleF(w * 0.48f, h - 34 * k, w * 0.52f - pad, 22 * k));
+            DrawLeftText(g, LabelValue(g, d.Stat1Label, d.Stat1Value, fFoot, (w - pad * 2) * 0.52f), fFoot, theme.DimText, new RectangleF(pad, h - 34 * k, (w - pad * 2) * 0.52f, 22 * k));
+            DrawRightText(g, LabelValue(g, d.Stat2Label, d.Stat2Value, fFoot, (w - pad * 2) * 0.52f), fFoot, accent, new RectangleF(w * 0.48f, h - 34 * k, w * 0.52f - pad, 22 * k));
         }
 
         // ── 6. Stacked Bars / IStat (276×226) ────────────────────────────────
@@ -362,7 +364,7 @@ namespace HotCPU
             Color accent = ThemeHelper.EnsureContrast(d.AccentColor, theme.Surface, 4.5);
 
             using var fDotTitle = new Font("Consolas", 9.5f, FontStyle.Bold);
-            DrawLeftText(g, d.Title.ToUpperInvariant(), fDotTitle, accent, new RectangleF(pad, 10 * k, w * 0.6f, 20 * k));
+            DrawLeftText(g, d.Title, fDotTitle, accent, new RectangleF(pad, 10 * k, w * 0.6f, 20 * k));
 
             using (var dotBrush = new SolidBrush(theme.Border))
             {
@@ -410,7 +412,7 @@ namespace HotCPU
                 g.FillRectangle(accentBrush, pad, 12 * k, 32 * k, 3 * k);
 
             using var fKicker = new Font("Segoe UI Semibold", 8.2f, FontStyle.Bold);
-            DrawLeftText(g, d.Title.ToUpperInvariant(), fKicker, theme.DimText, new RectangleF(pad, 20 * k, w - pad * 2 - 22 * k, 18 * k));
+            DrawLeftText(g, d.Title, fKicker, theme.DimText, new RectangleF(pad, 20 * k, w - pad * 2 - 22 * k, 18 * k));
 
             using var fHero = new Font("Segoe UI Light", 25f, FontStyle.Regular);
             DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad - 2 * k, 40 * k, w - pad * 2, 46 * k));
@@ -449,7 +451,7 @@ namespace HotCPU
             }
 
             using var fHud = new Font("Consolas", 8.8f, FontStyle.Bold);
-            DrawLeftText(g, $"// {d.Title.ToUpperInvariant()}", fHud, accent, new RectangleF(pad, 10 * k, w * 0.65f, 18 * k));
+            DrawLeftText(g, $"// {d.Title}", fHud, accent, new RectangleF(pad, 10 * k, w * 0.65f, 18 * k));
 
             using var fHero = new Font("Consolas", 18.5f, FontStyle.Bold);
             DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad, 34 * k, w - pad * 2, 30 * k));
@@ -469,8 +471,8 @@ namespace HotCPU
             DrawSparklineBox(g, theme, sparkRect, d.PrimaryHistory, d.SecondaryHistory, d.AccentColor, d.SecondaryColor, k);
 
             using var fStat = new Font("Consolas", 8.0f, FontStyle.Bold);
-            DrawLeftText(g, $"{d.Stat1Label}:{d.Stat1Value}", fStat, theme.DimText, new RectangleF(pad, h - 52 * k, w - pad * 2, 18 * k));
-            DrawLeftText(g, $"{d.Stat2Label}:{d.Stat2Value}  |  {d.Stat3Value}", fStat, accent, new RectangleF(pad, h - 32 * k, w - pad * 2, 18 * k));
+            DrawLeftText(g, $"{d.Stat1Label}:{LocalizationService.KeepTogether(d.Stat1Value)}", fStat, theme.DimText, new RectangleF(pad, h - 52 * k, w - pad * 2, 18 * k));
+            DrawLeftText(g, $"{d.Stat2Label}:{LocalizationService.KeepTogether(d.Stat2Value)}  |  {d.Stat3Value}", fStat, accent, new RectangleF(pad, h - 32 * k, w - pad * 2, 18 * k));
         }
 
         // ── 10. Terminal (276×232) ───────────────────────────────────────────
@@ -483,7 +485,7 @@ namespace HotCPU
             using var fMono = new Font("Consolas", 8.4f, FontStyle.Regular);
             using var fHero = new Font("Consolas", 15f, FontStyle.Bold);
 
-            DrawLeftText(g, $"> hotcpu --{d.Title.ToLowerInvariant().Replace(' ', '-')}", fMonoBold, accent,
+            DrawLeftText(g, $"> hotcpu --{d.Command}", fMonoBold, accent,
                 new RectangleF(pad, 10 * k, w - pad * 2 - 22 * k, 18 * k));
 
             DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad, 34 * k, w - pad * 2, 26 * k));
@@ -503,6 +505,14 @@ namespace HotCPU
         }
 
         // ── 11. Wide Banner (408×92) ─────────────────────────────────────────
+        /// <summary>"Label: value", with the label shortened when both do not fit.</summary>
+        private static string LabelValue(Graphics g, string label, string value, Font font, float width)
+        {
+            string tail = ": " + LocalizationService.KeepTogether(value);
+            float room = width - g.MeasureString(tail, font).Width;
+            return DesktopWidgetForm.TruncateToWidth(g, label, font, room) + tail;
+        }
+
         private static void PaintWideBanner(Graphics g, AppTheme theme, MetricWidgetData d, float w, float h, float k)
         {
             float pad = 12 * k;
@@ -515,7 +525,7 @@ namespace HotCPU
             using var fHero = new Font("Segoe UI", 16.5f, FontStyle.Bold);
             using var fSub = new Font("Segoe UI", 7.8f, FontStyle.Regular);
 
-            DrawLeftText(g, d.Title.ToUpperInvariant(), fTitle, accent, new RectangleF(pad + 2 * k, 10 * k, 130 * k, 16 * k));
+            DrawLeftText(g, d.Title, fTitle, accent, new RectangleF(pad + 2 * k, 10 * k, 130 * k, 16 * k));
             DrawLeftText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad + 2 * k, 28 * k, 140 * k, 28 * k));
             DrawLeftText(g, d.Subtitle, fSub, theme.DimText, new RectangleF(pad + 2 * k, 60 * k, 145 * k, 18 * k));
 
@@ -525,8 +535,8 @@ namespace HotCPU
             float rx = sparkRect.Right + 10 * k;
             float rw = w - rx - 28 * k;
             using var fStat = new Font("Segoe UI Semibold", 8.2f, FontStyle.Bold);
-            DrawLeftText(g, $"{d.Stat1Label}: {d.Stat1Value}", fStat, theme.Text, new RectangleF(rx, 14 * k, rw, 18 * k));
-            DrawLeftText(g, $"{d.Stat2Label}: {d.Stat2Value}", fStat, theme.DimText, new RectangleF(rx, 36 * k, rw, 18 * k));
+            DrawLeftText(g, LabelValue(g, d.Stat1Label, d.Stat1Value, fStat, rw), fStat, theme.Text, new RectangleF(rx, 14 * k, rw, 18 * k));
+            DrawLeftText(g, LabelValue(g, d.Stat2Label, d.Stat2Value, fStat, rw), fStat, theme.DimText, new RectangleF(rx, 36 * k, rw, 18 * k));
             DrawProgressBar(g, theme, new RectangleF(rx, 62 * k, rw, 8 * k), d.PrimaryPercent, d.AccentColor);
         }
 
@@ -541,7 +551,7 @@ namespace HotCPU
             using var fSmall = new Font("Segoe UI", 7.2f, FontStyle.Bold);
             using var fVal = new Font("Segoe UI Semibold", 8.4f, FontStyle.Bold);
 
-            DrawLeftText(g, d.Title.ToUpperInvariant(), fTitle, accent, new RectangleF(pad, 10 * k, w - pad - 24 * k, 18 * k));
+            DrawLeftText(g, d.Title, fTitle, accent, new RectangleF(pad, 10 * k, w - pad - 24 * k, 18 * k));
             DrawCenteredText(g, d.HeroValue, fHero, theme.Text, new RectangleF(pad, 34 * k, w - pad * 2, 24 * k));
 
             float barW = 24 * k;
@@ -591,7 +601,7 @@ namespace HotCPU
             using var fHero = new Font("Segoe UI", 14.5f, FontStyle.Bold);
 
             float rightLimit = w - 26 * k;
-            DrawLeftText(g, d.Title.ToUpperInvariant(), fTitle, accent, new RectangleF(pad, 8 * k, 64 * k, 16 * k));
+            DrawLeftText(g, d.Title, fTitle, accent, new RectangleF(pad, 8 * k, 64 * k, 16 * k));
             if (!string.IsNullOrWhiteSpace(d.BadgeText))
             {
                 DrawRightText(g, d.BadgeText, fTitle, secondary,
@@ -606,7 +616,7 @@ namespace HotCPU
         private static void DrawHeader(Graphics g, AppTheme theme, string title, string badgeText, Color accent, float x, float y, float width, float k)
         {
             using var fTitle = new Font("Segoe UI Semibold", 8.8f, FontStyle.Bold);
-            DrawLeftText(g, title.ToUpperInvariant(), fTitle, theme.Text, new RectangleF(x, y, width * 0.52f, 18 * k));
+            DrawLeftText(g, title, fTitle, theme.Text, new RectangleF(x, y, width * 0.52f, 18 * k));
 
             if (!string.IsNullOrWhiteSpace(badgeText))
             {
@@ -727,7 +737,7 @@ namespace HotCPU
 
         private static void DrawKeyValMono(Graphics g, Font f, AppTheme theme, float x, float y, float w, string key, string val)
         {
-            DrawLeftText(g, key.ToLowerInvariant() + ":", f, theme.DimText, new RectangleF(x, y, w * 0.44f, 18));
+            DrawLeftText(g, key.ToLower(LocalizationService.CurrentCulture) + ":", f, theme.DimText, new RectangleF(x, y, w * 0.44f, 18));
             DrawRightText(g, val, f, theme.Text, new RectangleF(x + w * 0.40f, y, w * 0.60f, 18));
         }
 

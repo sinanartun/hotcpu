@@ -1,3 +1,4 @@
+using HotCPU.Localization;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -68,30 +69,40 @@ namespace HotCPU
             _ => "Extreme Multi-Core",
         };
 
-        public string GetHeadlineSummary()
+        /// <summary>The power tier in the app's language.</summary>
+        public string GetLocalizedPowerTier() => LocalizationService.GetString(Score switch
         {
-            return $"About {FormatScore()} {BaselineName}s (1969 AGC) of compute power.";
-        }
+            < 1.5 => "Bench_Tier1",
+            < 8.0 => "Bench_Tier2",
+            < 25.0 => "Bench_Tier3",
+            < 60.0 => "Bench_Tier4",
+            < 150.0 => "Bench_Tier5",
+            _ => "Bench_Tier6",
+        });
+
+        public string GetHeadlineSummary() => LocalizationService.Format("Bench_Headline", FormatScore());
 
         public string FormatClipboardSummary(BenchmarkThermalSnapshot? thermals = null)
         {
+            static string S(string key) => LocalizationService.GetString(key);
             var lines = new List<string>
             {
-                $"HotCPU Benchmark — {FormatScore()} × {BaselineName}s ({GetPowerTier()})",
+                $"HotCPU Benchmark — {FormatScore()} × {S("Bench_Apollo")} ({GetLocalizedPowerTier()})",
                 $"CPU: {CpuName} ({PhysicalCores}C/{LogicalProcessors}T)",
-                $"Duration: {DurationSecs.ToString("0.0", CultureInfo.InvariantCulture)}s · Samples: {Samples:N0}",
+                $"{S("Bench_Duration")}: {DurationSecs.ToString("0.0", CultureInfo.InvariantCulture)}s · {S("Bench_SampleCount")}: {Samples:N0}",
             };
 
             if (thermals != null && thermals.SampleCount > 0)
             {
-                string thermalLine = $"Thermals: Peak {thermals.PeakCpuTempC:0.0}°C (Avg {thermals.AvgCpuTempC:0.0}°C)";
+                string thermalLine = $"{S("Widget_Temperature")}: " +
+                    LocalizationService.Format("Bench_PeakAvg", $"{thermals.PeakCpuTempC:0.0}°C", $"{thermals.AvgCpuTempC:0.0}°C");
                 if (thermals.PeakCpuPowerW > 0)
-                    thermalLine += $" · Peak CPU Power {thermals.PeakCpuPowerW:0.0} W";
+                    thermalLine += $" · {S("Bench_CpuPower")}: " + LocalizationService.Format("Widget_Peak", $"{thermals.PeakCpuPowerW:0.0} W");
                 lines.Add(thermalLine);
             }
 
             if (!string.IsNullOrWhiteSpace(FinishedAtUtc))
-                lines.Add($"Finished: {FinishedAtUtc}");
+                lines.Add($"{S("Bench_Finished")}: {FinishedAtUtc}");
 
             return string.Join(Environment.NewLine, lines);
         }

@@ -264,17 +264,12 @@ namespace HotCPU
 
             string message = result switch
             {
-                StartupChangeResult.DisabledByUser =>
-                    "Windows is blocking HotCPU from starting automatically.\n\n" +
-                    "Open Task Manager \u2192 Startup apps and enable HotCPU, or enable it in Settings \u2192 Apps \u2192 Startup.",
-                StartupChangeResult.DisabledByPolicy =>
-                    "Your organization's policy prevents apps from starting with Windows.\n\n" +
-                    "Contact your IT administrator to enable this.",
-                _ =>
-                    "Could not enable 'Start with Windows'. Please try again or set it manually from Windows Settings \u2192 Apps \u2192 Startup."
+                StartupChangeResult.DisabledByUser => S("Startup_BlockedByUser"),
+                StartupChangeResult.DisabledByPolicy => S("Startup_BlockedByPolicy"),
+                _ => S("Startup_Failed"),
             };
 
-            MessageBox.Show(this, message, "Start with Windows", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            RtlLayout.ShowMessage(message, S("SettingsForm_General_StartWithWindows"), MessageBoxButtons.OK, MessageBoxIcon.Warning, owner: this);
         }
 
         protected override void OnHandleCreated(EventArgs e)
@@ -323,6 +318,8 @@ namespace HotCPU
             MaximizeBox = false;
             MinimizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
+            RightToLeft = RtlLayout.Direction;
+            RightToLeftLayout = LocalizationService.IsRightToLeft; // mirrors the title bar only
 
             // Modern Windows 11 2-column layout: Left Sidebar | Content + Bottom Bar
             var root = new TableLayoutPanel
@@ -350,7 +347,8 @@ namespace HotCPU
             {
                 var theme = Helpers.ThemeHelper.GetTheme(_settings);
                 using var pen = new Pen(theme.Border, 1f);
-                e.Graphics.DrawLine(pen, _sidebarPanel.Width - 1, 0, _sidebarPanel.Width - 1, _sidebarPanel.Height);
+                int edge = LocalizationService.IsRightToLeft ? 0 : _sidebarPanel.Width - 1;
+                e.Graphics.DrawLine(pen, edge, 0, edge, _sidebarPanel.Height);
             };
             root.Controls.Add(_sidebarPanel, 0, 0);
             root.SetRowSpan(_sidebarPanel, 2);
@@ -467,7 +465,7 @@ namespace HotCPU
             _btnGeneral   = CreateNavButton("SettingsForm_Tab_General",   "⚙",  navPanel, _panelGeneral);
             _btnColors    = CreateNavButton("SettingsForm_Tab_Colors",    "🎨", navPanel, _panelColors);
             _btnTray      = CreateNavButton("SettingsForm_Tab_Tray",      "🖥", navPanel, _panelTray);
-            _btnWidgets   = CreateNavButtonLiteral("Widgets",             "🧩", navPanel, _panelWidgets);
+            _btnWidgets   = CreateNavButton("SettingsForm_Tab_Widgets",   "🧩", navPanel, _panelWidgets);
             _btnLogging   = CreateNavButton("SettingsForm_Tab_Logging",   "📝", navPanel, _panelLogging);
             _btnBenchmark = CreateNavButton("SettingsForm_Tab_Benchmark", "⚡", navPanel, _panelBenchmark);
 
@@ -536,6 +534,27 @@ namespace HotCPU
                 Size = new Size(w, h);
                 Location = new Point(area.Left + (area.Width - w) / 2, area.Top + (area.Height - h) / 2);
             }
+
+            if (LocalizationService.IsRightToLeft)
+            {
+                // Mirrored controls keep their distance to the right edge, so a narrower
+                // window would push them out on the left, where nothing scrolls.
+                MinimumSize = new Size(Width, MinimumSize.Height);
+                RtlLayout.MirrorChildren(_sidebarPanel);
+                _canMirrorPages = true;
+                if (_contentPanel.Controls.Count > 0)
+                    MirrorPageOnce(_contentPanel.Controls[0]);
+            }
+        }
+
+        private bool _canMirrorPages;
+        private readonly HashSet<Control> _mirroredPages = new();
+
+        private void MirrorPageOnce(Control page)
+        {
+            if (!_canMirrorPages || !_mirroredPages.Add(page)) return;
+            page.PerformLayout();
+            RtlLayout.MirrorChildren(page);
         }
 
         private Button CreateNavButton(string resourceKey, string icon, Panel parent, Panel targetPanel)
@@ -565,7 +584,7 @@ namespace HotCPU
                     e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
                     int barH = Math.Max(14, b.Height - 16);
                     int barY = (b.Height - barH) / 2;
-                    e.Graphics.FillRectangle(pillBrush, 2, barY, 3, barH);
+                    e.Graphics.FillRectangle(pillBrush, LocalizationService.IsRightToLeft ? b.Width - 5 : 2, barY, 3, barH);
                 }
             };
             btn.Click += (s, e) => ShowPanel(targetPanel);
@@ -691,7 +710,7 @@ namespace HotCPU
                 _previewWidget ??= new DesktopWidgetForm(DesktopWidgetKind.Cpu, _settings);
                 var reading = _tempService?.CurrentReading;
 
-                foreach (var (style, id, _) in DesktopWidgetForm.StyleCatalog)
+                foreach (var (style, id) in DesktopWidgetForm.StyleCatalog)
                 {
                     if (_styleThumbnails.TryGetValue(id, out var oldBmp))
                         oldBmp.Dispose();
@@ -982,6 +1001,7 @@ namespace HotCPU
         {
             _contentPanel.Controls.Clear();
             _contentPanel.Controls.Add(panel);
+            MirrorPageOnce(panel);
             Helpers.ThemeHelper.ApplyScrollBarTheme(panel, Helpers.ThemeHelper.GetTheme(_settings).IsDark);
             
             // Validate visual state of buttons
@@ -1127,7 +1147,7 @@ namespace HotCPU
             y += 40;
 
             // Tray Font Family
-            AddLabel(page, "Tray Text Font", x, y);
+            AddLabel(page, S("SettingsForm_General_TrayFont"), x, y);
             _fontFamilyCombo = CreateComboBox(page, 170, y - 3, 220);
             _fontFamilyCombo.DrawMode = DrawMode.OwnerDrawFixed;
             _fontFamilyCombo.DropDownStyle = ComboBoxStyle.DropDown; 
@@ -1197,6 +1217,8 @@ namespace HotCPU
             {
                 int availW = Math.Max(260, page.ClientSize.Width - (x * 2));
                 _themeGalleryBorder.Width = availW;
+                if (_canMirrorPages)
+                    _themeGalleryBorder.Left = page.ClientSize.Width - x - availW;
                 int innerW = availW - 2 - SystemInformation.VerticalScrollBarWidth - 16;
                 int cardW = Math.Clamp((innerW - (4 * 8)) / 4, 96, 148);
                 foreach (var card in _themeCards.Values)
@@ -1290,7 +1312,7 @@ namespace HotCPU
 
                     TextRenderer.DrawText(
                         g,
-                        capturedName,
+                        RtlLayout.InReadingOrder(capturedName),
                         selected ? BoldUiFont : RegularUiFont,
                         footerRect,
                         selected ? activeTheme.Accent : activeTheme.Text,
@@ -1378,7 +1400,7 @@ namespace HotCPU
             y += 40;
 
             // === Gradient Slider ===
-            AddLabel(page, "Temperature Thresholds", x, y);
+            AddLabel(page, S("SettingsForm_Colors_Thresholds"), x, y);
             y += 25;
 
             _gradientSlider = new GradientThresholdSlider
@@ -1418,9 +1440,9 @@ namespace HotCPU
             _criticalThresholdNum.Width = 80;
             
             // Labels for inputs
-             var l1 =  new Label { Text = "Warm", Location = new Point(col2, y - 20), AutoSize = true };
-             var l2 =  new Label { Text = "Hot", Location = new Point(col3, y - 20), AutoSize = true };
-             var l3 =  new Label { Text = "Critical", Location = new Point(col4, y - 20), AutoSize = true };
+             var l1 =  new Label { Text = S("SettingsForm_Colors_WarmAt"), Location = new Point(col2, y - 20), AutoSize = true };
+             var l2 =  new Label { Text = S("SettingsForm_Colors_HotAt"), Location = new Point(col3, y - 20), AutoSize = true };
+             var l3 =  new Label { Text = S("SettingsForm_Colors_CriticalAt"), Location = new Point(col4, y - 20), AutoSize = true };
              page.Controls.Add(l1); page.Controls.Add(l2); page.Controls.Add(l3);
 
             y += 60;
@@ -1510,65 +1532,59 @@ namespace HotCPU
             int x = 16;
             int y = 12;
 
+            int TextW(string text, Font? font = null) => TextRenderer.MeasureText(text, font ?? RegularUiFont).Width;
+            int CheckW(string text) => TextW(text) + 20;
+            const int rightEdge = 544; // usable width of the page at its default size
+
             var title = new Label
             {
-                Text = "Desktop Widgets",
+                Text = S("Widget_Desktop"),
                 Font = BoldUiFont,
                 Location = new Point(x, y),
                 AutoSize = true,
             };
             page.Controls.Add(title);
 
-            _chkShowCpuWidget = new CheckBox
+            string cpuText = S("Widget_Cpu"), gpuText = S("Widget_Gpu"), costText = S("Widget_SessionCost");
+            string ramText = S("Widget_Ram"), networkText = S("Widget_Network");
+            int firstCol = Math.Max(CheckW(cpuText), CheckW(ramText)) + 8;
+            int secondCol = Math.Max(CheckW(gpuText), CheckW(networkText)) + 8;
+            int col1 = Math.Max(165, x + TextW(title.Text, BoldUiFont) + 12);
+            int col2 = Math.Max(275, col1 + firstCol);
+            int col3 = Math.Max(385, col2 + secondCol);
+            if (col3 + CheckW(costText) > rightEdge)
             {
-                Text = "CPU Widget",
-                Location = new Point(165, y - 1),
-                AutoSize = true,
-                UseVisualStyleBackColor = true,
-            };
-            page.Controls.Add(_chkShowCpuWidget);
+                // Longer names: give the heading a line of its own.
+                y += 24;
+                col1 = x;
+                col2 = Math.Max(180, col1 + firstCol);
+                col3 = Math.Max(345, col2 + secondCol);
+            }
 
-            _chkShowGpuWidget = new CheckBox
+            CheckBox AddCheck(string text, int left, int top)
             {
-                Text = "GPU Widget",
-                Location = new Point(275, y - 1),
-                AutoSize = true,
-                UseVisualStyleBackColor = true,
-            };
-            page.Controls.Add(_chkShowGpuWidget);
+                var box = new CheckBox
+                {
+                    Text = text.Replace("&", "&&"),
+                    Location = new Point(left, top),
+                    AutoSize = true,
+                    UseVisualStyleBackColor = true,
+                };
+                page.Controls.Add(box);
+                return box;
+            }
 
-            _chkShowCostWidget = new CheckBox
-            {
-                Text = "Session Cost",
-                Location = new Point(385, y - 1),
-                AutoSize = true,
-                UseVisualStyleBackColor = true,
-            };
-            page.Controls.Add(_chkShowCostWidget);
+            _chkShowCpuWidget = AddCheck(cpuText, col1, y - 1);
+            _chkShowGpuWidget = AddCheck(gpuText, col2, y - 1);
+            _chkShowCostWidget = AddCheck(costText, col3, y - 1);
             y += 24;
-
-            _chkShowRamWidget = new CheckBox
-            {
-                Text = "RAM Widget",
-                Location = new Point(165, y - 1),
-                AutoSize = true,
-                UseVisualStyleBackColor = true,
-            };
-            page.Controls.Add(_chkShowRamWidget);
-
-            _chkShowNetworkWidget = new CheckBox
-            {
-                Text = "Network Widget",
-                Location = new Point(275, y - 1),
-                AutoSize = true,
-                UseVisualStyleBackColor = true,
-            };
-            page.Controls.Add(_chkShowNetworkWidget);
+            _chkShowRamWidget = AddCheck(ramText, col1, y - 1);
+            _chkShowNetworkWidget = AddCheck(networkText, col2, y - 1);
             y += 26;
 
             var styleHeading = new Label
             {
-                Text = "Choose a Widget Style (click to preview live):",
+                Text = S("SettingsForm_Widgets_ChooseStyle"),
                 Location = new Point(x, y),
                 AutoSize = true,
             };
@@ -1598,6 +1614,8 @@ namespace HotCPU
             {
                 int availW = Math.Max(260, page.ClientSize.Width - (x * 2));
                 _styleGalleryBorder.Width = availW;
+                if (_canMirrorPages)
+                    _styleGalleryBorder.Left = page.ClientSize.Width - x - availW;
                 if (_monitorListPanel != null)
                     _monitorListPanel.MaximumSize = new Size(availW, 0);
 
@@ -1612,10 +1630,10 @@ namespace HotCPU
                 }
             };
 
-            foreach (var (_, id, label) in DesktopWidgetForm.StyleCatalog)
+            foreach (var (_, id) in DesktopWidgetForm.StyleCatalog)
             {
                 var capturedId = id;
-                var capturedLabel = label;
+                var capturedLabel = S("Widget_Style_" + id);
                 bool hovered = false;
 
                 var card = new BufferedPanel
@@ -1662,7 +1680,7 @@ namespace HotCPU
                     var labelRect = new Rectangle(4, card.Height - 22, card.Width - 8, 18);
                     TextRenderer.DrawText(
                         g,
-                        capturedLabel,
+                        RtlLayout.InReadingOrder(capturedLabel),
                         selected ? BoldUiFont : RegularUiFont,
                         labelRect,
                         selected ? theme.Accent : theme.Text,
@@ -1680,11 +1698,15 @@ namespace HotCPU
             y += 202;
 
             // Opacity + Reset Positions row
-            AddLabel(page, "Opacity:", x, y + 3);
+            string opacityText = S("SettingsForm_Widgets_Opacity");
+            int sliderLeft = Math.Max(84, x + TextW(opacityText) + 4);
+            string resetText = S("SettingsForm_Widgets_ResetPositions");
+            int resetWidth = Math.Clamp(TextW(resetText) + 16, 134, 190);
+            AddLabel(page, opacityText, x, y + 3);
             _widgetOpacityTrack = new ThemedSlider(() => Helpers.ThemeHelper.GetTheme(_settings))
             {
-                Location = new Point(84, y - 2),
-                Size = new Size(192, 28),
+                Location = new Point(sliderLeft, y - 2),
+                Size = new Size(276 - sliderLeft, 28),
                 Minimum = 50,
                 Maximum = 100,
                 Value = 94,
@@ -1709,9 +1731,9 @@ namespace HotCPU
 
             _btnResetWidgetPos = new Button
             {
-                Text = "Reset Positions",
-                Location = new Point(372, y - 2),
-                Size = new Size(134, 28),
+                Text = resetText,
+                Location = new Point(Math.Min(372, rightEdge - resetWidth), y - 2),
+                Size = new Size(resetWidth, 28),
                 Cursor = Cursors.Hand,
             };
             _btnResetWidgetPos.Click += (_, _) =>
@@ -1733,48 +1755,25 @@ namespace HotCPU
             y += 34;
 
             // Compact 2x2 behavior checkboxes
-            _chkWidgetTopMost = new CheckBox
-            {
-                Text = "Always on Top",
-                Location = new Point(x, y),
-                AutoSize = true,
-                UseVisualStyleBackColor = true,
-            };
-            page.Controls.Add(_chkWidgetTopMost);
+            string topMostText = S("Widget_AlwaysOnTop"), lockText = S("SettingsForm_Widgets_Lock");
+            string animationText = S("SettingsForm_Widgets_Animations"), autoHideText = S("SettingsForm_Widgets_AutoHide");
+            int behaviorCol = Math.Max(250, x + Math.Max(CheckW(topMostText), CheckW(animationText)) + 8);
+            bool twoColumns = behaviorCol + Math.Max(CheckW(lockText), CheckW(autoHideText)) <= rightEdge;
+            if (!twoColumns) behaviorCol = x;
 
-            _chkWidgetLocked = new CheckBox
-            {
-                Text = "Lock Widget Position",
-                Location = new Point(250, y),
-                AutoSize = true,
-                UseVisualStyleBackColor = true,
-            };
-            page.Controls.Add(_chkWidgetLocked);
+            _chkWidgetTopMost = AddCheck(topMostText, x, y);
+            if (!twoColumns) y += 24;
+            _chkWidgetLocked = AddCheck(lockText, behaviorCol, y);
             y += 24;
-
-            _chkWidgetAnimations = new CheckBox
-            {
-                Text = "Smooth gauge && bar animations",
-                Location = new Point(x, y),
-                AutoSize = true,
-                UseVisualStyleBackColor = true,
-            };
-            page.Controls.Add(_chkWidgetAnimations);
-
-            _chkPauseInFullscreen = new CheckBox
-            {
-                Text = "Auto-hide in fullscreen apps / games",
-                Location = new Point(250, y),
-                AutoSize = true,
-                UseVisualStyleBackColor = true,
-            };
-            page.Controls.Add(_chkPauseInFullscreen);
+            _chkWidgetAnimations = AddCheck(animationText, x, y);
+            if (!twoColumns) y += 24;
+            _chkPauseInFullscreen = AddCheck(autoHideText, behaviorCol, y);
             y += 30;
 
             // Session Cost / Power estimation settings
             var costHeading = new Label
             {
-                Text = "Session Cost Settings",
+                Text = S("SettingsForm_Widgets_CostSettings"),
                 Font = BoldUiFont,
                 Location = new Point(x, y),
                 AutoSize = true,
@@ -1782,26 +1781,49 @@ namespace HotCPU
             page.Controls.Add(costHeading);
             y += 24;
 
-            AddLabel(page, "Rate / kWh:", x, y + 4);
+            string rateText = S("SettingsForm_Widgets_Rate"), currencyText = S("SettingsForm_Widgets_Currency");
+            string overheadText = S("SettingsForm_Widgets_Overhead"), psuText = S("SettingsForm_Widgets_Psu");
+            int rateLeft = Math.Max(x + 80, x + TextW(rateText) + 2);
+            int currencyLabelLeft = rateLeft + 70;
+            int currencyLeft = currencyLabelLeft + Math.Max(62, TextW(currencyText) + 2);
+            int overheadLabelLeft = currencyLeft + 96 + 12;
+            int overheadLeft = overheadLabelLeft + Math.Max(96, TextW(overheadText) + 2);
+            int psuLeft = x + Math.Max(102, TextW(psuText) + 4);
+            bool overheadOnFirstRow = overheadLeft + 66 <= rightEdge;
+            int overheadY = y;
+            if (!overheadOnFirstRow)
+            {
+                overheadY = y + 34;
+                overheadLabelLeft = psuLeft + 196 + 12;
+                overheadLeft = overheadLabelLeft + TextW(overheadText) + 2;
+                if (overheadLeft + 66 > rightEdge)
+                {
+                    overheadY = y + 68;
+                    overheadLabelLeft = x;
+                    overheadLeft = psuLeft;
+                }
+            }
+
+            AddLabel(page, rateText, x, y + 4);
             _txtElectricityRate = new TextBox
             {
-                Location = new Point(x + 80, y + 1),
+                Location = new Point(rateLeft, y + 1),
                 Width = 60,
                 Text = "0.15",
             };
             page.Controls.Add(_txtElectricityRate);
 
-            AddLabel(page, "Currency:", x + 150, y + 4);
-            _cmbCurrency = CreateComboBox(page, x + 212, y, 96);
+            AddLabel(page, currencyText, currencyLabelLeft, y + 4);
+            _cmbCurrency = CreateComboBox(page, currencyLeft, y, 96);
             _cmbCurrency.DropDownWidth = 148;
             _cmbCurrency.MaxDropDownItems = 12;
             foreach (var cur in CurrencyOptions)
                 _cmbCurrency.Items.Add(cur);
 
-            AddLabel(page, "Overhead (W):", x + 320, y + 4);
+            AddLabel(page, overheadText, overheadLabelLeft, overheadY + 4);
             _numSystemOverhead = new NumericUpDown
             {
-                Location = new Point(x + 416, y + 1),
+                Location = new Point(overheadLeft, overheadY + 1),
                 Width = 66,
                 Minimum = 0,
                 Maximum = 300,
@@ -1811,19 +1833,20 @@ namespace HotCPU
             page.Controls.Add(_numSystemOverhead);
             y += 34;
 
-            AddLabel(page, "PSU Efficiency:", x, y + 4);
-            _cmbPsuEfficiency = CreateComboBox(page, x + 102, y, 196);
+            AddLabel(page, psuText, x, y + 4);
+            _cmbPsuEfficiency = CreateComboBox(page, psuLeft, y, 196);
             foreach (var preset in PsuEfficiencyPresets)
                 _cmbPsuEfficiency.Items.Add(preset.Label);
-            y += 34;
+            y = Math.Max(y, overheadY) + 34;
 
             // Monitors plug into the wall directly, so they are added on top of the PSU estimate.
             // One row per connected monitor; rows are (re)built by RefreshMonitorRows.
-            AddLabel(page, "Monitors:", x, y + 4);
+            string monitorsText = S("SettingsForm_Widgets_Monitors");
+            AddLabel(page, monitorsText, x, y + 4);
             _btnRefreshMonitors = new Button
             {
-                Text = "Refresh",
-                Location = new Point(x + 102, y),
+                Text = S("SettingsForm_Widgets_Refresh"),
+                Location = new Point(x + Math.Max(102, TextW(monitorsText) + 4), y),
                 Size = new Size(MonitorRefreshButtonWidth, 26),
                 Cursor = Cursors.Hand,
             };
@@ -1842,7 +1865,7 @@ namespace HotCPU
             page.Controls.Add(_monitorListPanel);
         }
 
-        private const int MonitorRefreshButtonWidth = 80;
+        private const int MonitorRefreshButtonWidth = 104;
 
         /// <summary>
         /// Rebuilds the per-monitor rows for the connected monitors. Values being
@@ -1877,7 +1900,7 @@ namespace HotCPU
             int y = 0;
             if (monitors.Count == 0)
             {
-                var none = new Label { Text = "No monitors detected", Location = new Point(0, y + 4), AutoSize = true };
+                var none = new Label { Text = S("SettingsForm_Widgets_NoMonitors"), Location = new Point(0, y + 4), AutoSize = true };
                 rows.Controls.Add(none);
                 dimLabels.Add(none);
                 y += 28;
@@ -1900,9 +1923,9 @@ namespace HotCPU
 
                 var chk = new CheckBox
                 {
-                    Text = monitor.Width > 0 && monitor.Height > 0
+                    Text = RtlLayout.InReadingOrder(monitor.Width > 0 && monitor.Height > 0
                         ? $"{monitor.Name} ({monitor.Width}\u00D7{monitor.Height})"
-                        : monitor.Name,
+                        : monitor.Name),
                     Location = new Point(0, y + 2),
                     Size = new Size(292, 24),
                     AutoEllipsis = true,
@@ -1933,7 +1956,7 @@ namespace HotCPU
 
             var hint = new Label
             {
-                Text = "~20-30 W for a 27\" LED monitor, 40-60 W for large / HDR displays.",
+                Text = S("SettingsForm_Widgets_MonitorHint"),
                 Location = new Point(0, y),
                 AutoSize = true,
                 MaximumSize = new Size(520, 0),
@@ -1952,6 +1975,15 @@ namespace HotCPU
                 old.Dispose();
             }
             _monitorListPanel.Controls.Add(rows);
+            if (LocalizationService.IsRightToLeft)
+            {
+                // Fixed size first: an auto-sized panel measures its children from the left.
+                var size = rows.PreferredSize;
+                rows.AutoSize = false;
+                rows.Size = size;
+                RtlLayout.MirrorChildren(rows);
+                rows.Tag = RtlLayout.MirroredTag;
+            }
             _monitorListPanel.ResumeLayout(true);
 
             var theme = Helpers.ThemeHelper.GetTheme(_settings);
@@ -2070,7 +2102,8 @@ namespace HotCPU
             {
                 Location = new Point(x, y),
                 Width = 440,
-                BorderStyle = BorderStyle.Fixed3D
+                BorderStyle = BorderStyle.Fixed3D,
+                RightToLeft = RightToLeft.No, // a path always reads left to right
             };
             page.Controls.Add(_txtLogPath);
 
@@ -2111,9 +2144,17 @@ namespace HotCPU
                 Location = new Point(x, y),
                 Size = new Size(340, 50)
             };
-            _chkLogAvg = new CheckBox { Text = S("SettingsForm_Logging_Stats_Avg"), Location = new Point(10, 20), AutoSize = true, UseVisualStyleBackColor = true };
-            _chkLogMin = new CheckBox { Text = S("SettingsForm_Logging_Stats_Min"), Location = new Point(70, 20), AutoSize = true, UseVisualStyleBackColor = true };
-            _chkLogMax = new CheckBox { Text = S("SettingsForm_Logging_Stats_Max"), Location = new Point(130, 20), AutoSize = true, UseVisualStyleBackColor = true };
+            int statLeft = 10;
+            CheckBox AddStat(string key)
+            {
+                var box = new CheckBox { Text = S(key), Location = new Point(statLeft, 20), AutoSize = true, UseVisualStyleBackColor = true };
+                statLeft += Math.Max(60, TextRenderer.MeasureText(box.Text, RegularUiFont).Width + 26);
+                return box;
+            }
+            _chkLogAvg = AddStat("SettingsForm_Logging_Stats_Avg");
+            _chkLogMin = AddStat("SettingsForm_Logging_Stats_Min");
+            _chkLogMax = AddStat("SettingsForm_Logging_Stats_Max");
+            grpStats.Width = Math.Max(grpStats.Width, statLeft);
             grpStats.Controls.Add(_chkLogAvg);
             grpStats.Controls.Add(_chkLogMin);
             grpStats.Controls.Add(_chkLogMax);
@@ -2126,7 +2167,7 @@ namespace HotCPU
             var chkSelectAll = new CheckBox 
             { 
                 Text = S("SettingsForm_SelectAll"), 
-                Location = new Point(x + 400, y - 2), 
+                Location = new Point(Math.Min(x + 400, 555 - TextRenderer.MeasureText(S("SettingsForm_SelectAll"), RegularUiFont).Width - 20), y - 2),
                 AutoSize = true,
                 UseVisualStyleBackColor = true
             };
@@ -2174,7 +2215,7 @@ namespace HotCPU
                     g.SmoothingMode = SmoothingMode.AntiAlias;
 
                     int dropW = SystemInformation.VerticalScrollBarWidth + 2;
-                    var arrowRect = new Rectangle(Width - dropW - 1, 1, dropW, Height - 2);
+                    var arrowRect = new Rectangle(RightToLeft == RightToLeft.Yes ? 1 : Width - dropW - 1, 1, dropW, Height - 2);
                     using (var bg = new SolidBrush(theme.Surface))
                         g.FillRectangle(bg, arrowRect);
 
@@ -2245,9 +2286,10 @@ namespace HotCPU
             using (var brush = new SolidBrush(backColor))
                 e.Graphics.FillRectangle(brush, e.Bounds);
 
-            string text = cmb.Items[e.Index]?.ToString() ?? "";
-            var textBounds = new Rectangle(e.Bounds.X + 4, e.Bounds.Y, Math.Max(1, e.Bounds.Width - 4), e.Bounds.Height);
-            TextRenderer.DrawText(e.Graphics, text, cmb.Font, textBounds, textColor, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
+            string text = RtlLayout.InReadingOrder(cmb.Items[e.Index]?.ToString() ?? "");
+            var textBounds = new Rectangle(e.Bounds.X + 4, e.Bounds.Y, Math.Max(1, e.Bounds.Width - 8), e.Bounds.Height);
+            var align = LocalizationService.IsRightToLeft ? TextFormatFlags.Right | TextFormatFlags.RightToLeft : TextFormatFlags.Left;
+            TextRenderer.DrawText(e.Graphics, text, cmb.Font, textBounds, textColor, align | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
 
         private NumericUpDown CreateNumericUpDown(Panel page, int x, int y, int min, int max)
@@ -2298,7 +2340,7 @@ namespace HotCPU
                 _languageCombo.SelectedIndex != _initialLanguageIndex)
             {
                 _languageWarningShown = true;
-                var result = MessageBox.Show(
+                var result = RtlLayout.ShowMessage(
                     S("SettingsForm_General_LanguageRestart") + "\n\n" + S("SettingsForm_General_RestartNow"),
                     "HotCPU",
                     MessageBoxButtons.YesNo,

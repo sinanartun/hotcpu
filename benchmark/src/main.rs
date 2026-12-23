@@ -2,6 +2,7 @@
 
 mod app;
 mod config;
+mod i18n;
 mod renderer;
 mod result;
 mod scene;
@@ -23,6 +24,10 @@ fn main() -> eframe::Result<()> {
     let cfg = Config::from_args();
     if let Some(spec) = &cfg.theme {
         theme::set(theme::Theme::parse(spec));
+    }
+
+    if let Some(lang) = &cfg.lang {
+        i18n::set(lang);
     }
 
     if cfg.headless {

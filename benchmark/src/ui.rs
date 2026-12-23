@@ -1,5 +1,6 @@
 //! `egui` styling, cards, and race-track visuals for HotCPU Benchmark.
 
+use crate::i18n::{self, t, tf, upper, vis, wrapped};
 use crate::result::{self, BenchmarkResult};
 use crate::theme::theme;
 use eframe::egui::{self, Color32, Margin, RichText, Rounding, Stroke, Vec2};
@@ -7,6 +8,9 @@ use std::time::{Duration, Instant};
 
 /// Padding between the results sidebar's edges and its cards.
 pub const SIDE_MARGIN: f32 = 16.0;
+
+/// Size of `RichText::small()`.
+pub const SMALL: f32 = 13.0;
 
 /// Applies the active HotCPU theme to `egui`.
 pub fn configure_theme(ctx: &egui::Context) {
@@ -38,29 +42,27 @@ pub fn configure_theme(ctx: &egui::Context) {
     style.visuals = visuals;
     style.spacing.item_spacing = egui::vec2(10.0, 9.0);
     style.spacing.button_padding = egui::vec2(14.0, 8.0);
-    style.text_styles.insert(egui::TextStyle::Small, egui::FontId::proportional(13.0));
+    style.text_styles.insert(egui::TextStyle::Small, egui::FontId::proportional(SMALL));
     style.text_styles.insert(egui::TextStyle::Body, egui::FontId::proportional(15.0));
     style.text_styles.insert(egui::TextStyle::Button, egui::FontId::proportional(14.5));
     style.text_styles.insert(egui::TextStyle::Monospace, egui::FontId::monospace(14.5));
     style.text_styles.insert(egui::TextStyle::Heading, egui::FontId::proportional(22.0));
     ctx.set_style(style);
 
-    // Same font as the HotCPU windows; the built-in fonts stay as fallback.
-    if let Some(data) = segoe_ui() {
-        let mut fonts = egui::FontDefinitions::default();
-        fonts.font_data.insert("segoe".into(), egui::FontData::from_static(data));
-        fonts.families.entry(egui::FontFamily::Proportional).or_default().insert(0, "segoe".into());
-        ctx.set_fonts(fonts);
+    // Same font as the HotCPU windows, then one with the characters of the chosen language;
+    // the built-in fonts stay as fallback.
+    let mut fonts = egui::FontDefinitions::default();
+    let own = [Some(("segoeui.ttf", 0)), i18n::fallback_font(i18n::language())];
+    let mut place = 0;
+    for (file, index) in own.into_iter().flatten() {
+        let Ok(bytes) = std::fs::read(i18n::fonts_dir().join(file)) else { continue };
+        let mut data = egui::FontData::from_owned(bytes);
+        data.index = index;
+        fonts.font_data.insert(file.into(), data);
+        fonts.families.entry(egui::FontFamily::Proportional).or_default().insert(place, file.into());
+        place += 1;
     }
-}
-
-fn segoe_ui() -> Option<&'static [u8]> {
-    static DATA: std::sync::OnceLock<Option<Vec<u8>>> = std::sync::OnceLock::new();
-    DATA.get_or_init(|| {
-        let windows = std::env::var_os("SystemRoot")?;
-        std::fs::read(std::path::Path::new(&windows).join("Fonts").join("segoeui.ttf")).ok()
-    })
-    .as_deref()
+    ctx.set_fonts(fonts);
 }
 
 pub fn card_frame() -> egui::Frame {
@@ -81,8 +83,12 @@ pub fn draw_pill(ui: &mut egui::Ui, text: &str, color: Color32) {
         .rounding(Rounding::same(4.0))
         .inner_margin(Margin::symmetric(10.0, 4.0))
         .show(ui, |ui| {
-            ui.label(RichText::new(text).size(13.0).strong().color(text_col));
+            ui.label(RichText::new(vis(text)).size(13.0).strong().color(text_col));
         });
+}
+
+fn pill_width(ui: &egui::Ui, text: &str) -> f32 {
+    text_width(ui, &vis(text), 13.0) + 24.0
 }
 
 /// High-contrast status badge with a crisp painted indicator dot (avoids missing Unicode glyphs).
@@ -100,63 +106,74 @@ pub fn draw_status_pill(ui: &mut egui::Ui, text: &str, color: Color32) {
                 ui.spacing_mut().item_spacing.x = 7.0;
                 let (dot_rect, _) = ui.allocate_exact_size(Vec2::splat(8.0), egui::Sense::hover());
                 ui.painter().circle_filled(dot_rect.center(), 3.6, color);
-                ui.label(RichText::new(text).size(13.0).strong().color(text_col));
+                ui.label(RichText::new(vis(text)).size(13.0).strong().color(text_col));
             });
         });
 }
 
 /// Friendly results panel: big "Apollo Power" hero card first, hardware details second.
 pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
-    card_frame().show(ui, |ui| {
-        ui.horizontal(|ui| {
+    card_frame().show(ui, |ui| i18n::column(ui, |ui| {
+        let tier_shown = i18n::row(ui, |ui| {
             ui.label(
-                RichText::new("APOLLO POWER")
+                RichText::new(vis(&upper("BenchWin_ApolloPower")))
                     .small()
                     .strong()
                     .color(theme().accent),
             );
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                draw_pill(ui, res.power_tier(), theme().info);
-            });
+            // A long tier name gets a line of its own.
+            if pill_width(ui, res.power_tier()) <= ui.available_width() {
+                ui.with_layout(i18n::row_end(), |ui| draw_pill(ui, res.power_tier(), theme().info));
+                true
+            } else {
+                false
+            }
         });
+        if !tier_shown {
+            draw_pill(ui, res.power_tier(), theme().info);
+        }
 
         ui.add_space(6.0);
-        ui.horizontal_wrapped(|ui| {
-            ui.label(
-                RichText::new(res.score_display())
-                    .strong()
-                    .size(48.0)
-                    .color(theme().accent),
-            );
-            ui.add_space(6.0);
-            ui.vertical(|ui| {
-                ui.add_space(16.0);
-                ui.label(
-                    RichText::new("Apollo Moon Computers")
-                        .strong()
-                        .size(16.0)
-                        .color(theme().text),
-                );
+        let score = |ui: &mut egui::Ui| {
+            ui.label(RichText::new(res.score_display()).strong().size(48.0).color(theme().accent));
+        };
+        let unit = |ui: &mut egui::Ui| {
+            ui.label(RichText::new(vis(t("Bench_Apollo"))).strong().size(16.0).color(theme().text));
+        };
+        // Beside the score if its longest word fits there, otherwise below.
+        let word = t("Bench_Apollo").split([' ', '-']).map(|w| text_width(ui, w, 16.0)).fold(0.0, f32::max);
+        let beside = text_width(ui, &res.score_display(), 48.0) + word + 40.0 <= ui.available_width();
+        if i18n::is_rtl() || !beside {
+            score(ui);
+            unit(ui);
+        } else {
+            ui.horizontal_wrapped(|ui| {
+                score(ui);
+                ui.add_space(6.0);
+                ui.vertical(|ui| {
+                    ui.add_space(16.0);
+                    unit(ui);
+                });
             });
-        });
+        }
 
         ui.add_space(6.0);
         ui.label(
-            RichText::new(res.power_summary())
+            RichText::new(wrapped(ui, &res.power_summary(), 14.0))
                 .size(14.0)
                 .color(theme().muted),
         );
 
         ui.add_space(12.0);
         draw_power_bars(ui, res.score);
-    });
+    }));
 
     ui.add_space(10.0);
 
     // Hardware & workload details card
-    card_frame().show(ui, |ui| {
+    card_frame().show(ui, |ui| i18n::column(ui, |ui| {
         ui.label(
-            RichText::new("RUN DETAILS")
+            RichText::new(vis(&upper("BenchWin_RunDetails")))
                 .small()
                 .strong()
                 .color(theme().muted),
@@ -165,11 +182,11 @@ pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
         detail_row(ui, "CPU", &res.cpu_name);
         detail_row(
             ui,
-            "Cores",
+            t("BenchWin_Cores"),
             &format!("{}C / {}T", res.physical_cores, res.logical_processors),
         );
-        detail_row(ui, "Memory", &format!("{:.1} GB", res.total_memory_mb as f64 / 1024.0));
-        detail_row(ui, "Duration", &format!("{:.2}s timed", res.duration_secs));
+        detail_row(ui, t("Widget_Memory"), &format!("{:.1} GB", res.total_memory_mb as f64 / 1024.0));
+        detail_row(ui, t("Bench_Duration"), &format!("{:.2}s", res.duration_secs));
         let rate_ms = if res.duration_secs > 0.01 {
             (res.samples as f64 / res.duration_secs) / 1_000_000.0
         } else {
@@ -177,22 +194,21 @@ pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
         };
         detail_row(
             ui,
-            "Throughput",
-            &format!("{:.1}M samples/s ({:.1}M total)", rate_ms, res.samples as f64 / 1_000_000.0),
+            t("BenchWin_Throughput"),
+            &tf(
+                "BenchWin_Rate",
+                &[&format!("{rate_ms:.1}"), &format!("{:.1}", res.samples as f64 / 1_000_000.0)],
+            ),
         );
-    });
+    }));
 }
 
 pub fn draw_running_card(ui: &mut egui::Ui, start_time: Option<Instant>, rays: u64) {
-    card_frame().show(ui, |ui| {
-        ui.horizontal(|ui| {
+    card_frame().show(ui, |ui| i18n::column(ui, |ui| {
+        i18n::row(ui, |ui| {
             ui.spinner();
-            ui.label(
-                RichText::new("3D Ray-Trace (Multi-Core)")
-                    .strong()
-                    .size(15.0)
-                    .color(theme().accent),
-            );
+            let title = wrapped(ui, t("BenchWin_RayTrace"), 15.0);
+            ui.add(egui::Label::new(RichText::new(title).strong().size(15.0).color(theme().accent)).wrap(true));
         });
         ui.add_space(8.0);
 
@@ -200,56 +216,63 @@ pub fn draw_running_card(ui: &mut egui::Ui, start_time: Option<Instant>, rays: u
         let elapsed = start_time.map_or(0.0, |s| s.elapsed().as_secs_f32()).min(total);
         let frac = elapsed / total;
 
-        ui.horizontal(|ui| {
-            ui.label(RichText::new("Progress").small().color(theme().muted));
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        i18n::row(ui, |ui| {
+            ui.label(RichText::new(vis(t("BenchWin_Progress"))).small().color(theme().muted));
+            ui.with_layout(i18n::row_end(), |ui| {
                 ui.label(RichText::new(format!("{:.0}%", frac * 100.0)).small().strong().color(theme().text));
             });
         });
         draw_gradient_bar(ui, frac, 8.0);
         ui.add_space(8.0);
 
-        detail_row(ui, "Elapsed", &format!("{elapsed:.1}s / {total:.0}s ({:.0}s left)", total - elapsed));
-        detail_row(ui, "Rays traced", &format!("{:.1}M", rays as f64 / 1_000_000.0));
-    });
+        let left = tf("BenchWin_SecondsLeft", &[&format!("{:.0}", total - elapsed)]);
+        detail_row(ui, t("BenchWin_Elapsed"), &format!("{elapsed:.1}s / {total:.0}s ({left})"));
+        detail_row(ui, t("BenchWin_RaysTraced"), &format!("{:.1}M", rays as f64 / 1_000_000.0));
+    }));
 }
 
 pub fn draw_idle_card(ui: &mut egui::Ui, cpu_name: &str, logical_threads: usize) {
-    card_frame().show(ui, |ui| {
+    card_frame().show(ui, |ui| i18n::column(ui, |ui| {
         ui.label(
-            RichText::new("APOLLO POWER")
+            RichText::new(vis(&upper("BenchWin_ApolloPower")))
                 .small()
                 .strong()
                 .color(theme().accent),
         );
         ui.add_space(4.0);
         ui.label(
-            RichText::new("Ready to Benchmark")
+            RichText::new(vis(t("BenchWin_ReadyTitle")))
                 .strong()
                 .size(16.0)
                 .color(theme().text),
         );
         ui.add_space(6.0);
         ui.label(
-            RichText::new(format!(
-                "Runs a {}-second 3D ray-trace on every CPU thread and scores your CPU in Apollo Moon Computers (1969 AGC).",
-                result::BENCHMARK_DURATION_SECS
+            RichText::new(wrapped(
+                ui,
+                &tf("BenchWin_Idle", &[&result::BENCHMARK_DURATION_SECS.to_string()]),
+                12.5,
             ))
             .size(12.5)
             .color(theme().muted),
         );
 
         ui.add_space(10.0);
-        detail_row(ui, "Processor", cpu_name);
-        detail_row(ui, "Threads", &format!("{logical_threads} logical threads"));
-        detail_row(ui, "Duration", &format!("{} seconds", result::BENCHMARK_DURATION_SECS));
+        detail_row(ui, t("BenchWin_Processor"), cpu_name);
+        detail_row(ui, t("BenchWin_Threads"), &logical_threads.to_string());
+        detail_row(ui, t("Bench_Duration"), &format!("{}s", result::BENCHMARK_DURATION_SECS));
 
         ui.add_space(10.0);
-        ui.label(RichText::new("Reference Scale").small().strong().color(theme().text));
-        ui.label(RichText::new("•  1k   = 1,000 Apollo Moon Computers").small().color(theme().muted));
-        ui.label(RichText::new("•  25k  = Modern desktop CPU").small().color(theme().muted));
-        ui.label(RichText::new("•  150k+ = Extreme multi-core workstation").small().color(theme().muted));
-    });
+        ui.label(RichText::new(vis(t("BenchWin_Scale"))).small().strong().color(theme().text));
+        for (score, meaning) in [
+            ("1k", format!("1,000 {}", t("Bench_Apollo"))),
+            ("25k", t("BenchWin_ScaleModern").to_owned()),
+            ("150k+", t("BenchWin_ScaleExtreme").to_owned()),
+        ] {
+            let line = format!("•  {score}{} = {meaning}", i18n::LRM);
+            ui.label(RichText::new(wrapped(ui, &line, SMALL)).small().color(theme().muted));
+        }
+    }));
 }
 
 /// Sleek glowing race track showing elapsed progress, ember-to-amber fill, and live timer.
@@ -264,9 +287,9 @@ pub fn draw_race_track(
 
     ui.horizontal(|ui| {
         if let Some(rate) = live_rate_ms {
-            draw_pill(ui, &format!("⚡ {:.1}M rays/s", rate), theme().accent);
+            draw_pill(ui, &format!("⚡ {}", tf("BenchWin_RaysPerSec", &[&format!("{rate:.1}")])), theme().accent);
         } else {
-            draw_pill(ui, "Multi-Threaded Ray Trace", theme().info);
+            draw_pill(ui, t("BenchWin_RayTrace"), theme().info);
         }
 
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -361,12 +384,12 @@ fn draw_gradient_bar(ui: &mut egui::Ui, frac: f32, height: f32) {
 }
 
 fn detail_row(ui: &mut egui::Ui, label: &str, value: &str) {
-    ui.horizontal(|ui| {
-        ui.label(RichText::new(label).size(13.5).color(theme().muted));
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+    i18n::row(ui, |ui| {
+        ui.label(RichText::new(vis(label)).size(13.5).color(theme().muted));
+        ui.with_layout(i18n::row_end(), |ui| {
             // Long values (CPU names) are cut with "…" and shown in full on hover.
             ui.add(
-                egui::Label::new(RichText::new(value).size(13.5).strong().color(theme().text))
+                egui::Label::new(RichText::new(vis(value)).size(13.5).strong().color(theme().text))
                     .truncate(true),
             );
         });
@@ -376,13 +399,13 @@ fn detail_row(ui: &mut egui::Ui, label: &str, value: &str) {
 fn draw_power_bars(ui: &mut egui::Ui, score: f64) {
     let max_visual = score.max(1.0);
 
-    ui.label(RichText::new("Comparison vs 1,000 Apollo Computers").small().color(theme().muted));
+    ui.label(RichText::new(wrapped(ui, t("BenchWin_Comparison"), SMALL)).small().color(theme().muted));
     ui.add_space(4.0);
 
     let rows = [
-        ("Apollo", "1k".to_owned(), 1.0, theme().muted, theme().muted, theme().good),
+        ("Apollo".to_owned(), "1k".to_owned(), 1.0, theme().muted, theme().muted, theme().good),
         (
-            "You",
+            vis(t("BenchWin_You")),
             format!("{}k", result::format_score_number(score)),
             score,
             theme().text,
@@ -399,7 +422,7 @@ fn draw_power_bars(ui: &mut egui::Ui, score: f64) {
             .size()
             .x
     };
-    let label_w = rows.iter().map(|r| text_w(r.0)).fold(0.0, f32::max);
+    let label_w = rows.iter().map(|r| text_w(&r.0)).fold(0.0, f32::max);
     let value_w = rows.iter().map(|r| text_w(&r.1)).fold(0.0, f32::max);
     let gap = 10.0_f32;
     let bar_h = 12.0_f32;
@@ -410,24 +433,37 @@ fn draw_power_bars(ui: &mut egui::Ui, score: f64) {
             Vec2::new(label_w + value_w + 2.0 * gap + bar_w, 18.0),
             egui::Sense::hover(),
         );
+        let rtl = i18n::is_rtl();
+        let before = if rtl { value_w } else { label_w };
         let bar = egui::Rect::from_min_size(
-            egui::pos2(row.left() + label_w + gap, row.center().y - bar_h * 0.5),
+            egui::pos2(row.left() + before + gap, row.center().y - bar_h * 0.5),
             Vec2::new(bar_w, bar_h),
         );
         let frac = (amount / max_visual).clamp(0.0, 1.0) as f32;
         let fill = Vec2::new((bar_w * frac).max(5.0), bar_h);
         let painter = ui.painter();
-        painter.text(row.left_center(), egui::Align2::LEFT_CENTER, label, font.clone(), label_col);
+        let (label_at, value_at, bar_fill) = if rtl {
+            (
+                (row.right_center(), egui::Align2::RIGHT_CENTER),
+                (egui::pos2(bar.left() - gap, row.center().y), egui::Align2::RIGHT_CENTER),
+                egui::Rect::from_min_max(egui::pos2(bar.right() - fill.x, bar.top()), bar.max),
+            )
+        } else {
+            (
+                (row.left_center(), egui::Align2::LEFT_CENTER),
+                (egui::pos2(bar.right() + gap, row.center().y), egui::Align2::LEFT_CENTER),
+                egui::Rect::from_min_size(bar.min, fill),
+            )
+        };
+        painter.text(label_at.0, label_at.1, label, font.clone(), label_col);
         painter.rect_filled(bar, 2.0, theme().track);
-        painter.rect_filled(egui::Rect::from_min_size(bar.min, fill), 2.0, bar_col);
-        painter.text(
-            egui::pos2(bar.right() + gap, row.center().y),
-            egui::Align2::LEFT_CENTER,
-            value,
-            font.clone(),
-            value_col,
-        );
+        painter.rect_filled(bar_fill, 2.0, bar_col);
+        painter.text(value_at.0, value_at.1, value, font.clone(), value_col);
     }
+}
+
+fn text_width(ui: &egui::Ui, text: &str, size: f32) -> f32 {
+    ui.painter().layout_no_wrap(text.to_owned(), egui::FontId::proportional(size), Color32::WHITE).size().x
 }
 
 fn lerp_color(a: Color32, b: Color32, t: f32) -> Color32 {
@@ -621,9 +657,9 @@ impl ConfettiSystem {
 /// Returns `true` if the user clicked Close / dismissed it.
 pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> bool {
     let mut dismissed = false;
-    let t = info.started_at.elapsed().as_secs_f32();
+    let age = info.started_at.elapsed().as_secs_f32();
     // Subtle spring entrance pop-in (0.28s)
-    let pop = (t / 0.28).clamp(0.0, 1.0);
+    let pop = (age / 0.28).clamp(0.0, 1.0);
     let ease = 1.0 - (1.0 - pop).powi(3);
 
     egui::Area::new(egui::Id::new("celebration_rank_overlay"))
@@ -643,22 +679,23 @@ pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> 
                     ui.set_width(430.0);
                     ui.vertical_centered(|ui| {
                         let badge = if info.rank == 1 {
-                            "NEW #1 LEADER!"
+                            upper("BenchWin_Leader")
                         } else if info.rank <= 3 {
-                            "PODIUM FINISH!"
+                            upper("BenchWin_Podium")
                         } else if info.updated {
-                            "SCORE UPDATED!"
+                            upper("BenchWin_ScoreUpdated")
                         } else {
-                            "SCORE PUBLISHED!"
+                            upper("BenchWin_ScorePublished")
                         };
                         ui.horizontal(|ui| {
-                            ui.add_space(130.0);
-                            draw_pill(ui, badge, theme().good);
+                            let width = text_width(ui, &vis(&badge), 13.0) + 20.0;
+                            ui.add_space((ui.available_width() - width) * 0.5);
+                            draw_pill(ui, &badge, theme().good);
                         });
 
                         ui.add_space(12.0);
                         ui.label(
-                            RichText::new(format!("RANK #{}", info.rank))
+                            RichText::new(vis(&tf("BenchWin_Rank", &[&info.rank.to_string()]).to_uppercase()))
                                 .strong()
                                 .size(50.0)
                                 .color(theme().accent),
@@ -666,9 +703,20 @@ pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> 
 
                         ui.add_space(6.0);
                         ui.label(
-                            RichText::new(format!(
-                                "{} · Best {:.1}k Apollo  (Last {:.1}k)",
-                                info.display_name, info.best_score, info.last_score
+                            RichText::new(wrapped(
+                                ui,
+                                &format!(
+                                    "{} · {}",
+                                    info.display_name,
+                                    tf(
+                                        "BenchWin_BestLast",
+                                        &[
+                                            &format!("{:.1}k Apollo", info.best_score),
+                                            &format!("{:.1}k", info.last_score),
+                                        ],
+                                    )
+                                ),
+                                16.0,
                             ))
                             .size(16.0)
                             .strong()
@@ -677,18 +725,29 @@ pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> 
 
                         ui.add_space(6.0);
                         ui.label(
-                            RichText::new("Your benchmark is now live on hotcpu.github.rocks/leaderboard")
+                            RichText::new(wrapped(
+                                ui,
+                                &tf("BenchWin_Live", &["hotcpu.github.rocks/leaderboard"]),
+                                13.5,
+                            ))
                                 .size(13.5)
                                 .color(theme().muted),
                         );
 
                         ui.add_space(18.0);
                         ui.horizontal(|ui| {
-                            ui.add_space(34.0);
+                            let view = vis(t("BenchWin_ViewLeaderboard"));
+                            let close = vis(t("BenchWin_Close"));
+                            let gap = 10.0;
+                            let space = ui.available_width() - gap - 2.0 * ui.spacing().item_spacing.x;
+                            // 175 each; a longer text takes its room from the other button.
+                            let view_w = (text_width(ui, &view, 15.0) + 32.0).max(175.0);
+                            let close_w = (text_width(ui, &close, 15.0) + 32.0).max(175.0_f32.min(space - view_w));
+                            ui.add_space(((space - view_w - close_w) * 0.5).max(0.0));
                             if ui
                                 .add(
                                     egui::Button::new(
-                                        RichText::new("View Leaderboard")
+                                        RichText::new(view)
                                             .size(15.0)
                                             .strong()
                                             .color(theme().on_accent()),
@@ -696,18 +755,18 @@ pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> 
                                     .fill(theme().accent)
                                     .stroke(Stroke::NONE)
                                     .rounding(Rounding::same(4.0))
-                                    .min_size(Vec2::new(175.0, 38.0)),
+                                    .min_size(Vec2::new(view_w, 38.0)),
                                 )
                                 .clicked()
                             {
                                 ctx.open_url(egui::OpenUrl::new_tab(&info.leaderboard_url));
                             }
-                            ui.add_space(10.0);
+                            ui.add_space(gap);
                             if ui
                                 .add(
-                                    egui::Button::new(RichText::new("Close").size(15.0).strong())
+                                    egui::Button::new(RichText::new(close).size(15.0).strong())
                                         .rounding(Rounding::same(4.0))
-                                        .min_size(Vec2::new(175.0, 38.0)),
+                                        .min_size(Vec2::new(close_w, 38.0)),
                                 )
                                 .clicked()
                             {

@@ -1,3 +1,4 @@
+use crate::i18n::{t, tf};
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -194,34 +195,32 @@ pub fn format_score_number(score: f64) -> String {
 }
 
 pub fn format_apollo_score(score: f64) -> String {
-    format!("{}k × {BASELINE_DEVICE}s", format_score_number(score))
+    format!("{}k × {}", format_score_number(score), t("Bench_Apollo"))
 }
 
 /// Everyday language: what the number means for a non-technical user.
 pub fn format_power_summary(score: f64) -> String {
     let n = format_score_number(score);
     if score <= 0.0 {
-        return "No measurable work was completed in this run.".into();
+        return t("BenchWin_NoWork").into();
     }
-    format!(
-        "Your computer has the power of about {n}k {BASELINE_DEVICE}s (1969 Apollo Guidance Computers) working together."
-    )
+    tf("BenchWin_Summary", &[&format!("{n}k")])
 }
 
 pub fn power_tier(score: f64) -> &'static str {
-    if score < 1.5 {
-        "Compact device"
+    t(if score < 1.5 {
+        "Bench_Tier1"
     } else if score < 8.0 {
-        "Everyday laptop"
+        "Bench_Tier2"
     } else if score < 25.0 {
-        "Mainstream desktop"
+        "Bench_Tier3"
     } else if score < 60.0 {
-        "High-end desktop"
+        "Bench_Tier4"
     } else if score < 150.0 {
-        "Workstation class"
+        "Bench_Tier5"
     } else {
-        "Extreme multi-core"
-    }
+        "Bench_Tier6"
+    })
 }
 
 pub fn default_results_path() -> PathBuf {

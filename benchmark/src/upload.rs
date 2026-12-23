@@ -1,4 +1,5 @@
 use crate::result::BenchmarkResult;
+use crate::i18n::{t, tf};
 use serde_json::{json, Value};
 use std::path::Path;
 use std::time::{Duration, Instant};
@@ -61,8 +62,7 @@ pub fn upload_result(
     let url = upload_url.trim();
     if url.is_empty() {
         return UploadOutcome::Skipped {
-            reason: "Upload URL is not configured yet. It will be provided in a future HotCPU update."
-                .into(),
+            reason: t("BenchWin_NotConfigured").into(),
         };
     }
 
@@ -74,7 +74,7 @@ pub fn upload_result(
         Ok(c) => c,
         Err(e) => {
             return UploadOutcome::Failed {
-                message: format!("HTTP client error: {e}"),
+                message: tf("Bench_UploadFailed", &[&e.to_string()]),
             }
         }
     };
@@ -98,17 +98,16 @@ pub fn upload_result(
                 }
             } else if status == 428 {
                 UploadOutcome::Failed {
-                    message: "First upload from this PC — please enter a username above."
-                        .into(),
+                    message: t("BenchWin_FirstUpload").into(),
                 }
             } else {
                 UploadOutcome::Failed {
-                    message: format!("Server returned HTTP {status}: {text}"),
+                    message: tf("BenchWin_ServerError", &[&status.to_string(), &text]),
                 }
             }
         }
         Err(e) => UploadOutcome::Failed {
-            message: format!("Upload failed: {e}"),
+            message: tf("Bench_UploadFailed", &[&e.to_string()]),
         },
     }
 }

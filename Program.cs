@@ -72,7 +72,7 @@ namespace HotCPU
 
             if (!createdNew)
             {
-                MessageBox.Show(
+                RtlLayout.ShowMessage(
                     LocalizationService.GetString("App_AlreadyRunning"),
                     "HotCPU",
                     MessageBoxButtons.OK,
@@ -125,8 +125,8 @@ namespace HotCPU
                 HandleException(ex, "Main");
                 try
                 {
-                    MessageBox.Show(
-                        "HotCPU failed to start. Details were written to the log in %LOCALAPPDATA%\\HotCPU\\fatal_error.log",
+                    RtlLayout.ShowMessage(
+                        LocalizationService.Format("App_StartFailed", "%LOCALAPPDATA%\\HotCPU\\fatal_error.log"),
                         "HotCPU",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
