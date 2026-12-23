@@ -29,8 +29,12 @@ fn main() -> eframe::Result<()> {
         return run_headless(cfg);
     }
 
+    let mut viewport = egui::ViewportBuilder::default();
+    if let Some(icon) = app_icon() {
+        viewport = viewport.with_icon(icon);
+    }
     let options = eframe::NativeOptions {
-        viewport: egui::ViewportBuilder::default()
+        viewport: viewport
             .with_inner_size([1180.0, 820.0])
             .with_min_inner_size([940.0, 660.0])
             .with_title("HotCPU Benchmark"),
@@ -42,6 +46,13 @@ fn main() -> eframe::Result<()> {
         options,
         Box::new(move |_cc| Box::new(HotCpuApp::new(cfg))),
     )
+}
+
+/// HotCPU's icon for the title bar and taskbar, instead of egui's default.
+fn app_icon() -> Option<egui::IconData> {
+    let icon = image::load_from_memory(include_bytes!("../../Images/AppIcon.ico")).ok()?.into_rgba8();
+    let (width, height) = icon.dimensions();
+    Some(egui::IconData { rgba: icon.into_raw(), width, height })
 }
 
 fn run_headless(cfg: Config) -> eframe::Result<()> {
