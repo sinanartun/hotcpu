@@ -44,6 +44,12 @@ Features
 - Start with Windows (optional)
 - Available in 29 languages
 
+Partner Center'daki İngilizce açıklamalarda (iki İngilizce liste) "The app only goes online when..." cümlesini 1.13 ile şununla değiştirin:
+
+> The app only goes online when you choose to install the PawnIO driver or to upload a benchmark score to the leaderboard, and once a day to look for a new version in the Microsoft Store. You can turn that check off.
+
+Diğer 28 dildeki cümle `store/listings/store-listings.json` içinde düzeltildi; Partner Center'a yeniden aktarılması gerekir.
+
 ## Store açıklaması (Türkçe – Açıklama)
 
 > İsteğe bağlı bağımlılık: AMD Ryzen ve bazı Intel işlemcilerde CPU sıcaklığını okumak için ücretsiz, üçüncü taraf PawnIO sürücüsü gerekir (https://github.com/namazso/PawnIO.Setup). HotCPU onsuz da çalışır ve sürücüyü yalnızca siz seçerseniz kurar.
