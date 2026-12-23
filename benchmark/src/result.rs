@@ -54,7 +54,8 @@ pub struct BenchmarkResult {
     pub os_version: String,
     pub arch: String,
     pub display_name: Option<String>,
-    /// Random per-install identifier (see `machine_id_hash`); not derived from hardware or user data.
+    /// Leaderboard identity: the hardware hash HotCPU passes with `--machine-id`, or a random
+    /// per-install identifier (see `machine_id_hash`) when the benchmark is started on its own.
     pub machine_id_hash: String,
     pub started_at_utc: String,
     pub finished_at_utc: String,
@@ -162,7 +163,10 @@ impl BenchmarkResult {
         let json = self
             .to_pretty_json()
             .map_err(|e| format!("serialize: {e}"))?;
-        fs::write(path, json).map_err(|e| format!("write: {e}"))
+        // Renamed into place: HotCPU watches this file and must never read half of it.
+        let tmp = path.with_extension("json.tmp");
+        fs::write(&tmp, json).map_err(|e| format!("write: {e}"))?;
+        fs::rename(&tmp, path).map_err(|e| format!("rename: {e}"))
     }
 }
 

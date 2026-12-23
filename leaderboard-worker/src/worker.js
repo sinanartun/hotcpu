@@ -1,10 +1,11 @@
 import LEADERBOARD_HTML from "./leaderboard.html";
 
 // The leaderboard ranks one benchmark kind. Scores of the retired 4-stage suite, which older
-// HotCPU versions still upload, are on another scale: they stay in their own, unlisted table.
+// HotCPU versions still upload, are on another scale. They are refused with an explanation, because
+// a rank among scores nobody can see is misleading. Earlier ones stay in the unlisted "benchmarks" table.
 const RANKED_KIND = "cpu-raytrace-mt-v5";
 const RANKED_TABLE = "benchmarks_raytrace_v5";
-const RETIRED_TABLE = "benchmarks";
+const RETIRED_KIND_ERROR = "This score comes from an older HotCPU benchmark that is no longer ranked. Update HotCPU, run the benchmark again and publish the new score.";
 
 const MAX_BODY_BYTES = 16384;
 const CORS_HEADERS = {
@@ -69,6 +70,7 @@ async function handleSubmitBenchmark(request, db) {
   const baselineDevice = "Apollo Moon Computer";
   const appVersion = sanitizeText(body.appVersion || "", 32);
   const benchmarkKind = sanitizeText(body.benchmarkKind || "cpu-unified-v4", 48) || "cpu-unified-v4";
+  if (benchmarkKind !== RANKED_KIND) return jsonResponse({ ok: false, error: RETIRED_KIND_ERROR }, 409);
   const physicalCores = Math.max(0, Math.min(512, Math.trunc(Number(body.physicalCores) || 0)));
   const logicalProcessors = Math.max(0, Math.min(1024, Math.trunc(Number(body.logicalProcessors) || 0)));
   const totalMemoryMb = Math.max(0, Math.min(16777216, Math.trunc(Number(body.totalMemoryMb) || 0)));
@@ -78,7 +80,7 @@ async function handleSubmitBenchmark(request, db) {
   const peakTempC = peakTempRaw != null && Number.isFinite(peakTempRaw) && peakTempRaw > 0 && peakTempRaw < 150 ? Math.round(peakTempRaw * 10) / 10 : null;
   const peakPowerRaw = body.peakPowerW != null ? Number(body.peakPowerW) : null;
   const peakPowerW = peakPowerRaw != null && Number.isFinite(peakPowerRaw) && peakPowerRaw > 0 && peakPowerRaw < 2000 ? Math.round(peakPowerRaw * 10) / 10 : null;
-  const table = benchmarkKind === RANKED_KIND ? RANKED_TABLE : RETIRED_TABLE;
+  const table = RANKED_TABLE;
   const now = new Date().toISOString();
   const existing = await db.prepare(`SELECT display_name, best_score, run_count FROM ${table} WHERE machine_id = ?`).bind(machineId).first();
   if (!existing) {

@@ -1,6 +1,6 @@
 # HotCPU Benchmark (Rust)
 
-Multi-threaded CPU ray-tracing benchmark used by HotCPU for local scoring and (later) remote leaderboard uploads.
+Multi-threaded CPU ray-tracing benchmark used by HotCPU for local scoring and optional leaderboard uploads.
 
 ## Build
 
@@ -12,6 +12,7 @@ cargo build --release
 Binary: `target/release/hotcpu-benchmark.exe`
 
 HotCPU copies this into its output folder as `benchmark/hotcpu-benchmark.exe` when present.
+`publish.ps1` and `publish_store.ps1` build it first and stop if that fails.
 
 ## Run
 
@@ -22,7 +23,7 @@ cargo run --release
 # Headless (JSON on stdout + file)
 cargo run --release -- --headless --output %LOCALAPPDATA%\HotCPU\benchmark-last-result.json
 
-# With upload (when your remote site is ready)
+# With upload
 cargo run --release -- --auto-start --upload-url https://example.com/api/benchmarks --display-name "Alice"
 ```
 
@@ -57,17 +58,20 @@ Written to `%LOCALAPPDATA%\HotCPU\benchmark-last-result.json` by default:
 | `pixels` / `samples` | Work completed during the window |
 | `cpuName`, `logicalProcessors`, `physicalCores`, `totalMemoryMb` | System info |
 | `displayName` | Optional public name |
-| `machineIdHash` | Non-serial fingerprint for de-dupe |
+| `machineIdHash` | One entry per PC: the `--machine-id` value from HotCPU (SHA-256 of CPU ID, board serial and system UUID), or a random ID when run on its own |
 | `startedAtUtc` / `finishedAtUtc` | ISO-ish UTC timestamps |
 
-## Upload API (for your remote site)
+## Upload API
 
-`POST` to the configured URL with `Content-Type: application/json` and the result body above.
+`POST` to the configured URL with `Content-Type: application/json` and the body built by
+`upload_body` in `src/upload.rs`. It has fewer fields than the result file: no operating system, CPU
+clock or timestamps. The privacy policy (`website/privacy.html`) lists what is sent, so update
+both together. The server is in `leaderboard-worker/`; it only accepts the current benchmark kind.
 
 - **2xx** → treated as success  
 - Anything else → shown as failure in the UI  
 
-Leave the upload URL empty in HotCPU Settings until the site is ready; users can still race and save results locally.
+Without `--upload-url` results are only saved locally.
 
 ## CLI flags
 
@@ -80,6 +84,8 @@ Leave the upload URL empty in HotCPU Settings until the site is ready; users can
 | `--upload-url <URL>` | Leaderboard endpoint |
 | `--display-name <NAME>` | Optional name |
 | `--output <PATH>` | Results file path |
+| `--machine-id <ID>` | Leaderboard identity passed by HotCPU |
+| `--thermals <PATH>` | Peak temperature and power of the last run, written by HotCPU and added to the upload |
 | `--app-version <VER>` | Embedded HotCPU version |
 | `--theme <PALETTE>` | Window colors; HotCPU passes its selected theme |
 

@@ -128,6 +128,61 @@ namespace HotCPU.Tests
         }
 
         [Fact]
+        public void EachRun_IsRecordedWithOnlyItsOwnTemperatures()
+        {
+            string dir = Path.Combine(Path.GetTempPath(), $"hotcpu-bench-{Guid.NewGuid():N}");
+            Directory.CreateDirectory(dir);
+            try
+            {
+                string result = Path.Combine(dir, "result.json");
+                string thermals = Path.Combine(dir, "thermals.json");
+                string history = Path.Combine(dir, "history.json");
+                var start = new DateTime(2026, 12, 23, 12, 0, 0, DateTimeKind.Utc);
+                var recorder = new BenchmarkThermalRecorder();
+                DateTime lastWrite = DateTime.MinValue;
+
+                void Measure(int second, float temp) => recorder.Record(
+                    new TemperatureReading(temp, "CPU", null, new List<HardwareTemps>(), CpuSensorStatus.Available),
+                    start.AddSeconds(second));
+                BenchmarkRunEntry? Finish(int from, int to, long samples)
+                {
+                    File.WriteAllText(result, $$"""
+                        {"benchmarkKind":"cpu-raytrace-mt-v5","score":1,"samples":{{samples}},
+                         "startedAtUtc":"{{start.AddSeconds(from):yyyy-MM-ddTHH:mm:ssZ}}",
+                         "finishedAtUtc":"{{start.AddSeconds(to):yyyy-MM-ddTHH:mm:ssZ}}"}
+                        """);
+                    File.SetLastWriteTimeUtc(result, start.AddSeconds(to));
+                    return BenchmarkManager.TryRecordNewResult(result, thermals, recorder, ref lastWrite, history);
+                }
+
+                Measure(0, 40f);   // window open, nothing running
+                Measure(20, 90f);
+                Measure(40, 94f);
+                var first = Finish(15, 45, 1);
+                Assert.Equal(94.0, first!.Thermals!.PeakCpuTempC);
+                Assert.Equal(92.0, first.Thermals.AvgCpuTempC);
+                Assert.Contains("\"peakTempC\":94", File.ReadAllText(thermals));
+                Assert.Contains("\"peakPowerW\":null", File.ReadAllText(thermals));
+
+                // The same file is not recorded twice.
+                Assert.Null(BenchmarkManager.TryRecordNewResult(result, thermals, recorder, ref lastWrite, history));
+
+                Measure(70, 45f);
+                Measure(120, 80f);
+                var second = Finish(100, 130, 2);
+                Assert.Equal(80.0, second!.Thermals!.PeakCpuTempC);
+
+                var saved = BenchmarkHistoryStore.LoadHistory(history);
+                Assert.Equal(2, saved.Count);
+                Assert.Equal(94.0, saved[1].Thermals!.PeakCpuTempC);
+            }
+            finally
+            {
+                try { Directory.Delete(dir, recursive: true); } catch { }
+            }
+        }
+
+        [Fact]
         public void ThermalRecorder_ComputesPeakAndAverageTempAndPower()
         {
             var recorder = new BenchmarkThermalRecorder();

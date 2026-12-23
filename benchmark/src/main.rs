@@ -92,7 +92,7 @@ fn run_headless(cfg: Config) -> eframe::Result<()> {
     }
 
     if cfg.auto_upload {
-        match upload_result(&cfg.upload_url, &result) {
+        match upload_result(&cfg.upload_url, &result, cfg.thermals_path.as_deref()) {
             UploadOutcome::Success { status, .. } => {
                 eprintln!("Upload OK (HTTP {status})");
             }

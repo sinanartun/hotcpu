@@ -120,15 +120,17 @@ namespace HotCPU
     /// </summary>
     internal sealed class BenchmarkThermalRecorder
     {
-        private readonly object _lock = new();
-        private double _peakTemp;
-        private double _sumTemp;
-        private int _tempSamples;
-        private double _peakPower;
-        private double _sumPower;
-        private int _powerSamples;
+        // The benchmark window can stay open for hours; one run takes 30 seconds.
+        private static readonly TimeSpan Keep = TimeSpan.FromMinutes(5);
 
-        public void Record(TemperatureReading? reading)
+        private readonly record struct Sample(DateTime Utc, double? TempC, double? PowerW);
+
+        private readonly object _lock = new();
+        private readonly Queue<Sample> _samples = new();
+
+        public void Record(TemperatureReading? reading) => Record(reading, DateTime.UtcNow);
+
+        internal void Record(TemperatureReading? reading, DateTime utc)
         {
             if (reading == null) return;
 
@@ -154,41 +156,46 @@ namespace HotCPU
                 }
             }
 
+            bool hasTemp = reading.HasCpuTemperature && reading.Temperature > 0 && reading.Temperature < 150f;
+            if (!hasTemp && cpuPower <= 0) return;
+
             lock (_lock)
             {
-                if (reading.HasCpuTemperature && reading.Temperature > 0 && reading.Temperature < 150f)
-                {
-                    double t = reading.Temperature;
-                    if (t > _peakTemp) _peakTemp = t;
-                    _sumTemp += t;
-                    _tempSamples++;
-                }
-
-                if (cpuPower > 0)
-                {
-                    if (cpuPower > _peakPower) _peakPower = cpuPower;
-                    _sumPower += cpuPower;
-                    _powerSamples++;
-                }
+                _samples.Enqueue(new Sample(utc, hasTemp ? reading.Temperature : null, cpuPower > 0 ? cpuPower : null));
+                while (utc - _samples.Peek().Utc > Keep) _samples.Dequeue();
             }
         }
 
-        public BenchmarkThermalSnapshot? BuildSnapshot()
+        /// <summary>
+        /// Peaks and averages of one run. The benchmark writes its times in
+        /// whole seconds, so the end is extended to the end of that second.
+        /// </summary>
+        public BenchmarkThermalSnapshot? BuildSnapshot(BenchmarkResult run)
         {
-            lock (_lock)
-            {
-                if (_tempSamples == 0 && _powerSamples == 0)
-                    return null;
+            const DateTimeStyles utc = DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal;
+            if (!DateTime.TryParse(run.StartedAtUtc, CultureInfo.InvariantCulture, utc, out var from) ||
+                !DateTime.TryParse(run.FinishedAtUtc, CultureInfo.InvariantCulture, utc, out var to))
+                return null;
+            return BuildSnapshot(from, to.AddSeconds(1));
+        }
 
-                double avgTemp = _tempSamples > 0 ? _sumTemp / _tempSamples : 0;
-                double avgPower = _powerSamples > 0 ? _sumPower / _powerSamples : 0;
-                return new BenchmarkThermalSnapshot(
-                    PeakCpuTempC: Math.Round(_peakTemp, 1),
-                    AvgCpuTempC: Math.Round(avgTemp, 1),
-                    PeakCpuPowerW: Math.Round(_peakPower, 1),
-                    AvgCpuPowerW: Math.Round(avgPower, 1),
-                    SampleCount: Math.Max(_tempSamples, _powerSamples));
-            }
+        public BenchmarkThermalSnapshot? BuildSnapshot() => BuildSnapshot(DateTime.MinValue, DateTime.MaxValue);
+
+        private BenchmarkThermalSnapshot? BuildSnapshot(DateTime from, DateTime to)
+        {
+            List<Sample> run;
+            lock (_lock) run = _samples.Where(s => s.Utc >= from && s.Utc <= to).ToList();
+
+            var temps = run.Where(s => s.TempC != null).Select(s => s.TempC!.Value).ToList();
+            var powers = run.Where(s => s.PowerW != null).Select(s => s.PowerW!.Value).ToList();
+            if (temps.Count == 0 && powers.Count == 0) return null;
+
+            return new BenchmarkThermalSnapshot(
+                PeakCpuTempC: Math.Round(temps.DefaultIfEmpty().Max(), 1),
+                AvgCpuTempC: Math.Round(temps.DefaultIfEmpty().Average(), 1),
+                PeakCpuPowerW: Math.Round(powers.DefaultIfEmpty().Max(), 1),
+                AvgCpuPowerW: Math.Round(powers.DefaultIfEmpty().Average(), 1),
+                SampleCount: Math.Max(temps.Count, powers.Count));
         }
     }
 
@@ -198,6 +205,12 @@ namespace HotCPU
     internal static class BenchmarkHistoryStore
     {
         public const int MaxEntries = 20;
+
+        /// <summary>The only benchmark kind the leaderboard ranks.</summary>
+        public const string RankedKind = "cpu-raytrace-mt-v5";
+
+        // The history is updated from the UI and from the benchmark watcher.
+        private static readonly object RecordLock = new();
 
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
@@ -251,7 +264,11 @@ namespace HotCPU
 
         public static List<BenchmarkRunEntry> RecordRun(BenchmarkRunEntry entry, string? path = null)
         {
-            string target = path ?? DefaultHistoryPath;
+            lock (RecordLock) return RecordRunCore(entry, path ?? DefaultHistoryPath);
+        }
+
+        private static List<BenchmarkRunEntry> RecordRunCore(BenchmarkRunEntry entry, string target)
+        {
             var history = LoadHistory(target);
 
             // Deduplicate by FinishedAtUtc + Samples so refreshing the same result file

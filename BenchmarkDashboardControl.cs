@@ -40,6 +40,11 @@ namespace HotCPU
         private readonly TextBox _nameBox;
         private readonly Panel _nameWrap;
 
+        private const string PublishHint = "Publish shares your score to hotcpu.github.rocks/leaderboard using an anonymous hardware ID.";
+        private const string RetiredHint = "Your latest result is from an older benchmark that is no longer ranked. Run the benchmark again to publish.";
+
+        private string? _hintShownFor;
+
         private List<BenchmarkRunEntry> _history = new();
         private string? _enginePath;
         private bool _isRunning;
@@ -153,7 +158,7 @@ namespace HotCPU
 
             _publishStatusLabel = new Label
             {
-                Text = "Publish shares your score to hotcpu.github.rocks/leaderboard using an anonymous hardware ID.",
+                Text = PublishHint,
                 Font = _fontSmall,
                 Location = new Point(x, y),
                 AutoSize = true,
@@ -303,11 +308,22 @@ namespace HotCPU
             _isRunning = BenchmarkManager.IsRunning;
             _history = BenchmarkManager.SyncAndLoadHistory();
 
+            // Keep the outcome of an upload on screen until there is a new result.
+            string? latest = _history.Count > 0 ? _history[0].Result.FinishedAtUtc : null;
+            if (!_isPublishing && latest != _hintShownFor)
+            {
+                _hintShownFor = latest;
+                _publishStatusLabel.Text = _history.Count > 0 && !LatestIsRanked ? RetiredHint : PublishHint;
+                _publishStatusLabel.ForeColor = ThemeHelper.GetTheme(_settings).DimText;
+            }
             UpdateStatusControls();
             _heroCard.Invalidate();
             _historyCard.Invalidate();
             LayoutResponsiveWidths();
         }
+
+        private bool LatestIsRanked =>
+            _history.Count > 0 && _history[0].Result.BenchmarkKind == BenchmarkHistoryStore.RankedKind;
 
         public void ApplyTheme()
         {
@@ -356,11 +372,11 @@ namespace HotCPU
 
             if (_isRunning)
             {
-                _statusPill.Text = "● Running…";
+                _statusPill.Text = "● Benchmark Open";
                 var (fill, _, text) = ThemeHelper.GetReadableBadgeColors(theme.Accent, theme, theme.Background);
                 _statusPill.ForeColor = text;
                 _statusPill.BackColor = fill;
-                _toolTip.SetToolTip(_statusPill, "Benchmark race is in progress. Results will appear automatically when finished.");
+                _toolTip.SetToolTip(_statusPill, "The benchmark window is open. Each result appears here as soon as its race finishes.");
             }
             else if (hasEngine)
             {
@@ -382,8 +398,8 @@ namespace HotCPU
             }
 
             _runButton.Enabled = hasEngine && !_isRunning;
-            _runButton.Text = _isRunning ? "Running…" : "Run Benchmark";
-            _publishButton.Enabled = _history.Count > 0 && !_isRunning && !_isPublishing;
+            _runButton.Text = _isRunning ? "Benchmark Open" : "Run Benchmark";
+            _publishButton.Enabled = LatestIsRanked && !_isPublishing;
             _publishButton.Text = _isPublishing ? "Publishing…" : "Publish Score";
             _copyButton.Enabled = _history.Count > 0;
             _clearHistoryButton.Enabled = _history.Count > 0;
@@ -405,7 +421,7 @@ namespace HotCPU
 
         private async void OnPublishClicked(object? sender, EventArgs e)
         {
-            if (_history.Count == 0 || _isPublishing) return;
+            if (!LatestIsRanked || _isPublishing) return;
 
             _settings.BenchmarkDisplayName = DisplayName;
             _settings.Save();
@@ -605,7 +621,7 @@ namespace HotCPU
             UpdateStatusControls();
         }
 
-        private void OnBenchmarkRunCompleted(BenchmarkRunEntry? entry)
+        private void OnBenchmarkRunCompleted(BenchmarkRunEntry entry)
         {
             if (IsDisposed) return;
             if (InvokeRequired)

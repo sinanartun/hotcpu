@@ -5,6 +5,8 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text.Json;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace HotCPU
@@ -13,7 +15,7 @@ namespace HotCPU
     /// Locates, launches, and tracks the Rust HotCPU benchmark executable.
     /// While a benchmark is active, captures live CPU temperature &amp; power
     /// peaks from <see cref="TemperatureService"/>, persists run history, and
-    /// notifies UI listeners automatically when the race finishes.
+    /// notifies UI listeners as soon as each race finishes.
     /// </summary>
     internal static class BenchmarkManager
     {
@@ -23,7 +25,7 @@ namespace HotCPU
         private static readonly object _runLock = new();
         private static Process? _activeProcess;
 
-        /// <summary>True while a benchmark process launched by HotCPU is still running.</summary>
+        /// <summary>True while a benchmark window launched by HotCPU is open.</summary>
         public static bool IsRunning
         {
             get
@@ -37,11 +39,11 @@ namespace HotCPU
             }
         }
 
-        /// <summary>Raised when a benchmark starts (true) or finishes (false).</summary>
+        /// <summary>Raised when the benchmark window opens (true) or closes (false).</summary>
         public static event Action<bool>? RunStateChanged;
 
-        /// <summary>Raised after the benchmark process exits and any new result has been recorded.</summary>
-        public static event Action<BenchmarkRunEntry?>? RunCompleted;
+        /// <summary>Raised after each finished run, once its result has been recorded.</summary>
+        public static event Action<BenchmarkRunEntry>? RunCompleted;
 
         public static bool IsAvailable() => !string.IsNullOrEmpty(FindBenchmarkExecutable());
 
@@ -52,6 +54,13 @@ namespace HotCPU
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "HotCPU",
             "benchmark-last-result.json");
+
+        /// <summary>
+        /// Written by HotCPU after each race: the peak temperature and power of
+        /// that run, which the benchmark window adds to its upload.
+        /// </summary>
+        public static string LastThermalsPath => Path.Combine(
+            Path.GetDirectoryName(LastResultsPath)!, "benchmark-last-thermals.json");
 
         public static string? FindBenchmarkExecutable()
         {
@@ -171,9 +180,23 @@ namespace HotCPU
                     _activeProcess = process;
                 }
 
-                process.EnableRaisingEvents = true;
-                process.Exited += (_, _) =>
+                _ = Task.Run(() =>
                 {
+                    // One window can run the test several times, so results are
+                    // picked up while it is open, not when it closes.
+                    bool exited = false;
+                    while (!exited)
+                    {
+                        try { exited = process.WaitForExit(500); }
+                        catch { exited = true; }
+
+                        var completed = TryRecordNewResult(LastResultsPath, LastThermalsPath, thermalRecorder, ref previousWriteUtc);
+                        if (completed != null)
+                        {
+                            try { RunCompleted?.Invoke(completed); } catch { }
+                        }
+                    }
+
                     if (temperatureService != null && tempHandler != null)
                         temperatureService.TemperatureChanged -= tempHandler;
 
@@ -183,28 +206,8 @@ namespace HotCPU
                             _activeProcess = null;
                     }
                     try { process.Dispose(); } catch { }
-
-                    BenchmarkRunEntry? completedEntry = null;
-                    try
-                    {
-                        if (File.Exists(LastResultsPath) && File.GetLastWriteTimeUtc(LastResultsPath) > previousWriteUtc)
-                        {
-                            var result = BenchmarkHistoryStore.TryLoadLastResult(LastResultsPath);
-                            if (result != null)
-                            {
-                                completedEntry = new BenchmarkRunEntry(result, thermalRecorder.BuildSnapshot());
-                                BenchmarkHistoryStore.RecordRun(completedEntry);
-                            }
-                        }
-                    }
-                    catch (Exception ex)
-                    {
-                        DebugLog.Error("Benchmark", "Failed to process completed benchmark result", ex);
-                    }
-
                     try { RunStateChanged?.Invoke(false); } catch { }
-                    try { RunCompleted?.Invoke(completedEntry); } catch { }
-                };
+                });
 
                 try { RunStateChanged?.Invoke(true); } catch { }
                 return true;
@@ -219,6 +222,54 @@ namespace HotCPU
                     MessageBoxIcon.Error);
                 return false;
             }
+        }
+
+        /// <summary>
+        /// Records the result file if it changed since <paramref name="lastWriteUtc"/>,
+        /// with the temperatures and power measured during that run.
+        /// </summary>
+        internal static BenchmarkRunEntry? TryRecordNewResult(
+            string resultPath,
+            string thermalsPath,
+            BenchmarkThermalRecorder recorder,
+            ref DateTime lastWriteUtc,
+            string? historyPath = null)
+        {
+            try
+            {
+                if (!File.Exists(resultPath)) return null;
+                DateTime writeUtc = File.GetLastWriteTimeUtc(resultPath);
+                if (writeUtc <= lastWriteUtc) return null;
+                lastWriteUtc = writeUtc;
+
+                var result = BenchmarkHistoryStore.TryLoadLastResult(resultPath);
+                if (result == null) return null;
+
+                var entry = new BenchmarkRunEntry(result, recorder.BuildSnapshot(result));
+                WriteThermals(thermalsPath, entry);
+                BenchmarkHistoryStore.RecordRun(entry, historyPath);
+                return entry;
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Error("Benchmark", "Failed to process completed benchmark result", ex);
+                return null;
+            }
+        }
+
+        private static void WriteThermals(string path, BenchmarkRunEntry entry)
+        {
+            static double? Positive(double? v) => v > 0 ? v : null;
+            string json = JsonSerializer.Serialize(new
+            {
+                finishedAtUtc = entry.Result.FinishedAtUtc,
+                peakTempC = Positive(entry.Thermals?.PeakCpuTempC),
+                peakPowerW = Positive(entry.Thermals?.PeakCpuPowerW),
+            });
+            // Renamed into place, so the benchmark never reads half a file.
+            string tmp = path + ".tmp";
+            File.WriteAllText(tmp, json);
+            File.Move(tmp, path, overwrite: true);
         }
 
         /// <summary>Human-readable command line, for logging only.</summary>
@@ -237,6 +288,7 @@ namespace HotCPU
             {
                 "--app-version", version,
                 "--output", output,
+                "--thermals", LastThermalsPath,
                 "--upload-url", uploadUrl,
                 "--machine-id", machineId,
                 "--theme", BuildThemeArg(ThemeHelper.GetTheme(settings)),

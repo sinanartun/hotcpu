@@ -13,6 +13,8 @@ pub struct Config {
     pub display_name: String,
     pub machine_id: Option<String>,
     pub output_path: PathBuf,
+    /// Peak temperature and power of the last run, written by HotCPU when a race finishes.
+    pub thermals_path: Option<PathBuf>,
     pub app_version: String,
     /// Color palette, see [`crate::theme::Theme::parse`].
     pub theme: Option<String>,
@@ -31,6 +33,7 @@ impl Default for Config {
             display_name: String::new(),
             machine_id: None,
             output_path: crate::result::default_results_path(),
+            thermals_path: None,
             app_version: env!("CARGO_PKG_VERSION").to_string(),
             theme: None,
         }
@@ -84,6 +87,7 @@ impl Config {
                         cfg.output_path = PathBuf::from(v);
                     }
                 }
+                "--thermals" => cfg.thermals_path = args.next().map(PathBuf::from),
                 "--app-version" => {
                     if let Some(v) = args.next() {
                         cfg.app_version = v;
@@ -137,6 +141,7 @@ OPTIONS:
   --upload-url <URL>      Remote leaderboard endpoint (POST JSON)
   --display-name <NAME>   Optional public name on the leaderboard
   --output <PATH>         Where to write benchmark-last-result.json
+  --thermals <PATH>       Peak temperature and power of the last run, written by HotCPU
   --app-version <VER>     HotCPU app version string embedded in the payload
   --theme <PALETTE>       Window colors, e.g. dark=1,background=202020,accent=FFA500
   -h, --help              Show this help

@@ -226,13 +226,14 @@ impl HotCpuApp {
             return;
         }
         let url = self.cfg.upload_url.clone();
+        let thermals = self.cfg.thermals_path.clone();
         let (tx, rx) = channel();
         self.upload_rx = Some(rx);
         self.status_message = "Uploading benchmark result…".into();
         let ctx_clone = ctx.clone();
 
         thread::spawn(move || {
-            let outcome = upload_result(&url, &res);
+            let outcome = upload_result(&url, &res, thermals.as_deref());
             let _ = tx.send(outcome);
             ctx_clone.request_repaint();
         });
