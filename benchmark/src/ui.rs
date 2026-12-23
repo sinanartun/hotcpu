@@ -449,13 +449,8 @@ pub fn draw_race_track(
         Stroke::new(3.0_f32, if clamped >= 0.999 { ACCENT_GREEN } else { TEXT_PRIMARY }),
     );
 
-    // Racer icon with soft glow halo
+    // Racer icon
     let current_x = track_rect.left() + fill_w;
-    painter.circle_filled(
-        egui::pos2(current_x, track_rect.center().y),
-        14.0,
-        Color32::from_rgba_unmultiplied(255, 140, 66, 48),
-    );
 
     if let Some(texture) = racer_texture {
         let icon_size = 24.0;
