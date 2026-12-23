@@ -282,7 +282,7 @@ namespace HotCPU
         internal static List<string> BuildArgList(AppSettings settings)
         {
             string output = LastResultsPath;
-            string version = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "0.0.0";
+            string version = AppVersion.Display;
             string uploadUrl = BenchmarkLeaderboardClient.ResolveApiUrl(settings);
             string machineId = HardwareIdentity.GetMachineHardwareId();
 

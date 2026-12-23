@@ -7,7 +7,7 @@ const RANKED_KIND = "cpu-raytrace-mt-v5";
 const RANKED_TABLE = "benchmarks_raytrace_v5";
 const RETIRED_KIND_ERROR = "This score comes from an older HotCPU benchmark that is no longer ranked. Update HotCPU, run the benchmark again and publish the new score.";
 
-// Hardware details a user may publish since HotCPU 1.0.13: field in the upload, column, longest text.
+// Hardware details a user may publish since HotCPU 1.13: field in the upload, column, longest text.
 const HARDWARE_FIELDS = [
   ["motherboard", "motherboard", 120],
   ["memory", "memory_modules", 200],

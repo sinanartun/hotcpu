@@ -397,7 +397,7 @@ namespace HotCPU
                 Location = new Point(8, 2),
                 BackColor = Color.Transparent,
             };
-            string ver = typeof(SettingsForm).Assembly.GetName().Version?.ToString(3) ?? "1.0";
+            string ver = AppVersion.Display;
             _brandVersionLabel = new Label
             {
                 Text = $"v{ver}",

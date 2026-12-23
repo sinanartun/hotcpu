@@ -1,11 +1,12 @@
-# HotCPU 1.0.12.0 – Microsoft Store gönderimi
+# HotCPU 1.13 (paket 1.13.0.0) – Microsoft Store gönderimi
 
-Yükleme dosyası: `HotCPU.Package\AppPackages\hotcpuPublish_1.0.12.0_x64_bundle.msixupload` (yaklaşık 85 MB)
+Yükleme dosyası: `HotCPU.Package\AppPackages\hotcpuPublish_1.13.0.0_x64_bundle.msixupload` (yaklaşık 85 MB)
 Yeniden derlemek için: `.\publish_store.ps1` (önce Rust benchmark'ını da derler; Rust kurulu olmalıdır)
+Sürüm adı kısa yazılır (1.13, düzeltme için 1.13.1). Paket ise dört sayı ister ve Store son sayının 0 olmasını şart koşar, bu yüzden paket sürümü 1.13.0.0 olur. Uygulama, web sitesi ve sıralama tablosu 1.13 gösterir.
 Derlemeden önce sürümü `HotCPU.csproj`, `HotCPU.Package\Package.appxmanifest`, `benchmark\Cargo.toml` ve `benchmark\Cargo.lock` içinde yükseltin.
 
 Paket kimliği, Partner Center'da zaten ayrılmış olan uygulamayla eşleşiyor:
-`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.0.12.0`.
+`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.13.0.0`.
 Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına gerek yoktur.
 
 ---
@@ -14,7 +15,7 @@ Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına g
 
 1. https://partner.microsoft.com/dashboard/apps-and-games/overview adresine girin ve **hotcpu** uygulamasını açın.
 2. **Start update** (Güncellemeyi başlat) ile yeni bir gönderim açın.
-3. **Packages** bölümüne `hotcpuPublish_1.0.12.0_x64_bundle.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
+3. **Packages** bölümüne `hotcpuPublish_1.13.0.0_x64_bundle.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
 4. **Store listings** > English (ve Türkçe varsa) bölümünde aşağıdaki **Açıklama** ve **What's new** metinlerini yapıştırın.
 5. **Properties** bölümünde **Privacy policy URL** alanının dolu olduğunu kontrol edin (aşağıya bakın; Win32 uygulamalarında zorunludur).
 6. **Submission options** > **Notes for certification** alanına aşağıdaki sertifikasyon notunu yapıştırın.
@@ -80,13 +81,13 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 
 HotCPU is a Win32 (Desktop Bridge) tray app that reads hardware sensors through LibreHardwareMonitorLib.
 
-Dependency disclosure (policy 10.2.4): on AMD Ryzen and some Intel CPUs, CPU temperature can only be read through the third-party PawnIO kernel driver (https://github.com/namazso/PawnIO.Setup). The driver is NOT bundled in the package. The app works without it (it shows GPU and other sensors, and "--" for CPU). From 1.0.13.0 a single window, "Set up CPU temperature", explains the driver and offers Install and Not now. It opens by itself once, on the first start by hand that finds no driver, and afterwards only from the tray menu, the notification about the missing sensor, the CPU widget or Settings. Nothing is downloaded before the user clicks Install. The app then restarts itself as Administrator, with one Windows UAC prompt, downloads the official signed installer from the PawnIO GitHub release, verifies its SHA-256 and Authenticode signature, runs it and shows the result in the same window. If the user refuses the UAC prompt, nothing is downloaded or installed. PawnIO is installed in its default (restricted) mode, which only allows Administrator processes, so on later starts by hand the app asks to run as Administrator; it never prompts at sign-in, and it stops prompting at startup once the user declines. The dependency is disclosed at the beginning of the Store description.
+Dependency disclosure (policy 10.2.4): on AMD Ryzen and some Intel CPUs, CPU temperature can only be read through the third-party PawnIO kernel driver (https://github.com/namazso/PawnIO.Setup). The driver is NOT bundled in the package. The app works without it (it shows GPU and other sensors, and "--" for CPU). From 1.13 a single window, "Set up CPU temperature", explains the driver and offers Install and Not now. It opens by itself once, on the first start by hand that finds no driver, and afterwards only from the tray menu, the notification about the missing sensor, the CPU widget or Settings. Nothing is downloaded before the user clicks Install. The app then restarts itself as Administrator, with one Windows UAC prompt, downloads the official signed installer from the PawnIO GitHub release, verifies its SHA-256 and Authenticode signature, runs it and shows the result in the same window. If the user refuses the UAC prompt, nothing is downloaded or installed. PawnIO is installed in its default (restricted) mode, which only allows Administrator processes, so on later starts by hand the app asks to run as Administrator; it never prompts at sign-in, and it stops prompting at startup once the user declines. The dependency is disclosed at the beginning of the Store description.
 
 How to test: on a PC without PawnIO, the setup window opens after the first start; choose Not now to use the app without the driver. Right-click the tray icon to open Settings, the desktop widgets and the CPU benchmark. No account or sign-in is required.
 
 Background process: HotCPU starts a second, windowless copy of itself (HotCPU.exe --gpu-worker) that reads the graphics card sensors, so that a crash inside a graphics driver library does not close the app. It ends together with HotCPU.
 
-Network use: the benchmark sends a score to https://hotcpu.github.rocks only when the user clicks Publish or Upload Result. From 1.0.13.0 the user can add hardware details (motherboard, memory, the disk Windows is installed on, graphics card, monitor, mouse and keyboard model names) to the score. They are listed on screen before the upload and can be unticked; serial numbers are not sent. The privacy policy lists every field that is sent.
+Network use: the benchmark sends a score to https://hotcpu.github.rocks only when the user clicks Publish or Upload Result. From 1.13 the user can add hardware details (motherboard, memory, the disk Windows is installed on, graphics card, monitor, mouse and keyboard model names) to the score. They are listed on screen before the upload and can be unticked; serial numbers are not sent. The privacy policy lists every field that is sent.
 
 ---
 
@@ -94,7 +95,7 @@ Network use: the benchmark sends a score to https://hotcpu.github.rocks only whe
 
 Store politikası 10.5.1, Win32 (Desktop Bridge) uygulamaları için her zaman bir gizlilik politikası URL'si ister. Partner Center'da URL zaten doluysa ona dokunmayın. Yoksa `https://hotcpu.github.rocks/privacy.html` adresini girin (kaynağı: `website/privacy.html`). Gönderilen alanların tam listesi o sayfadadır.
 
-Partner Center'daki veri toplama sorularını da buna göre yanıtlayın: kullanıcı bir benchmark puanı yayınlarsa görünen ad, puan, işlemci ve bellek bilgisi, en yüksek sıcaklık ve güç, uygulama sürümü ve donanımdan türetilen bir SHA-256 kimliği gönderilir. 1.0.13.0'dan itibaren kullanıcı isterse anakart, bellek, Windows'un kurulu olduğu disk, ekran kartı, monitör, fare ve klavye modelleri de gönderilir. Görünen ad, sonuç ve bu donanım bilgileri herkese açıktır.
+Partner Center'daki veri toplama sorularını da buna göre yanıtlayın: kullanıcı bir benchmark puanı yayınlarsa görünen ad, puan, işlemci ve bellek bilgisi, en yüksek sıcaklık ve güç, uygulama sürümü ve donanımdan türetilen bir SHA-256 kimliği gönderilir. 1.13 sürümünden itibaren kullanıcı isterse anakart, bellek, Windows'un kurulu olduğu disk, ekran kartı, monitör, fare ve klavye modelleri de gönderilir. Görünen ad, sonuç ve bu donanım bilgileri herkese açıktır.
 
 ---
 
