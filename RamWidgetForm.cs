@@ -14,7 +14,7 @@ namespace HotCPU
     /// Persistent, draggable desktop gadget displaying live RAM utilization,
     /// used/available GB, and a live usage trend sparkline.
     /// </summary>
-    internal sealed class RamWidgetForm : Form
+    internal sealed class RamWidgetForm : Form, IArrangeableWidget
     {
         private readonly AppSettings _settings;
         private RamSnapshot _snapshot = new(0, 0, 0, 0, Array.Empty<float>());
@@ -55,6 +55,30 @@ namespace HotCPU
         private Point _dragStartForm;
 
         public bool IsFullscreenSuspended => _fullscreenSuspended;
+        public bool IsDragging => _dragging;
+
+        /// <summary>The user dragged the widget to a new spot, now in <see cref="SavedLocation"/>.</summary>
+        public event Action<IArrangeableWidget>? Dropped;
+
+        public WidgetSlot Slot => WidgetSlot.Ram;
+        public Size BaseSize => MetricWidgetStyleRenderer.GetBaseSize(
+            DesktopWidgetForm.ParseStyle(_settings.WidgetStyle), new Size(BaseWidth, BaseHeight));
+        public Point? SavedLocation
+        {
+            get => _settings.RamWidgetX is int x && _settings.RamWidgetY is int y ? new Point(x, y) : null;
+            set { _settings.RamWidgetX = value?.X; _settings.RamWidgetY = value?.Y; }
+        }
+
+        public void PlaceAt(Point location)
+        {
+            Location = location;
+            // The size depends on the monitor's scale, which is only known once
+            // the window exists there.
+            _ = Handle;
+            ApplyStyleSize();
+            Location = location;
+        }
+
 
         public event Action? ThemeChanged;
         public event Action? HiddenByUser;
@@ -235,8 +259,6 @@ namespace HotCPU
             _topMostItem.Checked = _settings.WidgetTopMost;
             _lockItem.Checked = _settings.WidgetLocked;
             ApplyStyleSize();
-            if (!_settings.RamWidgetX.HasValue || !_settings.RamWidgetY.HasValue)
-                RestorePosition();
             RefreshTheme();
         }
 
@@ -321,17 +343,9 @@ namespace HotCPU
         private void RestorePosition()
         {
             var area = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1920, 1080);
-            if (!_settings.RamWidgetX.HasValue || !_settings.RamWidgetY.HasValue)
-            {
-                int margin = Px(20);
-                int x = Math.Max(area.Left + margin, area.Right - (Width * 2) - (margin * 2));
-                int y = area.Top + margin + Px(282);
-                Location = ClampToWorkingArea(new Point(x, y));
-            }
-            else
-            {
-                Location = ClampToWorkingArea(new Point(_settings.RamWidgetX.Value, _settings.RamWidgetY.Value));
-            }
+            Location = SavedLocation is Point saved
+                ? ClampToWorkingArea(saved)
+                : WidgetLayout.DefaultLocation(Slot, area, Size, DpiScale);
         }
 
         private Point ClampToWorkingArea(Point pt)
@@ -414,10 +428,11 @@ namespace HotCPU
             if (!_dragging) return;
             _dragging = false;
             Cursor = GetMenuButtonRect().Contains(e.Location) ? Cursors.Hand : Cursors.Default;
+            if (Location == _dragStartForm) return; // A click, not a drag.
             Location = ClampToWorkingArea(Location);
-            _settings.RamWidgetX = Location.X;
-            _settings.RamWidgetY = Location.Y;
+            SavedLocation = Location;
             _settings.Save();
+            Dropped?.Invoke(this);
         }
 
         protected override void OnPaint(PaintEventArgs e)

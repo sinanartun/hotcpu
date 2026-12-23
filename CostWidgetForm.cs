@@ -15,7 +15,7 @@ namespace HotCPU
     /// accumulated session energy (kWh), and estimated electricity cost, styled
     /// with the active <see cref="AppTheme"/>.
     /// </summary>
-    internal sealed class CostWidgetForm : Form
+    internal sealed class CostWidgetForm : Form, IArrangeableWidget
     {
         private readonly AppSettings _settings;
         private readonly SessionPowerTracker _tracker;
@@ -60,6 +60,30 @@ namespace HotCPU
 
         /// <summary>True while hidden because a fullscreen app is active.</summary>
         public bool IsFullscreenSuspended => _fullscreenSuspended;
+        public bool IsDragging => _dragging;
+
+        /// <summary>The user dragged the widget to a new spot, now in <see cref="SavedLocation"/>.</summary>
+        public event Action<IArrangeableWidget>? Dropped;
+
+        public WidgetSlot Slot => WidgetSlot.Cost;
+        public Size BaseSize => MetricWidgetStyleRenderer.GetBaseSize(
+            DesktopWidgetForm.ParseStyle(_settings.WidgetStyle), new Size(BaseWidth, BaseHeight));
+        public Point? SavedLocation
+        {
+            get => _settings.CostWidgetX is int x && _settings.CostWidgetY is int y ? new Point(x, y) : null;
+            set { _settings.CostWidgetX = value?.X; _settings.CostWidgetY = value?.Y; }
+        }
+
+        public void PlaceAt(Point location)
+        {
+            Location = location;
+            // The size depends on the monitor's scale, which is only known once
+            // the window exists there.
+            _ = Handle;
+            ApplyStyleSize();
+            Location = location;
+        }
+
         private Point _dragStartCursor;
         private Point _dragStartForm;
 
@@ -263,8 +287,6 @@ namespace HotCPU
             _topMostItem.Checked = _settings.WidgetTopMost;
             _lockItem.Checked = _settings.WidgetLocked;
             ApplyStyleSize();
-            if (_settings.CostWidgetX is null || _settings.CostWidgetY is null)
-                RestorePosition();
             _snapshot = _tracker.GetSnapshot();
             RefreshTheme();
         }
@@ -350,18 +372,9 @@ namespace HotCPU
         private void RestorePosition()
         {
             var area = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1920, 1080);
-            if (_settings.CostWidgetX is not int savedX || _settings.CostWidgetY is not int savedY)
-            {
-                int margin = Px(20);
-                // Place to the left of the default right-edge CPU/GPU column so it doesn't overlap.
-                int x = Math.Max(area.Left + margin, area.Right - (Width * 2) - (margin * 2));
-                int y = area.Top + margin;
-                Location = ClampToWorkingArea(new Point(x, y));
-            }
-            else
-            {
-                Location = ClampToWorkingArea(new Point(savedX, savedY));
-            }
+            Location = SavedLocation is Point saved
+                ? ClampToWorkingArea(saved)
+                : WidgetLayout.DefaultLocation(Slot, area, Size, DpiScale);
         }
 
         private Point ClampToWorkingArea(Point pt)
@@ -446,10 +459,11 @@ namespace HotCPU
             if (!_dragging) return;
             _dragging = false;
             Cursor = GetMenuButtonRect().Contains(e.Location) ? Cursors.Hand : Cursors.Default;
+            if (Location == _dragStartForm) return; // A click, not a drag.
             Location = ClampToWorkingArea(Location);
-            _settings.CostWidgetX = Location.X;
-            _settings.CostWidgetY = Location.Y;
+            SavedLocation = Location;
             _settings.Save();
+            Dropped?.Invoke(this);
         }
 
         protected override void OnPaint(PaintEventArgs e)

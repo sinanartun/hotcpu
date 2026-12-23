@@ -33,6 +33,10 @@ namespace HotCPU
         private CostWidgetForm? _costWidget;
         private RamWidgetForm? _ramWidget;
         private NetworkWidgetForm? _networkWidget;
+        private readonly WidgetLayoutManager _widgetLayout;
+        private readonly System.Windows.Forms.Timer _displayChangeTimer = new() { Interval = 750 };
+        private bool _widgetLayoutPaused;
+        private bool _displaysChanged;
         private ToolStripMenuItem? _cpuWidgetMenuItem;
         private ToolStripMenuItem? _gpuWidgetMenuItem;
         private ToolStripMenuItem? _costWidgetMenuItem;
@@ -66,12 +70,63 @@ namespace HotCPU
             }
             UpdateTrayIcons();
 
+            _widgetLayout = new WidgetLayoutManager(_settings.Save, GetShownWidgets);
+            _displayChangeTimer.Tick += (_, _) =>
+            {
+                _displayChangeTimer.Stop();
+                _widgetLayout.Update(force: _displaysChanged);
+                _displaysChanged = false;
+            };
+            Microsoft.Win32.SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
+
             // Restore any desktop widgets that were enabled on the previous run.
+            _widgetLayoutPaused = true;
             if (_settings.ShowCpuWidget) SetWidgetVisible(DesktopWidgetKind.Cpu, true, persist: false);
             if (_settings.ShowGpuWidget) SetWidgetVisible(DesktopWidgetKind.Gpu, true, persist: false);
             if (_settings.ShowCostWidget) SetCostWidgetVisible(true, persist: false);
             if (_settings.ShowRamWidget) SetRamWidgetVisible(true, persist: false);
             if (_settings.ShowNetworkWidget) SetNetworkWidgetVisible(true, persist: false);
+            _widgetLayoutPaused = false;
+            UpdateWidgetLayout();
+        }
+
+        private IEnumerable<IArrangeableWidget> GetShownWidgets()
+        {
+            if (_settings.ShowCpuWidget && _cpuWidget != null) yield return _cpuWidget;
+            if (_settings.ShowGpuWidget && _gpuWidget != null) yield return _gpuWidget;
+            if (_settings.ShowCostWidget && _costWidget != null) yield return _costWidget;
+            if (_settings.ShowRamWidget && _ramWidget != null) yield return _ramWidget;
+            if (_settings.ShowNetworkWidget && _networkWidget != null) yield return _networkWidget;
+        }
+
+        private void UpdateWidgetLayout()
+        {
+            if (!_widgetLayoutPaused) _widgetLayout.Update();
+        }
+
+        private void OnDisplaySettingsChanged(object? sender, EventArgs e)
+        {
+            // Windows moves the windows itself while monitors come and go, so
+            // wait until that has settled. May arrive on another thread.
+            try
+            {
+                _uiInvoker.BeginInvoke(() =>
+                {
+                    if (_disposed) return;
+                    _displaysChanged = true;
+                    RestartDisplayChangeTimer();
+                });
+            }
+            catch (InvalidOperationException) { }
+        }
+
+        private void OnWidgetDpiChanged(object? sender, DpiChangedEventArgs e) => RestartDisplayChangeTimer();
+
+        private void RestartDisplayChangeTimer()
+        {
+            if (_disposed) return;
+            _displayChangeTimer.Stop();
+            _displayChangeTimer.Start();
         }
 
         private void OnThemeChangedFromChild()
@@ -104,12 +159,15 @@ namespace HotCPU
                     var widget = new DesktopWidgetForm(kind, _settings);
                     widget.ThemeChanged += OnThemeChangedFromChild;
                     widget.WidgetOptionsChanged += SyncAllWidgetOptions;
+                    widget.Dropped += _widgetLayout.OnDropped;
+                    widget.DpiChanged += OnWidgetDpiChanged;
                     widget.HiddenByUser += hiddenKind =>
                     {
                         if (hiddenKind == DesktopWidgetKind.Cpu && _cpuWidgetMenuItem != null)
                             _cpuWidgetMenuItem.Checked = false;
                         if (hiddenKind == DesktopWidgetKind.Gpu && _gpuWidgetMenuItem != null)
                             _gpuWidgetMenuItem.Checked = false;
+                        UpdateWidgetLayout();
                     };
                     slot = widget;
                 }
@@ -132,6 +190,7 @@ namespace HotCPU
                 _cpuWidgetMenuItem.Checked = visible;
             if (kind == DesktopWidgetKind.Gpu && _gpuWidgetMenuItem != null)
                 _gpuWidgetMenuItem.Checked = visible;
+            UpdateWidgetLayout();
         }
 
         private void SetCostWidgetVisible(bool visible, bool persist = true)
@@ -149,10 +208,13 @@ namespace HotCPU
                     var widget = new CostWidgetForm(_settings, _powerTracker);
                     widget.ThemeChanged += OnThemeChangedFromChild;
                     widget.WidgetOptionsChanged += SyncAllWidgetOptions;
+                    widget.Dropped += _widgetLayout.OnDropped;
+                    widget.DpiChanged += OnWidgetDpiChanged;
                     widget.HiddenByUser += () =>
                     {
                         if (_costWidgetMenuItem != null)
                             _costWidgetMenuItem.Checked = false;
+                        UpdateWidgetLayout();
                     };
                     _costWidget = widget;
                 }
@@ -170,6 +232,7 @@ namespace HotCPU
 
             if (_costWidgetMenuItem != null)
                 _costWidgetMenuItem.Checked = visible;
+            UpdateWidgetLayout();
         }
 
         private void SyncAllWidgetOptions()
@@ -179,6 +242,7 @@ namespace HotCPU
             _costWidget?.SyncOptionsFromSettings();
             _ramWidget?.SyncOptionsFromSettings();
             _networkWidget?.SyncOptionsFromSettings();
+            UpdateWidgetLayout();
         }
 
         private void SetRamWidgetVisible(bool visible, bool persist = true)
@@ -196,10 +260,13 @@ namespace HotCPU
                     var widget = new RamWidgetForm(_settings);
                     widget.ThemeChanged += OnThemeChangedFromChild;
                     widget.WidgetOptionsChanged += SyncAllWidgetOptions;
+                    widget.Dropped += _widgetLayout.OnDropped;
+                    widget.DpiChanged += OnWidgetDpiChanged;
                     widget.HiddenByUser += () =>
                     {
                         if (_ramWidgetMenuItem != null)
                             _ramWidgetMenuItem.Checked = false;
+                        UpdateWidgetLayout();
                     };
                     _ramWidget = widget;
                 }
@@ -217,6 +284,7 @@ namespace HotCPU
 
             if (_ramWidgetMenuItem != null)
                 _ramWidgetMenuItem.Checked = visible;
+            UpdateWidgetLayout();
         }
 
         private void SetNetworkWidgetVisible(bool visible, bool persist = true)
@@ -234,10 +302,13 @@ namespace HotCPU
                     var widget = new NetworkWidgetForm(_settings, _systemMetricsTracker);
                     widget.ThemeChanged += OnThemeChangedFromChild;
                     widget.WidgetOptionsChanged += SyncAllWidgetOptions;
+                    widget.Dropped += _widgetLayout.OnDropped;
+                    widget.DpiChanged += OnWidgetDpiChanged;
                     widget.HiddenByUser += () =>
                     {
                         if (_networkWidgetMenuItem != null)
                             _networkWidgetMenuItem.Checked = false;
+                        UpdateWidgetLayout();
                     };
                     _networkWidget = widget;
                 }
@@ -255,6 +326,7 @@ namespace HotCPU
 
             if (_networkWidgetMenuItem != null)
                 _networkWidgetMenuItem.Checked = visible;
+            UpdateWidgetLayout();
         }
 
         private bool IsFullscreenPauseActive()
@@ -753,6 +825,7 @@ namespace HotCPU
             _loggerService.UpdateSettings();
             Helpers.ThemeHelper.ApplyMenuTheme(_contextMenu, _settings);
             UpdateTrayIcons();
+            _widgetLayoutPaused = true;
             SetWidgetVisible(DesktopWidgetKind.Cpu, _settings.ShowCpuWidget, persist: false);
             SetWidgetVisible(DesktopWidgetKind.Gpu, _settings.ShowGpuWidget, persist: false);
             SetCostWidgetVisible(_settings.ShowCostWidget, persist: false);
@@ -766,6 +839,7 @@ namespace HotCPU
                 _ramWidget?.SetFullscreenSuspended(false);
                 _networkWidget?.SetFullscreenSuspended(false);
             }
+            _widgetLayoutPaused = false;
             SyncAllWidgetOptions();
         }
 
@@ -1101,6 +1175,8 @@ namespace HotCPU
             _disposed = true;
 
             _temperatureService.TemperatureChanged -= OnTemperatureChanged;
+            Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+            _displayChangeTimer.Dispose();
             
             // Dispose all icons - unsubscribe events first
             foreach (var icon in _notifyIcons.Values)

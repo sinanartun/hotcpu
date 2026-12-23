@@ -13,7 +13,7 @@ namespace HotCPU
     /// Persistent, draggable desktop gadget displaying live Network Download/Upload
     /// speeds, session data totals, peak throughput, and a dual-series traffic graph.
     /// </summary>
-    internal sealed class NetworkWidgetForm : Form
+    internal sealed class NetworkWidgetForm : Form, IArrangeableWidget
     {
         private readonly AppSettings _settings;
         private readonly SessionSystemMetricsTracker _tracker;
@@ -50,6 +50,30 @@ namespace HotCPU
         private Point _dragStartForm;
 
         public bool IsFullscreenSuspended => _fullscreenSuspended;
+        public bool IsDragging => _dragging;
+
+        /// <summary>The user dragged the widget to a new spot, now in <see cref="SavedLocation"/>.</summary>
+        public event Action<IArrangeableWidget>? Dropped;
+
+        public WidgetSlot Slot => WidgetSlot.Network;
+        public Size BaseSize => MetricWidgetStyleRenderer.GetBaseSize(
+            DesktopWidgetForm.ParseStyle(_settings.WidgetStyle), new Size(BaseWidth, BaseHeight));
+        public Point? SavedLocation
+        {
+            get => _settings.NetworkWidgetX is int x && _settings.NetworkWidgetY is int y ? new Point(x, y) : null;
+            set { _settings.NetworkWidgetX = value?.X; _settings.NetworkWidgetY = value?.Y; }
+        }
+
+        public void PlaceAt(Point location)
+        {
+            Location = location;
+            // The size depends on the monitor's scale, which is only known once
+            // the window exists there.
+            _ = Handle;
+            ApplyStyleSize();
+            Location = location;
+        }
+
 
         public event Action? ThemeChanged;
         public event Action? HiddenByUser;
@@ -239,8 +263,6 @@ namespace HotCPU
             _topMostItem.Checked = _settings.WidgetTopMost;
             _lockItem.Checked = _settings.WidgetLocked;
             ApplyStyleSize();
-            if (!_settings.NetworkWidgetX.HasValue || !_settings.NetworkWidgetY.HasValue)
-                RestorePosition();
             _snapshot = _tracker.GetNetworkSnapshot();
             RefreshTheme();
         }
@@ -291,17 +313,9 @@ namespace HotCPU
         private void RestorePosition()
         {
             var area = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1920, 1080);
-            if (!_settings.NetworkWidgetX.HasValue || !_settings.NetworkWidgetY.HasValue)
-            {
-                int margin = Px(20);
-                int x = Math.Max(area.Left + margin, area.Right - (Width * 2) - (margin * 2));
-                int y = area.Top + margin + Px(532);
-                Location = ClampToWorkingArea(new Point(x, y));
-            }
-            else
-            {
-                Location = ClampToWorkingArea(new Point(_settings.NetworkWidgetX.Value, _settings.NetworkWidgetY.Value));
-            }
+            Location = SavedLocation is Point saved
+                ? ClampToWorkingArea(saved)
+                : WidgetLayout.DefaultLocation(Slot, area, Size, DpiScale);
         }
 
         private Point ClampToWorkingArea(Point pt)
@@ -384,10 +398,11 @@ namespace HotCPU
             if (!_dragging) return;
             _dragging = false;
             Cursor = GetMenuButtonRect().Contains(e.Location) ? Cursors.Hand : Cursors.Default;
+            if (Location == _dragStartForm) return; // A click, not a drag.
             Location = ClampToWorkingArea(Location);
-            _settings.NetworkWidgetX = Location.X;
-            _settings.NetworkWidgetY = Location.Y;
+            SavedLocation = Location;
             _settings.Save();
+            Dropped?.Invoke(this);
         }
 
         protected override void OnPaint(PaintEventArgs e)

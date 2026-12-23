@@ -49,7 +49,7 @@ namespace HotCPU
     /// GPU telemetry (model, temperature pill, usage bar, clock, power, and
     /// live sparkline) styled with the active <see cref="AppTheme"/>.
     /// </summary>
-    internal sealed class DesktopWidgetForm : Form
+    internal sealed class DesktopWidgetForm : Form, IArrangeableWidget
     {
         private readonly DesktopWidgetKind _kind;
         private readonly AppSettings _settings;
@@ -155,6 +155,41 @@ namespace HotCPU
 
         /// <summary>True while hidden because a fullscreen app is active.</summary>
         public bool IsFullscreenSuspended => _fullscreenSuspended;
+        public bool IsDragging => _dragging;
+
+        /// <summary>The user dragged the widget to a new spot, now in <see cref="SavedLocation"/>.</summary>
+        public event Action<IArrangeableWidget>? Dropped;
+
+        public WidgetSlot Slot => _kind == DesktopWidgetKind.Cpu ? WidgetSlot.Cpu : WidgetSlot.Gpu;
+        public Size BaseSize => GetBaseSizeForStyle(ParseStyle(_settings.WidgetStyle));
+        public Point? SavedLocation
+        {
+            get
+            {
+                var (x, y) = _kind == DesktopWidgetKind.Cpu
+                    ? (_settings.CpuWidgetX, _settings.CpuWidgetY)
+                    : (_settings.GpuWidgetX, _settings.GpuWidgetY);
+                return x is int px && y is int py ? new Point(px, py) : null;
+            }
+            set
+            {
+                if (_kind == DesktopWidgetKind.Cpu)
+                    (_settings.CpuWidgetX, _settings.CpuWidgetY) = (value?.X, value?.Y);
+                else
+                    (_settings.GpuWidgetX, _settings.GpuWidgetY) = (value?.X, value?.Y);
+            }
+        }
+
+        public void PlaceAt(Point location)
+        {
+            Location = location;
+            // The size depends on the monitor's scale, which is only known once
+            // the window exists there.
+            _ = Handle;
+            ApplyStyleSize();
+            Location = location;
+        }
+
         private Point _dragStartCursor;
         private Point _dragStartForm;
 
@@ -333,10 +368,6 @@ namespace HotCPU
             _topMostItem.Checked = _settings.WidgetTopMost;
             _lockItem.Checked = _settings.WidgetLocked;
             ApplyStyleSize();
-            int? savedX = _kind == DesktopWidgetKind.Cpu ? _settings.CpuWidgetX : _settings.GpuWidgetX;
-            int? savedY = _kind == DesktopWidgetKind.Cpu ? _settings.CpuWidgetY : _settings.GpuWidgetY;
-            if (savedX is null || savedY is null)
-                RestorePosition();
             RefreshTheme();
         }
 
@@ -496,20 +527,9 @@ namespace HotCPU
         private void RestorePosition()
         {
             var area = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1920, 1080);
-            int? savedX = _kind == DesktopWidgetKind.Cpu ? _settings.CpuWidgetX : _settings.GpuWidgetX;
-            int? savedY = _kind == DesktopWidgetKind.Cpu ? _settings.CpuWidgetY : _settings.GpuWidgetY;
-
-            if (savedX is null || savedY is null)
-            {
-                int margin = Px(20);
-                int x = area.Right - Width - margin;
-                int y = area.Top + margin + (_kind == DesktopWidgetKind.Gpu ? Height + Px(14) : 0);
-                Location = ClampToWorkingArea(new Point(x, y));
-            }
-            else
-            {
-                Location = ClampToWorkingArea(new Point(savedX.Value, savedY.Value));
-            }
+            Location = SavedLocation is Point saved
+                ? ClampToWorkingArea(saved)
+                : WidgetLayout.DefaultLocation(Slot, area, Size, DpiScale);
         }
 
         private Point ClampToWorkingArea(Point pt)
@@ -596,19 +616,11 @@ namespace HotCPU
             if (!_dragging) return;
             _dragging = false;
             Cursor = GetMenuButtonRect().Contains(e.Location) ? Cursors.Hand : Cursors.Default;
+            if (Location == _dragStartForm) return; // A click, not a drag.
             Location = ClampToWorkingArea(Location);
-
-            if (_kind == DesktopWidgetKind.Cpu)
-            {
-                _settings.CpuWidgetX = Location.X;
-                _settings.CpuWidgetY = Location.Y;
-            }
-            else
-            {
-                _settings.GpuWidgetX = Location.X;
-                _settings.GpuWidgetY = Location.Y;
-            }
+            SavedLocation = Location;
             _settings.Save();
+            Dropped?.Invoke(this);
         }
 
         /// <summary>
