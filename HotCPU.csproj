@@ -41,6 +41,7 @@
     <EmbeddedResource Remove="HotCPU.Tests\**" />
     <None Remove="HotCPU.LayoutCheck\**" />
     <None Remove="HotCPU.Tests\**" />
+    <EmbeddedResource Include="Images\AppIcon2.png" LogicalName="HotCPU.Pepper.png" />
   </ItemGroup>
 
   <ItemGroup>
