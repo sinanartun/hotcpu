@@ -163,6 +163,18 @@ namespace HotCPU.Tests
             Assert.Null(new AppSettings().CostWidgetX);
         }
 
+        [Theory]
+        [InlineData(0, 75)]
+        [InlineData(125, 125)]
+        [InlineData(900, 200)]
+        public void AppSettings_Sanitize_ClampsWidgetScale(int raw, int expected)
+        {
+            Assert.Equal(100, new AppSettings().WidgetScalePercent);
+            var settings = new AppSettings { WidgetScalePercent = raw };
+            settings.Sanitize();
+            Assert.Equal(expected, settings.WidgetScalePercent);
+        }
+
         [Fact]
         public void AppSettings_FullscreenAndAnimationDefaultsAreEnabled()
         {

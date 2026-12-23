@@ -282,6 +282,9 @@ HotCPU اکنون با دسترسی مدیر دوباره راه‌اندازی 
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>ماتی:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>اندازه:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>بازنشانی جایگاه‌ها</value>
   </data>

@@ -282,6 +282,9 @@ Mulai ulang HotCPU sebagai Administrator sekarang?</value>
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>Opasitas:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Ukuran:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>Atur ulang posisi</value>
   </data>

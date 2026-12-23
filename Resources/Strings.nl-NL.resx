@@ -282,6 +282,9 @@ HotCPU nu opnieuw starten als administrator?</value>
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>Dekking:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Grootte:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>Posities herstellen</value>
   </data>

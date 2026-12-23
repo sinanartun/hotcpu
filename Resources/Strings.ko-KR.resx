@@ -282,6 +282,9 @@ PawnIO는 하드웨어 접근을 관리자 프로세스로 제한하므로, CPU 
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>불투명도:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>크기:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>위치 초기화</value>
   </data>

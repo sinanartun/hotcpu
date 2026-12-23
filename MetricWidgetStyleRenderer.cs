@@ -45,7 +45,7 @@ namespace HotCPU
             DesktopWidgetStyle style,
             AppTheme theme,
             MetricWidgetData data,
-            Rectangle bounds,
+            SizeF size,
             float k,
             RectangleF menuButtonRect,
             bool menuHovered)
@@ -54,8 +54,8 @@ namespace HotCPU
             g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
 
-            float w = bounds.Width;
-            float h = bounds.Height;
+            float w = size.Width;
+            float h = size.Height;
             var fullRect = new RectangleF(0, 0, w, h);
 
             // Base surface matching theme gradients
@@ -67,9 +67,7 @@ namespace HotCPU
                 g.FillRectangle(bgBrush, fullRect);
 
             // Outer frame
-            using (var borderPen = new Pen(
-                theme.IsDark ? Color.FromArgb(46, 255, 255, 255) : Color.FromArgb(90, theme.Border), 1f))
-                g.DrawRectangle(borderPen, 0.5f, 0.5f, w - 1f, h - 1f);
+            DrawFrame(g, theme, size);
 
             switch (style)
             {
@@ -121,6 +119,17 @@ namespace HotCPU
             }
 
             DrawMenuButton(g, theme, menuButtonRect, menuHovered, k);
+        }
+
+        /// <summary>The outer frame: always one crisp screen pixel, whatever the widget scale is.</summary>
+        internal static void DrawFrame(Graphics g, AppTheme theme, SizeF size)
+        {
+            float px;
+            using (var transform = g.Transform)
+                px = 1f / transform.Elements[0];
+            using var pen = new Pen(
+                theme.IsDark ? Color.FromArgb(46, 255, 255, 255) : Color.FromArgb(90, theme.Border), px);
+            g.DrawRectangle(pen, px / 2f, px / 2f, size.Width - px, size.Height - px);
         }
 
         private static Color CardBg(AppTheme theme) =>

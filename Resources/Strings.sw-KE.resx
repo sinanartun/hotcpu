@@ -282,6 +282,9 @@ Washa HotCPU upya kama Msimamizi sasa?</value>
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>Ukolezo:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Ukubwa:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>Weka upya nafasi</value>
   </data>

@@ -117,6 +117,8 @@ namespace HotCPU
         private CheckBox _chkPauseInFullscreen = null!;
         private ThemedSlider _widgetOpacityTrack = null!;
         private Label _widgetOpacityValueLabel = null!;
+        private ThemedSlider _widgetScaleTrack = null!;
+        private Label _widgetScaleValueLabel = null!;
         private Button _btnResetWidgetPos = null!;
         private Panel _styleGalleryBorder = null!;
         private FlowLayoutPanel _styleGalleryFlow = null!;
@@ -132,6 +134,7 @@ namespace HotCPU
         private readonly string _origThemeMode;
         private readonly string _origWidgetStyle;
         private readonly double _origWidgetOpacity;
+        private readonly int _origWidgetScalePercent;
         private bool _saved;
 
         // Original Fields
@@ -194,6 +197,7 @@ namespace HotCPU
             _origThemeMode = settings.ThemeMode;
             _origWidgetStyle = settings.WidgetStyle;
             _origWidgetOpacity = settings.WidgetOpacity;
+            _origWidgetScalePercent = settings.WidgetScalePercent;
             
             // We can keep double buffering for smoothness, but no need for heavy composition if no bg image
             SetStyle(ControlStyles.DoubleBuffer | 
@@ -1697,9 +1701,9 @@ namespace HotCPU
 
             y += 202;
 
-            // Opacity + Reset Positions row
-            string opacityText = S("SettingsForm_Widgets_Opacity");
-            int sliderLeft = Math.Max(84, x + TextW(opacityText) + 4);
+            // Opacity + Reset Positions row, then the size row
+            string opacityText = S("SettingsForm_Widgets_Opacity"), scaleText = S("SettingsForm_Widgets_Scale");
+            int sliderLeft = Math.Max(84, x + Math.Max(TextW(opacityText), TextW(scaleText)) + 4);
             string resetText = S("SettingsForm_Widgets_ResetPositions");
             int resetWidth = Math.Clamp(TextW(resetText) + 16, 134, 190);
             AddLabel(page, opacityText, x, y + 3);
@@ -1752,6 +1756,35 @@ namespace HotCPU
                 _onSettingsChanged();
             };
             page.Controls.Add(_btnResetWidgetPos);
+            y += 30;
+
+            AddLabel(page, scaleText, x, y + 3);
+            _widgetScaleTrack = new ThemedSlider(() => Helpers.ThemeHelper.GetTheme(_settings))
+            {
+                Location = new Point(sliderLeft, y - 2),
+                Size = new Size(276 - sliderLeft, 28),
+                Minimum = AppSettings.MinWidgetScale,
+                Maximum = AppSettings.MaxWidgetScale,
+                Step = 5,
+                Value = 100,
+            };
+            _widgetScaleValueLabel = new Label
+            {
+                Text = "100%",
+                Location = new Point(284, y + 3),
+                AutoSize = true,
+            };
+            _widgetScaleTrack.ValueChanged += (_, _) =>
+            {
+                _widgetScaleValueLabel.Text = $"{_widgetScaleTrack.Value}%";
+                if (!_isLoadingSettings)
+                {
+                    _settings.WidgetScalePercent = _widgetScaleTrack.Value;
+                    _onSettingsChanged();
+                }
+            };
+            page.Controls.Add(_widgetScaleTrack);
+            page.Controls.Add(_widgetScaleValueLabel);
             y += 34;
 
             // Compact 2x2 behavior checkboxes
@@ -2418,6 +2451,7 @@ namespace HotCPU
             _settings.EnableWidgetAnimations = _chkWidgetAnimations.Checked;
             _settings.PauseWidgetsInFullscreen = _chkPauseInFullscreen.Checked;
             _settings.WidgetOpacity = _widgetOpacityTrack.Value / 100.0;
+            _settings.WidgetScalePercent = _widgetScaleTrack.Value;
             _settings.WidgetStyle = _selectedWidgetStyleId;
             _settings.SetLightTextColor(_lightTextColorBtn.BackColor);
             _settings.SetDarkTextColor(_darkTextColorBtn.BackColor);
@@ -2522,6 +2556,8 @@ namespace HotCPU
             int opacityPct = (int)Math.Round(Math.Clamp(_settings.WidgetOpacity, 0.5, 1.0) * 100.0);
             _widgetOpacityTrack.Value = Math.Clamp(opacityPct, 50, 100);
             _widgetOpacityValueLabel.Text = $"{_widgetOpacityTrack.Value}%";
+            _widgetScaleTrack.Value = _settings.WidgetScalePercent;
+            _widgetScaleValueLabel.Text = $"{_widgetScaleTrack.Value}%";
             SelectWidgetStyle(_settings.WidgetStyle, notifyLive: false);
 
             // Colors
@@ -2771,6 +2807,7 @@ namespace HotCPU
             _settings.EnableWidgetAnimations = _chkWidgetAnimations.Checked;
             _settings.PauseWidgetsInFullscreen = _chkPauseInFullscreen.Checked;
             _settings.WidgetOpacity = _widgetOpacityTrack.Value / 100.0;
+            _settings.WidgetScalePercent = _widgetScaleTrack.Value;
             _settings.WidgetStyle = _selectedWidgetStyleId;
             _settings.SetLightTextColor(_lightTextColorBtn.BackColor);
             _settings.SetDarkTextColor(_darkTextColorBtn.BackColor);
@@ -2973,12 +3010,14 @@ namespace HotCPU
             {
                 bool changed = !string.Equals(_settings.ThemeMode, _origThemeMode, StringComparison.OrdinalIgnoreCase)
                             || !string.Equals(_settings.WidgetStyle, _origWidgetStyle, StringComparison.OrdinalIgnoreCase)
-                            || Math.Abs(_settings.WidgetOpacity - _origWidgetOpacity) > 0.001;
+                            || Math.Abs(_settings.WidgetOpacity - _origWidgetOpacity) > 0.001
+                            || _settings.WidgetScalePercent != _origWidgetScalePercent;
                 if (changed)
                 {
                     _settings.ThemeMode = _origThemeMode;
                     _settings.WidgetStyle = _origWidgetStyle;
                     _settings.WidgetOpacity = _origWidgetOpacity;
+                    _settings.WidgetScalePercent = _origWidgetScalePercent;
                     _onSettingsChanged();
                 }
             }
@@ -3226,6 +3265,9 @@ namespace HotCPU
                 set { _maximum = value; Invalidate(); }
             }
 
+            /// <summary>The mouse moves the value in steps of this size.</summary>
+            public int Step { get; set; } = 1;
+
             public int Value
             {
                 get => _value;
@@ -3258,7 +3300,7 @@ namespace HotCPU
                 int pad = 9;
                 int trackW = Math.Max(1, Width - pad * 2);
                 float ratio = Math.Clamp((float)(x - pad) / trackW, 0f, 1f);
-                Value = _minimum + (int)Math.Round(ratio * (_maximum - _minimum));
+                Value = _minimum + (int)Math.Round(ratio * (_maximum - _minimum) / Step) * Step;
             }
 
             protected override void OnMouseDown(MouseEventArgs e)

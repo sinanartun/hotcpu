@@ -282,6 +282,9 @@ HotCPU-ஐ இப்போது நிர்வாகியாக மறுத�
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>ஒளிபுகாமை:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>அளவு:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>இடங்களை மீட்டமை</value>
   </data>

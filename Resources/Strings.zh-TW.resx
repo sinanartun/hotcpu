@@ -282,6 +282,9 @@
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>不透明度：</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>大小：</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>重設位置</value>
   </data>

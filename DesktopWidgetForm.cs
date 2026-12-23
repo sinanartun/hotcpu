@@ -121,7 +121,14 @@ namespace HotCPU
         private const int DWMWCP_ROUND = 2;
 
         private float DpiScale => DeviceDpi / 96f;
-        private int Px(float value) => (int)Math.Round(value * DpiScale);
+        // Previews in Settings always show the styles at 100%.
+        private bool _isPreview;
+        public float WidgetScale => _isPreview ? 1f : _settings.WidgetScale;
+
+        // Painting works in 100% coordinates and a transform enlarges it, so text
+        // and shapes are drawn sharp in the final size and keep their proportions.
+        private float ViewWidth => Width / WidgetScale;
+        private float ViewHeight => Height / WidgetScale;
 
         private readonly Font _fontHeader;
         private readonly Font _fontLabel;
@@ -161,7 +168,7 @@ namespace HotCPU
         public event Action<IArrangeableWidget>? Dropped;
 
         public WidgetSlot Slot => _kind == DesktopWidgetKind.Cpu ? WidgetSlot.Cpu : WidgetSlot.Gpu;
-        public Size BaseSize => GetBaseSizeForStyle(ParseStyle(_settings.WidgetStyle));
+        public Size BaseSize => WidgetLayout.Scale(GetBaseSizeForStyle(ParseStyle(_settings.WidgetStyle)), WidgetScale);
         public Point? SavedLocation
         {
             get
@@ -197,7 +204,15 @@ namespace HotCPU
         {
             float k = DpiScale;
             float size = 20 * k;
-            return new RectangleF(Width - size - 6 * k, 6 * k, size, size);
+            return new RectangleF(ViewWidth - size - 6 * k, 6 * k, size, size);
+        }
+
+        /// <summary>The menu button in window pixels, for the mouse.</summary>
+        private RectangleF GetMenuButtonHitRect()
+        {
+            var r = GetMenuButtonRect();
+            float s = WidgetScale;
+            return new RectangleF(r.X * s, r.Y * s, r.Width * s, r.Height * s);
         }
 
         public event Action? ThemeChanged;
@@ -222,8 +237,7 @@ namespace HotCPU
                 ControlStyles.ResizeRedraw,
                 true);
 
-            var baseSize = GetBaseSizeForStyle(ParseStyle(_settings.WidgetStyle));
-            Size = new Size(Px(baseSize.Width), Px(baseSize.Height));
+            Size = WidgetLayout.Scale(BaseSize, DpiScale);
 
             _fontHeader   = new Font("Segoe UI Semibold", 9.5f, FontStyle.Bold);
             _fontLabel    = new Font("Segoe UI", 8.25f, FontStyle.Regular);
@@ -377,8 +391,7 @@ namespace HotCPU
             foreach (var (s, item) in _styleItems)
                 item.Checked = s == style;
 
-            var baseSize = GetBaseSizeForStyle(style);
-            var targetSize = new Size(Px(baseSize.Width), Px(baseSize.Height));
+            var targetSize = WidgetLayout.Scale(BaseSize, DpiScale);
             if (Size != targetSize)
             {
                 Size = targetSize;
@@ -529,7 +542,7 @@ namespace HotCPU
             var area = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1920, 1080);
             Location = SavedLocation is Point saved
                 ? ClampToWorkingArea(saved)
-                : WidgetLayout.DefaultLocation(Slot, area, Size, DpiScale);
+                : WidgetLayout.DefaultLocation(Slot, area, Size, DpiScale, WidgetScale);
         }
 
         private Point ClampToWorkingArea(Point pt)
@@ -566,7 +579,7 @@ namespace HotCPU
             }
             catch { /* Windows 10 fallback below */ }
 
-            using var path = CreateRoundedRect(new RectangleF(0, 0, Width, Height), Px(BaseCornerRadius));
+            using var path = CreateRoundedRect(new RectangleF(0, 0, Width, Height), BaseCornerRadius * DpiScale * WidgetScale);
             Region?.Dispose();
             Region = new Region(path);
         }
@@ -575,7 +588,7 @@ namespace HotCPU
         {
             if (e.Button != MouseButtons.Left) return;
 
-            var menuRect = GetMenuButtonRect();
+            var menuRect = GetMenuButtonHitRect();
             if (menuRect.Contains(e.Location))
             {
                 _menu.Show(this, new Point((int)menuRect.Right, (int)menuRect.Bottom), ToolStripDropDownDirection.BelowLeft);
@@ -602,7 +615,7 @@ namespace HotCPU
                 return;
             }
 
-            bool overMenu = GetMenuButtonRect().Contains(e.Location);
+            bool overMenu = GetMenuButtonHitRect().Contains(e.Location);
             if (overMenu != _menuHovered)
             {
                 _menuHovered = overMenu;
@@ -615,7 +628,7 @@ namespace HotCPU
         {
             if (!_dragging) return;
             _dragging = false;
-            Cursor = GetMenuButtonRect().Contains(e.Location) ? Cursors.Hand : Cursors.Default;
+            Cursor = GetMenuButtonHitRect().Contains(e.Location) ? Cursors.Hand : Cursors.Default;
             if (Location == _dragStartForm) return; // A click, not a drag.
             Location = ClampToWorkingArea(Location);
             SavedLocation = Location;
@@ -647,6 +660,7 @@ namespace HotCPU
         /// </summary>
         internal Bitmap RenderPreviewBitmap(TemperatureReading? liveReading)
         {
+            _isPreview = true;
             ApplyStyleSize();
             var sample = liveReading != null && liveReading.AllTemps.Count > 0
                 ? liveReading
@@ -686,13 +700,14 @@ namespace HotCPU
 
         private void RenderToGraphics(Graphics g, bool drawMenuButton)
         {
+            g.ScaleTransform(WidgetScale, WidgetScale);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
             var theme = ThemeHelper.GetTheme(_settings);
             float k = DpiScale;
-            var fullRect = new RectangleF(0, 0, Width, Height);
+            var fullRect = new RectangleF(0, 0, ViewWidth, ViewHeight);
 
             // 1. Rich background (diagonal gradient for gradient themes, subtle
             // depth gradient for solid dark/light themes)
@@ -709,8 +724,8 @@ namespace HotCPU
             // Subtle ambient studio glow at top-right using theme accent
             using (var glowPath = new GraphicsPath())
             {
-                float glowSize = Width * 0.95f;
-                glowPath.AddEllipse(Width - glowSize * 0.55f, -glowSize * 0.45f, glowSize, glowSize);
+                float glowSize = ViewWidth * 0.95f;
+                glowPath.AddEllipse(ViewWidth - glowSize * 0.55f, -glowSize * 0.45f, glowSize, glowSize);
                 using var glowBrush = new PathGradientBrush(glowPath)
                 {
                     CenterColor = Color.FromArgb(theme.IsDark ? 34 : 20, theme.Accent),
@@ -720,12 +735,7 @@ namespace HotCPU
             }
 
             // Crisp 1px inner glass sheen border
-            using (var borderPen = new Pen(
-                theme.IsDark ? Color.FromArgb(46, 255, 255, 255) : Color.FromArgb(90, theme.Border),
-                1f))
-            {
-                g.DrawRectangle(borderPen, 0.5f, 0.5f, Width - 1f, Height - 1f);
-            }
+            MetricWidgetStyleRenderer.DrawFrame(g, theme, new SizeF(ViewWidth, ViewHeight));
 
             var metrics = _reading != null
                 ? new WidgetMetrics(
@@ -795,14 +805,14 @@ namespace HotCPU
         private void PaintSciFi(Graphics g, AppTheme theme, WidgetMetrics metrics, float k)
         {
             float pad = 12 * k;
-            float contentW = Width - pad * 2;
+            float contentW = ViewWidth - pad * 2;
 
             // Subtle tech grid lines
             using (var gridPen = new Pen(Color.FromArgb(theme.IsDark ? 18 : 14, theme.Accent), 1f))
             {
                 float step = 18 * k;
-                for (float gx = step; gx < Width; gx += step) g.DrawLine(gridPen, gx, 0, gx, Height);
-                for (float gy = step; gy < Height; gy += step) g.DrawLine(gridPen, 0, gy, Width, gy);
+                for (float gx = step; gx < ViewWidth; gx += step) g.DrawLine(gridPen, gx, 0, gx, ViewHeight);
+                for (float gy = step; gy < ViewHeight; gy += step) g.DrawLine(gridPen, 0, gy, ViewWidth, gy);
             }
 
             // Glowing HUD corner L-brackets
@@ -810,8 +820,8 @@ namespace HotCPU
             using (var hudPen = new Pen(theme.Accent, 2f * k))
             {
                 g.DrawLines(hudPen, new[] { new PointF(pad, pad + bLen), new PointF(pad, pad), new PointF(pad + bLen, pad) });
-                g.DrawLines(hudPen, new[] { new PointF(Width - pad - bLen, Height - pad), new PointF(Width - pad, Height - pad), new PointF(Width - pad, Height - pad - bLen) });
-                g.DrawLines(hudPen, new[] { new PointF(pad, Height - pad - bLen), new PointF(pad, Height - pad), new PointF(pad + bLen, Height - pad) });
+                g.DrawLines(hudPen, new[] { new PointF(ViewWidth - pad - bLen, ViewHeight - pad), new PointF(ViewWidth - pad, ViewHeight - pad), new PointF(ViewWidth - pad, ViewHeight - pad - bLen) });
+                g.DrawLines(hudPen, new[] { new PointF(pad, ViewHeight - pad - bLen), new PointF(pad, ViewHeight - pad), new PointF(pad + bLen, ViewHeight - pad) });
             }
 
             using var accentBrush = new SolidBrush(theme.Accent);
@@ -859,7 +869,7 @@ namespace HotCPU
             y += 16 * k;
 
             // Live waveform
-            float waveH = Math.Max(36 * k, Height - y - pad - 12 * k);
+            float waveH = Math.Max(36 * k, ViewHeight - y - pad - 12 * k);
             DrawBottomSparkline(g, cx, y, contentW - 12 * k, waveH, metrics.UsageHistory, theme);
         }
 
@@ -882,7 +892,7 @@ namespace HotCPU
             // Semicircular VU dial (180° arc: 180° left to 360° right)
             float dialW = 204 * k;
             float dialH = 204 * k;
-            float dx = (Width - dialW) / 2f;
+            float dx = (ViewWidth - dialW) / 2f;
             float dy = 34 * k;
             var arcRect = new RectangleF(dx, dy, dialW, dialH);
             float cx = dx + dialW / 2f;
@@ -937,9 +947,9 @@ namespace HotCPU
             g.DrawString(tempStr, _fontBigValue, textBrush, cx - ts.Width / 2f, cy - 48 * k);
 
             // Bottom telemetry bar
-            float footY = Height - 30 * k;
+            float footY = ViewHeight - 30 * k;
             using (var divPen = new Pen(theme.IsDark ? Color.FromArgb(40, 255, 255, 255) : theme.Border, 1f))
-                g.DrawLine(divPen, padX, footY - 6 * k, Width - padX, footY - 6 * k);
+                g.DrawLine(divPen, padX, footY - 6 * k, ViewWidth - padX, footY - 6 * k);
 
             string loadStr = metrics.UsagePercent.HasValue ? $"{metrics.UsagePercent.Value:F0}%" : "--%";
             string clockStr = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
@@ -948,13 +958,13 @@ namespace HotCPU
             string powerStr = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F0} W" : "-- W";
             string footer = $"{LocalizationService.Upper("Widget_LoadShort")} {loadStr}   ·   {clockStr}   ·   {powerStr}";
             var fs = g.MeasureString(footer, _fontSmall);
-            g.DrawString(footer, _fontSmall, dimBrush, (Width - fs.Width) / 2f, footY);
+            g.DrawString(footer, _fontSmall, dimBrush, (ViewWidth - fs.Width) / 2f, footY);
         }
 
         private void PaintHistogram(Graphics g, AppTheme theme, WidgetMetrics metrics, float k)
         {
             float padX = 16 * k;
-            float contentW = Width - padX * 2;
+            float contentW = ViewWidth - padX * 2;
             float y = 13 * k;
 
             using var textBrush = new SolidBrush(theme.Text);
@@ -970,7 +980,7 @@ namespace HotCPU
                 ? (metrics.ClockMhz.Value >= 1000f ? $"{metrics.ClockMhz.Value / 1000f:F2} GHz" : $"{Math.Round(metrics.ClockMhz.Value)} MHz")
                 : "-- GHz";
             var cs = g.MeasureString(clockStr, _fontSmall);
-            var pillRect = new RectangleF(Width - padX - 20 * k - (cs.Width + 12 * k), y - 1 * k, cs.Width + 12 * k, 18 * k);
+            var pillRect = new RectangleF(ViewWidth - padX - 20 * k - (cs.Width + 12 * k), y - 1 * k, cs.Width + 12 * k, 18 * k);
             using (var pp = CreateRoundedRect(pillRect, 9 * k))
             using (var pb = new SolidBrush(Color.FromArgb(42, theme.ClockChart)))
             using (var ppen = new Pen(Color.FromArgb(120, theme.ClockChart), 1f))
@@ -990,17 +1000,17 @@ namespace HotCPU
 
             string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
             var ts = g.MeasureString(tempStr, _fontBigValue);
-            g.DrawString(tempStr, _fontBigValue, accentBrush, Width - padX - ts.Width, y + 4 * k);
+            g.DrawString(tempStr, _fontBigValue, accentBrush, ViewWidth - padX - ts.Width, y + 4 * k);
 
             string pwrStr = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F1} W" : "-- W";
             var ps = g.MeasureString(pwrStr, _fontSmall);
-            g.DrawString(pwrStr, _fontSmall, dimBrush, Width - padX - ps.Width, y + 34 * k);
+            g.DrawString(pwrStr, _fontSmall, dimBrush, ViewWidth - padX - ps.Width, y + 34 * k);
 
             y += 58 * k;
 
             // 24-bar vertical histogram from UsageHistory
             const int barCount = 24;
-            float histH = Math.Max(46 * k, Height - y - 14 * k);
+            float histH = Math.Max(46 * k, ViewHeight - y - 14 * k);
             float barGap = 3 * k;
             float barW = (contentW - barGap * (barCount - 1)) / barCount;
             var history = metrics.UsageHistory ?? Array.Empty<float>();
@@ -1033,7 +1043,7 @@ namespace HotCPU
         private void PaintWideBanner(Graphics g, AppTheme theme, WidgetMetrics metrics, float k)
         {
             float padX = 14 * k;
-            float usableW = Width - padX * 2 - 18 * k;
+            float usableW = ViewWidth - padX * 2 - 18 * k;
             float colW = usableW / 4f;
             float yTop = 14 * k;
 
@@ -1049,7 +1059,7 @@ namespace HotCPU
                 for (int i = 1; i < 4; i++)
                 {
                     float dx = padX + colW * i;
-                    g.DrawLine(divPen, dx, 14 * k, dx, Height - 14 * k);
+                    g.DrawLine(divPen, dx, 14 * k, dx, ViewHeight - 14 * k);
                 }
             }
 
@@ -1058,7 +1068,7 @@ namespace HotCPU
             string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
             g.DrawString(tempStr, _fontBigValue, textBrush, padX, yTop + 17 * k);
             float tempPct = Math.Clamp(((_displayTemp ?? metrics.TemperatureC ?? 25f) - 25f) / 75f, 0f, 1f);
-            DrawThinMiniBar(g, padX, Height - 16 * k, colW - 14 * k, 4 * k, tempPct, theme.TempChart, theme);
+            DrawThinMiniBar(g, padX, ViewHeight - 16 * k, colW - 14 * k, 4 * k, tempPct, theme.TempChart, theme);
 
             // Col 2: Load %
             float c2 = padX + colW + 10 * k;
@@ -1066,7 +1076,7 @@ namespace HotCPU
             string loadStr = metrics.UsagePercent.HasValue ? $"{metrics.UsagePercent.Value:F1}%" : "--%";
             g.DrawString(loadStr, _fontBigValue, textBrush, c2, yTop + 17 * k);
             float loadPct = Math.Clamp((_displayUsage ?? metrics.UsagePercent ?? 0f) / 100f, 0f, 1f);
-            DrawThinMiniBar(g, c2, Height - 16 * k, colW - 18 * k, 4 * k, loadPct, theme.LoadChart, theme);
+            DrawThinMiniBar(g, c2, ViewHeight - 16 * k, colW - 18 * k, 4 * k, loadPct, theme.LoadChart, theme);
 
             // Col 3: Clock
             float c3 = padX + colW * 2 + 10 * k;
@@ -1076,14 +1086,14 @@ namespace HotCPU
                 : "--";
             string clockUnit = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value >= 1000f ? "GHz" : "MHz";
             g.DrawString(clockStr, _fontBigValue, textBrush, c3, yTop + 17 * k);
-            g.DrawString(clockUnit, _fontSmall, dimBrush, c3, Height - 20 * k);
+            g.DrawString(clockUnit, _fontSmall, dimBrush, c3, ViewHeight - 20 * k);
 
             // Col 4: Power
             float c4 = padX + colW * 3 + 10 * k;
             g.DrawString(TruncateToWidth(g, LocalizationService.Upper("Widget_Power"), _fontSmall, colW - 12 * k), _fontSmall, dimBrush, c4, yTop);
             string powerStr = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F0}W" : "--W";
             g.DrawString(powerStr, _fontBigValue, textBrush, c4, yTop + 17 * k);
-            g.DrawString(TruncateToWidth(g, metrics.ModelName, _fontSmall, colW - 12 * k), _fontSmall, dimBrush, c4, Height - 20 * k);
+            g.DrawString(TruncateToWidth(g, metrics.ModelName, _fontSmall, colW - 12 * k), _fontSmall, dimBrush, c4, ViewHeight - 20 * k);
         }
 
         private static void DrawThinMiniBar(Graphics g, float x, float y, float w, float h, float pct, Color fillCol, AppTheme theme)
@@ -1110,7 +1120,7 @@ namespace HotCPU
             using var accentBrush = new SolidBrush(theme.Accent);
 
             DrawChipIcon(g, padX, y + 1 * k, 12 * k, theme.Accent);
-            g.DrawString($"{metrics.Title}  ·  {TruncateToWidth(g, metrics.ModelName, _fontSmall, Width - padX * 2 - 58 * k)}", _fontSmall, dimBrush, padX + 17 * k, y);
+            g.DrawString($"{metrics.Title}  ·  {TruncateToWidth(g, metrics.ModelName, _fontSmall, ViewWidth - padX * 2 - 58 * k)}", _fontSmall, dimBrush, padX + 17 * k, y);
 
             Color cardSurface = theme.HasGradient
                 ? Color.FromArgb(95, 6, 14, 18)
@@ -1119,8 +1129,8 @@ namespace HotCPU
 
             float gap = 10 * k;
             float topY = 32 * k;
-            float tileW = (Width - padX * 2 - gap) / 2f;
-            float tileH = (Height - topY - padX - gap) / 2f;
+            float tileW = (ViewWidth - padX * 2 - gap) / 2f;
+            float tileH = (ViewHeight - topY - padX - gap) / 2f;
 
             float tempPct = Math.Clamp(((_displayTemp ?? metrics.TemperatureC ?? 25f) - 25f) / 75f, 0.03f, 1f);
             float loadPct = Math.Clamp((_displayUsage ?? metrics.UsagePercent ?? 0f) / 100f, 0.02f, 1f);
@@ -1173,7 +1183,7 @@ namespace HotCPU
         private void PaintNothing(Graphics g, AppTheme theme, WidgetMetrics metrics, float k)
         {
             float padX = 16 * k;
-            float contentW = Width - padX * 2;
+            float contentW = ViewWidth - padX * 2;
             float y = 13 * k;
 
             using var textBrush = new SolidBrush(theme.Text);
@@ -1185,8 +1195,8 @@ namespace HotCPU
             using (var bgDot = new SolidBrush(theme.IsDark ? Color.FromArgb(20, 255, 255, 255) : Color.FromArgb(18, 0, 0, 0)))
             {
                 float step = 10 * k;
-                for (float gy = 10 * k; gy < Height - 10 * k; gy += step)
-                    for (float gx = 10 * k; gx < Width - 10 * k; gx += step)
+                for (float gy = 10 * k; gy < ViewHeight - 10 * k; gy += step)
+                    for (float gx = 10 * k; gx < ViewWidth - 10 * k; gx += step)
                         g.FillEllipse(bgDot, gx, gy, 1.6f * k, 1.6f * k);
             }
 
@@ -1199,7 +1209,7 @@ namespace HotCPU
 
             // Dotted divider
             using (var dotPen = new Pen(theme.IsDark ? Color.FromArgb(70, 255, 255, 255) : theme.Border, 1f) { DashStyle = DashStyle.Dot })
-                g.DrawLine(dotPen, padX, y, Width - padX, y);
+                g.DrawLine(dotPen, padX, y, ViewWidth - padX, y);
             y += 10 * k;
 
             // Left: Big retro-tech temperature + Right: 10x5 LED equalizer for utilization
@@ -1212,7 +1222,7 @@ namespace HotCPU
             float d = 4.6f * k;
             float gap = 3.8f * k;
             float eqW = cols * d + (cols - 1) * gap;
-            float eqX = Width - padX - eqW;
+            float eqX = ViewWidth - padX - eqW;
             float eqY = y + 4 * k;
             float animUsage = Math.Clamp(_displayUsage ?? metrics.UsagePercent ?? 0f, 0f, 100f);
             float animTemp = Math.Clamp(((_displayTemp ?? metrics.TemperatureC ?? 30f) - 25f) / 75f * 100f, 0f, 100f);
@@ -1237,7 +1247,7 @@ namespace HotCPU
             y += 62 * k;
 
             using (var dotPen = new Pen(theme.IsDark ? Color.FromArgb(70, 255, 255, 255) : theme.Border, 1f) { DashStyle = DashStyle.Dot })
-                g.DrawLine(dotPen, padX, y, Width - padX, y);
+                g.DrawLine(dotPen, padX, y, ViewWidth - padX, y);
             y += 10 * k;
 
             // Bottom 3 monospace pill stats
@@ -1261,7 +1271,7 @@ namespace HotCPU
         private void PaintIStat(Graphics g, AppTheme theme, WidgetMetrics metrics, float k)
         {
             float padX = 15 * k;
-            float contentW = Width - padX * 2;
+            float contentW = ViewWidth - padX * 2;
             float y = 12 * k;
 
             using var accentBrush = new SolidBrush(theme.Accent);
@@ -1299,7 +1309,7 @@ namespace HotCPU
             y += 36 * k;
 
             // Compact bottom sparkline
-            float sparkH = Math.Max(22 * k, Height - y - 10 * k);
+            float sparkH = Math.Max(22 * k, ViewHeight - y - 10 * k);
             DrawBottomSparkline(g, padX, y, contentW, sparkH, metrics.UsageHistory, theme);
         }
 
@@ -1339,14 +1349,14 @@ namespace HotCPU
             using var accentBrush = new SolidBrush(theme.Accent);
 
             // Compact header
-            string header = $"{metrics.Title}  ·  {TruncateToWidth(g, metrics.ModelName, _fontSmall, Width - padX * 2 - 58 * k)}";
+            string header = $"{metrics.Title}  ·  {TruncateToWidth(g, metrics.ModelName, _fontSmall, ViewWidth - padX * 2 - 58 * k)}";
             g.DrawString(header, _fontSmall, dimBrush, padX, y);
 
             // Dual side-by-side 220° tachometer dials: Left = Temp, Right = Load
             float dialSize = 102 * k;
             float dialY = 30 * k;
             float leftX = padX + 12 * k;
-            float rightX = Width - padX - dialSize - 12 * k;
+            float rightX = ViewWidth - padX - dialSize - 12 * k;
 
             float tempNorm = (_displayTemp ?? metrics.TemperatureC) is float t
                 ? Math.Clamp((t - 25f) / 75f, 0.03f, 1f)
@@ -1367,7 +1377,7 @@ namespace HotCPU
                 : (theme.IsDark ? Color.FromArgb(140, theme.Surface) : Color.FromArgb(215, Color.White));
             Color cardRim = theme.IsDark ? Color.FromArgb(34, 255, 255, 255) : Color.FromArgb(120, theme.Border);
 
-            var pill = new RectangleF(padX, Height - 40 * k, Width - padX * 2, 28 * k);
+            var pill = new RectangleF(padX, ViewHeight - 40 * k, ViewWidth - padX * 2, 28 * k);
             DrawFrostedCard(g, pill, 14 * k, cardSurface, cardRim);
 
             string clockStr = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
@@ -1424,14 +1434,14 @@ namespace HotCPU
 
             string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°" : "--°";
             var ts = g.MeasureString(tempStr, _fontHeroTemp);
-            g.DrawString(tempStr, _fontHeroTemp, textBrush, (Width - ts.Width) / 2f, y);
+            g.DrawString(tempStr, _fontHeroTemp, textBrush, (ViewWidth - ts.Width) / 2f, y);
             y += 42 * k;
 
             // Twin vertical glowing equalizer pillars: Left = Temp, Right = Load
             float pillarH = 128 * k;
             float pillarW = 24 * k;
             float gap = 16 * k;
-            float startX = (Width - (pillarW * 2 + gap)) / 2f;
+            float startX = (ViewWidth - (pillarW * 2 + gap)) / 2f;
 
             float tempPct = Math.Clamp(((_displayTemp ?? metrics.TemperatureC ?? 25f) - 25f) / 75f, 0.04f, 1f);
             float loadPct = Math.Clamp((_displayUsage ?? metrics.UsagePercent ?? 0f) / 100f, 0.02f, 1f);
@@ -1449,13 +1459,13 @@ namespace HotCPU
             string powerStr = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F0} W" : "-- W";
 
             var ls = g.MeasureString(loadStr, _fontLabel);
-            g.DrawString(loadStr, _fontLabel, textBrush, (Width - ls.Width) / 2f, y);
+            g.DrawString(loadStr, _fontLabel, textBrush, (ViewWidth - ls.Width) / 2f, y);
             y += 18 * k;
             var cs = g.MeasureString(clockStr, _fontSmall);
-            g.DrawString(clockStr, _fontSmall, dimBrush, (Width - cs.Width) / 2f, y);
+            g.DrawString(clockStr, _fontSmall, dimBrush, (ViewWidth - cs.Width) / 2f, y);
             y += 15 * k;
             var ps = g.MeasureString(powerStr, _fontSmall);
-            g.DrawString(powerStr, _fontSmall, dimBrush, (Width - ps.Width) / 2f, y);
+            g.DrawString(powerStr, _fontSmall, dimBrush, (ViewWidth - ps.Width) / 2f, y);
         }
 
         private void DrawVerticalPillarBar(Graphics g, float x, float y, float w, float h, float pct, Color fillCol, string tag, AppTheme theme, float k)
@@ -1502,7 +1512,7 @@ namespace HotCPU
         private void PaintTerminal(Graphics g, AppTheme theme, WidgetMetrics metrics, float k)
         {
             float padX = 14 * k;
-            float contentW = Width - padX * 2;
+            float contentW = ViewWidth - padX * 2;
             float y = 12 * k;
 
             using var accentBrush = new SolidBrush(theme.Accent);
@@ -1519,7 +1529,7 @@ namespace HotCPU
 
             // Hairline rule
             using (var rulePen = new Pen(Color.FromArgb(80, theme.Border), 1f))
-                g.DrawLine(rulePen, padX, y, Width - padX, y);
+                g.DrawLine(rulePen, padX, y, ViewWidth - padX, y);
             y += 8 * k;
 
             string tempVal = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value),3}°C" : " --°C";
@@ -1563,7 +1573,7 @@ namespace HotCPU
             y += 18 * k;
 
             // Bottom sparkline
-            float sparkH = Math.Max(34 * k, Height - y - 14 * k);
+            float sparkH = Math.Max(34 * k, ViewHeight - y - 14 * k);
             DrawBottomSparkline(g, padX, y, contentW, sparkH, metrics.UsageHistory, theme);
         }
 
@@ -1579,7 +1589,7 @@ namespace HotCPU
             // Top micro label + model
             g.DrawString(LocalizationService.Format("Widget_Telemetry", metrics.Title), _fontLabel, dimBrush, padX, y);
             y += 16 * k;
-            g.DrawString(TruncateToWidth(g, metrics.ModelName, _fontSmall, Width - padX * 2), _fontSmall, dimBrush, padX, y);
+            g.DrawString(TruncateToWidth(g, metrics.ModelName, _fontSmall, ViewWidth - padX * 2), _fontSmall, dimBrush, padX, y);
             y += 20 * k;
 
             // Oversized editorial hero temperature + circular accent unit badge
@@ -1605,7 +1615,7 @@ namespace HotCPU
             float dotD = 5.5f * k;
             float dotGap = 4.5f * k;
             float gridW = cols * dotD + (cols - 1) * dotGap;
-            float gx = Width - padX - gridW;
+            float gx = ViewWidth - padX - gridW;
             float gy = y + 6 * k;
             float usage = Math.Clamp(metrics.UsagePercent ?? 0f, 0f, 100f);
             float animUsage = Math.Clamp(_displayUsage ?? usage, 0f, 100f);
@@ -1629,11 +1639,11 @@ namespace HotCPU
 
             // Hairline editorial divider
             using (var divPen = new Pen(theme.IsDark ? Color.FromArgb(48, 255, 255, 255) : theme.Border, 1f))
-                g.DrawLine(divPen, padX, y, Width - padX, y);
+                g.DrawLine(divPen, padX, y, ViewWidth - padX, y);
             y += 12 * k;
 
             // 3-column crisp Swiss footer: Load | Clock | Power
-            float colW = (Width - padX * 2) / 3f;
+            float colW = (ViewWidth - padX * 2) / 3f;
             string loadStr = metrics.UsagePercent.HasValue ? $"{usage:F1}%" : "--%";
             string clockStr = metrics.ClockMhz.HasValue && metrics.ClockMhz.Value > 0
                 ? (metrics.ClockMhz.Value >= 1000f ? $"{metrics.ClockMhz.Value / 1000f:F2} GHz" : $"{Math.Round(metrics.ClockMhz.Value)} MHz")
@@ -1666,7 +1676,7 @@ namespace HotCPU
             g.DrawString(metrics.Title, _fontHeader, accentBrush, padX + iconBox + 5 * k, y);
 
             // Right top: big hero temperature (leave room for top-right 3-dot button)
-            float rightEdge = Width - padX - 20 * k;
+            float rightEdge = ViewWidth - padX - 20 * k;
             string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
             var tempSize = g.MeasureString(tempStr, _fontHeroTemp);
             g.DrawString(tempStr, _fontHeroTemp, textBrush, rightEdge - tempSize.Width + 2 * k, 6 * k);
@@ -1690,12 +1700,12 @@ namespace HotCPU
                 : "-- GHz";
             string powerPart = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F0} W" : "-- W";
             string summary = $"{usagePart}  ·  {clockPart}  ·  {powerPart}";
-            g.DrawString(summary, _fontLabel, dimBrush, padX, Height - 24 * k);
+            g.DrawString(summary, _fontLabel, dimBrush, padX, ViewHeight - 24 * k);
 
             // Mini sparkline across middle-bottom right
             float sparkX = padX;
             float sparkY = 48 * k;
-            float sparkW = Width - padX * 2;
+            float sparkW = ViewWidth - padX * 2;
             float sparkH = 24 * k;
             DrawBottomSparkline(g, sparkX, sparkY, sparkW, sparkH, metrics.UsageHistory, theme);
         }
@@ -1710,13 +1720,13 @@ namespace HotCPU
             using var dimBrush = new SolidBrush(theme.DimText);
 
             // Header centered
-            string header = $"{metrics.Title}  ·  {TruncateToWidth(g, metrics.ModelName, _fontSmall, Width - padX * 2 - 44 * k)}";
+            string header = $"{metrics.Title}  ·  {TruncateToWidth(g, metrics.ModelName, _fontSmall, ViewWidth - padX * 2 - 44 * k)}";
             var hdrSize = g.MeasureString(header, _fontSmall);
-            g.DrawString(header, _fontSmall, dimBrush, (Width - hdrSize.Width) / 2f, y);
+            g.DrawString(header, _fontSmall, dimBrush, (ViewWidth - hdrSize.Width) / 2f, y);
 
             // 270° Circular Radial Arc Gauge
             float gaugeSize = 148 * k;
-            float gx = (Width - gaugeSize) / 2f;
+            float gx = (ViewWidth - gaugeSize) / 2f;
             float gy = 34 * k;
             float stroke = 11 * k;
             var arcRect = new RectangleF(gx, gy, gaugeSize, gaugeSize);
@@ -1769,11 +1779,11 @@ namespace HotCPU
             // Center temperature readout
             string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°C" : "--°C";
             var ts = g.MeasureString(tempStr, _fontHeroTemp);
-            g.DrawString(tempStr, _fontHeroTemp, textBrush, (Width - ts.Width) / 2f, gy + gaugeSize * 0.34f);
+            g.DrawString(tempStr, _fontHeroTemp, textBrush, (ViewWidth - ts.Width) / 2f, gy + gaugeSize * 0.34f);
 
             string loadStr = metrics.UsagePercent.HasValue ? LocalizationService.Format("Widget_LoadPercent", $"{metrics.UsagePercent.Value:F0}%") : LocalizationService.Format("Widget_LoadPercent", "--%");
             var ls = g.MeasureString(loadStr, _fontLabel);
-            g.DrawString(loadStr, _fontLabel, accentBrush, (Width - ls.Width) / 2f, gy + gaugeSize * 0.62f);
+            g.DrawString(loadStr, _fontLabel, accentBrush, (ViewWidth - ls.Width) / 2f, gy + gaugeSize * 0.62f);
 
             // Bottom 2-column stats (Clock & Power)
             Color cardSurface = theme.HasGradient
@@ -1781,10 +1791,10 @@ namespace HotCPU
                 : (theme.IsDark ? Color.FromArgb(140, theme.Surface) : Color.FromArgb(215, Color.White));
             Color cardRim = theme.IsDark ? Color.FromArgb(34, 255, 255, 255) : Color.FromArgb(120, theme.Border);
 
-            float statsY = Height - 64 * k;
+            float statsY = ViewHeight - 64 * k;
             float statsH = 50 * k;
             float gap = 8 * k;
-            float halfW = (Width - padX * 2 - gap) / 2f;
+            float halfW = (ViewWidth - padX * 2 - gap) / 2f;
 
             var leftCard = new RectangleF(padX, statsY, halfW, statsH);
             DrawFrostedCard(g, leftCard, 10 * k, cardSurface, cardRim);
@@ -1812,12 +1822,12 @@ namespace HotCPU
             // Left: bold hero temperature with glowing dot
             string tempStr = metrics.TemperatureC.HasValue ? $"{Math.Round(metrics.TemperatureC.Value)}°" : "--°";
             var ts = g.MeasureString(tempStr, _fontHeroTemp);
-            g.DrawString(tempStr, _fontHeroTemp, textBrush, padX, (Height - ts.Height) / 2f);
+            g.DrawString(tempStr, _fontHeroTemp, textBrush, padX, (ViewHeight - ts.Height) / 2f);
 
             // Vertical divider
             float divX = padX + ts.Width + 8 * k;
             using (var divPen = new Pen(theme.IsDark ? Color.FromArgb(45, 255, 255, 255) : theme.Border, 1f))
-                g.DrawLine(divPen, divX, 14 * k, divX, Height - 14 * k);
+                g.DrawLine(divPen, divX, 14 * k, divX, ViewHeight - 14 * k);
 
             // Right stacked stats: "CPU  38%" + "5.42 GHz"
             float rx = divX + 10 * k;
@@ -1833,14 +1843,14 @@ namespace HotCPU
 
             // Small colored accent dot bottom-right (keeps top-right clear for 3-dot menu)
             float dot = 6 * k;
-            g.FillEllipse(tempBrush, Width - 14 * k, Height - 16 * k, dot, dot);
+            g.FillEllipse(tempBrush, ViewWidth - 14 * k, ViewHeight - 16 * k, dot, dot);
         }
 
         private void PaintBento(Graphics g, AppTheme theme, WidgetMetrics metrics, float k)
         {
 
             float padX = 16 * k;
-            float contentW = Width - (padX * 2);
+            float contentW = ViewWidth - (padX * 2);
             float y = 14 * k;
 
             Color cardSurface = theme.HasGradient
@@ -1874,7 +1884,7 @@ namespace HotCPU
             float pillPadX = 9 * k;
             float pillW = pillPadX * 2 + dotSize + dotGap + tempSize.Width;
             float pillH = 24 * k;
-            var pillRect = new RectangleF(Width - padX - 18 * k - pillW, y - 2 * k, pillW, pillH);
+            var pillRect = new RectangleF(ViewWidth - padX - 18 * k - pillW, y - 2 * k, pillW, pillH);
             using (var pillPath = CreateRoundedRect(pillRect, pillH / 2f))
             using (var pillBg = new SolidBrush(theme.IsDark ? Color.FromArgb(185, 16, 18, 22) : Color.FromArgb(235, Color.White)))
             using (var pillBorder = new Pen(Color.FromArgb(theme.IsDark ? 175 : 150, theme.TempChart), 1.2f))
@@ -1969,7 +1979,7 @@ namespace HotCPU
             y += metricCardH + 10 * k;
 
             // 5. Bottom Live History Card (smooth spline curve + frosted frame)
-            float graphCardH = Math.Max(78 * k, Height - y - 14 * k);
+            float graphCardH = Math.Max(78 * k, ViewHeight - y - 14 * k);
             var graphCard = new RectangleF(padX, y, contentW, graphCardH);
             DrawFrostedCard(g, graphCard, 10 * k, cardSurface, cardRim);
 

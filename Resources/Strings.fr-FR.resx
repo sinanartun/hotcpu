@@ -282,6 +282,9 @@ Redémarrer HotCPU en tant qu'administrateur maintenant ?</value>
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>Opacité :</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Taille :</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>Réinitialiser positions</value>
   </data>

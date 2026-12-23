@@ -64,6 +64,36 @@ namespace HotCPU.Tests
             }
         }
 
+        [Theory]
+        [InlineData(75)]
+        [InlineData(125)]
+        [InlineData(150)]
+        [InlineData(200)]
+        public void EveryStyle_AtEveryScale_NoOverlap(int percent)
+        {
+            float scale = percent / 100f;
+            foreach (var style in Enum.GetValues<DesktopWidgetStyle>())
+            {
+                List<WidgetLayoutItem> Scaled(Func<WidgetSlot, Point?> saved) => Items(style, saved)
+                    .Select(i => i with { BaseSize = WidgetLayout.Scale(i.BaseSize, scale), WidgetScale = scale }).ToList();
+                AssertTidy(WidgetLayout.Arrange(Scaled(s => MinimalColumn[s]), TwoMonitors), TwoMonitors, style.ToString());
+                AssertTidy(WidgetLayout.Arrange(Scaled(_ => null), TwoMonitors), TwoMonitors, "default " + style);
+            }
+        }
+
+        [Fact]
+        public void DefaultColumn_KeepsTheSameGapAtEveryScale()
+        {
+            foreach (float scale in new[] { 0.75f, 1f, 1.25f })
+            {
+                var items = Items(DesktopWidgetStyle.Bento, _ => null)
+                    .Select(i => i with { BaseSize = WidgetLayout.Scale(i.BaseSize, scale), WidgetScale = scale });
+                var spots = WidgetLayout.Arrange(items.ToList(), new[] { Ultrawide });
+                Assert.Equal(WidgetLayout.Gap, spots[WidgetSlot.Ram].Top - spots[WidgetSlot.Cost].Bottom);
+                Assert.Equal(WidgetLayout.Gap, spots[WidgetSlot.Network].Top - spots[WidgetSlot.Ram].Bottom);
+            }
+        }
+
         [Fact]
         public void RandomSpots_NoOverlap_AndFreeWidgetsStay()
         {
@@ -166,6 +196,7 @@ namespace HotCPU.Tests
         {
             public WidgetSlot Slot { get; init; }
             public Size BaseSize { get; set; }
+            public float WidgetScale { get; init; } = 1f;
             public Point? SavedLocation { get; set; }
             public bool IsDragging { get; set; }
             public bool IsDisposed => false;

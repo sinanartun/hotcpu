@@ -282,6 +282,9 @@ HotCPUని ఇప్పుడే నిర్వాహకుడిగా ప�
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>అపారదర్శకత:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>పరిమాణం:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>స్థానాలు రీసెట్</value>
   </data>

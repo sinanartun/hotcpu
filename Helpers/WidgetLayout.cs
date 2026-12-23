@@ -14,8 +14,11 @@ namespace HotCPU.Helpers
     /// A widget to place. <paramref name="Saved"/> is the spot the user dragged
     /// it to, or null for the default spot. <paramref name="Pinned"/> widgets
     /// keep exactly these bounds and the others go around them.
+    /// <paramref name="WidgetScale"/> is the size chosen in Settings; <paramref name="BaseSize"/>
+    /// already includes it.
     /// </summary>
-    internal sealed record WidgetLayoutItem(WidgetSlot Slot, Size BaseSize, Point? Saved, Rectangle? Pinned = null);
+    internal sealed record WidgetLayoutItem(
+        WidgetSlot Slot, Size BaseSize, Point? Saved, Rectangle? Pinned = null, float WidgetScale = 1f);
 
     /// <summary>
     /// Works out where the desktop widgets go so that none covers another.
@@ -35,7 +38,7 @@ namespace HotCPU.Helpers
             (int)Math.Round(baseSize.Width * scale),
             (int)Math.Round(baseSize.Height * scale));
 
-        internal static Point DefaultLocation(WidgetSlot slot, Rectangle area, Size size, float scale)
+        internal static Point DefaultLocation(WidgetSlot slot, Rectangle area, Size size, float scale, float widgetScale = 1f)
         {
             int Px(int v) => (int)Math.Round(v * scale);
             int margin = Px(Margin);
@@ -46,8 +49,8 @@ namespace HotCPU.Helpers
             int y = area.Top + margin + slot switch
             {
                 WidgetSlot.Gpu => size.Height + Px(Gap),
-                WidgetSlot.Ram => Px(282),
-                WidgetSlot.Network => Px(532),
+                WidgetSlot.Ram => (int)Math.Round(268 * widgetScale * scale) + Px(Gap),
+                WidgetSlot.Network => (int)Math.Round((268 + 236) * widgetScale * scale) + Px(Gap * 2),
                 _ => 0,
             };
             return Clamp(new Rectangle(new Point(x, y), size), area).Location;
@@ -101,7 +104,7 @@ namespace HotCPU.Helpers
                 ? areas.OrderBy(a => DistanceSquared(saved, a.Bounds)).First()
                 : areas[0];
             var size = Scale(item.BaseSize, area.Scale);
-            var location = item.Saved ?? DefaultLocation(item.Slot, area.Working, size, area.Scale);
+            var location = item.Saved ?? DefaultLocation(item.Slot, area.Working, size, area.Scale, item.WidgetScale);
             return new Home(item, area, Clamp(new Rectangle(location, size), area.Working));
         }
 

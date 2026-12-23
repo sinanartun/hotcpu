@@ -282,6 +282,9 @@ HotCPU jetzt als Administrator neu starten?</value>
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>Deckkraft:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Größe:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>Positionen zurücksetzen</value>
   </data>

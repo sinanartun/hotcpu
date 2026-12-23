@@ -282,6 +282,9 @@
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>Щільність:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Розмір:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>Скинути позиції</value>
   </data>

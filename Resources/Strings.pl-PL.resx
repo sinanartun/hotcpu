@@ -282,6 +282,9 @@ Czy uruchomić teraz HotCPU ponownie jako administrator?</value>
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>Krycie:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Rozmiar:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>Resetuj pozycje</value>
   </data>

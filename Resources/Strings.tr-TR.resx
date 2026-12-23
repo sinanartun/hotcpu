@@ -282,6 +282,9 @@ HotCPU şimdi yönetici olarak yeniden başlatılsın mı?</value>
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>Opaklık:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Ölçek:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>Konumları sıfırla</value>
   </data>

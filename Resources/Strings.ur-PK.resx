@@ -282,6 +282,9 @@
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>دھندلاپن:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>سائز:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>جگہیں ری سیٹ کریں</value>
   </data>

@@ -12,8 +12,10 @@ namespace HotCPU
     internal interface IArrangeableWidget
     {
         WidgetSlot Slot { get; }
-        /// <summary>Size in the current style, at 96 DPI.</summary>
+        /// <summary>Size in the current style and widget scale, at 96 DPI.</summary>
         Size BaseSize { get; }
+        /// <summary>The size chosen in Settings (1 = 100%), without the Windows display scaling.</summary>
+        float WidgetScale { get; }
         /// <summary>The spot the user dragged it to; null for the default spot.</summary>
         Point? SavedLocation { get; set; }
         bool IsDragging { get; }
@@ -65,7 +67,7 @@ namespace HotCPU
 
             var items = widgets.Select(w => new WidgetLayoutItem(
                 w.Slot, w.BaseSize, w.SavedLocation,
-                !all && _arranged.ContainsKey(w.Slot) ? w.Bounds : null)).ToList();
+                !all && _arranged.ContainsKey(w.Slot) ? w.Bounds : null, w.WidgetScale)).ToList();
 
             if (items.Any(i => i.Pinned is null))
             {
@@ -88,7 +90,7 @@ namespace HotCPU
             var widgets = GetWidgets();
             var areas = _getAreas();
             var items = widgets.Select(w => new WidgetLayoutItem(
-                w.Slot, w.BaseSize, w.SavedLocation, w == dropped ? null : w.Bounds)).ToList();
+                w.Slot, w.BaseSize, w.SavedLocation, w == dropped ? null : w.Bounds, w.WidgetScale)).ToList();
 
             if (WidgetLayout.Arrange(items, areas).TryGetValue(dropped.Slot, out var spot))
             {

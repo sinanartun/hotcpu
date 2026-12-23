@@ -282,6 +282,9 @@ Khởi động lại HotCPU với quyền Quản trị viên ngay bây giờ?</v
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>Độ đậm:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Kích thước:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>Đặt lại vị trí</value>
   </data>

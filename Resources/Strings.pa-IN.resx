@@ -282,6 +282,9 @@ PawnIO ਸਿਰਫ਼ ਪ੍ਰਸ਼ਾਸਕ ਪ੍ਰਕਿਰਿਆਵਾ�
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>ਧੁੰਦਲਾਪਨ:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>ਆਕਾਰ:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>ਥਾਵਾਂ ਰੀਸੈੱਟ ਕਰੋ</value>
   </data>

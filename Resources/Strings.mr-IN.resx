@@ -282,6 +282,9 @@ PawnIO फक्त प्रशासक प्रक्रियांना �
   <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
     <value>अपारदर्शकता:</value>
   </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>आकार:</value>
+  </data>
   <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
     <value>स्थाने रीसेट करा</value>
   </data>

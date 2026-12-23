@@ -94,6 +94,13 @@ namespace HotCPU
         public bool WidgetTopMost { get; set; } = false;
         public bool WidgetLocked { get; set; } = false;
         public double WidgetOpacity { get; set; } = 0.94;
+        /// <summary>Range of the widget size in Settings (percent).</summary>
+        public const int MinWidgetScale = 75;
+        public const int MaxWidgetScale = 200;
+
+        /// <summary>Size of all desktop widgets, on top of the Windows display scaling.</summary>
+        public int WidgetScalePercent { get; set; } = 100;
+        internal float WidgetScale => WidgetScalePercent / 100f;
         public string WidgetStyle { get; set; } = "Bento"; // Bento, Compact, Gauge, Minimal, Terminal, Editorial
         public bool EnableWidgetAnimations { get; set; } = true;
         public bool PauseWidgetsInFullscreen { get; set; } = true;
@@ -257,6 +264,7 @@ namespace HotCPU
             if (double.IsNaN(WidgetOpacity) || double.IsInfinity(WidgetOpacity))
                 WidgetOpacity = 0.94;
             WidgetOpacity = Math.Clamp(WidgetOpacity, 0.5, 1.0);
+            WidgetScalePercent = Math.Clamp(WidgetScalePercent, MinWidgetScale, MaxWidgetScale);
             if (string.IsNullOrWhiteSpace(WidgetStyle)) WidgetStyle = "Bento";
 
             if (double.IsNaN(ElectricityRatePerKwh) || double.IsInfinity(ElectricityRatePerKwh) || ElectricityRatePerKwh <= 0)

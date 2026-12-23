@@ -30,7 +30,12 @@ namespace HotCPU
         private const int DWMWCP_ROUND = 2;
 
         private float DpiScale => DeviceDpi / 96f;
-        private int Px(float value) => (int)Math.Round(value * DpiScale);
+        public float WidgetScale => _settings.WidgetScale;
+
+        // Painting works in 100% coordinates and a transform enlarges it, so text
+        // and shapes are drawn sharp in the final size and keep their proportions.
+        private float ViewWidth => Width / WidgetScale;
+        private float ViewHeight => Height / WidgetScale;
 
         private readonly Font _fontHeader = new("Segoe UI Semibold", 9.0f, FontStyle.Bold);
         private readonly Font _fontSpeed = new("Segoe UI", 13.5f, FontStyle.Bold);
@@ -56,8 +61,8 @@ namespace HotCPU
         public event Action<IArrangeableWidget>? Dropped;
 
         public WidgetSlot Slot => WidgetSlot.Network;
-        public Size BaseSize => MetricWidgetStyleRenderer.GetBaseSize(
-            DesktopWidgetForm.ParseStyle(_settings.WidgetStyle), new Size(BaseWidth, BaseHeight));
+        public Size BaseSize => WidgetLayout.Scale(MetricWidgetStyleRenderer.GetBaseSize(
+            DesktopWidgetForm.ParseStyle(_settings.WidgetStyle), new Size(BaseWidth, BaseHeight)), WidgetScale);
         public Point? SavedLocation
         {
             get => _settings.NetworkWidgetX is int x && _settings.NetworkWidgetY is int y ? new Point(x, y) : null;
@@ -98,7 +103,7 @@ namespace HotCPU
                 ControlStyles.ResizeRedraw,
                 true);
 
-            Size = new Size(Px(BaseWidth), Px(BaseHeight));
+            Size = WidgetLayout.Scale(BaseSize, DpiScale);
 
             _menu = new ContextMenuStrip { RightToLeft = RtlLayout.Direction };
 
@@ -235,7 +240,15 @@ namespace HotCPU
         {
             float k = DpiScale;
             float size = 20 * k;
-            return new RectangleF(Width - size - 6 * k, 6 * k, size, size);
+            return new RectangleF(ViewWidth - size - 6 * k, 6 * k, size, size);
+        }
+
+        /// <summary>The menu button in window pixels, for the mouse.</summary>
+        private RectangleF GetMenuButtonHitRect()
+        {
+            var r = GetMenuButtonRect();
+            float s = WidgetScale;
+            return new RectangleF(r.X * s, r.Y * s, r.Width * s, r.Height * s);
         }
 
         private void ApplyStyleSize()
@@ -244,8 +257,7 @@ namespace HotCPU
             foreach (var (s, item) in _styleItems)
                 item.Checked = s == style;
 
-            var baseSize = MetricWidgetStyleRenderer.GetBaseSize(style, new Size(BaseWidth, BaseHeight));
-            var target = new Size(Px(baseSize.Width), Px(baseSize.Height));
+            var target = WidgetLayout.Scale(BaseSize, DpiScale);
             if (Size != target)
             {
                 Size = target;
@@ -315,7 +327,7 @@ namespace HotCPU
             var area = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1920, 1080);
             Location = SavedLocation is Point saved
                 ? ClampToWorkingArea(saved)
-                : WidgetLayout.DefaultLocation(Slot, area, Size, DpiScale);
+                : WidgetLayout.DefaultLocation(Slot, area, Size, DpiScale, WidgetScale);
         }
 
         private Point ClampToWorkingArea(Point pt)
@@ -350,7 +362,7 @@ namespace HotCPU
             }
             catch { }
 
-            using var path = CreateRoundedRect(new RectangleF(0, 0, Width, Height), Px(BaseCornerRadius));
+            using var path = CreateRoundedRect(new RectangleF(0, 0, Width, Height), BaseCornerRadius * DpiScale * WidgetScale);
             Region?.Dispose();
             Region = new Region(path);
         }
@@ -358,7 +370,7 @@ namespace HotCPU
         private void OnWidgetMouseDown(object? sender, MouseEventArgs e)
         {
             if (e.Button != MouseButtons.Left) return;
-            var menuRect = GetMenuButtonRect();
+            var menuRect = GetMenuButtonHitRect();
             if (menuRect.Contains(e.Location))
             {
                 _menu.Show(this, new Point((int)menuRect.Right, (int)menuRect.Bottom), ToolStripDropDownDirection.BelowLeft);
@@ -384,7 +396,7 @@ namespace HotCPU
                 return;
             }
 
-            bool overMenu = GetMenuButtonRect().Contains(e.Location);
+            bool overMenu = GetMenuButtonHitRect().Contains(e.Location);
             if (overMenu != _menuHovered)
             {
                 _menuHovered = overMenu;
@@ -397,7 +409,7 @@ namespace HotCPU
         {
             if (!_dragging) return;
             _dragging = false;
-            Cursor = GetMenuButtonRect().Contains(e.Location) ? Cursors.Hand : Cursors.Default;
+            Cursor = GetMenuButtonHitRect().Contains(e.Location) ? Cursors.Hand : Cursors.Default;
             if (Location == _dragStartForm) return; // A click, not a drag.
             Location = ClampToWorkingArea(Location);
             SavedLocation = Location;
@@ -408,6 +420,7 @@ namespace HotCPU
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
+            g.ScaleTransform(WidgetScale, WidgetScale);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
@@ -442,11 +455,11 @@ namespace HotCPU
                     Stat3Value: totStr,
                     PrimaryHistory: _snapshot.DownloadHistory,
                     SecondaryHistory: _snapshot.UploadHistory);
-                MetricWidgetStyleRenderer.Paint(g, style, theme, data, ClientRectangle, k, GetMenuButtonRect(), _menuHovered);
+                MetricWidgetStyleRenderer.Paint(g, style, theme, data, new SizeF(ViewWidth, ViewHeight), k, GetMenuButtonRect(), _menuHovered);
                 return;
             }
 
-            var fullRect = new RectangleF(0, 0, Width, Height);
+            var fullRect = new RectangleF(0, 0, ViewWidth, ViewHeight);
 
             Color bgTop = theme.HasGradient
                 ? theme.GradientStart!.Value
@@ -456,12 +469,10 @@ namespace HotCPU
             using (var bgBrush = new LinearGradientBrush(fullRect, bgTop, bgBottom, 135f))
                 g.FillRectangle(bgBrush, fullRect);
 
-            using (var borderPen = new Pen(
-                theme.IsDark ? Color.FromArgb(46, 255, 255, 255) : Color.FromArgb(90, theme.Border), 1f))
-                g.DrawRectangle(borderPen, 0.5f, 0.5f, Width - 1f, Height - 1f);
+            MetricWidgetStyleRenderer.DrawFrame(g, theme, new SizeF(ViewWidth, ViewHeight));
 
             float pad = 14 * k;
-            float contentW = Width - (pad * 2);
+            float contentW = ViewWidth - (pad * 2);
             float y = pad;
 
             // Header
@@ -507,7 +518,7 @@ namespace HotCPU
             y += tileH + 10 * k;
 
             // Dual-series live traffic sparkline
-            float sparkH = Math.Max(54 * k, Height - y - pad);
+            float sparkH = Math.Max(54 * k, ViewHeight - y - pad);
             var sparkCard = new RectangleF(pad, y, contentW, sparkH);
             Color tileBg = theme.IsDark ? Color.FromArgb(28, 255, 255, 255) : Color.FromArgb(14, 0, 0, 0);
             Color tileBorder = theme.IsDark ? Color.FromArgb(26, 255, 255, 255) : Color.FromArgb(28, 0, 0, 0);
