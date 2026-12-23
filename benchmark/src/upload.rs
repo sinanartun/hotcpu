@@ -1,3 +1,4 @@
+use crate::hardware::Hardware;
 use crate::result::BenchmarkResult;
 use crate::i18n::{t, tf};
 use serde_json::{json, Value};
@@ -12,8 +13,8 @@ pub enum UploadOutcome {
 }
 
 /// Exactly what is sent to the leaderboard. Keep this in step with the list in
-/// `website/privacy.html`.
-fn upload_body(result: &BenchmarkResult, thermals: Option<&Value>) -> Value {
+/// `website/privacy.html`. Without `hardware` the server also clears earlier details.
+fn upload_body(result: &BenchmarkResult, thermals: Option<&Value>, hardware: Option<&Hardware>) -> Value {
     let peak = |key: &str| thermals.and_then(|t| t.get(key)).cloned().unwrap_or(Value::Null);
     json!({
         "machineId": result.machine_id_hash,
@@ -32,6 +33,7 @@ fn upload_body(result: &BenchmarkResult, thermals: Option<&Value>) -> Value {
         "peakPowerW": peak("peakPowerW"),
         "appVersion": result.app_version,
         "benchmarkKind": result.benchmark_kind,
+        "hardware": hardware.map(Hardware::to_json),
     })
 }
 
@@ -58,6 +60,7 @@ pub fn upload_result(
     upload_url: &str,
     result: &BenchmarkResult,
     thermals_path: Option<&Path>,
+    hardware: Option<&Hardware>,
 ) -> UploadOutcome {
     let url = upload_url.trim();
     if url.is_empty() {
@@ -80,7 +83,7 @@ pub fn upload_result(
     };
 
     let thermals = thermals_path.and_then(|p| read_thermals(p, result, Duration::from_secs(3)));
-    let body = upload_body(result, thermals.as_ref()).to_string();
+    let body = upload_body(result, thermals.as_ref(), hardware).to_string();
 
     match client
         .post(url)
@@ -137,22 +140,32 @@ mod tests {
         };
 
         write(&res.finished_at_utc);
-        let body = upload_body(&res, read_thermals(&path, &res, Duration::ZERO).as_ref());
+        let body = upload_body(&res, read_thermals(&path, &res, Duration::ZERO).as_ref(), None);
         assert_eq!(body["peakTempC"], 81.5);
         assert!(body["peakPowerW"].is_null());
 
         write("2020-01-01T00:00:00Z");
-        let body = upload_body(&res, read_thermals(&path, &res, Duration::ZERO).as_ref());
+        let body = upload_body(&res, read_thermals(&path, &res, Duration::ZERO).as_ref(), None);
         assert!(body["peakTempC"].is_null());
         let _ = std::fs::remove_file(&path);
     }
 
     #[test]
     fn upload_leaves_out_the_windows_version() {
-        let body = upload_body(&result(), None);
+        let body = upload_body(&result(), None, None);
         for key in ["osName", "osVersion", "arch", "cpuFrequencyMhz"] {
             assert!(body.get(key).is_none(), "{key} must not be uploaded");
         }
         assert_eq!(body["displayName"], "tester");
+    }
+
+    #[test]
+    fn upload_carries_only_the_known_hardware_details() {
+        let file = json!({"motherboard": "ASRock X870E Taichi", "keyboard": " ", "mouse": 5, "serial": "SECRET"});
+        let hardware = Hardware::parse(&file).unwrap();
+        let body = upload_body(&result(), None, Some(&hardware));
+        assert_eq!(body["hardware"], json!({"motherboard": "ASRock X870E Taichi"}));
+        assert!(upload_body(&result(), None, None)["hardware"].is_null());
+        assert!(Hardware::parse(&json!({"serial": "SECRET"})).is_none());
     }
 }

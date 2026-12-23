@@ -706,15 +706,39 @@
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>上传失败：{0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>选择排行榜用户名</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>首次从此电脑发布！
 请输入要在 {0} 上显示的用户名：</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>发布</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>同时发布我的硬件信息</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>主板</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>显卡</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>显示器</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>鼠标</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>键盘</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>只发送型号名称、容量和屏幕模式，绝不发送序列号。任何人都可以在排行榜上看到这些信息。</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>始终发送：用户名、测试结果、处理器、内存大小、最高温度和功耗、应用版本以及匿名 ID。</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>还没有测试结果</value>

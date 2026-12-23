@@ -706,15 +706,39 @@ Windows를 다시 시작하면 CPU 온도가 자동으로 표시됩니다.</valu
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>업로드 실패: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>순위표 사용자 이름 선택</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>이 PC에서 처음 게시합니다!
 {0}에 표시할 사용자 이름을 입력하세요:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>게시</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>사용자 이름</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>내 하드웨어 정보도 게시</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>메인보드</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>그래픽 카드</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>모니터</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>마우스</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>키보드</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>모델 이름, 용량, 화면 모드만 전송되며 일련번호는 절대 전송되지 않습니다. 순위표에서 누구나 볼 수 있습니다.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>항상 전송: 사용자 이름, 벤치마크 결과, 프로세서, 메모리 용량, 최고 온도와 전력, 앱 버전, 익명 ID.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>아직 결과가 없습니다</value>

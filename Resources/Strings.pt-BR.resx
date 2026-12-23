@@ -706,15 +706,39 @@ Reiniciar o HotCPU agora?</value>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Falha no envio: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>Escolha um nome para a classificação</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>Primeira publicação deste PC!
 Digite um nome para aparecer em {0}:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>Publicar</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Nome de usuário</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Publicar também os detalhes do meu hardware</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Placa-mãe</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Placa de vídeo</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Mouse</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Teclado</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Só são enviados nomes de modelos, tamanhos e modos de tela, nunca números de série. Qualquer pessoa pode vê-los no placar.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Sempre enviados: nome de usuário, resultado do benchmark, processador, quantidade de memória, temperatura e potência máximas, versão do aplicativo e um ID anônimo.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>Ainda não há resultado</value>

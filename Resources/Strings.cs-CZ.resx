@@ -706,15 +706,39 @@ Restartovat HotCPU nyní?</value>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Nahrání selhalo: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>Zvolte jméno do žebříčku</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>První zveřejnění z tohoto počítače!
 Zadejte jméno, které se zobrazí na {0}:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>Zveřejnit</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Uživatelské jméno</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Zveřejnit také údaje o mém hardwaru</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Základní deska</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Grafická karta</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Myš</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Klávesnice</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Odesílají se jen názvy modelů, velikosti a režimy obrazovky, nikdy sériová čísla. V žebříčku je uvidí kdokoli.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Vždy se odesílá: uživatelské jméno, výsledek benchmarku, procesor, velikost paměti, nejvyšší teplota a příkon, verze aplikace a anonymní ID.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>Zatím žádný výsledek</value>

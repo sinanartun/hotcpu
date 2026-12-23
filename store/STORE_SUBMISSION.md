@@ -32,7 +32,7 @@ Features
 - Live CPU temperature in the system tray, colored by your own warning and critical thresholds
 - Desktop widgets for CPU, GPU, RAM, network and session electricity cost, in several styles and themes
 - Built-in 30-second multi-core CPU benchmark, scored in Apollo Moon Computers (1.0k = 1,000 Apollo Guidance Computers)
-- Optional public leaderboard: a score is uploaded only when you choose to publish it
+- Optional public leaderboard: a score is uploaded only when you choose to publish it, with or without your hardware details
 - Light and dark theme that follows Windows
 - Start with Windows (optional)
 - Available in 29 languages
@@ -47,7 +47,7 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 - Sistem tepsisinde canlı CPU sıcaklığı, kendi uyarı ve kritik eşiklerinize göre renklenir
 - CPU, GPU, RAM, ağ ve oturum elektrik maliyeti için farklı stil ve temalarda masaüstü widget'ları
 - Apollo Ay Bilgisayarı cinsinden puanlanan, 30 saniyelik çok çekirdekli dahili CPU benchmark'ı (1.0k = 1.000 Apollo bilgisayarı)
-- İsteğe bağlı herkese açık sıralama: puan yalnızca siz yayınlamayı seçerseniz gönderilir
+- İsteğe bağlı herkese açık sıralama: puan yalnızca siz yayınlamayı seçerseniz, donanım bilgilerinizle veya onlarsız gönderilir
 - Windows'a uyan açık ve koyu tema
 - Windows ile başlatma (isteğe bağlı)
 - 29 dil desteği
@@ -86,7 +86,7 @@ How to test: right-click the tray icon to open Settings, the desktop widgets and
 
 Background process: HotCPU starts a second, windowless copy of itself (HotCPU.exe --gpu-worker) that reads the graphics card sensors, so that a crash inside a graphics driver library does not close the app. It ends together with HotCPU.
 
-Network use: the benchmark sends a score to https://hotcpu.github.rocks only when the user clicks Publish or Upload Result. The privacy policy lists every field that is sent.
+Network use: the benchmark sends a score to https://hotcpu.github.rocks only when the user clicks Publish or Upload Result. From 1.0.13.0 the user can add hardware details (motherboard, memory, disks, graphics card, monitor, mouse and keyboard model names) to the score. They are listed on screen before the upload and can be unticked; serial numbers are not sent. The privacy policy lists every field that is sent.
 
 ---
 
@@ -94,7 +94,7 @@ Network use: the benchmark sends a score to https://hotcpu.github.rocks only whe
 
 Store politikası 10.5.1, Win32 (Desktop Bridge) uygulamaları için her zaman bir gizlilik politikası URL'si ister. Partner Center'da URL zaten doluysa ona dokunmayın. Yoksa `https://hotcpu.github.rocks/privacy.html` adresini girin (kaynağı: `website/privacy.html`). Gönderilen alanların tam listesi o sayfadadır.
 
-Partner Center'daki veri toplama sorularını da buna göre yanıtlayın: kullanıcı bir benchmark puanı yayınlarsa görünen ad, puan, işlemci ve bellek bilgisi, en yüksek sıcaklık ve güç, uygulama sürümü ve donanımdan türetilen bir SHA-256 kimliği gönderilir. Görünen ad ve sonuç herkese açıktır.
+Partner Center'daki veri toplama sorularını da buna göre yanıtlayın: kullanıcı bir benchmark puanı yayınlarsa görünen ad, puan, işlemci ve bellek bilgisi, en yüksek sıcaklık ve güç, uygulama sürümü ve donanımdan türetilen bir SHA-256 kimliği gönderilir. 1.0.13.0'dan itibaren kullanıcı isterse anakart, bellek, disk, ekran kartı, monitör, fare ve klavye modelleri de gönderilir. Görünen ad, sonuç ve bu donanım bilgileri herkese açıktır.
 
 ---
 

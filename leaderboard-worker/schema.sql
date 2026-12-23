@@ -20,6 +20,14 @@ CREATE TABLE IF NOT EXISTS benchmarks_raytrace_v5 (
   benchmark_kind TEXT NOT NULL,
   run_count INTEGER NOT NULL,
   created_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL
+  updated_at TEXT NOT NULL,
+  -- Hardware details, blank when not published (see migrations/0001_hardware_details.sql).
+  motherboard TEXT NOT NULL DEFAULT '',
+  memory_modules TEXT NOT NULL DEFAULT '',
+  disks TEXT NOT NULL DEFAULT '',
+  gpu TEXT NOT NULL DEFAULT '',
+  monitors TEXT NOT NULL DEFAULT '',
+  mouse TEXT NOT NULL DEFAULT '',
+  keyboard TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_benchmarks_raytrace_v5_best_score ON benchmarks_raytrace_v5(best_score DESC);

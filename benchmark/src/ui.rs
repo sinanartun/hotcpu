@@ -1,6 +1,7 @@
 //! `egui` styling, cards, and race-track visuals for HotCPU Benchmark.
 
 use crate::i18n::{self, t, tf, upper, vis, wrapped};
+use crate::hardware::Hardware;
 use crate::result::{self, BenchmarkResult};
 use crate::theme::theme;
 use eframe::egui::{self, Color32, Margin, RichText, Rounding, Stroke, Vec2};
@@ -394,6 +395,81 @@ fn detail_row(ui: &mut egui::Ui, label: &str, value: &str) {
             );
         });
     });
+}
+
+/// Shows everything an upload publishes, on top of the window, with a box to leave the
+/// hardware details out. Returns `Some(true)` to publish and `Some(false)` to go back.
+pub fn draw_upload_confirmation(
+    ctx: &egui::Context,
+    name: &str,
+    hardware: Option<&Hardware>,
+    share: &mut bool,
+) -> Option<bool> {
+    // Darkens the window and keeps clicks away from it.
+    egui::Area::new(egui::Id::new("upload_backdrop"))
+        .order(egui::Order::Foreground)
+        .fixed_pos(egui::Pos2::ZERO)
+        .show(ctx, |ui| {
+            let screen = ctx.screen_rect();
+            ui.allocate_response(screen.size(), egui::Sense::click_and_drag());
+            ui.painter().rect_filled(screen, 0.0, Color32::from_black_alpha(150));
+        });
+
+    let mut answer = None;
+    egui::Area::new(egui::Id::new("upload_confirmation"))
+        .order(egui::Order::Tooltip)
+        .anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO)
+        .show(ctx, |ui| {
+            card_frame().inner_margin(Margin::symmetric(24.0, 20.0)).show(ui, |ui| {
+                ui.set_width(480.0);
+                i18n::column(ui, |ui| {
+                    let line = |ui: &mut egui::Ui, text: &str, size: f32, color: Color32| {
+                        ui.label(RichText::new(wrapped(ui, text, size)).size(size).color(color));
+                    };
+                    line(ui, t("Bench_Publish"), 18.0, theme().text);
+                    ui.add_space(4.0);
+                    // The marks keep values like "96 GB" in that order in right-to-left languages.
+                    let pair = |label: &str, value: &str| format!("{}: {}{value}{}", t(label), i18n::LRM, i18n::LRM);
+                    line(ui, &pair("BenchWin_Username", name), 14.0, theme().text);
+                    line(ui, t("Bench_AlwaysSent"), SMALL, theme().muted);
+
+                    if let Some(hardware) = hardware {
+                        ui.add_space(8.0);
+                        i18n::row(ui, |ui| {
+                            ui.checkbox(share, "");
+                            let text = RichText::new(vis(t("Bench_ShareHardware"))).size(15.0).strong().color(theme().text);
+                            if ui.add(egui::Label::new(text).sense(egui::Sense::click())).clicked() {
+                                *share = !*share;
+                            }
+                        });
+                        let color = if *share { theme().text } else { theme().muted };
+                        ui.spacing_mut().item_spacing.y = 6.0;
+                        for (label, value) in hardware.rows() {
+                            line(ui, &pair(label, value), 14.0, color);
+                        }
+                        line(ui, t("Bench_HardwareNote"), SMALL, theme().muted);
+                    }
+
+                    ui.add_space(14.0);
+                    i18n::row(ui, |ui| {
+                        let publish = egui::Button::new(
+                            RichText::new(vis(t("Bench_PublishButton"))).size(15.0).strong().color(theme().on_accent()),
+                        )
+                        .fill(theme().accent)
+                        .stroke(Stroke::NONE)
+                        .min_size(Vec2::new(150.0, 38.0));
+                        if ui.add(publish).clicked() {
+                            answer = Some(true);
+                        }
+                        let cancel = egui::Button::new(RichText::new(vis(t("Common_Cancel"))).size(15.0)).min_size(Vec2::new(110.0, 38.0));
+                        if ui.add(cancel).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                            answer = Some(false);
+                        }
+                    });
+                });
+            });
+        });
+    answer
 }
 
 fn draw_power_bars(ui: &mut egui::Ui, score: f64) {

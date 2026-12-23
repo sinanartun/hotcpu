@@ -14,6 +14,16 @@ namespace HotCPU
         string Id, string Name, string Volumes, bool IsSystem, double? TemperatureC,
         long UsedBytes, long TotalBytes, long BytesRead, long BytesWritten);
 
+    /// <summary>Model of a disk, for the hardware details of a benchmark score.</summary>
+    internal sealed record DiskModel(string Name, string Serial, int Bus, long Bytes, bool IsSystem)
+    {
+        // STORAGE_BUS_TYPE
+        public const int BusRaid = 8, BusSpaces = 16;
+
+        /// <summary>Not FireWire (4), USB (7), iSCSI (9), an SD card (12) or a virtual disk (14, 15).</summary>
+        public bool IsInternal => Bus is not (4 or 7 or 9 or 12 or 14 or 15);
+    }
+
     /// <summary>A disk as the widget shows it. Speeds are in bytes per second.</summary>
     internal sealed record DiskSnapshot(
         string Id, string Name, string Volumes, bool IsSystem, double? TemperatureC,
@@ -145,7 +155,7 @@ namespace HotCPU
                 if (Query(disk, IOCTL_DISK_PERFORMANCE, null, 88) is not { } perf) continue;
 
                 var mine = volumes.Where(v => v.Disk == i).ToList();
-                var (name, serial, removable) = ReadIdentity(disk);
+                var (name, serial, removable, _) = ReadIdentity(disk);
                 if (removable && mine.Count == 0) continue; // An empty card reader.
                 if (name.Length == 0) name = $"Disk {i}";
 
@@ -156,6 +166,27 @@ namespace HotCPU
                     mine.Any(v => string.Equals(v.Root, systemRoot, StringComparison.OrdinalIgnoreCase)),
                     ReadTemperature(disk), mine.Sum(v => v.Used), mine.Sum(v => v.Total),
                     BitConverter.ToInt64(perf, 0), BitConverter.ToInt64(perf, 8)));
+            }
+            return result;
+        }
+
+        /// <summary>The models of all connected disks.</summary>
+        internal static List<DiskModel> ReadModels()
+        {
+            string systemRoot = Path.GetPathRoot(Environment.SystemDirectory) ?? @"C:\";
+            var systemDisks = ReadVolumes()
+                .Where(v => string.Equals(v.Root, systemRoot, StringComparison.OrdinalIgnoreCase))
+                .Select(v => v.Disk).ToList();
+            var result = new List<DiskModel>();
+            for (int i = 0; i < MaxDisks; i++)
+            {
+                using var disk = Open($@"\\.\PhysicalDrive{i}");
+                if (disk.IsInvalid) continue;
+                var (name, serial, removable, bus) = ReadIdentity(disk);
+                if (removable || name.Length == 0) continue;
+                // DISK_GEOMETRY_EX: the size follows the 24 bytes of DISK_GEOMETRY.
+                long bytes = Query(disk, IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, null, 256) is { } g ? BitConverter.ToInt64(g, 24) : 0;
+                result.Add(new DiskModel(name, serial, bus, bytes, systemDisks.Contains(i)));
             }
             return result;
         }
@@ -181,13 +212,13 @@ namespace HotCPU
             return result;
         }
 
-        private static (string Name, string Serial, bool Removable) ReadIdentity(SafeFileHandle disk)
+        private static (string Name, string Serial, bool Removable, int Bus) ReadIdentity(SafeFileHandle disk)
         {
             // STORAGE_DEVICE_DESCRIPTOR: texts are given as offsets from its start.
             if (Query(disk, IOCTL_STORAGE_QUERY_PROPERTY, PropertyQuery(StorageDeviceProperty), 1024) is not { } d)
-                return ("", "", false);
+                return ("", "", false, 0);
             string vendor = Text(d, 12), product = Text(d, 16);
-            return ($"{vendor} {product}".Trim(), Text(d, 24), d[10] != 0);
+            return ($"{vendor} {product}".Trim(), Text(d, 24), d[10] != 0, BitConverter.ToInt32(d, 28));
         }
 
         private static string Text(byte[] data, int offsetField)
@@ -238,6 +269,7 @@ namespace HotCPU
         private const uint FILE_SHARE_READ_WRITE = 3;
         private const uint OPEN_EXISTING = 3;
         private const uint IOCTL_DISK_PERFORMANCE = 0x00070020;
+        private const uint IOCTL_DISK_GET_DRIVE_GEOMETRY_EX = 0x000700A0;
         private const uint IOCTL_STORAGE_QUERY_PROPERTY = 0x002D1400;
         private const uint IOCTL_STORAGE_GET_DEVICE_NUMBER = 0x002D1080;
         private const int StorageDeviceProperty = 0;

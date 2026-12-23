@@ -706,15 +706,39 @@ HotCPU-ஐ இப்போது மறுதொடக்கம் செய்�
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>பதிவேற்றம் தோல்வி: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>தரவரிசைக்கான பெயரைத் தேர்வுசெய்க</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>இந்த PC இலிருந்து முதல் வெளியீடு!
 {0} இல் தோன்ற ஒரு பெயரை உள்ளிடவும்:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>அனுப்பு</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>பயனர்பெயர்</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>எனது வன்பொருள் விவரங்களையும் வெளியிடு</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>மதர்போர்டு</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>கிராபிக்ஸ் கார்டு</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>மானிட்டர்</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>மவுஸ்</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>விசைப்பலகை</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>மாடல் பெயர்கள், அளவுகள், திரை முறைகள் மட்டுமே அனுப்பப்படும், வரிசை எண்கள் ஒருபோதும் இல்லை. தரவரிசைப் பட்டியலில் எவரும் இவற்றைப் பார்க்கலாம்.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>எப்போதும் அனுப்பப்படும்: பயனர்பெயர், சோதனை முடிவு, செயலி, நினைவக அளவு, உச்ச வெப்பநிலை மற்றும் மின்சக்தி, செயலியின் பதிப்பு, அநாமதேய ஐடி.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>இன்னும் முடிவு இல்லை</value>

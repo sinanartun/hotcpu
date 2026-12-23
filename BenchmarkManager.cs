@@ -179,6 +179,9 @@ namespace HotCPU
                     _activeProcess = process;
                 }
 
+                // Ready long before the first race ends, which is when the window shows them.
+                _ = Task.Run(BenchmarkHardware.WriteFile);
+
                 _ = Task.Run(() =>
                 {
                     // One window can run the test several times, so results are
@@ -288,6 +291,7 @@ namespace HotCPU
                 "--app-version", version,
                 "--output", output,
                 "--thermals", LastThermalsPath,
+                "--hardware", BenchmarkHardware.FilePath,
                 "--upload-url", uploadUrl,
                 "--machine-id", machineId,
                 "--lang", LocalizationService.ResourceCultureCode,

@@ -66,7 +66,8 @@ Written to `%LOCALAPPDATA%\HotCPU\benchmark-last-result.json` by default:
 `POST` to the configured URL with `Content-Type: application/json` and the body built by
 `upload_body` in `src/upload.rs`. It has fewer fields than the result file: no operating system, CPU
 clock or timestamps. The privacy policy (`website/privacy.html`) lists what is sent, so update
-both together. The server is in `leaderboard-worker/`; it only accepts the current benchmark kind.
+both together. The `hardware` object (motherboard, memory, disks, gpu, monitors, mouse, keyboard) comes from
+HotCPU and is only sent from the window, after the user has seen it and left its box ticked. The server is in `leaderboard-worker/`; it only accepts the current benchmark kind.
 
 - **2xx** → treated as success  
 - Anything else → shown as failure in the UI  
@@ -86,6 +87,7 @@ Without `--upload-url` results are only saved locally.
 | `--output <PATH>` | Results file path |
 | `--machine-id <ID>` | Leaderboard identity passed by HotCPU |
 | `--thermals <PATH>` | Peak temperature and power of the last run, written by HotCPU and added to the upload |
+| `--hardware <PATH>` | Hardware details written by HotCPU, shown in the window and added to the upload if the user agrees |
 | `--app-version <VER>` | Embedded HotCPU version |
 | `--theme <PALETTE>` | Window colors; HotCPU passes its selected theme |
 

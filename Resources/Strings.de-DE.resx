@@ -706,15 +706,39 @@ HotCPU jetzt neu starten?</value>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Upload fehlgeschlagen: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>Benutzernamen für die Rangliste wählen</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>Erste Veröffentlichung von diesem PC!
 Gib einen Benutzernamen für {0} ein:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>Senden</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Benutzername</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Auch meine Hardwaredetails veröffentlichen</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Mainboard</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Grafikkarte</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Maus</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Tastatur</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Es werden nur Modellnamen, Größen und Bildschirmmodi gesendet, niemals Seriennummern. In der Bestenliste kann sie jeder sehen.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Immer gesendet: Benutzername, Benchmark-Ergebnis, Prozessor, Speichergröße, höchste Temperatur und Leistung, App-Version und eine anonyme ID.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>Noch kein Benchmark-Ergebnis</value>

@@ -84,33 +84,12 @@ namespace HotCPU
             string apiUrl,
             BenchmarkRunEntry entry,
             string machineId,
-            string? displayName)
+            string? displayName,
+            BenchmarkHardware? hardware)
         {
             try
             {
-                var r = entry.Result;
-                var payload = new
-                {
-                    machineId,
-                    displayName = string.IsNullOrWhiteSpace(displayName) ? null : displayName.Trim(),
-                    score = r.Score,
-                    scoreUnit = r.ScoreUnit,
-                    baselineDevice = r.BaselineName,
-                    cpuName = r.CpuName,
-                    cpuVendor = r.CpuVendor,
-                    physicalCores = r.PhysicalCores,
-                    logicalProcessors = r.LogicalProcessors,
-                    totalMemoryMb = r.TotalMemoryMb,
-                    durationSecs = r.DurationSecs,
-                    samples = r.Samples,
-                    peakTempC = entry.Thermals != null && entry.Thermals.PeakCpuTempC > 0 ? (double?)entry.Thermals.PeakCpuTempC : null,
-                    peakPowerW = entry.Thermals != null && entry.Thermals.PeakCpuPowerW > 0 ? (double?)entry.Thermals.PeakCpuPowerW : null,
-                    appVersion = r.AppVersion,
-                    benchmarkKind = r.BenchmarkKind,
-                    subScores = r.SubScores,
-                };
-
-                string json = JsonSerializer.Serialize(payload);
+                string json = BuildPayload(entry, machineId, displayName, hardware);
                 using var content = new StringContent(json, Encoding.UTF8, "application/json");
                 using var resp = await Http.PostAsync(apiUrl, content).ConfigureAwait(false);
                 string body = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
@@ -140,6 +119,36 @@ namespace HotCPU
                 DebugLog.Error("Benchmark", "Score upload failed", ex);
                 return new BenchmarkUploadResult(false, false, false, null, 0, 0, null, ex.Message);
             }
+        }
+
+        /// <summary>
+        /// Everything that is sent. <paramref name="hardware"/> is null when the user does not
+        /// want to publish it; the server then also clears details from an earlier upload.
+        /// </summary>
+        internal static string BuildPayload(BenchmarkRunEntry entry, string machineId, string? displayName, BenchmarkHardware? hardware)
+        {
+            var r = entry.Result;
+            return JsonSerializer.Serialize(new
+            {
+                machineId,
+                displayName = string.IsNullOrWhiteSpace(displayName) ? null : displayName.Trim(),
+                score = r.Score,
+                scoreUnit = r.ScoreUnit,
+                baselineDevice = r.BaselineName,
+                cpuName = r.CpuName,
+                cpuVendor = r.CpuVendor,
+                physicalCores = r.PhysicalCores,
+                logicalProcessors = r.LogicalProcessors,
+                totalMemoryMb = r.TotalMemoryMb,
+                durationSecs = r.DurationSecs,
+                samples = r.Samples,
+                peakTempC = entry.Thermals != null && entry.Thermals.PeakCpuTempC > 0 ? (double?)entry.Thermals.PeakCpuTempC : null,
+                peakPowerW = entry.Thermals != null && entry.Thermals.PeakCpuPowerW > 0 ? (double?)entry.Thermals.PeakCpuPowerW : null,
+                appVersion = r.AppVersion,
+                benchmarkKind = r.BenchmarkKind,
+                subScores = r.SubScores,
+                hardware,
+            });
         }
 
         private sealed class MachineLookupDto

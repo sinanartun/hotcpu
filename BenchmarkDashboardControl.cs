@@ -540,58 +540,30 @@ namespace HotCPU
             try
             {
                 string machineId = await System.Threading.Tasks.Task.Run(HardwareIdentity.GetMachineHardwareId);
+                var readHardware = System.Threading.Tasks.Task.Run(BenchmarkHardware.Read);
                 var status = await BenchmarkLeaderboardClient.CheckMachineAsync(apiUrl, machineId);
+                var hardware = await readHardware;
 
-                string? nameToSend = DisplayName;
-
-                if (status.Ok && status.Registered)
+                string name = DisplayName.Length > 0 ? DisplayName : status.DisplayName ?? "";
+                bool firstTime = status.Ok && !status.Registered;
+                if (AskWhatToPublish(name, firstTime, hardware) is not { } choice)
                 {
-                    // Already registered: no username prompt needed, existing record will be updated.
-                    if (string.IsNullOrWhiteSpace(nameToSend) && !string.IsNullOrWhiteSpace(status.DisplayName))
-                    {
-                        DisplayName = status.DisplayName;
-                        _settings.BenchmarkDisplayName = status.DisplayName;
-                        _settings.Save();
-                    }
-                    _publishStatusLabel.Text = F("Bench_UpdatingScore", status.DisplayName ?? nameToSend);
+                    _publishStatusLabel.Text = S("Bench_PublishCancelled");
+                    return;
                 }
-                else if (string.IsNullOrWhiteSpace(nameToSend))
-                {
-                    // First-time submission: ask the user once for a leaderboard username.
-                    string? prompted = PromptForDisplayName();
-                    if (string.IsNullOrWhiteSpace(prompted))
-                    {
-                        _publishStatusLabel.Text = S("Bench_PublishCancelled");
-                        return;
-                    }
-                    nameToSend = prompted.Trim();
-                    DisplayName = nameToSend;
-                    _settings.BenchmarkDisplayName = nameToSend;
-                    _settings.Save();
-                }
+                DisplayName = choice.Name;
+                _settings.BenchmarkDisplayName = choice.Name;
+                _settings.Save();
+                if (!hardware.IsEmpty) BenchmarkHardware.ShareChoice = choice.ShareHardware;
 
                 _publishStatusLabel.Text = F("Bench_Uploading", SiteName);
-                var res = await BenchmarkLeaderboardClient.SubmitAsync(apiUrl, latest, machineId, nameToSend);
-
-                if (res.NeedsDisplayName)
-                {
-                    string? prompted = PromptForDisplayName();
-                    if (string.IsNullOrWhiteSpace(prompted))
-                    {
-                        _publishStatusLabel.Text = S("Bench_PublishCancelled");
-                        return;
-                    }
-                    nameToSend = prompted.Trim();
-                    DisplayName = nameToSend;
-                    _settings.BenchmarkDisplayName = nameToSend;
-                    _settings.Save();
-                    res = await BenchmarkLeaderboardClient.SubmitAsync(apiUrl, latest, machineId, nameToSend);
-                }
+                var res = await BenchmarkLeaderboardClient.SubmitAsync(apiUrl, latest, machineId, choice.Name,
+                    choice.ShareHardware ? hardware : null);
 
                 if (res.Ok)
                 {
                     _publishStatusLabel.Text = F(res.Updated ? "Bench_UpdatedAs" : "Bench_PublishedAs",
-                        res.DisplayName ?? nameToSend ?? "", res.Rank, $"{res.BestScore:0.0}", $"{latest.Result.Score:0.0}");
+                        res.DisplayName ?? choice.Name, res.Rank, $"{res.BestScore:0.0}", $"{latest.Result.Score:0.0}");
                     var theme = ThemeHelper.GetTheme(_settings);
                     _publishStatusLabel.ForeColor = theme.IsDark ? Color.FromArgb(110, 231, 183) : Color.FromArgb(16, 124, 65);
                 }
@@ -613,23 +585,29 @@ namespace HotCPU
             }
         }
 
-        private string? PromptForDisplayName()
+        private (string Name, bool ShareHardware)? AskWhatToPublish(string name, bool firstTime, BenchmarkHardware hardware)
         {
             using var scaling = Helpers.ScalingScope.MainMonitor();
-            using var dlg = CreateNameDialog(ThemeHelper.GetTheme(_settings), out var box);
-            return dlg.ShowDialog(FindForm()) == DialogResult.OK ? box.Text?.Trim() : null;
+            using var dlg = CreatePublishDialog(ThemeHelper.GetTheme(_settings), name, firstTime, hardware, BenchmarkHardware.ShareChoice, out var box, out var share);
+            return dlg.ShowDialog(FindForm()) == DialogResult.OK ? (box.Text.Trim(), share is { Checked: true }) : null;
         }
 
-        internal static Form CreateNameDialog(AppTheme theme, out TextBox box)
+        /// <summary>
+        /// Shows everything an upload publishes and asks for the name. <paramref name="share"/> is
+        /// null when no hardware details were found.
+        /// </summary>
+        internal static Form CreatePublishDialog(
+            AppTheme theme, string name, bool firstTime, BenchmarkHardware hardware, bool shareHardware,
+            out TextBox box, out CheckBox? share)
         {
             var dlg = new Form();
             // Sizes are for 100% scaling. ResumeLayout scales them, once every control is in.
             dlg.SuspendLayout();
             dlg.AutoScaleDimensions = new SizeF(96F, 96F);
             dlg.AutoScaleMode = AutoScaleMode.Dpi;
-            dlg.Text = S("Bench_ChooseName");
+            dlg.Text = S("Bench_Publish");
             dlg.RightToLeft = RtlLayout.Direction;
-            dlg.RightToLeftLayout = LocalizationService.IsRightToLeft;
+            dlg.RightToLeftLayout = LocalizationService.IsRightToLeft; // Windows mirrors the controls.
             dlg.FormBorderStyle = FormBorderStyle.FixedDialog;
             dlg.StartPosition = FormStartPosition.CenterParent;
             dlg.MaximizeBox = false;
@@ -637,21 +615,26 @@ namespace HotCPU
             dlg.BackColor = theme.Background;
             dlg.ForeColor = theme.Text;
 
-            const int margin = 16, width = 328;
+            const int margin = 16, width = 440;
             // Text is measured in the pixels of the monitor.
             float k = dlg.DeviceDpi / 96f;
             int AtFullSize(int pixels) => (int)Math.Ceiling(pixels / k);
+            int TextWidth(string text) => AtFullSize(TextRenderer.MeasureText(text, dlg.Font).Width);
 
-            var lbl = new Label
+            Label AddText(string text, int left, int top, int textWidth, Color color)
             {
-                Text = F("Bench_FirstTime", SiteName),
-                Location = new Point(margin, 14),
-                ForeColor = theme.Text,
-            };
-            lbl.Size = new Size(width, (int)Math.Ceiling(AtFullSize(lbl.GetPreferredSize(new Size((int)(width * k), 0)).Height) * 1.12));
+                var label = new Label { Text = text, Location = new Point(left, top), ForeColor = color, UseMnemonic = false };
+                int height = label.GetPreferredSize(new Size((int)(textWidth * k), 0)).Height;
+                label.Size = new Size(textWidth, (int)Math.Ceiling(AtFullSize(height) * 1.12));
+                dlg.Controls.Add(label);
+                return label;
+            }
+
+            var nameLabel = AddText(firstTime ? F("Bench_FirstTime", SiteName) : S("Bench_Username"), margin, 14, width, theme.Text);
             box = new TextBox
             {
-                Location = new Point(margin, lbl.Bottom + 10),
+                Text = name,
+                Location = new Point(margin, nameLabel.Bottom + 6),
                 Width = width,
                 MaxLength = 40,
                 BackColor = theme.Surface,
@@ -659,11 +642,53 @@ namespace HotCPU
                 BorderStyle = BorderStyle.FixedSingle,
                 PlaceholderText = F("Bench_NameExample", "Gaming-PC"),
             };
+            dlg.Controls.Add(box);
+            int y = box.Top + AtFullSize(box.Height) + 12;
+            y = AddText(S("Bench_AlwaysSent"), margin, y, width, theme.DimText).Bottom + 12;
 
-            int buttonTop = box.Top + AtFullSize(box.Height) + 18;
+            share = null;
+            if (!hardware.IsEmpty)
+            {
+                var check = share = new CheckBox
+                {
+                    Text = S("Bench_ShareHardware"),
+                    Checked = shareHardware,
+                    Location = new Point(margin, y),
+                    Size = new Size(width, AtFullSize(dlg.Font.Height) + 8),
+                    ForeColor = theme.Text,
+                    UseMnemonic = false,
+                };
+                dlg.Controls.Add(check);
+                y = check.Bottom + 4;
+
+                const int indent = 20;
+                var rows = hardware.Rows.ToList();
+                int labelWidth = rows.Max(r => TextWidth(S(r.LabelKey))) + 8;
+                var values = new List<Label>();
+                foreach (var (labelKey, value) in rows)
+                {
+                    var title = AddText(S(labelKey), margin + indent, y, labelWidth, theme.DimText);
+                    var text = AddText(value, margin + indent + labelWidth, y, width - indent - labelWidth, theme.Text);
+                    // Model names read from left to right in every language, also after a line break.
+                    text.RightToLeft = RightToLeft.No;
+                    if (LocalizationService.IsRightToLeft) text.TextAlign = ContentAlignment.TopRight;
+                    values.Add(text);
+                    y = Math.Max(title.Bottom, text.Bottom) + 3;
+                }
+                y = AddText(S("Bench_HardwareNote"), margin + indent, y + 3, width - indent, theme.DimText).Bottom;
+
+                void ShowChoice()
+                {
+                    foreach (var text in values) text.ForeColor = check.Checked ? theme.Text : theme.DimText;
+                }
+                check.CheckedChanged += (_, _) => ShowChoice();
+                ShowChoice();
+            }
+
+            int buttonTop = y + 18;
             Button CreateButton(string text, DialogResult result, int right)
             {
-                int buttonWidth = Math.Max(80, AtFullSize(TextRenderer.MeasureText(text, dlg.Font).Width) + 16);
+                int buttonWidth = Math.Max(80, TextWidth(text) + 16);
                 return new Button
                 {
                     Text = text,
@@ -681,11 +706,12 @@ namespace HotCPU
             okBtn.BackColor = theme.Accent;
             okBtn.ForeColor = GetContrastTextColor(theme.Accent);
             okBtn.FlatAppearance.BorderSize = 0;
+            var input = box;
+            okBtn.Enabled = input.Text.Trim().Length > 0;
+            input.TextChanged += (_, _) => okBtn.Enabled = input.Text.Trim().Length > 0;
 
             dlg.ClientSize = new Size(width + margin * 2, buttonTop + 30 + 18);
-            dlg.Controls.AddRange(new Control[] { lbl, box, okBtn, cancelBtn });
-            if (LocalizationService.IsRightToLeft)
-                RtlLayout.MirrorChildren(dlg);
+            dlg.Controls.AddRange(new Control[] { okBtn, cancelBtn });
             dlg.AcceptButton = okBtn;
             dlg.CancelButton = cancelBtn;
             dlg.ResumeLayout(false);

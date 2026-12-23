@@ -15,6 +15,8 @@ pub struct Config {
     pub output_path: PathBuf,
     /// Peak temperature and power of the last run, written by HotCPU when a race finishes.
     pub thermals_path: Option<PathBuf>,
+    /// Hardware details written by HotCPU, see [`crate::hardware`].
+    pub hardware_path: Option<PathBuf>,
     pub app_version: String,
     /// Color palette, see [`crate::theme::Theme::parse`].
     pub theme: Option<String>,
@@ -36,6 +38,7 @@ impl Default for Config {
             machine_id: None,
             output_path: crate::result::default_results_path(),
             thermals_path: None,
+            hardware_path: None,
             app_version: env!("CARGO_PKG_VERSION").to_string(),
             theme: None,
             lang: None,
@@ -91,6 +94,7 @@ impl Config {
                     }
                 }
                 "--thermals" => cfg.thermals_path = args.next().map(PathBuf::from),
+                "--hardware" => cfg.hardware_path = args.next().map(PathBuf::from),
                 "--app-version" => {
                     if let Some(v) = args.next() {
                         cfg.app_version = v;

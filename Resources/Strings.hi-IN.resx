@@ -706,15 +706,39 @@ HotCPU को अभी पुनः आरंभ करें?</value>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>अपलोड विफल: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>लीडरबोर्ड के लिए नाम चुनें</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>इस PC से पहला प्रकाशन!
 {0} पर दिखने के लिए नाम दर्ज करें:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>भेजें</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>उपयोगकर्ता नाम</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>मेरे हार्डवेयर का विवरण भी प्रकाशित करें</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>मदरबोर्ड</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>ग्राफ़िक्स कार्ड</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>मॉनिटर</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>माउस</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>कीबोर्ड</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>केवल मॉडल के नाम, आकार और स्क्रीन मोड भेजे जाते हैं, सीरियल नंबर कभी नहीं। लीडरबोर्ड पर इन्हें कोई भी देख सकता है।</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>हमेशा भेजा जाता है: उपयोगकर्ता नाम, बेंचमार्क का परिणाम, प्रोसेसर, मेमोरी का आकार, अधिकतम तापमान और पावर, ऐप का संस्करण और एक गुमनाम आईडी।</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>अभी कोई परिणाम नहीं</value>

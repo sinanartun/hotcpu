@@ -23,9 +23,19 @@ fn main() {
 }
 
 /// Keys this window uses besides its own `BenchWin_*`.
-const SHARED: [&str; 11] = [
+const SHARED: [&str; 23] = [
+    "Bench_AlwaysSent",
     "Bench_Apollo",
     "Bench_Duration",
+    "Bench_Graphics",
+    "Bench_HardwareNote",
+    "Bench_Keyboard",
+    "Bench_Monitor",
+    "Bench_Motherboard",
+    "Bench_Mouse",
+    "Bench_Publish",
+    "Bench_PublishButton",
+    "Bench_ShareHardware",
     "Bench_Title",
     "Bench_Tier1",
     "Bench_Tier2",
@@ -34,6 +44,8 @@ const SHARED: [&str; 11] = [
     "Bench_Tier5",
     "Bench_Tier6",
     "Bench_UploadFailed",
+    "Common_Cancel",
+    "Widget_DiskShort",
     "Widget_Memory",
 ];
 

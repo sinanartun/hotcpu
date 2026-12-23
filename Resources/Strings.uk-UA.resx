@@ -706,15 +706,39 @@
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Не вдалося надіслати: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>Виберіть ім'я для рейтингу</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>Перша публікація з цього комп'ютера!
 Введіть ім'я, яке побачать на {0}:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>Надіслати</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Ім'я користувача</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Опублікувати й відомості про моє обладнання</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Материнська плата</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Відеокарта</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Монітор</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Миша</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Клавіатура</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Надсилаються лише назви моделей, обсяги та режими екрана, але ніколи не серійні номери. У таблиці лідерів їх бачать усі.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Завжди надсилаються: ім'я користувача, результат тесту, процесор, обсяг пам'яті, пікові температура й потужність, версія програми та анонімний ідентифікатор.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>Результатів ще немає</value>

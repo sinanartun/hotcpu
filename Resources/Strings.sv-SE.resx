@@ -706,15 +706,39 @@ Starta om HotCPU nu?</value>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Uppladdningen misslyckades: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>Välj ett namn till topplistan</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>Första publiceringen från den här datorn!
 Ange ett namn som visas på {0}:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>Publicera</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Användarnamn</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Publicera även mina hårdvaruuppgifter</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Moderkort</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Grafikkort</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Bildskärm</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Mus</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Tangentbord</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Endast modellnamn, storlekar och skärmlägen skickas, aldrig serienummer. Vem som helst kan se dem på topplistan.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Skickas alltid: användarnamn, testresultat, processor, minnesstorlek, högsta temperatur och effekt, appversion och ett anonymt ID.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>Inget resultat ännu</value>

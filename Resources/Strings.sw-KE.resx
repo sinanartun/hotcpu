@@ -706,15 +706,39 @@ Uanzishe HotCPU upya sasa?</value>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Upakiaji umeshindwa: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>Chagua jina la orodha ya washindi</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>Mara ya kwanza kuchapisha kutoka kompyuta hii!
 Weka jina litakaloonekana kwenye {0}:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>Chapisha</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Jina la mtumiaji</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Chapisha pia maelezo ya maunzi yangu</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Ubao mama</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Kadi ya michoro</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Skrini</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Kipanya</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Kibodi</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Majina ya modeli, ukubwa na hali za skrini pekee ndizo hutumwa, kamwe si nambari za mfululizo. Mtu yeyote anaweza kuziona kwenye ubao wa viongozi.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Hutumwa kila wakati: jina la mtumiaji, matokeo ya jaribio, kichakataji, ukubwa wa kumbukumbu, joto na nguvu ya juu zaidi, toleo la programu na kitambulisho kisichojulikana.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>Bado hakuna matokeo</value>

@@ -706,15 +706,39 @@ Windows を再起動すると、CPU 温度が自動的に表示されます。</
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>アップロードに失敗しました: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>ランキングのユーザー名を選択</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>この PC からの初公開です!
 {0} に表示するユーザー名を入力してください:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>公開</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>ハードウェアの詳細も公開する</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>マザーボード</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>グラフィックカード</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>モニター</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>マウス</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>キーボード</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>送信されるのはモデル名、容量、画面モードだけで、シリアル番号は送信されません。ランキングで誰でも見ることができます。</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>常に送信: ユーザー名、ベンチマーク結果、プロセッサ、メモリ容量、最高温度と最大電力、アプリのバージョン、匿名 ID。</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>まだ結果がありません</value>

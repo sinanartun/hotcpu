@@ -85,8 +85,9 @@
                     </ul>
                     <p>
                         This information is read in real-time, displayed to you, and optionally logged locally.
-                        It leaves your computer only as the peak CPU temperature and power of a benchmark run that you
-                        choose to publish.
+                        It leaves your computer only when you choose to publish a benchmark score, and only as the peak
+                        CPU temperature and power of that run and the hardware details listed under
+                        <strong>Optional Leaderboard</strong>.
                     </p>
                 </div>
 
@@ -122,6 +123,22 @@
                             random ID is used instead.
                         </li>
                     </ul>
+                    <p>
+                        From HotCPU 1.0.13.0, you can also publish these hardware details. HotCPU shows them to you
+                        before the upload, and you can untick them and publish your score without them:
+                    </p>
+                    <ul>
+                        <li>Motherboard maker and model</li>
+                        <li>Memory size, type, speed, maker and part number</li>
+                        <li>Model and capacity of up to four built-in disks</li>
+                        <li>Graphics card model</li>
+                        <li>Monitor model, resolution and refresh rate</li>
+                        <li>Mouse and keyboard model, if the device reports one. Bluetooth devices are left out</li>
+                    </ul>
+                    <p>
+                        Their serial numbers, volume names, and names you gave to Bluetooth devices are not sent. If you
+                        publish again without the hardware details, the ones shown with your entry are removed.
+                    </p>
                     <p>
                         In HotCPU 1.0.11 and earlier, <strong>Upload Result</strong> also sends your Windows version, CPU
                         speed and the start and end time of the run. The leaderboard does not store these.

@@ -706,15 +706,39 @@ Khởi động lại HotCPU ngay?</value>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Tải lên thất bại: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>Chọn tên trên bảng xếp hạng</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>Lần đầu đăng từ máy này!
 Nhập tên sẽ hiện trên {0}:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>Đăng</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Tên người dùng</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Đăng cả chi tiết phần cứng của tôi</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Bo mạch chủ</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Card đồ họa</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Màn hình</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Chuột</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Bàn phím</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Chỉ gửi tên model, dung lượng và chế độ màn hình, không bao giờ gửi số sê-ri. Ai cũng có thể xem trên bảng xếp hạng.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Luôn được gửi: tên người dùng, kết quả benchmark, bộ xử lý, dung lượng bộ nhớ, nhiệt độ và công suất cao nhất, phiên bản ứng dụng và một ID ẩn danh.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>Chưa có kết quả</value>

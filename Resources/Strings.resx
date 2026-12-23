@@ -706,15 +706,39 @@ Restart HotCPU now?</value>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Upload failed: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>Choose Leaderboard Username</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>First time publishing from this PC!
 Enter a username to appear on {0}:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>Publish</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Also publish my hardware details</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Motherboard</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Graphics card</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Mouse</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Keyboard</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Only model names, sizes and screen modes are sent, never serial numbers. Anyone can see them on the leaderboard.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Always sent: username, benchmark result, processor, memory size, peak temperature and power, app version and an anonymous ID.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>No Benchmark Result Yet</value>

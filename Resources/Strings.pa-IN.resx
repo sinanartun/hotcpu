@@ -706,15 +706,39 @@ HotCPU ਹੁਣੇ ਮੁੜ ਚਾਲੂ ਕਰਨਾ ਹੈ?</value>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>ਅੱਪਲੋਡ ਅਸਫਲ: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>ਲੀਡਰਬੋਰਡ ਲਈ ਨਾਮ ਚੁਣੋ</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>ਇਸ PC ਤੋਂ ਪਹਿਲਾ ਪ੍ਰਕਾਸ਼ਨ!
 {0} 'ਤੇ ਦਿਸਣ ਲਈ ਨਾਮ ਭਰੋ:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>ਭੇਜੋ</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>ਵਰਤੋਂਕਾਰ ਨਾਮ</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>ਮੇਰੇ ਹਾਰਡਵੇਅਰ ਦਾ ਵੇਰਵਾ ਵੀ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>ਮਦਰਬੋਰਡ</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>ਗ੍ਰਾਫਿਕਸ ਕਾਰਡ</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>ਮਾਨੀਟਰ</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>ਮਾਊਸ</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>ਕੀਬੋਰਡ</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>ਸਿਰਫ਼ ਮਾਡਲ ਦੇ ਨਾਮ, ਆਕਾਰ ਅਤੇ ਸਕ੍ਰੀਨ ਮੋਡ ਭੇਜੇ ਜਾਂਦੇ ਹਨ, ਸੀਰੀਅਲ ਨੰਬਰ ਕਦੇ ਨਹੀਂ। ਲੀਡਰਬੋਰਡ 'ਤੇ ਇਹਨਾਂ ਨੂੰ ਕੋਈ ਵੀ ਦੇਖ ਸਕਦਾ ਹੈ।</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>ਹਮੇਸ਼ਾ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ: ਵਰਤੋਂਕਾਰ ਨਾਮ, ਬੈਂਚਮਾਰਕ ਦਾ ਨਤੀਜਾ, ਪ੍ਰੋਸੈਸਰ, ਮੈਮੋਰੀ ਦਾ ਆਕਾਰ, ਵੱਧ ਤੋਂ ਵੱਧ ਤਾਪਮਾਨ ਅਤੇ ਪਾਵਰ, ਐਪ ਦਾ ਸੰਸਕਰਣ ਅਤੇ ਇੱਕ ਗੁਮਨਾਮ ਆਈਡੀ।</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>ਅਜੇ ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ</value>

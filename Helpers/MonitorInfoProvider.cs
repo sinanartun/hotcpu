@@ -116,7 +116,10 @@ namespace HotCPU.Helpers
 
         internal readonly record struct RawMonitor(
             string? FriendlyName, bool EdidIdsValid, ushort ManufactureId, ushort ProductCodeId,
-            string? DevicePath, int Width, int Height);
+            string? DevicePath, int Width, int Height, double RefreshHz = 0, bool IsVirtual = false, bool IsNameForced = false);
+
+        /// <summary>The active monitors as they are now, for the hardware details of a benchmark score.</summary>
+        internal static List<RawMonitor> ReadModels() => QueryActiveMonitors();
 
         private static string BaseId(RawMonitor m)
         {
@@ -224,6 +227,7 @@ namespace HotCPU.Helpers
                     height = (int)modes[idx].sourceHeight;
                 }
 
+                var refresh = path.targetInfo.refreshRate;
                 result.Add(new RawMonitor(
                     name.monitorFriendlyDeviceName,
                     (name.flags & DISPLAYCONFIG_TARGET_EDID_IDS_VALID) != 0,
@@ -231,7 +235,10 @@ namespace HotCPU.Helpers
                     name.edidProductCodeId,
                     devicePath,
                     width,
-                    height));
+                    height,
+                    refresh.Denominator > 0 ? (double)refresh.Numerator / refresh.Denominator : 0,
+                    name.outputTechnology == DISPLAYCONFIG_OUTPUT_TECHNOLOGY_INDIRECT_VIRTUAL,
+                    (name.flags & DISPLAYCONFIG_TARGET_NAME_FORCED) != 0));
             }
             return result;
         }
@@ -245,6 +252,8 @@ namespace HotCPU.Helpers
         private const uint DISPLAYCONFIG_MODE_INFO_TYPE_SOURCE = 1;
         // Bit 2 of DISPLAYCONFIG_TARGET_DEVICE_NAME_FLAGS (bit 0: friendlyNameFromEdid, bit 1: friendlyNameForced).
         private const uint DISPLAYCONFIG_TARGET_EDID_IDS_VALID = 0x4;
+        private const uint DISPLAYCONFIG_TARGET_NAME_FORCED = 0x2;
+        private const uint DISPLAYCONFIG_OUTPUT_TECHNOLOGY_INDIRECT_VIRTUAL = 17;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct LUID

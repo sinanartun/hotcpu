@@ -15,6 +15,12 @@ namespace HotCPU.LayoutCheck
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
         private static readonly string[] Pages = { "General", "Temperature", "Colors", "Tray", "Widgets", "Logging", "Benchmark" };
 
+        private static readonly BenchmarkHardware Hardware = new(
+            "ASUS ROG STRIX X670E-E GAMING WIFI", "96 GB DDR5-5600 · 2 × 48 GB G Skill Intl F5-6000J2836F48G",
+            "Samsung SSD 990 PRO with Heatsink 2TB (2 TB), KINGSTON SFYR2S2T0 (2 TB), 2 × ST9320310AS (320 GB)",
+            "NVIDIA GeForce RTX 5080, AMD Radeon(TM) Graphics", "AOC CU34G2XP 3440×1440 180 Hz, Philips 276E8V 3840×2160 60 Hz",
+            "Logitech G102 LIGHTSYNC Gaming Mouse", "Corsair K70 RGB MK.2 Mechanical Gaming Keyboard");
+
         public static List<string> Run(string language, int scale, string shots)
         {
             var faults = new List<string>();
@@ -43,13 +49,18 @@ namespace HotCPU.LayoutCheck
             }
             form.Close();
 
-            using var dialog = BenchmarkDashboardControl.CreateNameDialog(Helpers.ThemeHelper.GetTheme(settings), out _);
-            dialog.StartPosition = FormStartPosition.Manual;
-            dialog.Location = new Point(-20000, 0);
-            dialog.Show();
-            Application.DoEvents();
-            if (shots.Length > 0) Save(dialog, Path.Combine(shots, $"{language}_{scale}_NameDialog.png"));
-            CheckChildren(dialog, "NameDialog", faults);
+            foreach (bool firstTime in new[] { true, false })
+            {
+                using var dialog = BenchmarkDashboardControl.CreatePublishDialog(
+                    Helpers.ThemeHelper.GetTheme(settings), "Gaming-PC", firstTime, Hardware, shareHardware: firstTime, out _, out _);
+                dialog.StartPosition = FormStartPosition.Manual;
+                dialog.Location = new Point(-20000, 0);
+                dialog.Show();
+                Application.DoEvents();
+                string name = firstTime ? "PublishFirstTime" : "Publish";
+                if (shots.Length > 0) Save(dialog, Path.Combine(shots, $"{language}_{scale}_{name}.png"));
+                CheckChildren(dialog, name, faults);
+            }
             return faults;
         }
 

@@ -7,6 +7,20 @@ const RANKED_KIND = "cpu-raytrace-mt-v5";
 const RANKED_TABLE = "benchmarks_raytrace_v5";
 const RETIRED_KIND_ERROR = "This score comes from an older HotCPU benchmark that is no longer ranked. Update HotCPU, run the benchmark again and publish the new score.";
 
+// Hardware details a user may publish since HotCPU 1.0.13: field in the upload, column, longest text.
+const HARDWARE_FIELDS = [
+  ["motherboard", "motherboard", 120],
+  ["memory", "memory_modules", 200],
+  ["disks", "disks", 400],
+  ["gpu", "gpu", 200],
+  ["monitors", "monitors", 300],
+  ["mouse", "mouse", 160],
+  ["keyboard", "keyboard", 160],
+];
+const HARDWARE_COLUMNS = HARDWARE_FIELDS.map(([, column]) => column);
+
+const LIST_COLUMNS = `display_name, score, best_score, score_unit, baseline_device, cpu_name, physical_cores, logical_processors, total_memory_mb, duration_secs, samples, peak_temp_c, peak_power_w, app_version, run_count, updated_at, ${HARDWARE_COLUMNS.join(", ")}`;
+
 const MAX_BODY_BYTES = 16384;
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -22,6 +36,11 @@ function jsonResponse(payload, status = 200) {
 function sanitizeText(val, maxLen) {
   if (typeof val !== "string") return "";
   return val.replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, maxLen);
+}
+// Missing, for example from an older HotCPU or because the user keeps it private: all blank.
+function readHardware(value) {
+  const given = value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  return HARDWARE_FIELDS.map(([field, , maxLen]) => sanitizeText(sanitizeText(given[field], 1000).replace(/[\p{C}\p{Zl}\p{Zp}]/gu, ""), maxLen));
 }
 function sanitizeMachineId(val) {
   const clean = sanitizeText(val, 128).toLowerCase();
@@ -43,12 +62,13 @@ async function handleListBenchmarks(db, url) {
   const limitParam = Number(url.searchParams.get("limit") || 100);
   const limit = Number.isFinite(limitParam) ? Math.min(Math.max(Math.trunc(limitParam), 1), 250) : 100;
   const q = sanitizeText(url.searchParams.get("q") || "", 80);
-  const res = q
-    ? await db.prepare(`SELECT display_name, score, best_score, score_unit, baseline_device, cpu_name, physical_cores, logical_processors, total_memory_mb, duration_secs, samples, peak_temp_c, peak_power_w, app_version, run_count, updated_at FROM ${RANKED_TABLE} WHERE display_name LIKE ? OR cpu_name LIKE ? ORDER BY best_score DESC, updated_at DESC LIMIT ?`).bind("%" + q + "%", "%" + q + "%", limit).all()
-    : await db.prepare(`SELECT display_name, score, best_score, score_unit, baseline_device, cpu_name, physical_cores, logical_processors, total_memory_mb, duration_secs, samples, peak_temp_c, peak_power_w, app_version, run_count, updated_at FROM ${RANKED_TABLE} ORDER BY best_score DESC, updated_at DESC LIMIT ?`).bind(limit).all();
+  const searched = ["display_name", "cpu_name", ...HARDWARE_COLUMNS];
+  const where = q ? `WHERE ${searched.map((column) => `${column} LIKE ?`).join(" OR ")}` : "";
+  const res = await db.prepare(`SELECT ${LIST_COLUMNS} FROM ${RANKED_TABLE} ${where} ORDER BY best_score DESC, updated_at DESC LIMIT ?`)
+    .bind(...(q ? searched.map(() => "%" + q + "%") : []), limit).all();
   const rows = res.results || [];
   const statsRow = await db.prepare(`SELECT COUNT(*) AS total_machines, COALESCE(SUM(run_count), 0) AS total_runs, COALESCE(MAX(best_score), 0) AS top_score, COALESCE(AVG(best_score), 0) AS avg_score FROM ${RANKED_TABLE}`).first();
-  const items = rows.map((r, idx) => ({ rank: idx + 1, displayName: r.display_name, score: r.score, bestScore: r.best_score, scoreUnit: "kApollo", baselineDevice: "Apollo Moon Computer", cpuName: r.cpu_name, physicalCores: r.physical_cores, logicalProcessors: r.logical_processors, totalMemoryMb: r.total_memory_mb, durationSecs: r.duration_secs, samples: r.samples, peakTempC: r.peak_temp_c, peakPowerW: r.peak_power_w, appVersion: r.app_version, runCount: r.run_count, updatedAt: r.updated_at }));
+  const items = rows.map((r, idx) => ({ rank: idx + 1, displayName: r.display_name, score: r.score, bestScore: r.best_score, scoreUnit: "kApollo", baselineDevice: "Apollo Moon Computer", cpuName: r.cpu_name, physicalCores: r.physical_cores, logicalProcessors: r.logical_processors, totalMemoryMb: r.total_memory_mb, durationSecs: r.duration_secs, samples: r.samples, peakTempC: r.peak_temp_c, peakPowerW: r.peak_power_w, appVersion: r.app_version, runCount: r.run_count, updatedAt: r.updated_at, hardware: Object.fromEntries(HARDWARE_FIELDS.map(([field, column]) => [field, r[column]])) }));
   return jsonResponse({ ok: true, stats: { totalMachines: Number(statsRow?.total_machines ?? 0), totalRuns: Number(statsRow?.total_runs ?? 0), topScore: Number(statsRow?.top_score ?? 0), avgScore: Number(statsRow?.avg_score ?? 0) }, items });
 }
 async function handleSubmitBenchmark(request, db) {
@@ -80,12 +100,14 @@ async function handleSubmitBenchmark(request, db) {
   const peakTempC = peakTempRaw != null && Number.isFinite(peakTempRaw) && peakTempRaw > 0 && peakTempRaw < 150 ? Math.round(peakTempRaw * 10) / 10 : null;
   const peakPowerRaw = body.peakPowerW != null ? Number(body.peakPowerW) : null;
   const peakPowerW = peakPowerRaw != null && Number.isFinite(peakPowerRaw) && peakPowerRaw > 0 && peakPowerRaw < 2000 ? Math.round(peakPowerRaw * 10) / 10 : null;
+  // Always replaced as a whole, so publishing without the details removes earlier ones.
+  const hardware = readHardware(body.hardware);
   const table = RANKED_TABLE;
   const now = new Date().toISOString();
   const existing = await db.prepare(`SELECT display_name, best_score, run_count FROM ${table} WHERE machine_id = ?`).bind(machineId).first();
   if (!existing) {
     if (!incomingName) return jsonResponse({ ok: false, needsDisplayName: true, error: "Display name is required for first-time submission." }, 428);
-    await db.prepare(`INSERT INTO ${table} (machine_id, display_name, score, best_score, score_unit, baseline_device, cpu_name, cpu_vendor, physical_cores, logical_processors, total_memory_mb, duration_secs, samples, peak_temp_c, peak_power_w, app_version, benchmark_kind, run_count, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`).bind(machineId, incomingName, score, score, scoreUnit, baselineDevice, cpuName, cpuVendor, physicalCores, logicalProcessors, totalMemoryMb, durationSecs, samples, peakTempC, peakPowerW, appVersion, benchmarkKind, now, now).run();
+    await db.prepare(`INSERT INTO ${table} (machine_id, display_name, score, best_score, score_unit, baseline_device, cpu_name, cpu_vendor, physical_cores, logical_processors, total_memory_mb, duration_secs, samples, peak_temp_c, peak_power_w, app_version, benchmark_kind, run_count, created_at, updated_at, ${HARDWARE_COLUMNS.join(", ")}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?${", ?".repeat(HARDWARE_COLUMNS.length)})`).bind(machineId, incomingName, score, score, scoreUnit, baselineDevice, cpuName, cpuVendor, physicalCores, logicalProcessors, totalMemoryMb, durationSecs, samples, peakTempC, peakPowerW, appVersion, benchmarkKind, now, now, ...hardware).run();
     const rank = await computeRank(db, table, score);
     console.log(JSON.stringify({ event: "benchmark_created", cpuName, score, rank }));
     return jsonResponse({ ok: true, updated: false, displayName: incomingName, score, bestScore: score, runCount: 1, rank, leaderboardUrl: "https://hotcpu.github.rocks/leaderboard" }, 201);
@@ -93,7 +115,7 @@ async function handleSubmitBenchmark(request, db) {
   const finalName = incomingName || existing.display_name;
   const newBest = Math.max(Number(existing.best_score || 0), score);
   const newRunCount = Number(existing.run_count || 1) + 1;
-  await db.prepare(`UPDATE ${table} SET display_name = ?, score = ?, best_score = ?, score_unit = ?, baseline_device = ?, cpu_name = ?, cpu_vendor = ?, physical_cores = ?, logical_processors = ?, total_memory_mb = ?, duration_secs = ?, samples = ?, peak_temp_c = COALESCE(?, peak_temp_c), peak_power_w = COALESCE(?, peak_power_w), app_version = ?, benchmark_kind = ?, run_count = ?, updated_at = ? WHERE machine_id = ?`).bind(finalName, score, newBest, scoreUnit, baselineDevice, cpuName, cpuVendor, physicalCores, logicalProcessors, totalMemoryMb, durationSecs, samples, peakTempC, peakPowerW, appVersion, benchmarkKind, newRunCount, now, machineId).run();
+  await db.prepare(`UPDATE ${table} SET display_name = ?, score = ?, best_score = ?, score_unit = ?, baseline_device = ?, cpu_name = ?, cpu_vendor = ?, physical_cores = ?, logical_processors = ?, total_memory_mb = ?, duration_secs = ?, samples = ?, peak_temp_c = COALESCE(?, peak_temp_c), peak_power_w = COALESCE(?, peak_power_w), app_version = ?, benchmark_kind = ?, run_count = ?, updated_at = ?${HARDWARE_COLUMNS.map((column) => `, ${column} = ?`).join("")} WHERE machine_id = ?`).bind(finalName, score, newBest, scoreUnit, baselineDevice, cpuName, cpuVendor, physicalCores, logicalProcessors, totalMemoryMb, durationSecs, samples, peakTempC, peakPowerW, appVersion, benchmarkKind, newRunCount, now, ...hardware, machineId).run();
   const rank = await computeRank(db, table, newBest);
   console.log(JSON.stringify({ event: "benchmark_updated", cpuName, score, bestScore: newBest, rank }));
   return jsonResponse({ ok: true, updated: true, displayName: finalName, score, bestScore: newBest, runCount: newRunCount, rank, leaderboardUrl: "https://hotcpu.github.rocks/leaderboard" });

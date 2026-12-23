@@ -706,15 +706,39 @@ HotCPUను ఇప్పుడే పునఃప్రారంభించా
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>అప్‌లోడ్ విఫలమైంది: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>లీడర్‌బోర్డ్ కోసం పేరు ఎంచుకోండి</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>ఈ PC నుండి మొదటి ప్రచురణ!
 {0}లో కనిపించడానికి పేరు నమోదు చేయండి:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>పంపు</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>వినియోగదారు పేరు</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>నా హార్డ్‌వేర్ వివరాలను కూడా ప్రచురించు</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>మదర్‌బోర్డ్</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>గ్రాఫిక్స్ కార్డ్</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>మానిటర్</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>మౌస్</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>కీబోర్డ్</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>మోడల్ పేర్లు, పరిమాణాలు, స్క్రీన్ మోడ్‌లు మాత్రమే పంపబడతాయి, క్రమ సంఖ్యలు ఎప్పుడూ పంపబడవు. లీడర్‌బోర్డ్‌లో వీటిని ఎవరైనా చూడవచ్చు.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>ఎల్లప్పుడూ పంపబడేవి: వినియోగదారు పేరు, బెంచ్‌మార్క్ ఫలితం, ప్రాసెసర్, మెమరీ పరిమాణం, గరిష్ఠ ఉష్ణోగ్రత మరియు పవర్, యాప్ వెర్షన్, అనామక ఐడి.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>ఇంకా ఫలితం లేదు</value>

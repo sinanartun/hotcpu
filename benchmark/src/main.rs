@@ -2,6 +2,7 @@
 
 mod app;
 mod config;
+mod hardware;
 mod i18n;
 mod renderer;
 mod result;
@@ -97,7 +98,8 @@ fn run_headless(cfg: Config) -> eframe::Result<()> {
     }
 
     if cfg.auto_upload {
-        match upload_result(&cfg.upload_url, &result, cfg.thermals_path.as_deref()) {
+        // Hardware details only go out from the window, where the user sees them first.
+        match upload_result(&cfg.upload_url, &result, cfg.thermals_path.as_deref(), None) {
             UploadOutcome::Success { status, .. } => {
                 eprintln!("Upload OK (HTTP {status})");
             }

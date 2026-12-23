@@ -706,15 +706,39 @@ HotCPU nu opnieuw starten?</value>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Uploaden mislukt: {0}</value>
   </data>
-  <data name="Bench_ChooseName" xml:space="preserve">
-    <value>Kies een naam voor de ranglijst</value>
-  </data>
   <data name="Bench_FirstTime" xml:space="preserve">
     <value>Eerste publicatie vanaf deze pc!
 Voer een naam in voor {0}:</value>
   </data>
   <data name="Bench_PublishButton" xml:space="preserve">
     <value>Publiceer</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Gebruikersnaam</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Ook mijn hardwaregegevens publiceren</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Moederbord</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Grafische kaart</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Beeldscherm</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Muis</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Toetsenbord</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Alleen modelnamen, groottes en schermmodi worden verzonden, nooit serienummers. Iedereen kan ze in het klassement zien.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Altijd verzonden: gebruikersnaam, benchmarkresultaat, processor, geheugengrootte, hoogste temperatuur en vermogen, appversie en een anonieme ID.</value>
   </data>
   <data name="Bench_NoResult" xml:space="preserve">
     <value>Nog geen resultaat</value>

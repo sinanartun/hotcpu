@@ -3,6 +3,7 @@
 //! studio-grade clarity throughout the race.
 
 use crate::config::Config;
+use crate::hardware::{self, Hardware};
 use crate::i18n::{self, t, tf, upper, vis};
 use crate::renderer::{render, RenderMessage};
 use crate::result::{self, BenchmarkResult};
@@ -47,6 +48,10 @@ pub struct HotCpuApp {
     status_message: String,
     auto_started: bool,
     display_name_edit: String,
+    hardware: Option<Hardware>,
+    share_hardware: bool,
+    /// Shows what an upload publishes and asks to go ahead.
+    confirming_upload: bool,
     confetti: ui::ConfettiSystem,
     celebration: Option<ui::CelebrationInfo>,
 }
@@ -69,6 +74,8 @@ impl HotCpuApp {
                 .unwrap_or_else(|| "Unknown CPU".into());
             (name, count)
         };
+
+        let share_hardware = hardware::load_choice(&cfg.output_path);
 
         Self {
             cfg,
@@ -93,6 +100,9 @@ impl HotCpuApp {
             status_message: format!("{} · {cpu_hint}", t("BenchWin_Ready")),
             auto_started: false,
             display_name_edit,
+            hardware: None,
+            share_hardware,
+            confirming_upload: false,
             confetti: ui::ConfettiSystem::new(),
             celebration: None,
         }
@@ -209,18 +219,41 @@ impl HotCpuApp {
             }
         }
 
+        // Without the hardware details: the user has not seen them yet.
         if self.cfg.auto_upload {
             if res.display_name.is_some() {
-                self.start_upload(ctx, res.clone());
+                self.start_upload(ctx, res.clone(), None);
             } else {
                 self.status_message = t("BenchWin_NeedName").into();
             }
         }
 
+        self.hardware = self.cfg.hardware_path.as_deref().and_then(Hardware::load);
         self.last_result = Some(res);
     }
 
-    fn start_upload(&mut self, ctx: &egui::Context, res: BenchmarkResult) {
+    fn confirm_upload(&mut self, ctx: &egui::Context) {
+        let name = optional_name(&self.display_name_edit);
+        let (Some(mut res), Some(name)) = (self.last_result.clone(), name) else {
+            self.confirming_upload = false;
+            return;
+        };
+        match ui::draw_upload_confirmation(ctx, &name, self.hardware.as_ref(), &mut self.share_hardware) {
+            Some(true) => {
+                self.confirming_upload = false;
+                if self.hardware.is_some() {
+                    hardware::save_choice(&self.cfg.output_path, self.share_hardware);
+                }
+                res.display_name = Some(name);
+                let hardware = self.hardware.clone().filter(|_| self.share_hardware);
+                self.start_upload(ctx, res, hardware);
+            }
+            Some(false) => self.confirming_upload = false,
+            None => {}
+        }
+    }
+
+    fn start_upload(&mut self, ctx: &egui::Context, res: BenchmarkResult, hardware: Option<Hardware>) {
         if self.is_upload_busy() {
             return;
         }
@@ -232,7 +265,7 @@ impl HotCpuApp {
         let ctx_clone = ctx.clone();
 
         thread::spawn(move || {
-            let outcome = upload_result(&url, &res, thermals.as_deref());
+            let outcome = upload_result(&url, &res, thermals.as_deref(), hardware.as_ref());
             let _ = tx.send(outcome);
             ctx_clone.request_repaint();
         });
@@ -495,9 +528,7 @@ impl HotCpuApp {
                             })
                             .inner;
                         if clicked {
-                            let mut to_upload = res.clone();
-                            to_upload.display_name = optional_name(&self.display_name_edit);
-                            self.start_upload(ctx, to_upload);
+                            self.confirming_upload = true;
                         }
                     } else if self.is_running {
                         ui::draw_running_card(
@@ -654,6 +685,10 @@ impl HotCpuApp {
                 }
             });
 
+        if self.confirming_upload {
+            self.confirm_upload(ctx);
+        }
+
         // --- Celebration Rank Card + Party Confetti Overlay ---
         if let Some(info) = self.celebration.clone() {
             if ui::draw_celebration_overlay(ctx, &info) {
@@ -669,7 +704,19 @@ mod tests {
     use super::*;
 
     fn finished_app(cpu: &str, score: f64) -> HotCpuApp {
-        let mut app = HotCpuApp::new(Config::default());
+        // Never touch the results folder of the user.
+        let output_path = std::env::temp_dir().join(format!("hotcpu-benchmark-test-{}", std::process::id())).join("result.json");
+        let _ = std::fs::create_dir_all(output_path.parent().unwrap());
+        let mut app = HotCpuApp::new(Config { output_path, ..Config::default() });
+        app.hardware = Hardware::parse(&serde_json::json!({
+            "motherboard": "ASUS ROG STRIX X670E-E GAMING WIFI",
+            "memory": "96 GB DDR5-5600 · 2 × 48 GB G Skill Intl F5-6000J2836F48G",
+            "disks": "Samsung SSD 990 PRO with Heatsink 2TB (2 TB), 2 × ST9320310AS (320 GB)",
+            "gpu": "NVIDIA GeForce RTX 5080, AMD Radeon(TM) Graphics",
+            "monitors": "AOC CU34G2XP 3440×1440 180 Hz, Philips 276E8V 3840×2160 60 Hz",
+            "mouse": "Logitech G203 LIGHTSYNC Gaming Mouse",
+            "keyboard": "Corsair K70 RGB MK.2 Mechanical Gaming Keyboard",
+        }));
         let mut res = BenchmarkResult::from_run(
             Duration::from_secs(30),
             91_000_000,
@@ -740,46 +787,97 @@ mod tests {
         assert!(texts > 5, "sidebar was not drawn");
     }
 
-    /// Clicks the upload button and reports whether an upload started. The URL is empty, so
-    /// nothing leaves the machine.
-    fn upload_starts_with_name(name: &str) -> bool {
-        let mut app = finished_app("CPU", 1.0);
-        app.cfg.upload_url.clear();
-        app.display_name_edit = name.into();
-        let ctx = egui::Context::default();
+    fn frame(app: &mut HotCpuApp, ctx: &egui::Context, events: Vec<egui::Event>) -> Vec<(String, egui::Rect)> {
         let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1180.0, 1600.0));
-        let mut run = |events| {
-            let input = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
-            ctx.run(input, |ctx| app.draw(ctx)).shapes
-        };
-        run(vec![]);
-        let shapes = run(vec![]);
-        let texts: Vec<_> = shapes
+        let input = egui::RawInput { screen_rect: Some(screen), events, ..Default::default() };
+        let shapes = ctx.run(input, |ctx| app.draw(ctx)).shapes;
+        shapes
             .iter()
             .filter_map(|s| match &s.shape {
-                egui::Shape::Text(t) => Some((t.galley.text(), s.shape.visual_bounding_rect())),
+                egui::Shape::Text(t) => Some((t.galley.text().to_owned(), s.shape.visual_bounding_rect())),
                 _ => None,
             })
-            .collect();
-        assert!(!texts.iter().any(|(t, _)| t.contains("Copy")));
-        let pos = texts.iter().find(|(t, _)| *t == "Upload (not configured)").unwrap().1.center();
+            .collect()
+    }
+
+    fn click(app: &mut HotCpuApp, ctx: &egui::Context, text: &str) {
+        // New windows need a few frames to find their size.
+        for _ in 0..3 {
+            frame(app, ctx, vec![]);
+        }
+        let texts = frame(app, ctx, vec![]);
+        let pos = texts.iter().rev().find(|(t, _)| t == text).unwrap_or_else(|| panic!("no {text:?}")).1.center();
         let button = |pressed| egui::Event::PointerButton {
             pos,
             button: egui::PointerButton::Primary,
             pressed,
             modifiers: Default::default(),
         };
-        run(vec![egui::Event::PointerMoved(pos)]);
-        run(vec![button(true)]);
-        run(vec![button(false)]);
-        app.upload_rx.is_some() || app.status_message != "Done"
+        frame(app, ctx, vec![egui::Event::PointerMoved(pos)]);
+        frame(app, ctx, vec![button(true)]);
+        frame(app, ctx, vec![button(false)]);
+    }
+
+    /// The URL is empty, so nothing leaves the machine.
+    fn app_ready_to_upload(name: &str) -> HotCpuApp {
+        let mut app = finished_app("CPU", 1.0);
+        app.cfg.upload_url.clear();
+        app.display_name_edit = name.into();
+        app
     }
 
     #[test]
     fn upload_requires_a_username() {
-        assert!(!upload_starts_with_name(""));
-        assert!(!upload_starts_with_name("   "));
-        assert!(upload_starts_with_name("synan"));
+        for (name, asks) in [("", false), ("   ", false), ("synan", true)] {
+            let mut app = app_ready_to_upload(name);
+            click(&mut app, &egui::Context::default(), "Upload (not configured)");
+            assert_eq!(app.confirming_upload, asks, "{name:?}");
+            assert!(app.upload_rx.is_none(), "must ask first");
+        }
+    }
+
+    #[test]
+    fn upload_starts_only_after_the_details_were_shown() {
+        let mut app = app_ready_to_upload("synan");
+        let ctx = egui::Context::default();
+        click(&mut app, &ctx, "Upload (not configured)");
+        for _ in 0..3 {
+            frame(&mut app, &ctx, vec![]);
+        }
+        let shown: Vec<_> = frame(&mut app, &ctx, vec![]).into_iter().map(|(t, _)| t).collect();
+        for (label, value) in app.hardware.as_ref().unwrap().rows() {
+            assert!(shown.contains(&format!("{}: {value}", t(label))), "{label} is not shown");
+        }
+
+        click(&mut app, &ctx, "Cancel");
+        assert!(!app.confirming_upload && app.upload_rx.is_none());
+
+        click(&mut app, &ctx, "Upload (not configured)");
+        let before = app.share_hardware;
+        click(&mut app, &ctx, t("Bench_ShareHardware"));
+        assert_ne!(app.share_hardware, before);
+        click(&mut app, &ctx, "Publish");
+        assert!(!app.confirming_upload && app.upload_rx.is_some());
+        assert_eq!(hardware::load_choice(&app.cfg.output_path), !before);
+        hardware::save_choice(&app.cfg.output_path, true);
+    }
+
+    #[test]
+    fn upload_details_fit_in_every_language() {
+        for (lang, _) in i18n::LANGUAGES {
+            i18n::set_for_test(lang);
+            let mut app = app_ready_to_upload("synan");
+            app.confirming_upload = true;
+            let ctx = egui::Context::default();
+            // The smallest window; see main.rs.
+            let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(940.0, 640.0));
+            for _ in 0..4 {
+                let input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+                let _ = ctx.run(input, |ctx| app.draw(ctx));
+            }
+            let area = ctx.memory(|m| m.area_rect(egui::Id::new("upload_confirmation"))).unwrap();
+            assert!(area.width() <= 535.0 && screen.contains_rect(area), "{lang}: {area:?}");
+        }
     }
 
     #[test]
