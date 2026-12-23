@@ -174,6 +174,15 @@
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
   </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Sensores omitidos tras fallos repetidos. Reintentar</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Se desactivaron algunos sensores</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Un controlador falló varias veces, por lo que HotCPU dejó de leer ese hardware. Para reintentarlo, haz clic derecho en el icono de HotCPU.</value>
+  </data>
   <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
     <value>Instalar controlador PawnIO (para la temperatura de la CPU)...</value>
   </data>

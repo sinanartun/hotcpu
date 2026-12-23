@@ -177,6 +177,15 @@
   <data name="SensorItem_Format" xml:space="preserve">
     <value>{0} ({1}&#xb0;C)</value>
   </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Sensors skipped after repeated crashes. Try again</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Some sensors were turned off</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>A driver kept crashing, so HotCPU stopped reading that hardware. To try again, right-click the HotCPU icon.</value>
+  </data>
   <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
     <value>Install PawnIO driver (for CPU temperature)...</value>
   </data>

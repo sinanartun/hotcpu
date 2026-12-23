@@ -18,9 +18,18 @@ namespace HotCPU
         /// <summary>Suppresses startup auto-elevation (prevents elevation loops and allows manual non-admin launch).</summary>
         internal const string NoElevateArg = "--no-elevate";
 
+        /// <summary>Starts this executable as the GPU worker (see <see cref="GpuSensorProcess"/>).</summary>
+        internal const string GpuWorkerArg = "--gpu-worker";
+
         [STAThread]
         static void Main(string[] args)
         {
+            if (args != null && args.Contains(GpuWorkerArg))
+            {
+                GpuSensorWorker.Run();
+                return;
+            }
+
             // Check for sensor report argument
             if (args != null && args.Length > 0 && args.Contains("--report-sensors"))
             {
@@ -327,11 +336,12 @@ namespace HotCPU
             LoggerService? loggerService = null;
             try
             {
-                temperatureService = new TemperatureService(_settings, HardwareCrashGuard.CreateDefault());
+                temperatureService = new TemperatureService(_settings, HardwareCrashGuard.CreateDefault(), new GpuSensorProcess());
                 loggerService = new LoggerService(temperatureService, _settings);
                 _trayIconManager = new TrayIconManager(temperatureService, loggerService, _settings, ExitApplication);
                 _temperatureService = temperatureService;
                 _loggerService = loggerService;
+                Microsoft.Win32.SystemEvents.SessionEnded += OnSessionEnded;
                 // Opening LibreHardwareMonitor can take several seconds (driver
                 // and SMART probing). Doing it here, on the UI thread before the
                 // message loop runs, made Windows report HotCPU as not
@@ -358,6 +368,9 @@ namespace HotCPU
             }
         }
 
+        private void OnSessionEnded(object? sender, Microsoft.Win32.SessionEndedEventArgs e) =>
+            _temperatureService.PrepareForShutdown();
+
         private void ExitApplication()
         {
             DebugLog.Info("App", "ExitApplication: disposing services and calling Application.Exit");
@@ -372,6 +385,7 @@ namespace HotCPU
         {
             if (disposing)
             {
+                Microsoft.Win32.SystemEvents.SessionEnded -= OnSessionEnded;
                 _trayIconManager?.Dispose();
                 _loggerService?.Dispose();
                 _temperatureService?.Dispose();

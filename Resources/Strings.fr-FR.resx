@@ -174,6 +174,15 @@
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
   </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Capteurs ignorés après des plantages répétés. Réessayer</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Certains capteurs ont été désactivés</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Un pilote a planté à plusieurs reprises, HotCPU ne lit donc plus ce matériel. Pour réessayer, faites un clic droit sur l'icône HotCPU.</value>
+  </data>
   <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
     <value>Installer le pilote PawnIO (pour la température du CPU)...</value>
   </data>

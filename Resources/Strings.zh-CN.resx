@@ -174,6 +174,15 @@
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
   </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>部分传感器因反复崩溃已跳过。重试</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>部分传感器已关闭</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>某个驱动程序反复崩溃，因此 HotCPU 已停止读取该硬件。如需重试，请右键单击 HotCPU 图标。</value>
+  </data>
   <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
     <value>安装 PawnIO 驱动（用于 CPU 温度）...</value>
   </data>

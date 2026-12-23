@@ -174,6 +174,15 @@
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
   </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Датчики пропущены после повторных сбоев. Повторить</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Некоторые датчики отключены</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Драйвер несколько раз завершился сбоем, поэтому HotCPU больше не опрашивает это устройство. Чтобы повторить попытку, щёлкните значок HotCPU правой кнопкой мыши.</value>
+  </data>
   <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
     <value>Установить драйвер PawnIO (для температуры ЦП)...</value>
   </data>

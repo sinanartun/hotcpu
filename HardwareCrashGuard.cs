@@ -11,41 +11,44 @@ namespace HotCPU
     /// Remembers which hardware HotCPU was reading when the process died, so
     /// the next start can skip it.
     ///
-    /// Some GPU vendor libraries (nvml.dll, atiadlxx.dll, NvAPI) crash with an
-    /// access violation on certain driver versions. A native access violation
-    /// cannot be caught in .NET, so the app just disappears, and it crashes
-    /// again on every start. Store crash reports showed this was the largest
-    /// group of HotCPU crashes.
+    /// Some hardware libraries crash with an access violation. .NET cannot
+    /// catch that, so the app just disappears, possibly on every start.
+    /// Graphics cards, the usual cause, are read in their own process (see
+    /// <see cref="GpuSensorProcess"/>); this guard covers everything else.
     ///
-    /// Before each risky call the current stage (for example "GpuNvidia" or
+    /// Before each risky call the current stage (for example "Storage" or
     /// "Open") is written to a small memory-mapped file, and it is cleared
     /// afterwards. Memory-mapped pages are flushed by Windows even when the
     /// process is killed, so after a crash the file still names the stage.
-    /// On the next start that stage is added to a block list, and
-    /// TemperatureService leaves it out. The block list is reset when the app
-    /// version changes, so an update (or new drivers) gets a fresh chance.
+    ///
+    /// The file looks the same when the process was ended from outside (Task
+    /// Manager, a Store update), so one such ending is only remembered. The
+    /// stage is blocked, and TemperatureService leaves it out, when the next
+    /// run ends in the same stage. The list is reset when the app version
+    /// changes, and the user can clear it from the tray menu.
     /// </summary>
     internal sealed class HardwareCrashGuard : IDisposable
     {
         /// <summary>Stage name used while LibreHardwareMonitor opens the hardware.</summary>
         public const string OpenStage = "Open";
 
-        /// <summary>Block-list entry: GPU enumeration is turned off.</summary>
-        public const string OpenWithoutGpu = "Open:Gpu";
-
         /// <summary>Block-list entry: everything except CPU and motherboard is turned off.</summary>
         public const string OpenMinimal = "Open:Minimal";
 
         private const int StageBytes = 64;
+        private const string SuspectPrefix = "suspect:";
 
         private readonly string _blockListPath;
         private readonly string _version;
         private readonly HashSet<string> _blocked = new(StringComparer.OrdinalIgnoreCase);
         private readonly MemoryMappedFile? _map;
         private readonly MemoryMappedViewAccessor? _view;
+        private readonly object _stageLock = new();
+        private string? _suspect;
         private string _current = "";
+        private bool _disarmed;
 
-        /// <summary>The stage the previous run crashed in, or null after a clean exit.</summary>
+        /// <summary>The stage the previous run ended in, or null after a clean exit.</summary>
         public string? CrashedStage { get; }
 
         public IReadOnlyCollection<string> Blocked => _blocked;
@@ -98,31 +101,68 @@ namespace HotCPU
         /// <summary>Marks the start of a risky native call.</summary>
         public void Enter(string stage)
         {
-            if (stage == _current) return;
-            _current = stage;
-            WriteStage(stage);
+            lock (_stageLock)
+            {
+                if (_disarmed || stage == _current) return;
+                _current = stage;
+                WriteStage(stage);
+            }
         }
 
         /// <summary>Marks the end of the risky native call.</summary>
         public void Exit() => Enter("");
 
         /// <summary>
-        /// Turns a crash stage into block-list entries. A crash while opening
-        /// the hardware first turns GPUs off (their vendor libraries are the
-        /// usual cause), and on a second crash keeps only CPU and motherboard.
+        /// The process is about to end on purpose (exit, Windows shutdown).
+        /// From here on, being ended in the middle of a call is not a crash.
+        /// </summary>
+        public void Disarm()
+        {
+            lock (_stageLock)
+            {
+                if (_disarmed) return;
+                _disarmed = true;
+                WriteStage("");
+                try { _view?.Flush(); } catch { }
+                if (_suspect != null)
+                {
+                    _suspect = null;
+                    SaveBlockList();
+                }
+            }
+        }
+
+        /// <summary>Gives all skipped hardware another chance.</summary>
+        public void ClearBlocked()
+        {
+            lock (_stageLock)
+            {
+                _blocked.Clear();
+                _suspect = null;
+                SaveBlockList();
+            }
+        }
+
+        /// <summary>
+        /// Handles a run that ended inside <paramref name="stage"/>: the first
+        /// time it is only remembered, the second time in a row it is blocked.
         /// </summary>
         internal void RecordCrash(string stage)
         {
-            if (string.Equals(stage, OpenStage, StringComparison.OrdinalIgnoreCase))
+            if (!string.Equals(stage, _suspect, StringComparison.OrdinalIgnoreCase))
             {
-                if (_blocked.Add(OpenWithoutGpu))
-                    DebugLog.Warn("CrashGuard", "Previous run crashed while opening hardware; GPU monitoring turned off");
-                else if (_blocked.Add(OpenMinimal))
-                    DebugLog.Warn("CrashGuard", "Previous run crashed again while opening hardware; only CPU and motherboard stay on");
+                _suspect = stage;
+                DebugLog.Warn("CrashGuard", $"Previous run ended during '{stage}'; it will be skipped if that happens again");
+                return;
             }
-            else if (_blocked.Add(stage))
+
+            _suspect = null;
+            bool open = string.Equals(stage, OpenStage, StringComparison.OrdinalIgnoreCase);
+            if (_blocked.Add(open ? OpenMinimal : stage))
             {
-                DebugLog.Warn("CrashGuard", $"Previous run crashed while reading {stage}; it will be skipped");
+                DebugLog.Warn("CrashGuard", open
+                    ? "Two runs in a row ended while opening hardware; only CPU, motherboard and GPU stay on"
+                    : $"Two runs in a row ended while reading {stage}; it will be skipped");
             }
         }
 
@@ -161,7 +201,10 @@ namespace HotCPU
             foreach (var line in lines.Skip(1))
             {
                 var entry = line.Trim();
-                if (entry.Length > 0) _blocked.Add(entry);
+                if (entry.StartsWith(SuspectPrefix, StringComparison.Ordinal))
+                    _suspect = entry.Substring(SuspectPrefix.Length);
+                else if (entry.Length > 0)
+                    _blocked.Add(entry);
             }
         }
 
@@ -169,7 +212,10 @@ namespace HotCPU
         {
             try
             {
-                File.WriteAllLines(_blockListPath, new[] { _version }.Concat(_blocked.OrderBy(s => s)));
+                var lines = new List<string> { _version };
+                lines.AddRange(_blocked.OrderBy(s => s));
+                if (_suspect != null) lines.Add(SuspectPrefix + _suspect);
+                File.WriteAllLines(_blockListPath, lines);
             }
             catch (Exception ex)
             {
@@ -180,8 +226,7 @@ namespace HotCPU
         public void Dispose()
         {
             // A clean shutdown is not a crash.
-            WriteStage("");
-            try { _view?.Flush(); } catch { }
+            Disarm();
             _view?.Dispose();
             _map?.Dispose();
         }

@@ -177,6 +177,15 @@
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
     <value>Text color (Dark):</value>
   </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Tekrarlanan çökmeler nedeniyle atlanan sensörler var. Yeniden dene</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Bazı sensörler kapatıldı</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Bir sürücü tekrar tekrar çöktüğü için HotCPU bu donanımı okumayı bıraktı. Yeniden denemek için HotCPU simgesine sağ tıklayın.</value>
+  </data>
   <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
     <value>PawnIO sürücüsünü yükle (CPU sıcaklığı için)...</value>
   </data>

@@ -28,34 +28,48 @@ namespace HotCPU
         private bool _autoReloadTried;
         private bool _driverMissingLogged;
         private bool _computerOpen;
+        private readonly GpuSensorProcess? _gpuProcess;
+
+        // How long a poll waits for the GPU worker. A late answer is used by
+        // the next poll instead.
+        private static readonly TimeSpan GpuWait = TimeSpan.FromMilliseconds(500);
 
         public event Action<TemperatureReading>? TemperatureChanged;
         public TemperatureReading CurrentReading { get; private set; } = new(0, "Initializing...", null, new List<HardwareTemps>(), CpuSensorStatus.NotDetected);
 
-        public TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard = null)
+        /// <param name="gpuProcess">Reads the GPUs outside this process. Without it they are read here.</param>
+        public TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard = null, GpuSensorProcess? gpuProcess = null)
+            : this(settings, crashGuard, gpuProcess, gpuWorker: false)
+        {
+        }
+
+        /// <summary>The service used inside the GPU worker process: opens and reads graphics cards only.</summary>
+        internal static TemperatureService CreateForGpuWorker() =>
+            new(new AppSettings(), null, null, gpuWorker: true);
+
+        private TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard, GpuSensorProcess? gpuProcess, bool gpuWorker)
         {
             _settings = settings;
             _crashGuard = crashGuard;
+            _gpuProcess = gpuProcess;
 
-            // Hardware whose native libraries crashed HotCPU on an earlier run
-            // stays off (see HardwareCrashGuard).
-            bool gpu = crashGuard?.IsBlocked(HardwareCrashGuard.OpenWithoutGpu) != true;
-            bool extras = crashGuard?.IsBlocked(HardwareCrashGuard.OpenMinimal) != true;
+            _timer = new System.Timers.Timer(_settings.RefreshIntervalMs);
+            _timer.Elapsed += OnTimerElapsed;
+            _timer.AutoReset = false; // Prevent reentrancy
 
-            _computer = new Computer 
-            { 
-                IsCpuEnabled = true,
-                IsGpuEnabled = gpu && extras,
-                IsMotherboardEnabled = true,
-                IsStorageEnabled = extras,
-                // Also enabled because users can pin these sensors to the tray
-                // or log them (network throughput, RAM load, fans, battery):
-                IsNetworkEnabled = extras,
-                IsControllerEnabled = extras,
-                IsMemoryEnabled = extras,
-                IsPsuEnabled = extras,
-                IsBatteryEnabled = extras
-            };
+            if (gpuWorker)
+            {
+                _computer = new Computer
+                {
+                    IsGpuEnabled = true,
+                    // LibreHardwareMonitor finds Intel graphics through the CPU.
+                    IsCpuEnabled = System.Runtime.Intrinsics.X86.X86Base.IsSupported && IsIntelCpu(),
+                };
+                return;
+            }
+
+            _computer = new Computer();
+            SelectHardware();
 
             // Initialize Performance Counters
             try
@@ -73,10 +87,68 @@ namespace HotCPU
             // with access violations on some drivers.
 
             _cachedCpuName = GetCpuNameFromWmi();
+        }
 
-            _timer = new System.Timers.Timer(_settings.RefreshIntervalMs);
-            _timer.Elapsed += OnTimerElapsed;
-            _timer.AutoReset = false; // Prevent reentrancy
+        private static bool IsIntelCpu()
+        {
+            // CPUID leaf 0 returns the vendor name in EBX, EDX, ECX: "Genu" "ineI" "ntel".
+            var (_, ebx, ecx, edx) = System.Runtime.Intrinsics.X86.X86Base.CpuId(0, 0);
+            return ebx == 0x756E6547 && edx == 0x49656E69 && ecx == 0x6C65746E;
+        }
+
+        /// <summary>
+        /// Chooses what LibreHardwareMonitor opens. Hardware whose native
+        /// libraries crashed HotCPU before stays off (see HardwareCrashGuard).
+        /// Only call this while the computer is closed.
+        /// </summary>
+        private void SelectHardware()
+        {
+            bool extras = _crashGuard?.IsBlocked(HardwareCrashGuard.OpenMinimal) != true;
+            _computer.IsCpuEnabled = true;
+            _computer.IsMotherboardEnabled = true;
+            _computer.IsGpuEnabled = _gpuProcess == null && extras;
+            _computer.IsStorageEnabled = extras;
+            // Also enabled because users can pin these sensors to the tray
+            // or log them (network throughput, RAM load, fans, battery):
+            _computer.IsNetworkEnabled = extras;
+            _computer.IsControllerEnabled = extras;
+            _computer.IsMemoryEnabled = extras;
+            _computer.IsPsuEnabled = extras;
+            _computer.IsBatteryEnabled = extras;
+        }
+
+        /// <summary>True when some hardware is skipped because reading it kept crashing.</summary>
+        public bool HasSkippedHardware => _crashGuard?.Blocked.Count > 0 || _gpuProcess?.GaveUp == true;
+
+        /// <summary>Gives skipped hardware another chance. Takes seconds; call it off the UI thread.</summary>
+        public void RetrySkippedHardware()
+        {
+            DebugLog.Info("Temp", "Retrying skipped hardware");
+            _crashGuard?.ClearBlocked();
+            _gpuProcess?.Retry();
+            Reload();
+        }
+
+        /// <summary>Windows is shutting down: being ended during a poll is not a crash.</summary>
+        public void PrepareForShutdown() => _crashGuard?.Disarm();
+
+        /// <summary>Reads the graphics cards once. Used by the GPU worker process.</summary>
+        internal List<HardwareTemps> ReadGpus()
+        {
+            lock (_computerLock)
+            {
+                var result = new List<HardwareTemps>();
+                if (_disposed) return result;
+                if (!_computerOpen) OpenComputer();
+                foreach (var hardware in _computer.Hardware)
+                {
+                    if (hardware.HardwareType is not (HardwareType.GpuAmd or HardwareType.GpuNvidia or HardwareType.GpuIntel))
+                        continue;
+                    var temps = ReadHardware(hardware);
+                    if (temps != null) result.Add(temps);
+                }
+                return result;
+            }
         }
 
         public void Start()
@@ -159,6 +231,7 @@ namespace HotCPU
 
                 try
                 {
+                    SelectHardware();
                     OpenComputer();
                     reading = UpdateTemperatureCore();
                 }
@@ -294,40 +367,8 @@ namespace HotCPU
                 // Recorded so a native crash inside this device's vendor
                 // library is known on the next start (see HardwareCrashGuard).
                 _crashGuard?.Enter(stage);
-                try
-                {
-                    hardware.Update();
-                }
-                catch
-                {
-                    // A single misbehaving device (e.g. flaky USB sensor /
-                    // storage SMART) must not abort the whole poll cycle.
-                    continue;
-                }
-
-                // Debug: Log ALL hardware detected before filtering
-                System.Diagnostics.Debug.WriteLine($"[HotCPU LHM] Hardware: {hardware.Name}, Type: {hardware.HardwareType}, RawSensors: {hardware.Sensors.Length}, SubHW: {hardware.SubHardware.Length}");
-
-                var hwTemps = new HardwareTemps(
-                    HotCPU.Helpers.StringHelper.SimplifyHardwareName(hardware.Name),
-                    GetHardwareTypeIcon(hardware.HardwareType),
-                    hardware.HardwareType.ToString());
-
-                try
-                {
-                    // Get ALL sensors from this hardware
-                    CollectAllSensors(hardware, hwTemps);
-
-                    // Check sub-hardware recursively
-                    CollectSubHardware(hardware, hwTemps);
-                }
-                catch
-                {
-                    // Keep any sensors already collected for this hardware.
-                }
-
-                // Debug: Log after filtering
-                System.Diagnostics.Debug.WriteLine($"[HotCPU LHM] -> After filter: {hwTemps.Sensors.Count} sensors");
+                var hwTemps = ReadHardware(hardware);
+                if (hwTemps == null) continue;
 
                 if (hwTemps.Sensors.Any())
                     allHardwareTemps.Add(hwTemps);
@@ -344,6 +385,8 @@ namespace HotCPU
             {
                 _crashGuard?.Exit();
             }
+
+            AddGpusFromWorker(allHardwareTemps);
 
             // === Performance Counters (Non-Admin Fallback for Motherboard) ===
             if (_thermalCategory != null)
@@ -424,6 +467,63 @@ namespace HotCPU
         }
 
 
+
+        /// <summary>Updates one device and collects its sensors; null when the update failed.</summary>
+        private HardwareTemps? ReadHardware(IHardware hardware)
+        {
+            try
+            {
+                hardware.Update();
+            }
+            catch
+            {
+                // A single misbehaving device (e.g. flaky USB sensor /
+                // storage SMART) must not abort the whole poll cycle.
+                return null;
+            }
+
+            // Debug: Log ALL hardware detected before filtering
+            System.Diagnostics.Debug.WriteLine($"[HotCPU LHM] Hardware: {hardware.Name}, Type: {hardware.HardwareType}, RawSensors: {hardware.Sensors.Length}, SubHW: {hardware.SubHardware.Length}");
+
+            var hwTemps = new HardwareTemps(
+                HotCPU.Helpers.StringHelper.SimplifyHardwareName(hardware.Name),
+                GetHardwareTypeIcon(hardware.HardwareType),
+                hardware.HardwareType.ToString());
+
+            try
+            {
+                // Get ALL sensors from this hardware
+                CollectAllSensors(hardware, hwTemps);
+
+                // Check sub-hardware recursively
+                CollectSubHardware(hardware, hwTemps);
+            }
+            catch
+            {
+                // Keep any sensors already collected for this hardware.
+            }
+
+            // Debug: Log after filtering
+            System.Diagnostics.Debug.WriteLine($"[HotCPU LHM] -> After filter: {hwTemps.Sensors.Count} sensors");
+            return hwTemps;
+        }
+
+        private void AddGpusFromWorker(List<HardwareTemps> target)
+        {
+            if (_gpuProcess == null) return;
+
+            var (hardware, isNew) = _gpuProcess.Read(GpuWait);
+            foreach (var hw in hardware)
+            {
+                var temps = new HardwareTemps(hw.Name, hw.Icon, hw.Type);
+                foreach (var s in hw.Sensors)
+                {
+                    if (isNew) UpdateHistory(s.Id, s.Value);
+                    temps.Sensors.Add(new SensorTemp(s.Name, s.Value, s.Type, s.Unit, GetHistory(s.Id), s.Id));
+                }
+                if (temps.Sensors.Count > 0) target.Add(temps);
+            }
+        }
 
         // History tracking
         private readonly Dictionary<string, Queue<float>> _sensorHistory = new();
@@ -993,10 +1093,16 @@ namespace HotCPU
                 if (locked) Monitor.Exit(_computerLock);
             }
 
-            if (locked)
+            try { _gpuProcess?.Dispose(); } catch { }
+
+            // Without the lock a poll may still be using the guard: only tell
+            // it that being ended now is not a crash.
+            try
             {
-                try { _crashGuard?.Dispose(); } catch { }
+                if (locked) _crashGuard?.Dispose();
+                else _crashGuard?.Disarm();
             }
+            catch { }
         }
     }
 

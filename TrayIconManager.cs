@@ -39,6 +39,8 @@ namespace HotCPU
         private ToolStripMenuItem? _networkWidgetMenuItem;
         private bool _driverWarningShown;
         private ToolStripMenuItem? _driverStatusItem;
+        private ToolStripMenuItem? _retrySensorsItem;
+        private bool _skippedHardwareShown;
 
         public TrayIconManager(TemperatureService temperatureService, LoggerService loggerService, AppSettings settings, Action exitAction)
         {
@@ -304,6 +306,19 @@ namespace HotCPU
                 PromptInstallPawnIo();
             };
 
+            _retrySensorsItem = new ToolStripMenuItem(S("Tray_Menu_RetrySensors"))
+            {
+                Visible = false,
+            };
+            _retrySensorsItem.Click += async (s, e) =>
+            {
+                DebugLog.Info("Menu", "Retry skipped sensors clicked");
+                _retrySensorsItem.Enabled = false;
+                try { await Task.Run(() => _temperatureService.RetrySkippedHardware()); }
+                catch (Exception ex) { DebugLog.Error("Menu", "Retrying skipped sensors failed", ex); }
+                finally { _retrySensorsItem.Enabled = true; }
+            };
+
             var benchmarkItem = new ToolStripMenuItem(S("Tray_Menu_Benchmark"));
             benchmarkItem.Click += (s, e) =>
             {
@@ -398,6 +413,7 @@ namespace HotCPU
             widgetsMenu.DropDownItems.Add(_networkWidgetMenuItem);
 
             menu.Items.Add(_driverStatusItem);
+            menu.Items.Add(_retrySensorsItem);
             menu.Items.Add(new ToolStripSeparator { Visible = false, Name = "DriverSeparator" });
             menu.Items.Add(widgetsMenu);
             menu.Items.Add(benchmarkItem);
@@ -1038,20 +1054,29 @@ namespace HotCPU
                 }
             }
 
-            // Toggle the separator that sits right after the status item.
+            bool skipped = _temperatureService.HasSkippedHardware;
+            if (_retrySensorsItem != null)
+                _retrySensorsItem.Visible = skipped;
+
+            // Toggle the separator that sits right after the status items.
             if (_contextMenu.Items["DriverSeparator"] is ToolStripSeparator sep)
             {
-                sep.Visible = needsAction;
+                sep.Visible = needsAction || skipped;
             }
+
+            // Shown again only after the hardware worked in between.
+            if (skipped && !_skippedHardwareShown)
+                ShowBalloon("Tray_Balloon_SkippedTitle", "Tray_Balloon_SkippedText");
+            _skippedHardwareShown = skipped && (_skippedHardwareShown || _notifyIcons.Count > 0);
 
             if (needsAction && !_driverWarningShown)
             {
                 _driverWarningShown = true;
-                ShowDriverMissingBalloon();
+                ShowBalloon("Tray_Balloon_SensorTitle", "Tray_Balloon_SensorText");
             }
         }
 
-        private void ShowDriverMissingBalloon()
+        private void ShowBalloon(string titleKey, string textKey)
         {
             // Use the first visible tray icon to host the balloon. There will
             // always be at least one by the time this runs because
@@ -1065,8 +1090,8 @@ namespace HotCPU
 
             try
             {
-                host.BalloonTipTitle = S("Tray_Balloon_SensorTitle");
-                host.BalloonTipText = S("Tray_Balloon_SensorText");
+                host.BalloonTipTitle = S(titleKey);
+                host.BalloonTipText = S(textKey);
                 host.BalloonTipIcon = ToolTipIcon.Warning;
                 host.ShowBalloonTip(8000);
             }

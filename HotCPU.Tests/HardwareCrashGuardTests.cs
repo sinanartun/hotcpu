@@ -17,7 +17,7 @@ public class HardwareCrashGuardTests : IDisposable
     {
         using (var guard = new HardwareCrashGuard(_dir, "1.0"))
         {
-            guard.Enter("GpuNvidia");
+            guard.Enter("Storage");
             guard.Exit();
         }
 
@@ -27,42 +27,86 @@ public class HardwareCrashGuardTests : IDisposable
     }
 
     [Fact]
-    public void CrashDuringHardwareUpdate_BlocksThatHardwareNextTime()
+    public void EndedOnceDuringHardwareUpdate_BlocksNothing()
     {
-        SimulateCrashIn("GpuAmd", "1.0");
+        // Looks the same as Task Manager or a Store update ending the app.
+        SimulateCrashIn("Storage", "1.0");
 
         using var next = new HardwareCrashGuard(_dir, "1.0");
-        Assert.Equal("GpuAmd", next.CrashedStage);
-        Assert.True(next.IsBlocked("GpuAmd"));
-        Assert.False(next.IsBlocked("GpuNvidia"));
+        Assert.Equal("Storage", next.CrashedStage);
+        Assert.Empty(next.Blocked);
     }
 
     [Fact]
-    public void CrashWhileOpening_FirstTurnsOffGpu_ThenEverythingButCpu()
+    public void CrashTwiceInARow_BlocksThatHardware()
     {
-        SimulateCrashIn(HardwareCrashGuard.OpenStage, "1.0");
-        using (var second = new HardwareCrashGuard(_dir, "1.0"))
+        SimulateCrashIn("Storage", "1.0");
+        SimulateCrashIn("Storage", "1.0");
+
+        using var next = new HardwareCrashGuard(_dir, "1.0");
+        Assert.True(next.IsBlocked("Storage"));
+        Assert.False(next.IsBlocked("Memory"));
+    }
+
+    [Fact]
+    public void CleanExitBetweenCrashes_BlocksNothing()
+    {
+        SimulateCrashIn("Storage", "1.0");
+        new HardwareCrashGuard(_dir, "1.0").Dispose();
+        SimulateCrashIn("Storage", "1.0");
+
+        using var next = new HardwareCrashGuard(_dir, "1.0");
+        Assert.Empty(next.Blocked);
+    }
+
+    [Fact]
+    public void EndedAfterWindowsShutdownStarted_IsNotACrash()
+    {
+        var guard = new HardwareCrashGuard(_dir, "1.0");
+        guard.Enter("Storage");
+        guard.Disarm();
+        guard.Enter("Memory");
+        SimulateProcessDeath(guard);
+
+        using var next = new HardwareCrashGuard(_dir, "1.0");
+        Assert.Null(next.CrashedStage);
+    }
+
+    [Fact]
+    public void ClearBlocked_GivesHardwareAnotherChance()
+    {
+        SimulateCrashIn("Storage", "1.0");
+        SimulateCrashIn("Storage", "1.0");
+        using (var guard = new HardwareCrashGuard(_dir, "1.0"))
         {
-            Assert.True(second.IsBlocked(HardwareCrashGuard.OpenWithoutGpu));
-            Assert.False(second.IsBlocked(HardwareCrashGuard.OpenMinimal));
-            second.Enter(HardwareCrashGuard.OpenStage);
-            SimulateProcessDeath(second);
+            guard.ClearBlocked();
+            Assert.False(guard.IsBlocked("Storage"));
         }
 
-        using var third = new HardwareCrashGuard(_dir, "1.0");
-        Assert.True(third.IsBlocked(HardwareCrashGuard.OpenWithoutGpu));
-        Assert.True(third.IsBlocked(HardwareCrashGuard.OpenMinimal));
+        using var next = new HardwareCrashGuard(_dir, "1.0");
+        Assert.Empty(next.Blocked);
+    }
+
+    [Fact]
+    public void CrashTwiceWhileOpening_KeepsOnlyTheBasics()
+    {
+        SimulateCrashIn(HardwareCrashGuard.OpenStage, "1.0");
+        SimulateCrashIn(HardwareCrashGuard.OpenStage, "1.0");
+
+        using var next = new HardwareCrashGuard(_dir, "1.0");
+        Assert.True(next.IsBlocked(HardwareCrashGuard.OpenMinimal));
     }
 
     [Fact]
     public void NewAppVersion_ClearsBlockList()
     {
-        SimulateCrashIn("GpuNvidia", "1.0");
+        SimulateCrashIn("Storage", "1.0");
+        SimulateCrashIn("Storage", "1.0");
         using (var sameVersion = new HardwareCrashGuard(_dir, "1.0"))
-            Assert.True(sameVersion.IsBlocked("GpuNvidia"));
+            Assert.True(sameVersion.IsBlocked("Storage"));
 
         using var newVersion = new HardwareCrashGuard(_dir, "1.1");
-        Assert.False(newVersion.IsBlocked("GpuNvidia"));
+        Assert.False(newVersion.IsBlocked("Storage"));
     }
 
     private void SimulateCrashIn(string stage, string version)
