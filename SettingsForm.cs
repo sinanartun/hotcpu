@@ -156,7 +156,8 @@ namespace HotCPU
         private CheckBox _chkLogMax = null!;
 
         // Controls
-        private TextBox _refreshIntervalNum = null!;
+        private ThemedSlider _refreshIntervalTrack = null!;
+        private Label _refreshIntervalValueLabel = null!;
         private Panel _panelTemperature = null!;
         private Button _btnTemperature = null!;
         private ComboBox _temperatureUnitCombo = null!;
@@ -171,11 +172,10 @@ namespace HotCPU
         private CheckBox _startWithWindowsCheck = null!;
         private CheckBox _showTrayTempCheck = null!;
         private BenchmarkDashboardControl _benchmarkDashboard = null!;
-        private ComboBox _fontSizeCombo = null!;
+        private ThemedSlider _fontSizeTrack = null!;
+        private Label _fontSizeValueLabel = null!;
         private ComboBox _fontFamilyCombo = null!;
         private List<string> _allFontFamilies = new();
-        private Button _fontSizeMinusButton = null!;
-        private Button _fontSizePlusButton = null!;
         private Button _lightTextColorBtn = null!;
         private Button _darkTextColorBtn = null!;
         private CheckBox _useGradientCheck = null!;
@@ -192,6 +192,9 @@ namespace HotCPU
         private bool _languageWarningShown = false;
         private bool _isLoadingSettings = false;
         private static readonly int[] FontSizes = { 10, 12, 13, 14, 15, 16 };
+        /// <summary>Milliseconds, closer together where the difference is felt most.</summary>
+        private static readonly int[] RefreshIntervals =
+            { 250, 500, 750, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 10_000, 15_000, 20_000, 30_000, 45_000, 60_000 };
 
         // Live Updates
         private readonly TemperatureService? _tempService;
@@ -996,41 +999,6 @@ namespace HotCPU
                 || btn == _darkTextColorBtn;
         }
 
-        private System.Windows.Forms.Timer _repeatTimer = null!;
-        private int _repeatStep;
-
-        private void StepInterval(int step)
-        {
-            if (TryParseSeconds(_refreshIntervalNum.Text, out decimal currentVal))
-            {
-                decimal newValue = currentVal + (step * 0.1M);
-                newValue = Math.Clamp(newValue, 0.1M, 60.0M);
-                _refreshIntervalNum.Text = newValue.ToString("0.0", CultureInfo.InvariantCulture);
-            }
-            else
-            {
-                _refreshIntervalNum.Text = "1.0";
-            }
-        }
-
-        private void StartRepeat(int step)
-        {
-            _repeatStep = step;
-            StepInterval(_repeatStep); // Immediate first step
-            
-            if (_repeatTimer == null)
-            {
-                _repeatTimer = new System.Windows.Forms.Timer { Interval = 40 }; // 40ms repeat rate (Fast)
-                _repeatTimer.Tick += (s, e) => StepInterval(_repeatStep);
-            }
-            _repeatTimer.Start();
-        }
-
-        private void StopRepeat()
-        {
-            _repeatTimer?.Stop();
-        }
-
         /// <summary>Width of a check box with this text at 100% scaling.</summary>
         private int CheckW(string text)
         {
@@ -1096,102 +1064,34 @@ namespace HotCPU
             int y = 20;
             int x = 20;
 
-            AddLabel(page, S("SettingsForm_General_RefreshInterval"), x, y);
-            
-            _refreshIntervalNum = new TextBox
+            // The same column as the inputs below, with the value beside the slider.
+            (ThemedSlider Track, Label Value) AddSlider(string text)
             {
-                Location = new Point(170, y - 3),
-                Width = 110,
-                Text = "1.0",
-                TextAlign = HorizontalAlignment.Right,
-                BorderStyle = BorderStyle.FixedSingle,
-            };
-            // Basic validation to allow only numbers and decimal point
-            _refreshIntervalNum.KeyPress += (s, e) =>
-            {
-                if (!char.IsControl(e.KeyChar) && !char.IsDigit(e.KeyChar) && (e.KeyChar != '.') && (e.KeyChar != ','))
+                AddLabel(page, text, x, y);
+                var track = new ThemedSlider(() => Helpers.ThemeHelper.GetTheme(_settings))
                 {
-                    e.Handled = true;
-                }
-                // Convert comma to dot? Or handle culture? Using InvariantCulture for logic, so let's stick to dot visual if possible or allow system.
-            };
-            // Validate on leave
-            _refreshIntervalNum.Leave += (s, e) =>
+                    Location = new Point(170, y - 5),
+                    Size = new Size(250, 28),
+                    AccessibleName = text,
+                };
+                // A fixed width: a mirrored label must not grow into the slider.
+                var value = new Label { Location = new Point(428, y), Size = new Size(90, 20) };
+                page.Controls.Add(track);
+                page.Controls.Add(value);
+                y += 40;
+                return (track, value);
+            }
+
+            (_refreshIntervalTrack, _refreshIntervalValueLabel) = AddSlider(S("SettingsForm_General_RefreshInterval"));
+            _refreshIntervalTrack.ValueChanged += (_, _) =>
+                _refreshIntervalValueLabel.Text = FormatSeconds(_refreshIntervalTrack.SelectedStop);
+
+            (_fontSizeTrack, _fontSizeValueLabel) = AddSlider(S("SettingsForm_General_FontSize"));
+            _fontSizeTrack.ValueChanged += (_, _) =>
             {
-                if (TryParseSeconds(_refreshIntervalNum.Text, out decimal val))
-                {
-                    val = Math.Clamp(val, 0.1M, 60.0M);
-                    _refreshIntervalNum.Text = val.ToString("0.0", CultureInfo.InvariantCulture);
-                }
-                else
-                {
-                    _refreshIntervalNum.Text = "1.0";
-                }
+                _fontSizeValueLabel.Text = _fontSizeTrack.SelectedStop.ToString(LocalizationService.CurrentCulture);
+                ApplyFontSizeImmediate();
             };
-            page.Controls.Add(_refreshIntervalNum);
-            
-            // Interval Buttons
-            int btnX = 170 + 110 + 6;
-            int btnSize = 24;
-            
-            var btnIntervalMinus = new Button
-            {
-                Text = "-",
-                Size = new Size(btnSize, btnSize),
-                Location = new Point(btnX, y - 3),
-                UseVisualStyleBackColor = true
-            };
-            btnIntervalMinus.MouseDown += (s, e) => StartRepeat(-1);
-            btnIntervalMinus.MouseUp += (s, e) => StopRepeat();
-            btnIntervalMinus.MouseLeave += (s, e) => StopRepeat();
-            page.Controls.Add(btnIntervalMinus);
-
-            var btnIntervalPlus = new Button
-            {
-                Text = "+",
-                Size = new Size(btnSize, btnSize),
-                Location = new Point(btnX + btnSize + 4, y - 3),
-                UseVisualStyleBackColor = true
-            };
-            btnIntervalPlus.MouseDown += (s, e) => StartRepeat(1);
-            btnIntervalPlus.MouseUp += (s, e) => StopRepeat();
-            btnIntervalPlus.MouseLeave += (s, e) => StopRepeat();
-            page.Controls.Add(btnIntervalPlus);
-
-            y += 40;
-
-
-            // Thresholds moved to Colors tab
-            
-            AddLabel(page, S("SettingsForm_General_FontSize"), x, y);
-            _fontSizeCombo = CreateComboBox(page, 170, y - 3, 110);
-            _fontSizeCombo.Items.AddRange(FontSizes.Select(s => s.ToString()).Cast<object>().ToArray());
-            _fontSizeCombo.SelectedIndexChanged += (s, e) => ApplyFontSizeImmediate();
-
-            int fontButtonsX = 170 + 110 + 6;
-            int fontButtonsY = y - 3;
-            int fontButtonSize = 24;
-
-            _fontSizeMinusButton = new Button
-            {
-                Text = "-",
-                Size = new Size(fontButtonSize, fontButtonSize),
-                Location = new Point(fontButtonsX, fontButtonsY),
-                UseVisualStyleBackColor = true
-            };
-            _fontSizeMinusButton.Click += (s, e) => StepFontSize(-1);
-            page.Controls.Add(_fontSizeMinusButton);
-
-            _fontSizePlusButton = new Button
-            {
-                Text = "+",
-                Size = new Size(fontButtonSize, fontButtonSize),
-                Location = new Point(fontButtonsX + fontButtonSize + 4, fontButtonsY),
-                UseVisualStyleBackColor = true
-            };
-            _fontSizePlusButton.Click += (s, e) => StepFontSize(1);
-            page.Controls.Add(_fontSizePlusButton);
-            y += 40;
 
             // Tray Font Family
             AddLabel(page, S("SettingsForm_General_TrayFont"), x, y);
@@ -2651,15 +2551,8 @@ namespace HotCPU
             }
         }
         
-        /// <summary>
-        /// Parse the refresh-interval box. Accepts both "1.5" and "1,5" so users on
-        /// comma-decimal locales don't get "1,5" read as 15 seconds.
-        /// </summary>
-        internal static bool TryParseSeconds(string? text, out decimal seconds)
-        {
-            var normalized = (text ?? string.Empty).Trim().Replace(',', '.');
-            return decimal.TryParse(normalized, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out seconds);
-        }
+        private static string FormatSeconds(int milliseconds) =>
+            LocalizationService.Format("SettingsForm_General_SecondsValue", (milliseconds / 1000m).ToString("0.###", LocalizationService.CurrentCulture));
 
         private void OnHotkeyCaptured(HotkeyCombo combo)
         {
@@ -2766,19 +2659,9 @@ namespace HotCPU
 
         private void SaveCurrentSettings()
         {
-            if (TryParseSeconds(_refreshIntervalNum.Text, out decimal refreshVal))
-            {
-                _settings.RefreshIntervalMs = (int)(refreshVal * 1000);
-            }
-            else
-            {
-                _settings.RefreshIntervalMs = 1000;
-            }
+            _settings.RefreshIntervalMs = _refreshIntervalTrack.SelectedStop;
             ApplyTemperatureInputsToSettings();
-            if (_fontSizeCombo.SelectedIndex >= 0 && _fontSizeCombo.SelectedIndex < FontSizes.Length)
-                _settings.FontSize = FontSizes[_fontSizeCombo.SelectedIndex];
-            else
-                _settings.FontSize = 14;
+            _settings.FontSize = _fontSizeTrack.SelectedStop;
 
             _settings.ThemeMode = GetSelectedThemeId();
             _settings.ShowCpuWidget = _chkShowCpuWidget.Checked;
@@ -2836,9 +2719,7 @@ namespace HotCPU
         {
             _isLoadingSettings = true;
             _isLoadingSettings = true;
-            decimal intervalSeconds = _settings.RefreshIntervalMs / 1000.0M;
-            intervalSeconds = Math.Clamp(intervalSeconds, 0.1M, 60.0M);
-            _refreshIntervalNum.Text = intervalSeconds.ToString("0.0", CultureInfo.InvariantCulture);
+            _refreshIntervalTrack.SetStops(RefreshIntervals, _settings.RefreshIntervalMs);
 
             _temperatureUnitCombo.SelectedIndex = _settings.UseFahrenheit ? 1 : 0;
             _cpuLimits.Fahrenheit = _gpuLimits.Fahrenheit = _settings.UseFahrenheit;
@@ -2849,8 +2730,7 @@ namespace HotCPU
             _alertSoundCheck.Checked = _settings.TemperatureAlertSound;
             UpdateAlertInputsEnabled();
 
-            var fontIndex = Array.IndexOf(FontSizes, _settings.FontSize);
-            _fontSizeCombo.SelectedIndex = fontIndex >= 0 ? fontIndex : Array.IndexOf(FontSizes, 14);
+            _fontSizeTrack.SetStops(FontSizes, _settings.FontSize);
 
             SelectThemeInCombo(_settings.ThemeMode);
             _lightTextColorBtn.BackColor = _settings.GetLightTextColorValue();
@@ -2955,26 +2835,10 @@ namespace HotCPU
             _isLoadingSettings = false;
         }
 
-        private void StepFontSize(int delta)
-        {
-            if (_fontSizeCombo.Items.Count == 0) return;
-            int idx = _fontSizeCombo.SelectedIndex;
-            if (idx < 0)
-                idx = Array.IndexOf(FontSizes, 14);
-            if (idx < 0)
-                idx = 0;
-            idx = Math.Clamp(idx + delta, 0, FontSizes.Length - 1);
-            _fontSizeCombo.SelectedIndex = idx;
-            ApplyFontSizeImmediate();
-        }
-
         private void ApplyFontSizeImmediate()
         {
             if (_isLoadingSettings) return;
-            if (_fontSizeCombo.SelectedIndex < 0 || _fontSizeCombo.SelectedIndex >= FontSizes.Length)
-                return;
-
-            _settings.FontSize = FontSizes[_fontSizeCombo.SelectedIndex];
+            _settings.FontSize = _fontSizeTrack.SelectedStop;
             _onSettingsChanged();
             _settings.Save();
         }
@@ -3129,21 +2993,10 @@ namespace HotCPU
 
         private async void SaveButton_Click(object? sender, EventArgs e)
         {
-            if (TryParseSeconds(_refreshIntervalNum.Text, out decimal refreshVal))
-            {
-                _settings.RefreshIntervalMs = (int)(refreshVal * 1000);
-            }
-            else
-            {
-                _settings.RefreshIntervalMs = 1000;
-            }
-
+            _settings.RefreshIntervalMs = _refreshIntervalTrack.SelectedStop;
             ApplyTemperatureInputsToSettings();
 
-            if (_fontSizeCombo.SelectedIndex >= 0 && _fontSizeCombo.SelectedIndex < FontSizes.Length)
-                _settings.FontSize = FontSizes[_fontSizeCombo.SelectedIndex];
-            else
-                _settings.FontSize = 14;
+            _settings.FontSize = _fontSizeTrack.SelectedStop;
 
             if (_fontFamilyCombo.SelectedItem != null)
                 _settings.TrayFontFamily = _fontFamilyCombo.SelectedItem.ToString() ?? "Segoe UI";
@@ -3675,6 +3528,26 @@ namespace HotCPU
                     ValueChanged?.Invoke(this, EventArgs.Empty);
                 }
             }
+
+            private int[] _stops = { 0 };
+
+            /// <summary>
+            /// Lets the slider choose from a list, with the same distance between all entries.
+            /// A current value that is not in the list gets a place of its own, so that it stays
+            /// as it is until the slider is moved.
+            /// </summary>
+            public void SetStops(IEnumerable<int> stops, int current)
+            {
+                _stops = stops.Append(current).Distinct().Order().ToArray();
+                _minimum = 0;
+                _maximum = _stops.Length - 1;
+                _value = Array.IndexOf(_stops, current);
+                Invalidate();
+                ValueChanged?.Invoke(this, EventArgs.Empty);
+            }
+
+            /// <summary>The chosen entry of the list given to <see cref="SetStops"/>.</summary>
+            public int SelectedStop => _stops[Math.Min(_value, _stops.Length - 1)];
 
             public ThemedSlider(Func<Helpers.AppTheme> getTheme)
             {

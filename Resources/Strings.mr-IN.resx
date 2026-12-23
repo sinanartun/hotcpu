@@ -45,6 +45,9 @@
   <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
     <value>रिफ्रेश कालांतर:</value>
   </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} से.</value>
+  </data>
   <data name="SettingsForm_General_Interval_05" xml:space="preserve">
     <value>0.5 सेकंद</value>
   </data>

@@ -24,7 +24,8 @@ namespace HotCPU.LayoutCheck
         public static List<string> Run(string language, int scale, string shots)
         {
             var faults = new List<string>();
-            var settings = new AppSettings { Language = language, ThemeMode = "Dark", BenchmarkDisplayName = "Gaming-PC" };
+            // 0.25 seconds is the longest text beside the refresh interval slider.
+            var settings = new AppSettings { Language = language, ThemeMode = "Dark", BenchmarkDisplayName = "Gaming-PC", RefreshIntervalMs = 250 };
             using var scaling = Helpers.ScalingScope.MainMonitor();
             using var form = new SettingsForm(settings, () => { }, new List<HardwareTemps>(), openDriverSetup: () => { })
             {

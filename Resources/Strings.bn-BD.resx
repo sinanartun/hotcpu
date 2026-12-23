@@ -45,6 +45,9 @@
   <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
     <value>রিফ্রেশের ব্যবধান:</value>
   </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} সে.</value>
+  </data>
   <data name="SettingsForm_General_Interval_05" xml:space="preserve">
     <value>০.৫ সেকেন্ড</value>
   </data>

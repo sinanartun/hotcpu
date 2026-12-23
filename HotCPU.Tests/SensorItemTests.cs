@@ -4,25 +4,6 @@ namespace HotCPU.Tests
 {
     public class SensorItemTests
     {
-        [Theory]
-        [InlineData("1.5", 1.5)]
-        [InlineData("1,5", 1.5)]   // comma-decimal locales: must not become 15
-        [InlineData(" 2 ", 2.0)]
-        public void TryParseSeconds_AcceptsDotAndComma(string text, double expected)
-        {
-            Assert.True(SettingsForm.TryParseSeconds(text, out var seconds));
-            Assert.Equal((decimal)expected, seconds);
-        }
-
-        [Theory]
-        [InlineData("")]
-        [InlineData("abc")]
-        [InlineData("1,000.5")]
-        public void TryParseSeconds_RejectsGarbage(string text)
-        {
-            Assert.False(SettingsForm.TryParseSeconds(text, out _));
-        }
-
         [Fact]
         public void AverageValue_UsesHistoryMean_NotInstantaneousZero()
         {

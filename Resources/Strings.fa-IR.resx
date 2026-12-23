@@ -45,6 +45,9 @@
   <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
     <value>فاصلهٔ به‌روزرسانی:</value>
   </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} ثانیه</value>
+  </data>
   <data name="SettingsForm_General_Interval_05" xml:space="preserve">
     <value>۰٫۵ ثانیه</value>
   </data>
