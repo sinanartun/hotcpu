@@ -16,10 +16,12 @@
       "database_id": "3f25a39e-b5ff-4cb6-bc1c-2147bb392125"
     }
   ],
+  // The website itself is served by Cloudflare Pages; only these paths belong to the Worker.
+  // A custom domain here would take over the whole site.
   "routes": [
-    {
-      "pattern": "hotcpu.github.rocks",
-      "custom_domain": true
-    }
-  ]
+    { "pattern": "hotcpu.github.rocks/leaderboard*", "zone_name": "github.rocks" },
+    { "pattern": "hotcpu.github.rocks/api/*", "zone_name": "github.rocks" }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
 }
