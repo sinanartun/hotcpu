@@ -1,0 +1,25 @@
+-- Ranked scores of the 30-second multi-core ray-trace (cpu-raytrace-mt-v5).
+-- The retired 4-stage scores stay in the older "benchmarks" table.
+CREATE TABLE IF NOT EXISTS benchmarks_raytrace_v5 (
+  machine_id TEXT PRIMARY KEY,
+  display_name TEXT NOT NULL,
+  score REAL NOT NULL,
+  best_score REAL NOT NULL,
+  score_unit TEXT NOT NULL,
+  baseline_device TEXT NOT NULL,
+  cpu_name TEXT NOT NULL,
+  cpu_vendor TEXT NOT NULL,
+  physical_cores INTEGER NOT NULL,
+  logical_processors INTEGER NOT NULL,
+  total_memory_mb INTEGER NOT NULL,
+  duration_secs REAL NOT NULL,
+  samples INTEGER NOT NULL,
+  peak_temp_c REAL,
+  peak_power_w REAL,
+  app_version TEXT NOT NULL,
+  benchmark_kind TEXT NOT NULL,
+  run_count INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_benchmarks_raytrace_v5_best_score ON benchmarks_raytrace_v5(best_score DESC);
