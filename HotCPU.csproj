@@ -35,6 +35,7 @@
 
   <ItemGroup>
     <Compile Remove="HotCPU.Tests\**" />
+    <Compile Remove="store\**" />
     <EmbeddedResource Remove="HotCPU.Tests\**" />
     <None Remove="HotCPU.Tests\**" />
   </ItemGroup>
