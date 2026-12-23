@@ -375,6 +375,12 @@ impl HotCpuApp {
 
 impl eframe::App for HotCpuApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.draw(ctx);
+    }
+}
+
+impl HotCpuApp {
+    fn draw(&mut self, ctx: &egui::Context) {
         if !self.theme_configured {
             ui::configure_theme(ctx);
             self.theme_configured = true;
@@ -444,13 +450,14 @@ impl eframe::App for HotCpuApp {
             .frame(
                 egui::Frame::none()
                     .fill(ui::BG_PANEL)
-                    .stroke(Stroke::new(1.0_f32, ui::BORDER_SUBTLE))
-                    .inner_margin(Margin::same(16.0)),
+                    .stroke(Stroke::new(1.0_f32, ui::BORDER_SUBTLE)),
             )
             .resizable(false)
             .exact_width(side_w)
             .show(ctx, |ui| {
-                ui.set_max_width(side_w - 32.0);
+                // SidePanel forces its content to the full panel width without subtracting the
+                // panel frame's margin, so the margin has to live on a frame inside the panel.
+                egui::Frame::none().inner_margin(Margin::same(ui::SIDE_MARGIN)).show(ui, |ui| {
                 egui::ScrollArea::vertical()
                     .auto_shrink([false, false])
                     .show(ui, |ui| {
@@ -498,7 +505,7 @@ impl eframe::App for HotCpuApp {
 
                         ui.add_space(6.0);
                         ui.horizontal(|ui| {
-                            let half = (ui.available_width() - 8.0) * 0.5;
+                            let half = (ui.available_width() - ui.spacing().item_spacing.x) * 0.5;
                             if ui
                                 .add(egui::Button::new("Copy Result").min_size(egui::vec2(half, 30.0)))
                                 .clicked()
@@ -545,6 +552,7 @@ impl eframe::App for HotCpuApp {
                             .small()
                             .color(ui::TEXT_MUTED),
                     );
+                });
                 });
             });
 
@@ -694,5 +702,97 @@ impl eframe::App for HotCpuApp {
             }
         }
         self.confetti.update_and_paint(ctx);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn finished_app(cpu: &str, score: f64) -> HotCpuApp {
+        let mut app = HotCpuApp::new(Config::default());
+        let sub = SubScores {
+            raytrace: 180.18,
+            single_core: 179.94,
+            ai_matrix: 4606.46,
+            integer_cache: 4087.25,
+        };
+        let mut res = BenchmarkResult::from_suite_run(
+            Duration::from_secs(20),
+            24_000_000,
+            242_600_000,
+            Some(sub),
+            None,
+            "test",
+            result::utc_now_rfc3339(),
+        );
+        res.cpu_name = cpu.into();
+        res.score = score;
+        app.cpu_hint = cpu.into();
+        app.last_result = Some(res);
+        app.status_message = "Done".into();
+        app
+    }
+
+    fn assert_sidebar_fits(app: &mut HotCpuApp, width: f32, scale: f32) {
+        let ctx = egui::Context::default();
+        ctx.set_pixels_per_point(scale);
+        // Tall enough that no card is scrolled out of view.
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, 1600.0));
+        let mut shapes = Vec::new();
+        for _ in 0..3 {
+            let input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+            shapes = ctx.run(input, |ctx| app.draw(ctx)).shapes;
+        }
+
+        let panel_left = width - (width * 0.36).clamp(350.0, 440.0);
+        let mut texts = 0;
+        for s in &shapes {
+            let r = s.shape.visual_bounding_rect();
+            // Sidebar content only: skip the header, the panel background and the main stage.
+            if !r.is_finite() || r.left() < panel_left + 8.0 || r.top() < 60.0 {
+                continue;
+            }
+            // Card text also has to respect the card's own 16 px padding.
+            let (limit, what) = match &s.shape {
+                egui::Shape::Text(t) => {
+                    texts += 1;
+                    (width - ui::SIDE_MARGIN - 16.0, t.galley.text().to_owned())
+                }
+                _ => (width - ui::SIDE_MARGIN, "shape".to_owned()),
+            };
+            assert!(
+                r.right() <= limit + 1.5,
+                "{what:?} ends at {} (limit {limit}) at width {width}, scale {scale}",
+                r.right()
+            );
+        }
+        assert!(texts > 8, "sidebar was not drawn");
+    }
+
+    #[test]
+    fn sidebar_fits_at_every_window_size_and_scale() {
+        let cpus = [
+            "AMD Ryzen 9 9950X3D 16-Core Processor",
+            "Intel(R) Xeon(R) Platinum 8488C Processor with a Very Long Marketing Name @ 3.80GHz",
+        ];
+        for width in [940.0, 1024.0, 1180.0, 1366.0, 1920.0, 2560.0] {
+            for scale in [1.0, 1.25, 1.5, 2.0] {
+                for cpu in cpus {
+                    for score in [0.85, 643.04, 12345.67] {
+                        assert_sidebar_fits(&mut finished_app(cpu, score), width, scale);
+                    }
+                    let mut idle = finished_app(cpu, 1.0);
+                    idle.last_result = None;
+                    assert_sidebar_fits(&mut idle, width, scale);
+                    idle.is_running = true;
+                    idle.start_time = Some(Instant::now());
+                    idle.active_stage = BenchmarkStage::IntegerCache;
+                    idle.stage_ops = 987_654_321;
+                    idle.completed_scores = [Some(180.18), Some(179.94), Some(4606.46), None];
+                    assert_sidebar_fits(&mut idle, width, scale);
+                }
+            }
+        }
     }
 }

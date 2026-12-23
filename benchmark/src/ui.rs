@@ -18,6 +18,9 @@ pub const ACCENT_EMBER: Color32 = Color32::from_rgb(255, 107, 74);
 pub const ACCENT_CYAN: Color32 = Color32::from_rgb(56, 189, 248);
 pub const ACCENT_GREEN: Color32 = Color32::from_rgb(74, 222, 128);
 
+/// Padding between the results sidebar's edges and its cards.
+pub const SIDE_MARGIN: f32 = 16.0;
+
 /// Applies the custom HotCPU Dark Studio theme to `egui`.
 pub fn configure_theme(ctx: &egui::Context) {
     let mut visuals = egui::Visuals::dark();
@@ -487,58 +490,70 @@ fn detail_row(ui: &mut egui::Ui, label: &str, value: &str) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(label).size(13.5).color(TEXT_MUTED));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            ui.label(RichText::new(value).size(13.5).strong().color(TEXT_PRIMARY));
+            // Long values (CPU names) are cut with "…" and shown in full on hover.
+            ui.add(
+                egui::Label::new(RichText::new(value).size(13.5).strong().color(TEXT_PRIMARY))
+                    .truncate(true),
+            );
         });
     });
 }
 
 fn draw_power_bars(ui: &mut egui::Ui, score: f64) {
-    let width = ui.available_width().max(120.0);
-    let bar_h = 12.0_f32;
     let max_visual = score.max(1.0);
 
     ui.label(RichText::new("Comparison vs 1,000 Apollo Computers").small().color(TEXT_MUTED));
     ui.add_space(4.0);
 
-    let pi_frac = (1.0 / max_visual) as f32;
-    let you_frac = (score / max_visual).clamp(0.0, 1.0) as f32;
-
-    // 1k Apollo bar
-    ui.horizontal(|ui| {
-        ui.allocate_ui_with_layout(Vec2::new(42.0, bar_h), egui::Layout::left_to_right(egui::Align::Center), |ui| {
-            ui.label(RichText::new("Apollo").small().color(TEXT_MUTED));
-        });
-        let (rect, _) = ui.allocate_exact_size(Vec2::new((width - 104.0).max(60.0), bar_h), egui::Sense::hover());
-        let fill_w = (rect.width() * pi_frac).max(5.0);
-        ui.painter().rect_filled(rect, 2.0, Color32::from_rgb(16, 20, 30));
-        ui.painter().rect_filled(
-            egui::Rect::from_min_size(rect.min, Vec2::new(fill_w, bar_h)),
-            2.0,
-            ACCENT_GREEN,
-        );
-        ui.label(RichText::new("1k").small().strong().color(TEXT_MUTED));
-    });
-
-    // Your PC bar
-    ui.horizontal(|ui| {
-        ui.allocate_ui_with_layout(Vec2::new(42.0, bar_h), egui::Layout::left_to_right(egui::Align::Center), |ui| {
-            ui.label(RichText::new("You").small().strong().color(TEXT_PRIMARY));
-        });
-        let (rect, _) = ui.allocate_exact_size(Vec2::new((width - 104.0).max(60.0), bar_h), egui::Sense::hover());
-        let fill_w = (rect.width() * you_frac).max(5.0);
-        ui.painter().rect_filled(rect, 2.0, Color32::from_rgb(16, 20, 30));
-        ui.painter().rect_filled(
-            egui::Rect::from_min_size(rect.min, Vec2::new(fill_w, bar_h)),
-            2.0,
+    let rows = [
+        ("Apollo", "1k".to_owned(), 1.0, TEXT_MUTED, TEXT_MUTED, ACCENT_GREEN),
+        (
+            "You",
+            format!("{}k", result::format_score_number(score)),
+            score,
+            TEXT_PRIMARY,
             ACCENT_AMBER,
+            ACCENT_AMBER,
+        ),
+    ];
+
+    // Size the bars from the real text widths so both rows line up and never outgrow the card.
+    let font = egui::TextStyle::Small.resolve(ui.style());
+    let text_w = |text: &str| {
+        ui.painter()
+            .layout_no_wrap(text.to_owned(), font.clone(), TEXT_PRIMARY)
+            .size()
+            .x
+    };
+    let label_w = rows.iter().map(|r| text_w(r.0)).fold(0.0, f32::max);
+    let value_w = rows.iter().map(|r| text_w(&r.1)).fold(0.0, f32::max);
+    let gap = 10.0_f32;
+    let bar_h = 12.0_f32;
+    let bar_w = (ui.available_width() - label_w - value_w - 2.0 * gap).max(40.0);
+
+    for (label, value, amount, label_col, value_col, bar_col) in rows {
+        let (row, _) = ui.allocate_exact_size(
+            Vec2::new(label_w + value_w + 2.0 * gap + bar_w, 18.0),
+            egui::Sense::hover(),
         );
-        ui.label(
-            RichText::new(format!("{}k", result::format_score_number(score)))
-                .small()
-                .strong()
-                .color(ACCENT_AMBER),
+        let bar = egui::Rect::from_min_size(
+            egui::pos2(row.left() + label_w + gap, row.center().y - bar_h * 0.5),
+            Vec2::new(bar_w, bar_h),
         );
-    });
+        let frac = (amount / max_visual).clamp(0.0, 1.0) as f32;
+        let fill = Vec2::new((bar_w * frac).max(5.0), bar_h);
+        let painter = ui.painter();
+        painter.text(row.left_center(), egui::Align2::LEFT_CENTER, label, font.clone(), label_col);
+        painter.rect_filled(bar, 2.0, Color32::from_rgb(16, 20, 30));
+        painter.rect_filled(egui::Rect::from_min_size(bar.min, fill), 2.0, bar_col);
+        painter.text(
+            egui::pos2(bar.right() + gap, row.center().y),
+            egui::Align2::LEFT_CENTER,
+            value,
+            font.clone(),
+            value_col,
+        );
+    }
 }
 
 fn lerp_color(a: Color32, b: Color32, t: f32) -> Color32 {
