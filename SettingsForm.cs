@@ -343,6 +343,7 @@ namespace HotCPU
             AutoScaleMode = AutoScaleMode.Dpi;
             ClientSize = new Size(780, 580);
             FormBorderStyle = FormBorderStyle.Sizable;
+            Icon = AppIcon.Create();
             MinimumSize = new Size(640, 440);
             MaximizeBox = false;
             MinimizeBox = false;

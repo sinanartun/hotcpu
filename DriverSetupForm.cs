@@ -48,7 +48,7 @@ namespace HotCPU
             StartPosition = FormStartPosition.CenterScreen;
             MaximizeBox = false;
             MinimizeBox = false;
-            Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+            Icon = AppIcon.Create();
             BackColor = theme.Background;
             ForeColor = theme.Text;
 

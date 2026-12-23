@@ -609,6 +609,7 @@ namespace HotCPU
             dlg.RightToLeft = RtlLayout.Direction;
             dlg.RightToLeftLayout = LocalizationService.IsRightToLeft; // Windows mirrors the controls.
             dlg.FormBorderStyle = FormBorderStyle.FixedDialog;
+            dlg.Icon = AppIcon.Create();
             dlg.StartPosition = FormStartPosition.CenterParent;
             dlg.MaximizeBox = false;
             dlg.MinimizeBox = false;
