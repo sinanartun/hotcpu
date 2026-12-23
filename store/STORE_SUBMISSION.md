@@ -69,23 +69,31 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 
 ## What's new in this version (English)
 
-- A crash inside a graphics driver, for example while the driver is being updated, no longer closes HotCPU. GPU readings come back on their own
-- If a sensor has to be skipped because it keeps crashing, HotCPU now tells you, and you can try it again from the tray menu
-- The benchmark is now one 30-second multi-core test. Scores from the older 4-stage test cannot be compared with it
-- Every benchmark run is saved as soon as it finishes, with its own peak temperature and power
-- Fixed: Settings could fail to open when the temperature thresholds were set close to 99 °C
-- The session cost widget supports 31 currencies
-- 17 new languages: Bengali, Czech, Dutch, Indonesian, Italian, Marathi, Persian, Polish, Punjabi, Swahili, Swedish, Tamil, Telugu, Traditional Chinese, Ukrainian, Urdu and Vietnamese. Widgets, menus and the benchmark are now translated too, and Arabic, Persian and Urdu read from right to left. The benchmark race window stays in English for Bengali, Hindi, Marathi, Punjabi, Tamil and Telugu
+- New "Set up CPU temperature" window: installs the PawnIO driver with one approval and shows the result in the same window
+- Separate CPU and GPU limits, an optional temperature alert and a Fahrenheit option
+- New disk widget with temperature, fill level and speed
+- Widget size setting; widgets no longer cover each other, can let clicks through, and a shortcut hides or shows them all
+- Hover over a tray icon or widget to see which device a value comes from
+- Save your settings to a file and load them on another PC
+- Benchmark scores are shown in full as a number of Apollo computers, and you can add your hardware models to a published score
+- Network speeds in Mbps; refresh interval and font size are set with sliders
+- Fixed missing and overlapping text in Settings on scaled displays
+- New pepper icon and animated start screen; HotCPU checks the Microsoft Store once a day for updates (can be turned off)
 
 ## Bu sürümde yenilikler (Türkçe)
 
-- Ekran kartı sürücüsünün içindeki bir çökme (örneğin sürücü güncellenirken) artık HotCPU'yu kapatmıyor. GPU değerleri kendiliğinden geri geliyor
-- Sürekli çöktüğü için atlanan bir sensör olursa HotCPU bunu bildiriyor; tepsi menüsünden yeniden deneyebilirsiniz
-- Benchmark artık 30 saniyelik tek bir çok çekirdekli test. Eski 4 aşamalı testin puanları bununla karşılaştırılamaz
-- Her benchmark sonucu, test biter bitmez kendi en yüksek sıcaklık ve güç değeriyle kaydediliyor
-- Düzeltildi: sıcaklık eşikleri 99 °C'ye yakın ayarlandığında Ayarlar açılmayabiliyordu
-- Oturum maliyeti widget'ı 31 para birimini destekliyor
-- 17 yeni dil: Bengalce, Çekçe, Endonezce, Farsça, Felemenkçe, Geleneksel Çince, İsveççe, İtalyanca, Lehçe, Marathi, Pencapça, Svahili, Tamilce, Telugu, Ukraynaca, Urduca ve Vietnamca. Widget'lar, menüler ve benchmark da artık çevrildi; Arapça, Farsça ve Urduca sağdan sola gösteriliyor. Benchmark yarış penceresi Bengalce, Hintçe, Marathi, Pencapça, Tamilce ve Telugu için İngilizce kalıyor
+- Yeni "CPU sıcaklığını ayarla" penceresi: PawnIO sürücüsünü tek bir onayla kurar ve sonucu aynı pencerede gösterir
+- CPU ve GPU için ayrı sınırlar, isteğe bağlı sıcaklık uyarısı ve Fahrenheit seçeneği
+- Sıcaklık, doluluk ve hız gösteren yeni disk widget'ı
+- Widget boyutu ayarı; widget'lar artık birbirinin üstüne binmiyor, tıklamaları geçirebiliyor ve bir kısayol hepsini gizleyip gösteriyor
+- Tepsi simgesinin veya widget'ın üzerine gelince değerin hangi cihazdan geldiğini görürsünüz
+- Ayarlarınızı bir dosyaya kaydedip başka bir bilgisayarda yükleyebilirsiniz
+- Benchmark puanları Apollo bilgisayarı sayısı olarak tam gösteriliyor ve yayınladığınız puana donanım modellerinizi ekleyebilirsiniz
+- Ağ hızları Mbps olarak; yenileme aralığı ve yazı boyutu kaydırıcılarla ayarlanıyor
+- Düzeltildi: ölçeklenmiş ekranlarda Ayarlar'daki eksik ve üst üste binen yazılar
+- Yeni biber simgesi ve hareketli açılış ekranı; HotCPU günde bir kez Microsoft Store'da güncelleme arar (kapatılabilir)
+
+Diğer 27 dildeki metin `store/listings/store-listings.json` içinde (kaynağı `store/listings/source/rn113.py`).
 
 ---
 
