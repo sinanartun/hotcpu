@@ -105,7 +105,7 @@ save(c, "02_styles.png")
 
 # 3-5. Settings windows.
 for idx, (tab, title, sub) in enumerate([
-    ("general", "Themes that match your setup", "Colour themes, tray font and refresh rate, in 12 languages"),
+    ("general", "Themes that match your setup", "Colour themes, tray font and refresh rate, in 29 languages"),
     ("widgets", "Know what your PC costs to run", "Session cost from measured CPU and GPU power, PSU efficiency and your monitors"),
     ("colors", "Colours that warn you early", "Set your own warm, hot and critical thresholds with smooth gradients"),
 ], start=3):
@@ -132,7 +132,7 @@ save(c, "06_ram_network_cost.png")
 
 # 7. Benchmark (fixed results panel, main 123d68d).
 c = bg()
-caption(c, "How many Apollo computers is your PC?", "A 20-second, 4-stage CPU benchmark with an optional online leaderboard", y=50)
+caption(c, "How many Apollo computers is your PC?", "A 30-second multi-core CPU benchmark with an optional online leaderboard", y=50)
 win = load("benchmark_complete", radius=8, scale=0.95)
 paste(c, win, (W - win.width) // 2, 228)
 save(c, "07_benchmark.png")
