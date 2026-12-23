@@ -38,6 +38,7 @@
     <Compile Remove="store\**" />
     <EmbeddedResource Remove="HotCPU.Tests\**" />
     <None Remove="HotCPU.Tests\**" />
+    <EmbeddedResource Include="Images\AppIcon2.png" LogicalName="HotCPU.Pepper.png" />
   </ItemGroup>
 
   <ItemGroup>

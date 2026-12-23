@@ -815,7 +815,9 @@ namespace HotCPU
             // Reveal / hide the PawnIO shortcut in the context menu.
             UpdateDriverStatusMenu(reading);
 
-            var activeIds = new HashSet<string>(_settings.TraySensorIds);
+            // Without numbers, several icons would all look the same: show one.
+            bool showNumbers = _settings.ShowTrayIconTemperature;
+            var activeIds = new HashSet<string>(showNumbers ? _settings.TraySensorIds : []);
             
             // Fallback: If no sensors selected, use default behavior (Main CPU)
             if (activeIds.Count == 0)
@@ -868,7 +870,13 @@ namespace HotCPU
                 }
 
                     var notifyIcon = _notifyIcons[id];
-                
+
+                if (!showNumbers)
+                {
+                    ShowStatusIcon(notifyIcon, TrayStatus.From(reading, _settings));
+                    continue;
+                }
+
                 // Calculate value for this icon
                 float temp = 0;
                 TemperatureLevel level = TemperatureLevel.Cool;
@@ -946,34 +954,31 @@ namespace HotCPU
                     var oldIcon = notifyIcon.Icon;
                     
                     string text = "";
-                    if (_settings.ShowTrayIconTemperature)
+                    if ((id == "DEFAULT_CPU" && !reading.HasCpuTemperature) || sensorMissing)
                     {
-                        if ((id == "DEFAULT_CPU" && !reading.HasCpuTemperature) || sensorMissing)
-                        {
-                            // No real CPU reading - render dashes instead of
-                            // whatever the fallback happened to latch onto.
-                            text = "--";
-                        }
-                        else if (isThroughputSensor && selectedSensor != null)
-                        {
-                            text = FormatThroughputInline(selectedSensor, isNetworkHardware);
-                        }
-                        else if (selectedSensor is null or { Unit: TemperatureFormat.CelsiusUnit })
-                        {
-                            text = TemperatureFormat.Number(temp);
-                        }
+                        // No real CPU reading - render dashes instead of
+                        // whatever the fallback happened to latch onto.
+                        text = "--";
+                    }
+                    else if (isThroughputSensor && selectedSensor != null)
+                    {
+                        text = FormatThroughputInline(selectedSensor, isNetworkHardware);
+                    }
+                    else if (selectedSensor is null or { Unit: TemperatureFormat.CelsiusUnit })
+                    {
+                        text = TemperatureFormat.Number(temp);
+                    }
+                    else
+                    {
+                        // Smart formatting for 16x16 icon
+                        if (temp > -10 && temp < 10) 
+                            text = temp.ToString("F1"); // "1.2", "-5.5"
+                        else if (temp >= 1000 && temp < 10000) 
+                            text = (temp / 1000f).ToString("F1") + "k"; // "1.5k"
+                        else if (temp >= 10000)
+                            text = (temp / 1000f).ToString("F0") + "k"; // "15k"
                         else
-                        {
-                            // Smart formatting for 16x16 icon
-                            if (temp > -10 && temp < 10) 
-                                text = temp.ToString("F1"); // "1.2", "-5.5"
-                            else if (temp >= 1000 && temp < 10000) 
-                                text = (temp / 1000f).ToString("F1") + "k"; // "1.5k"
-                            else if (temp >= 10000)
-                                text = (temp / 1000f).ToString("F0") + "k"; // "15k"
-                            else
-                                text = Math.Round(temp).ToString(); // "50", "-15", "999"
-                        }
+                            text = Math.Round(temp).ToString(); // "50", "-15", "999"
                     }
 
                     if (!string.IsNullOrEmpty(prefix))
@@ -1017,6 +1022,23 @@ namespace HotCPU
                     entry.Window!.SetFullscreenSuspended(suspend);
                     if (!suspend && entry.Window.Visible) entry.Update(entry.Window, reading);
                 }
+            }
+        }
+
+        private void ShowStatusIcon(NotifyIcon notifyIcon, TrayStatus status)
+        {
+            try
+            {
+                var oldIcon = notifyIcon.Icon;
+                notifyIcon.Icon = status.NeedsAdministrator
+                    ? TrayIconGenerator.CreateWarningIcon()
+                    : TrayIconGenerator.CreateStatusIcon(status, _settings);
+                oldIcon?.Dispose();
+                if (notifyIcon.Text != status.HoverText) notifyIcon.Text = status.HoverText;
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Error("Tray", "Drawing the tray icon failed", ex);
             }
         }
 

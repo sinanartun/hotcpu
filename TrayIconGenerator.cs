@@ -55,6 +55,84 @@ namespace HotCPU
             }
         }
 
+        /// <summary>HotCPU's pepper with a dot in the color of the temperature, for a tray icon without a number.</summary>
+        public static Icon CreateStatusIcon(TrayStatus status, AppSettings settings)
+        {
+            var bitmaps = new List<Bitmap>();
+            try
+            {
+                foreach (var size in GetPreferredIconSizes())
+                    bitmaps.Add(RenderStatusBitmap(size, GetStatusColor(status, settings)));
+                return CreateIconFromBitmaps(bitmaps);
+            }
+            finally
+            {
+                foreach (var bmp in bitmaps)
+                    bmp.Dispose();
+            }
+        }
+
+        /// <summary>The user's color for the temperature; grey when there is none.</summary>
+        internal static Color GetStatusColor(TrayStatus status, AppSettings settings)
+        {
+            if (status.Celsius is not float celsius) return Color.FromArgb(255, 145, 145, 145);
+            return settings.UseGradientColors
+                ? GetTextColor(celsius, status.Level, settings, false, status.Limits)
+                : status.Level switch
+                {
+                    TemperatureLevel.Critical => settings.GetCriticalColorValue(),
+                    TemperatureLevel.Hot => settings.GetHotColorValue(),
+                    TemperatureLevel.Warm => settings.GetWarmColorValue(),
+                    _ => settings.GetCoolColorValue(),
+                };
+        }
+
+        private static readonly Lazy<Bitmap> _pepper = new(() =>
+        {
+            using var stream = typeof(TrayIconGenerator).Assembly.GetManifestResourceStream("HotCPU.Pepper.png")!;
+            using var file = new Bitmap(stream);
+            TryGetInkedBounds(file, out var ink);
+            return file.Clone(ink, PixelFormat.Format32bppArgb);
+        });
+
+        internal static Bitmap RenderStatusBitmap(int iconSize, Color dotColor)
+        {
+            var bmp = new Bitmap(iconSize, iconSize, PixelFormat.Format32bppArgb);
+            using var g = Graphics.FromImage(bmp);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            g.PixelOffsetMode = PixelOffsetMode.HighQuality;
+            g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+            g.Clear(Color.Transparent);
+
+            float s = iconSize;
+            var pepper = _pepper.Value;
+            lock (pepper)
+            {
+                float width = s * pepper.Width / pepper.Height;
+                g.DrawImage(pepper, new RectangleF(s * 0.06f, 0, width, s), new RectangleF(0, 0, pepper.Width, pepper.Height), GraphicsUnit.Pixel);
+            }
+
+            // A clear gap separates the dot from the pepper on any taskbar color.
+            float dot = MathF.Round(s * 0.44f);
+            float gap = Math.Max(1f, s * 0.07f);
+            var rect = new RectangleF(s - dot, s - dot, dot, dot);
+            using (var clear = new SolidBrush(Color.Transparent))
+            {
+                g.CompositingMode = CompositingMode.SourceCopy;
+                g.FillEllipse(clear, RectangleF.Inflate(rect, gap, gap));
+                g.CompositingMode = CompositingMode.SourceOver;
+            }
+
+            // The darker rim keeps light colors such as cyan visible on a light taskbar.
+            float rim = Math.Max(0.75f, s * 0.05f);
+            using (var rimBrush = new SolidBrush(Color.FromArgb(255, dotColor.R * 6 / 10, dotColor.G * 6 / 10, dotColor.B * 6 / 10)))
+                g.FillEllipse(rimBrush, rect);
+            using (var fill = new SolidBrush(Color.FromArgb(255, dotColor)))
+                g.FillEllipse(fill, RectangleF.Inflate(rect, -rim, -rim));
+
+            return bmp;
+        }
+
         internal static Bitmap RenderWarningBitmap(int iconSize)
         {
             var bmp = new Bitmap(iconSize, iconSize, PixelFormat.Format32bppArgb);
