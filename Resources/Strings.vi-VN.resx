@@ -588,7 +588,7 @@ Nhiệt độ CPU sẽ tự xuất hiện sau khi bạn khởi động lại Win
     <value>Đang kiểm tra bộ đo…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>Dò tia 3D đa nhân trong 30 giây · 1,0k = 1.000 máy tính Apollo.</value>
+    <value>Dò tia 3D đa nhân trong 30 giây · 1 điểm = 1 máy tính Apollo.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>Chạy bài đo</value>
@@ -660,10 +660,10 @@ Nhiệt độ CPU sẽ tự xuất hiện sau khi bạn khởi động lại Win
     <value>Đang tải điểm lên {0}…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>Đã cập nhật: {0} · Hạng {1} · Cao nhất {2}k · Gần nhất {3}k Apollo</value>
+    <value>Đã cập nhật: {0} · Hạng {1} · Cao nhất {2} · Gần nhất {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>Đã đăng: {0} · Hạng {1} · Cao nhất {2}k · Gần nhất {3}k Apollo</value>
+    <value>Đã đăng: {0} · Hạng {1} · Cao nhất {2} · Gần nhất {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Tải lên thất bại: {0}</value>
@@ -886,12 +886,6 @@ HotCPU sẽ tự ghi lại điểm, nhiệt độ cao nhất và công suất CP
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0} triệu tia/giây</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>So sánh với 1.000 máy tính Apollo</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>Bạn</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>Hạng nhất mới!</value>

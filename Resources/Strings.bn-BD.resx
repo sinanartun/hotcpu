@@ -588,7 +588,7 @@ Windows পুনরায় চালু করার পর CPU তাপম�
     <value>ইঞ্জিন যাচাই হচ্ছে…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>সব কোরে 30 সেকেন্ডের 3D রে ট্রেসিং · 1.0k = 1,000টি অ্যাপোলো কম্পিউটার।</value>
+    <value>সব কোরে 30 সেকেন্ডের 3D রে ট্রেসিং · 1 পয়েন্ট = 1টি অ্যাপোলো কম্পিউটার।</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>পরীক্ষা শুরু</value>
@@ -660,10 +660,10 @@ Windows পুনরায় চালু করার পর CPU তাপম�
     <value>{0}-এ স্কোর আপলোড হচ্ছে…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>{0} নামে আপডেট হয়েছে · র‍্যাঙ্ক {1} · সেরা {2}k · সর্বশেষ {3}k Apollo</value>
+    <value>{0} নামে আপডেট হয়েছে · র‍্যাঙ্ক {1} · সেরা {2} · সর্বশেষ {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>{0} নামে প্রকাশিত · র‍্যাঙ্ক {1} · সেরা {2}k · সর্বশেষ {3}k Apollo</value>
+    <value>{0} নামে প্রকাশিত · র‍্যাঙ্ক {1} · সেরা {2} · সর্বশেষ {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>আপলোড ব্যর্থ: {0}</value>

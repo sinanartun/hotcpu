@@ -1,4 +1,4 @@
-use crate::i18n::{t, tf};
+use crate::i18n::{self, t, tf};
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -21,8 +21,8 @@ pub const BASELINE_DEVICE: &str = "Apollo Moon Computer";
 /// Ray samples equivalent to 1,000 Apollo Moon Computers (1969 AGC) working
 /// together for [`BENCHMARK_DURATION_SECS`] seconds of this workload.
 ///
-/// **Score definition:** `1.0` = `1,000` Apollo Moon Computers (`1k Apollo`).
-/// Example: score `316.2` means "about 316.2k (316,200) Apollo Moon Computers".
+/// **Score definition:** `1.0` = `1,000` Apollo Moon Computers. People never see this unit:
+/// score `316.2` is shown as `316,200`, the number of Apollo Moon Computers.
 pub const APOLLO_KILO_SAMPLES: u64 = 5_062_500;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -131,7 +131,7 @@ impl BenchmarkResult {
         }
     }
 
-    /// e.g. `316.2k × Apollo Moon Computers`
+    /// e.g. `316,200 Apollo Moon Computers`
     pub fn score_label(&self) -> String {
         format_apollo_score(self.score)
     }
@@ -146,9 +146,9 @@ impl BenchmarkResult {
         power_tier(self.score)
     }
 
-    /// Score display with unit suffix, e.g. `316.2k`.
+    /// The number of Apollo Moon Computers, e.g. `316,200`.
     pub fn score_display(&self) -> String {
-        format!("{}k", format_score_number(self.score))
+        format_score_number(self.score)
     }
 
     pub fn to_pretty_json(&self) -> Result<String, serde_json::Error> {
@@ -172,30 +172,23 @@ impl BenchmarkResult {
 }
 
 /// Relative Apollo Power: `samples / APOLLO_KILO_SAMPLES`.
-/// `1.0` = 1,000 Apollo Moon Computers (1969 AGC). Rounded to 2 decimal places.
+/// `1.0` = 1,000 Apollo Moon Computers (1969 AGC). Rounded to 3 decimal places,
+/// which is one Apollo Moon Computer.
 pub fn compute_score(samples_rendered: u64) -> f64 {
     if samples_rendered == 0 || APOLLO_KILO_SAMPLES == 0 {
         return 0.0;
     }
     let raw = samples_rendered as f64 / APOLLO_KILO_SAMPLES as f64;
-    (raw * 100.0).round() / 100.0
+    (raw * 1000.0).round() / 1000.0
 }
 
+/// A score as the whole number of Apollo Moon Computers: `178.11` is `178,110`.
 pub fn format_score_number(score: f64) -> String {
-    if score <= 0.0 {
-        return "0".into();
-    }
-    if (score - score.round()).abs() < 0.001 {
-        format!("{:.0}", score)
-    } else if (score * 10.0 - (score * 10.0).round()).abs() < 0.001 {
-        format!("{:.1}", score)
-    } else {
-        format!("{:.2}", score)
-    }
+    i18n::whole_number((score.max(0.0) * 1000.0).round() as u64)
 }
 
 pub fn format_apollo_score(score: f64) -> String {
-    format!("{}k × {}", format_score_number(score), t("Bench_Apollo"))
+    format!("{} {}", format_score_number(score), t("Bench_Apollo"))
 }
 
 /// Everyday language: what the number means for a non-technical user.
@@ -204,7 +197,7 @@ pub fn format_power_summary(score: f64) -> String {
     if score <= 0.0 {
         return t("BenchWin_NoWork").into();
     }
-    tf("BenchWin_Summary", &[&format!("{n}k")])
+    tf("BenchWin_Summary", &[&n])
 }
 
 pub fn power_tier(score: f64) -> &'static str {
@@ -334,15 +327,28 @@ mod tests {
 
     #[test]
     fn label_is_human_readable() {
-        assert_eq!(format_apollo_score(1.0), "1k × Apollo Moon Computers");
-        assert_eq!(format_apollo_score(12.5), "12.5k × Apollo Moon Computers");
-        assert_eq!(format_apollo_score(76.54), "76.54k × Apollo Moon Computers");
+        assert_eq!(format_apollo_score(1.0), "1,000 Apollo Moon Computers");
+        assert_eq!(format_apollo_score(12.5), "12,500 Apollo Moon Computers");
+        assert_eq!(format_apollo_score(76.54), "76,540 Apollo Moon Computers");
+    }
+
+    #[test]
+    fn score_is_shown_to_the_last_apollo() {
+        let score = compute_score(APOLLO_KILO_SAMPLES * 189_553 / 1000);
+        assert_eq!(format_score_number(score), "189,553");
+        assert_eq!(format_score_number(0.0), "0");
+        assert_eq!(format_score_number(0.85), "850");
+        assert_eq!(format_score_number(12345.67), "12,345,670");
+        i18n::set_for_test("tr-TR");
+        assert_eq!(format_score_number(score), "189.553");
+        i18n::set_for_test("fr-FR");
+        assert_eq!(format_score_number(score), "189\u{A0}553");
     }
 
     #[test]
     fn power_summary_mentions_apollo() {
         let s = format_power_summary(42.0);
-        assert!(s.contains("42k"));
+        assert!(s.contains("42,000"));
         assert!(s.to_lowercase().contains("apollo"));
     }
 }

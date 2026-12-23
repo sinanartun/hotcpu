@@ -588,7 +588,7 @@ Task Manager ← Startup apps را باز کنید و HotCPU را فعال کن�
     <value>در حال بررسی موتور…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>30 ثانیه رهگیری پرتو سه‌بعدی روی همه هسته‌ها · 1.0k = 1,000 رایانه آپولو.</value>
+    <value>30 ثانیه رهگیری پرتو سه‌بعدی روی همه هسته‌ها · هر امتیاز = یک رایانه آپولو.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>شروع آزمون</value>
@@ -660,10 +660,10 @@ Task Manager ← Startup apps را باز کنید و HotCPU را فعال کن�
     <value>در حال بارگذاری امتیاز در {0}…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>به‌روزرسانی با نام {0} · رتبه {1} · بهترین {2}k · آخرین {3}k Apollo</value>
+    <value>به‌روزرسانی با نام {0} · رتبه {1} · بهترین {2} · آخرین {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>انتشار با نام {0} · رتبه {1} · بهترین {2}k · آخرین {3}k Apollo</value>
+    <value>انتشار با نام {0} · رتبه {1} · بهترین {2} · آخرین {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>بارگذاری ناموفق بود: {0}</value>
@@ -886,12 +886,6 @@ HotCPU امتیاز، بیشینه دما و توان CPU را خودکار ثب
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0}M پرتو/ثانیه</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>مقایسه با 1,000 رایانه آپولو</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>شما</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>نفر اول جدید!</value>

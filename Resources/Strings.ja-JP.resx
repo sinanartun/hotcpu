@@ -588,7 +588,7 @@ Windows を再起動すると、CPU 温度が自動的に表示されます。</
     <value>エンジンを確認中…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>30 秒のマルチコア 3D レイトレース · 1.0k = アポロコンピューター 1,000 台分。</value>
+    <value>30 秒のマルチコア 3D レイトレース · 1 ポイント = アポロコンピューター 1 台分。</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>テスト開始</value>
@@ -660,10 +660,10 @@ Windows を再起動すると、CPU 温度が自動的に表示されます。</
     <value>スコアを {0} にアップロード中…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>{0} として更新 · {1} 位 · 最高 {2}k · 最新 {3}k Apollo</value>
+    <value>{0} として更新 · {1} 位 · 最高 {2} · 最新 {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>{0} として公開 · {1} 位 · 最高 {2}k · 最新 {3}k Apollo</value>
+    <value>{0} として公開 · {1} 位 · 最高 {2} · 最新 {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>アップロードに失敗しました: {0}</value>
@@ -886,12 +886,6 @@ Windows を再起動すると、CPU 温度が自動的に表示されます。</
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0}M 光線/秒</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>アポロコンピューター 1,000 台との比較</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>あなた</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>新しい 1 位!</value>

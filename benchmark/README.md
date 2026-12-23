@@ -35,7 +35,8 @@ A multi-core 3D ray-trace runs for a **fixed 30 seconds** on every CPU thread:
 score = your_ray_samples / APOLLO_KILO_SAMPLES
 ```
 
-`1.0` = 1,000 Apollo Guidance Computers (1969), shown as `1k`.
+`1.0` = 1,000 Apollo Guidance Computers (1969). People see the number of Apollo computers, so
+`178.11` is shown as `178,110`; the stored and uploaded unit stays `kApollo`.
 
 - Image: **800x600**, **10 samples/pixel**, multi-threaded rows (Rayon)
 - Kind: `cpu-raytrace-mt-v5` / `schemaVersion: 5`

@@ -588,7 +588,7 @@ Windows மறுதொடக்கத்திற்குப் பிறக�
     <value>எஞ்சினைச் சரிபார்க்கிறது…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>எல்லா கோர்களிலும் 30 விநாடி 3D ரே டிரேசிங் · 1.0k = 1,000 அப்போலோ கணினிகள்.</value>
+    <value>எல்லா கோர்களிலும் 30 விநாடி 3D ரே டிரேசிங் · 1 புள்ளி = 1 அப்போலோ கணினி.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>தொடங்கு</value>
@@ -660,10 +660,10 @@ Windows மறுதொடக்கத்திற்குப் பிறக�
     <value>மதிப்பெண்ணை {0} இல் பதிவேற்றுகிறது…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>{0} எனப் புதுப்பிக்கப்பட்டது · இடம் {1} · சிறந்தது {2}k · கடைசி {3}k Apollo</value>
+    <value>{0} எனப் புதுப்பிக்கப்பட்டது · இடம் {1} · சிறந்தது {2} · கடைசி {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>{0} என வெளியிடப்பட்டது · இடம் {1} · சிறந்தது {2}k · கடைசி {3}k Apollo</value>
+    <value>{0} என வெளியிடப்பட்டது · இடம் {1} · சிறந்தது {2} · கடைசி {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>பதிவேற்றம் தோல்வி: {0}</value>

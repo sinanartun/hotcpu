@@ -588,7 +588,7 @@ Windows'u yeniden başlattıktan sonra CPU sıcaklıkları otomatik olarak gör�
     <value>Motor denetleniyor…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>30 saniyelik çok çekirdekli 3D ışın izleme · 1,0k = 1.000 Apollo bilgisayarı.</value>
+    <value>30 saniyelik çok çekirdekli 3D ışın izleme · 1 puan = 1 Apollo bilgisayarı.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>Testi başlat</value>
@@ -660,10 +660,10 @@ Windows'u yeniden başlattıktan sonra CPU sıcaklıkları otomatik olarak gör�
     <value>Skor {0} adresine yükleniyor…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>{0} olarak güncellendi · Sıra #{1} · En iyi {2}k · Son {3}k Apollo</value>
+    <value>{0} olarak güncellendi · Sıra #{1} · En iyi {2} · Son {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>{0} olarak yayınlandı · Sıra #{1} · En iyi {2}k · Son {3}k Apollo</value>
+    <value>{0} olarak yayınlandı · Sıra #{1} · En iyi {2} · Son {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Yükleme başarısız: {0}</value>
@@ -886,12 +886,6 @@ HotCPU skorunuzu, en yüksek sıcaklığı ve CPU gücünü otomatik kaydeder.</
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0}M ışın/sn</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>1.000 Apollo bilgisayarıyla karşılaştırma</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>Siz</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>Yeni 1 numara!</value>

@@ -303,7 +303,7 @@ impl HotCpuApp {
                         if rank > 0 {
                             self.status_message = tf(
                                 key,
-                                &["hotcpu.github.rocks", &rank.to_string(), &format!("{best:.1}k Apollo")],
+                                &["hotcpu.github.rocks", &rank.to_string(), &format!("{} Apollo", result::format_score_number(best))],
                             );
                             self.celebration = Some(ui::CelebrationInfo {
                                 rank,

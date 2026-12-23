@@ -588,7 +588,7 @@ Windows ਮੁੜ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ CPU ਤਾਪਮ
     <value>ਇੰਜਣ ਦੀ ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>ਸਾਰੇ ਕੋਰਾਂ 'ਤੇ 30 ਸਕਿੰਟ ਦੀ 3D ਰੇ ਟ੍ਰੇਸਿੰਗ · 1.0k = 1,000 ਅਪੋਲੋ ਕੰਪਿਊਟਰ।</value>
+    <value>ਸਾਰੇ ਕੋਰਾਂ 'ਤੇ 30 ਸਕਿੰਟ ਦੀ 3D ਰੇ ਟ੍ਰੇਸਿੰਗ · 1 ਅੰਕ = 1 ਅਪੋਲੋ ਕੰਪਿਊਟਰ।</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>ਟੈਸਟ ਸ਼ੁਰੂ ਕਰੋ</value>
@@ -660,10 +660,10 @@ Windows ਮੁੜ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ CPU ਤਾਪਮ
     <value>ਸਕੋਰ {0} 'ਤੇ ਅੱਪਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>{0} ਨਾਮ ਨਾਲ ਅੱਪਡੇਟ · ਦਰਜਾ {1} · ਸਭ ਤੋਂ ਵਧੀਆ {2}k · ਪਿਛਲਾ {3}k Apollo</value>
+    <value>{0} ਨਾਮ ਨਾਲ ਅੱਪਡੇਟ · ਦਰਜਾ {1} · ਸਭ ਤੋਂ ਵਧੀਆ {2} · ਪਿਛਲਾ {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>{0} ਨਾਮ ਨਾਲ ਪ੍ਰਕਾਸ਼ਿਤ · ਦਰਜਾ {1} · ਸਭ ਤੋਂ ਵਧੀਆ {2}k · ਪਿਛਲਾ {3}k Apollo</value>
+    <value>{0} ਨਾਮ ਨਾਲ ਪ੍ਰਕਾਸ਼ਿਤ · ਦਰਜਾ {1} · ਸਭ ਤੋਂ ਵਧੀਆ {2} · ਪਿਛਲਾ {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>ਅੱਪਲੋਡ ਅਸਫਲ: {0}</value>

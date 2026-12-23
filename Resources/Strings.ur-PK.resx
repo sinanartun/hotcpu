@@ -588,7 +588,7 @@ Windows دوبارہ شروع ہونے کے بعد CPU کا درجہ حرارت 
     <value>انجن جانچا جا رہا ہے…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>تمام کورز پر 30 سیکنڈ کی 3D رے ٹریسنگ · 1.0k = 1,000 اپالو کمپیوٹر۔</value>
+    <value>تمام کورز پر 30 سیکنڈ کی 3D رے ٹریسنگ · ہر پوائنٹ = ایک اپالو کمپیوٹر۔</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>ٹیسٹ شروع کریں</value>
@@ -660,10 +660,10 @@ Windows دوبارہ شروع ہونے کے بعد CPU کا درجہ حرارت 
     <value>اسکور {0} پر اپ لوڈ ہو رہا ہے…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>{0} کے نام سے اپ ڈیٹ · درجہ {1} · بہترین {2}k · آخری {3}k Apollo</value>
+    <value>{0} کے نام سے اپ ڈیٹ · درجہ {1} · بہترین {2} · آخری {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>{0} کے نام سے شائع · درجہ {1} · بہترین {2}k · آخری {3}k Apollo</value>
+    <value>{0} کے نام سے شائع · درجہ {1} · بہترین {2} · آخری {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>اپ لوڈ ناکام: {0}</value>
@@ -886,12 +886,6 @@ HotCPU اسکور، زیادہ سے زیادہ درجہ حرارت اور CPU پ
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0}M شعاعیں/سیکنڈ</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>1,000 اپالو کمپیوٹرز سے موازنہ</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>آپ</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>نیا نمبر 1!</value>

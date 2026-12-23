@@ -588,7 +588,7 @@ Windows पुनः आरंभ होने के बाद CPU तापम
     <value>इंजन जाँचा जा रहा है…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>सभी कोर पर 30 सेकंड की 3D रे ट्रेसिंग · 1.0k = 1,000 अपोलो कंप्यूटर।</value>
+    <value>सभी कोर पर 30 सेकंड की 3D रे ट्रेसिंग · 1 अंक = 1 अपोलो कंप्यूटर।</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>टेस्ट शुरू करें</value>
@@ -660,10 +660,10 @@ Windows पुनः आरंभ होने के बाद CPU तापम
     <value>स्कोर {0} पर अपलोड हो रहा है…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>{0} नाम से अपडेट · रैंक {1} · सर्वश्रेष्ठ {2}k · पिछला {3}k Apollo</value>
+    <value>{0} नाम से अपडेट · रैंक {1} · सर्वश्रेष्ठ {2} · पिछला {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>{0} नाम से प्रकाशित · रैंक {1} · सर्वश्रेष्ठ {2}k · पिछला {3}k Apollo</value>
+    <value>{0} नाम से प्रकाशित · रैंक {1} · सर्वश्रेष्ठ {2} · पिछला {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>अपलोड विफल: {0}</value>

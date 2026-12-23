@@ -588,7 +588,7 @@ Windows रीस्टार्ट केल्यानंतर CPU ताप
     <value>इंजिन तपासत आहे…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>सर्व कोअरवर 30 सेकंदांचे 3D रे ट्रेसिंग · 1.0k = 1,000 अपोलो संगणक.</value>
+    <value>सर्व कोअरवर 30 सेकंदांचे 3D रे ट्रेसिंग · 1 गुण = 1 अपोलो संगणक.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>चाचणी सुरू करा</value>
@@ -660,10 +660,10 @@ Windows रीस्टार्ट केल्यानंतर CPU ताप
     <value>स्कोअर {0} वर अपलोड होत आहे…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>{0} नावाने अपडेट · क्रमांक {1} · सर्वोत्तम {2}k · शेवटचा {3}k Apollo</value>
+    <value>{0} नावाने अपडेट · क्रमांक {1} · सर्वोत्तम {2} · शेवटचा {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>{0} नावाने प्रकाशित · क्रमांक {1} · सर्वोत्तम {2}k · शेवटचा {3}k Apollo</value>
+    <value>{0} नावाने प्रकाशित · क्रमांक {1} · सर्वोत्तम {2} · शेवटचा {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>अपलोड अयशस्वी: {0}</value>

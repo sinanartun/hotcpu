@@ -105,6 +105,25 @@ pub fn upper(key: &str) -> String {
     }
 }
 
+/// A whole number with this language's thousands separator, e.g. `178,110`.
+/// Keep in step with `BenchmarkResult.FormatScore` in HotCPU, which shows the same scores.
+pub fn whole_number(n: u64) -> String {
+    let separator = match &language()[..2] {
+        "de" | "es" | "id" | "it" | "nl" | "pt" | "tr" | "vi" => '.',
+        "cs" | "fr" | "pl" | "ru" | "sv" | "uk" => '\u{A0}',
+        _ => ',',
+    };
+    let digits = n.to_string();
+    let mut out = String::new();
+    for (i, digit) in digits.chars().enumerate() {
+        if i > 0 && (digits.len() - i) % 3 == 0 {
+            out.push(separator);
+        }
+        out.push(digit);
+    }
+    out
+}
+
 /// Left-to-right mark: invisible, keeps the text next to it in left-to-right order.
 pub const LRM: char = '\u{200E}';
 

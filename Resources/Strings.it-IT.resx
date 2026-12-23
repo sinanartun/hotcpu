@@ -588,7 +588,7 @@ Le temperature della CPU appariranno automaticamente dopo il riavvio di Windows.
     <value>Controllo del motore…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>30 s di ray tracing 3D multi-core · 1,0k = 1.000 computer Apollo.</value>
+    <value>30 s di ray tracing 3D multi-core · 1 punto = 1 computer Apollo.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>Avvia test</value>
@@ -660,10 +660,10 @@ Le temperature della CPU appariranno automaticamente dopo il riavvio di Windows.
     <value>Invio del punteggio a {0}…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>Aggiornato come {0} · Posizione {1} · Migliore {2}k · Ultimo {3}k Apollo</value>
+    <value>Aggiornato come {0} · Posizione {1} · Migliore {2} · Ultimo {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>Pubblicato come {0} · Posizione {1} · Migliore {2}k · Ultimo {3}k Apollo</value>
+    <value>Pubblicato come {0} · Posizione {1} · Migliore {2} · Ultimo {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Invio non riuscito: {0}</value>
@@ -886,12 +886,6 @@ HotCPU registrerà automaticamente punteggio, temperatura massima e potenza dell
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0} mln raggi/s</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>Confronto con 1.000 computer Apollo</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>Tu</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>Nuovo numero 1!</value>

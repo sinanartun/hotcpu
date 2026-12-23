@@ -588,7 +588,7 @@ Teploty CPU se po restartu Windows zobrazí automaticky.</value>
     <value>Kontrola enginu…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>30 s sledování paprsků 3D na všech jádrech · 1,0k = 1 000 počítačů Apollo.</value>
+    <value>30 s sledování paprsků 3D na všech jádrech · 1 bod = 1 počítač Apollo.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>Spustit test</value>
@@ -660,10 +660,10 @@ Teploty CPU se po restartu Windows zobrazí automaticky.</value>
     <value>Nahrávání skóre na {0}…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>Aktualizováno jako {0} · {1}. místo · Nejlepší {2}k · Poslední {3}k Apollo</value>
+    <value>Aktualizováno jako {0} · {1}. místo · Nejlepší {2} · Poslední {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>Zveřejněno jako {0} · {1}. místo · Nejlepší {2}k · Poslední {3}k Apollo</value>
+    <value>Zveřejněno jako {0} · {1}. místo · Nejlepší {2} · Poslední {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Nahrání selhalo: {0}</value>
@@ -886,12 +886,6 @@ HotCPU automaticky uloží skóre, nejvyšší teplotu a výkon CPU.</value>
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0} mil. paprsků/s</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>Srovnání s 1 000 počítači Apollo</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>Vy</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>Nová jednička!</value>

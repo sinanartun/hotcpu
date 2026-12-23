@@ -588,7 +588,7 @@ CPU-temperaturerna visas automatiskt när du har startat om Windows.</value>
     <value>Kontrollerar motorn…</value>
   </data>
   <data name="Bench_Subtitle" xml:space="preserve">
-    <value>30 sekunders 3D-strålspårning på alla kärnor · 1,0k = 1 000 Apollo-datorer.</value>
+    <value>30 sekunders 3D-strålspårning på alla kärnor · 1 poäng = 1 Apollo-dator.</value>
   </data>
   <data name="Bench_Run" xml:space="preserve">
     <value>Starta test</value>
@@ -660,10 +660,10 @@ CPU-temperaturerna visas automatiskt när du har startat om Windows.</value>
     <value>Laddar upp poängen till {0}…</value>
   </data>
   <data name="Bench_UpdatedAs" xml:space="preserve">
-    <value>Uppdaterad som {0} · Plats {1} · Bästa {2}k · Senaste {3}k Apollo</value>
+    <value>Uppdaterad som {0} · Plats {1} · Bästa {2} · Senaste {3} Apollo</value>
   </data>
   <data name="Bench_PublishedAs" xml:space="preserve">
-    <value>Publicerad som {0} · Plats {1} · Bästa {2}k · Senaste {3}k Apollo</value>
+    <value>Publicerad som {0} · Plats {1} · Bästa {2} · Senaste {3} Apollo</value>
   </data>
   <data name="Bench_UploadFailed" xml:space="preserve">
     <value>Uppladdningen misslyckades: {0}</value>
@@ -886,12 +886,6 @@ HotCPU sparar poäng, högsta temperatur och CPU-effekt automatiskt.</value>
   </data>
   <data name="BenchWin_RaysPerSec" xml:space="preserve">
     <value>{0} mn strålar/s</value>
-  </data>
-  <data name="BenchWin_Comparison" xml:space="preserve">
-    <value>Jämförelse med 1 000 Apollo-datorer</value>
-  </data>
-  <data name="BenchWin_You" xml:space="preserve">
-    <value>Du</value>
   </data>
   <data name="BenchWin_Leader" xml:space="preserve">
     <value>Ny etta!</value>
