@@ -237,4 +237,710 @@ Kwa kuwa PawnIO huruhusu michakato ya Msimamizi pekee kufikia maunzi, HotCPU ina
 
 Washa HotCPU upya kama Msimamizi sasa?</value>
   </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Wijeti</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Wijeti za Eneo-kazi</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>Wijeti ya CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>Wijeti ya GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>Wijeti ya RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Wijeti ya Mtandao</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Wijeti ya Gharama ya Kipindi</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Gharama ya Kipindi</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Fonti ya trei</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Viwango vya halijoto</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Vuguvugu</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Moto</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Hatari</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Chagua mtindo wa wijeti (bofya kuona moja kwa moja):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Uwazi:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Weka upya nafasi</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Juu kila wakati</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Funga nafasi</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Funga nafasi ya wijeti</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Uhuishaji laini</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Ficha kwenye programu / michezo ya skrini nzima</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Mipangilio ya gharama ya kipindi</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Bei / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Sarafu:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Ziada (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Ufanisi wa PSU:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Skrini:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Onyesha upya</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Hakuna skrini iliyopatikana</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W kwa skrini ya LED ya 27", 40-60 W kwa skrini kubwa / HDR.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Mandhari</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Mtindo wa wijeti</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Ficha wijeti</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Anzisha kipindi upya</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Futa hesabu ya data ya kipindi</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Kadi ya Bento</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Kipimo cha Mviringo</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Rubani Wawili</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Matriki ya Pete</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Mshale wa Analogi</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Histogramu</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Pau Zilizopangwa</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Nukta za Zamani</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Mtindo wa Uswisi</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>HUD ya Kisayansi</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminali</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Bango Pana</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Nguzo Wima</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Ukanda Mdogo</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>HUD Rahisi</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>JOTO</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>MZIGO</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>KASI</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>NGUVU</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Mzigo</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Kasi</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Nguvu</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Halijoto</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Matumizi</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Kasi ya saa</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Nguvu jumla</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>Mzigo wa GPU</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Shughuli</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>Mzigo {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>Vipimo vya {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>Kipimo cha Analogi cha {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Mubashara</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Inapakia...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Gharama</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Soketi</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Nishati</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Bei</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Makadirio ya umeme · PSU {0}%</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Kihisi cha PSU moja kwa moja</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/saa</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/siku</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Umeme wa ukutani</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Mfumo</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Skrini</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Mwenendo wa nguvu</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Kilele {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Inatumika</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Wazi</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Jumla</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Kumbukumbu</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Inasoma…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Inapatikana</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Mwenendo wa kumbukumbu</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Mtandao</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Chini</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Juu</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Kipindi</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Kupakua</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Kupakia</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Kipindi {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Mwenendo wa data</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows inazuia HotCPU kuanza yenyewe.
+
+Fungua Task Manager → Startup apps na uwashe HotCPU, au iwashe kwenye Settings → Apps → Startup.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Sera ya shirika lako inazuia programu kuanza pamoja na Windows.
+
+Wasiliana na msimamizi wako wa TEHAMA ili kuruhusu.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Imeshindwa kuwasha "Anza pamoja na Windows". Jaribu tena au iweke mwenyewe kwenye Windows Settings → Apps → Startup.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU imeshindwa kuanza. Maelezo yameandikwa kwenye kumbukumbu: {0}</value>
+  </data>
+  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
+    <value>Kiendeshi cha PawnIO hakijibu</value>
+  </data>
+  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
+    <value>PawnIO inaonekana imesakinishwa, lakini HotCPU bado haiwezi kusoma halijoto ya CPU.
+
+Chagua Ndiyo ili kuanzisha upya HotCPU sasa, Hapana ili kusakinisha PawnIO upya, au Ghairi ili kufunga.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>Ingizo la kiendeshi cha PawnIO limepatikana kwenye kompyuta hii, lakini huduma yake haifanyi kazi (imesimamishwa au usakinishaji haukukamilika).</value>
+  </data>
+  <data name="PawnIO_Install_Title" xml:space="preserve">
+    <value>Sakinisha kiendeshi cha PawnIO</value>
+  </data>
+  <data name="PawnIO_Install_Text" xml:space="preserve">
+    <value>HotCPU itapakua kiendeshi rasmi cha PawnIO (PawnIO_setup.exe, ~3 MB) kutoka github.com/namazso/PawnIO.Setup na kukisakinisha kimyakimya.
+
+HotCPU hukagua SHA-256 na sahihi ya kidijitali ya faili kabla ya kuiendesha. Windows itakuomba mara moja uidhinishe usakinishaji; hakuna madirisha ya kubofya.
+
+Chagua Hapana ili kufungua ukurasa wa kupakua PawnIO na kuisakinisha mwenyewe.
+
+Ungependa kuendelea?</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO imesakinishwa, lakini Windows inahitaji kuwashwa upya ili kukamilisha kuwezesha kiendeshi.
+
+Halijoto ya CPU itaonekana yenyewe baada ya kuwasha Windows upya.</value>
+  </data>
+  <data name="PawnIO_Active" xml:space="preserve">
+    <value>PawnIO imesakinishwa na halijoto ya CPU sasa inasomwa.</value>
+  </data>
+  <data name="PawnIO_NeedRestart" xml:space="preserve">
+    <value>PawnIO imesakinishwa, lakini HotCPU inahitaji kuanzishwa upya ili kuwezesha kiendeshi.
+
+Uanzishe HotCPU upya sasa?</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Kisakinishi cha PawnIO kilichopakuliwa hakikupita ukaguzi na kimefutwa.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Imeshindwa kupakua kisakinishi cha PawnIO.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>Kisakinishi cha PawnIO kimeripoti hitilafu.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Sababu: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Msimbo wa kutoka: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Hakuna msimbo wa kutoka ulioripotiwa</value>
+  </data>
+  <data name="PawnIO_InstallManually" xml:space="preserve">
+    <value>Unaweza kukisakinisha mwenyewe kutoka ukurasa rasmi.</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Unaweza kujaribu tena au kukisakinisha mwenyewe kutoka ukurasa rasmi.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Faili iliyopakuliwa ni kubwa kuliko ilivyotarajiwa</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Toleo hili halikuchapisha muhtasari wa SHA-256</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Ukubwa wa faili haulingani</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Kisakinishi hakina sahihi halali</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Usakinishaji umekamilika, lakini PawnIO bado haijapatikana</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Kipimo cha Kasi ya CPU</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Inakagua injini…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Ufuatiliaji miale wa 3D wa sekunde 30 · 1.0k = kompyuta 1,000 za Apollo.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Anza kipimo</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Chapisha</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Orodha</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Nakili</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Imenakiliwa!</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Folda</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Futa</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Kuchapisha hushiriki alama zako kwenye {0} kwa kitambulisho cha maunzi kisichokutambulisha.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Matokeo yako ya mwisho ni ya kipimo cha zamani kisichoorodheshwa tena. Endesha kipimo tena ili kuchapisha.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Vipimo vya karibuni</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Wasifu wa orodha ya washindi</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Jina la kuonyeshwa (utaulizwa unapopakia mara ya kwanza ukiacha wazi)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>mf. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Kipimo kimefunguliwa</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Dirisha la kipimo limefunguliwa. Kila tokeo huonekana hapa mara tu mbio zinapoisha.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Injini iko tayari</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Injini haipo</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Unda hotcpu-benchmark.exe kwenye folda ya benchmark ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Inachapisha…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Inakagua usajili wa kompyuta kwenye {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Inasasisha alama za {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Uchapishaji umeghairiwa.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Inapakia alama kwenye {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Imesasishwa kama {0} · Nafasi {1} · Bora {2}k · Ya mwisho {3}k Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Imechapishwa kama {0} · Nafasi {1} · Bora {2}k · Ya mwisho {3}k Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Upakiaji umeshindwa: {0}</value>
+  </data>
+  <data name="Bench_ChooseName" xml:space="preserve">
+    <value>Chagua jina la orodha ya washindi</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Mara ya kwanza kuchapisha kutoka kompyuta hii!
+Weka jina litakaloonekana kwenye {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Chapisha</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Bado hakuna matokeo</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Bofya "Anza kipimo" ili kuanza mbio za CPU za sekunde 30 kwenye nyuzi zote.
+HotCPU itarekodi alama, halijoto ya juu zaidi na nguvu ya CPU yenyewe.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Nguvu bora ya Apollo</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Mwisho: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Kilele {0}  (wastani {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>sampuli {0}</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Historia itaonekana hapa baada ya kipimo chako cha kwanza.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Kompyuta za Mwezi za Apollo</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Nguvu ya takriban Kompyuta za Mwezi za Apollo {0} (AGC 1969).</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Kifaa kidogo</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Kompyuta mpakato ya kawaida</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Kompyuta ya kawaida</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Kompyuta yenye nguvu</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Kompyuta ya kitaalamu</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Viini vingi kupindukia</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Muda</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Sampuli</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Nguvu ya CPU</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Imekamilika</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Kipimo hakijapatikana</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Programu ya kipimo ya HotCPU haijapatikana.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Imeshindwa kuanzisha kipimo:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Mbioni</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Imekamilika</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Tayari</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Kipimo cha viini vingi kinaendelea (sek {0}) kwenye nyuzi {1}…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Imekamilika · {0} · imehifadhiwa</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Imekamilika · {0} · imeshindwa kuhifadhi: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Weka jina la mtumiaji ili kupakia tokeo hili.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Inapakia matokeo…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Imechapishwa kwenye {0} · Nafasi {1} · Bora {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Imesasishwa kwenye {0} · Nafasi {1} · Bora {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Imepakiwa.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Jina la mtumiaji</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Weka jina lako la mtumiaji</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Jina la mtumiaji linahitajika ili kupakia matokeo yako.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Inapakia…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Pakia (haijasanidiwa)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Pakia matokeo</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>Onyesho la ufuatiliaji miale wa 3D</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Bonyeza {0} hapa chini ili kuanza kipimo cha CPU cha sekunde {1}</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Rudia</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Anza mbio</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Nguvu ya Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Maelezo ya kipimo</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Viini</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Kasi ya kazi</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>sampuli milioni {0}/sek (jumla milioni {1})</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>Ufuatiliaji miale wa 3D (viini vingi)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Maendeleo</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Muda uliopita</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>zimebaki sek {0}</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Miale iliyofuatiliwa</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Tayari kwa kipimo</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Huendesha ufuatiliaji miale wa 3D kwa sekunde {0} kwenye kila uzi na kupima CPU yako kwa Kompyuta za Mwezi za Apollo (AGC 1969).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Kichakataji</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Nyuzi</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Kipimo cha kulinganisha</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>CPU ya kisasa ya mezani</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Kompyuta ya kitaalamu yenye viini vingi</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>miale milioni {0}/sek</value>
+  </data>
+  <data name="BenchWin_Comparison" xml:space="preserve">
+    <value>Ulinganisho na kompyuta 1,000 za Apollo</value>
+  </data>
+  <data name="BenchWin_You" xml:space="preserve">
+    <value>Wewe</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Nambari 1 mpya!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Uko tatu bora!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Alama zimesasishwa!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Alama zimechapishwa!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Nafasi {0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Bora {0} · Ya mwisho {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Matokeo yako sasa yako kwenye {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Tazama orodha</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Funga</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Kompyuta yako ina nguvu ya takriban Kompyuta za Mwezi za Apollo {0} (Apollo Guidance Computer 1969) zikifanya kazi pamoja.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Hakuna kazi inayopimika iliyokamilika katika kipimo hiki.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Upakiaji wa kwanza kutoka kompyuta hii. Tafadhali weka jina la mtumiaji hapo juu.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Seva imerudisha HTTP {0}: {1}</value>
+  </data>
 </root>

@@ -237,6 +237,712 @@ PawnIO는 하드웨어 접근을 관리자 프로세스로 제한하므로, CPU 
 
 지금 HotCPU를 관리자 권한으로 다시 시작할까요?</value>
   </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>위젯</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>바탕 화면 위젯</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU 위젯</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU 위젯</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM 위젯</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>네트워크 위젯</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>세션 비용 위젯</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>세션 비용</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>트레이 글꼴</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>온도 임계값</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>따뜻함</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>뜨거움</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>위험</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>위젯 스타일 선택 (클릭하면 실시간 미리 보기):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>불투명도:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>위치 초기화</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>항상 위에 표시</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>위치 잠금</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>위젯 위치 잠금</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>부드러운 애니메이션</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>전체 화면 앱 / 게임에서 자동 숨김</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>세션 비용 설정</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>요금 / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>통화:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>기타 (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>파워 효율:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>모니터:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>새로 고침</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>감지된 모니터 없음</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>27인치 LED 모니터는 약 20-30 W, 대형 / HDR 디스플레이는 40-60 W입니다.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>위젯 스타일</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>위젯 숨기기</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>세션 초기화</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>세션 트래픽 초기화</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>벤토 카드</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>원형 게이지</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>듀얼 콕핏</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>링 매트릭스</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>아날로그 바늘</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>히스토그램 카드</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>누적 막대</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>레트로 도트</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>스위스 스타일</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>SF HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>터미널</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>와이드 배너</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>세로 기둥</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>컴팩트 스트립</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>미니멀 HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>온도</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>부하</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>클럭</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>전력</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>부하</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>클럭</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>전력</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>온도</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>사용률</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>클럭 속도</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>패키지 전력</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU 부하</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>활동</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>부하 {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0} 원격 측정</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0} 아날로그 미터</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>실시간</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>불러오는 중...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>비용</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>콘센트</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>전력량</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>요금</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>예상 소비 전력 · 파워 {0}%</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>파워 직접 센서</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/시간</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/일</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>소비 전력</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>시스템</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>화면</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>전력 추세</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>최고 {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>사용 중</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>여유</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>전체</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>메모리</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>읽는 중…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>사용 가능</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>메모리 추세</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>네트워크</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>다운</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>업</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>세션</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>다운로드</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>업로드</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>세션 {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>트래픽 추세</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows에서 HotCPU의 자동 시작을 차단하고 있습니다.
+
+작업 관리자 → 시작 앱에서 HotCPU를 사용하도록 설정하거나 설정 → 앱 → 시작 프로그램에서 켜세요.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>조직의 정책에 따라 앱이 Windows와 함께 시작될 수 없습니다.
+
+사용하려면 IT 관리자에게 문의하세요.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>'Windows 시작 시 실행'을 켤 수 없습니다. 다시 시도하거나 Windows 설정 → 앱 → 시작 프로그램에서 직접 설정하세요.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU를 시작하지 못했습니다. 자세한 내용은 로그에 기록되었습니다: {0}</value>
+  </data>
+  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
+    <value>PawnIO 드라이버가 응답하지 않음</value>
+  </data>
+  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
+    <value>PawnIO가 설치된 것으로 보이지만 HotCPU가 아직 CPU 온도를 읽을 수 없습니다.
+
+지금 HotCPU를 다시 시작하려면 '예', PawnIO를 다시 설치하려면 '아니요', 닫으려면 '취소'를 선택하세요.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>이 PC에서 PawnIO 드라이버 항목을 찾았지만 드라이버 서비스가 실행되고 있지 않습니다(중지됨 또는 설치 미완료).</value>
+  </data>
+  <data name="PawnIO_Install_Title" xml:space="preserve">
+    <value>PawnIO 드라이버 설치</value>
+  </data>
+  <data name="PawnIO_Install_Text" xml:space="preserve">
+    <value>HotCPU가 github.com/namazso/PawnIO.Setup에서 공식 PawnIO 드라이버(PawnIO_setup.exe, 약 3 MB)를 다운로드하여 백그라운드로 설치합니다.
+
+실행하기 전에 다운로드한 파일의 SHA-256과 디지털 서명을 확인합니다. Windows에서 드라이버 설치 승인을 한 번 요청하며, 설치 마법사를 진행할 필요가 없습니다.
+
+'아니요'를 선택하면 PawnIO 다운로드 페이지가 열리며 직접 설치할 수 있습니다.
+
+계속하시겠습니까?</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO가 설치되었지만 드라이버를 활성화하려면 Windows를 다시 시작해야 합니다.
+
+Windows를 다시 시작하면 CPU 온도가 자동으로 표시됩니다.</value>
+  </data>
+  <data name="PawnIO_Active" xml:space="preserve">
+    <value>PawnIO가 설치되었으며 이제 CPU 온도를 읽고 있습니다.</value>
+  </data>
+  <data name="PawnIO_NeedRestart" xml:space="preserve">
+    <value>PawnIO가 설치되었지만 드라이버를 활성화하려면 HotCPU를 다시 시작해야 합니다.
+
+지금 HotCPU를 다시 시작할까요?</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>다운로드한 PawnIO 설치 프로그램이 확인에 실패하여 삭제되었습니다.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>PawnIO 설치 프로그램을 다운로드할 수 없습니다.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PawnIO 설치 프로그램에서 오류를 보고했습니다.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>이유: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>종료 코드: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>보고된 종료 코드 없음</value>
+  </data>
+  <data name="PawnIO_InstallManually" xml:space="preserve">
+    <value>공식 페이지에서 직접 설치할 수 있습니다.</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>다시 시도하거나 공식 페이지에서 직접 설치할 수 있습니다.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>다운로드한 파일이 예상보다 큽니다</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>이 릴리스에는 SHA-256 값이 게시되지 않았습니다</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>파일 크기가 일치하지 않습니다</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>설치 프로그램에 유효한 서명이 없습니다</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>설치가 끝났지만 PawnIO가 아직 감지되지 않습니다</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU 벤치마크</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>엔진 확인 중…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30초 멀티코어 3D 레이 트레이싱 · 1.0k = 아폴로 컴퓨터 1,000대.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>테스트 시작</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>점수 게시</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>순위표</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>복사됨!</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>지우기</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>게시하면 익명 하드웨어 ID로 점수가 {0}에 공유됩니다.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>최근 결과는 더 이상 순위에 반영되지 않는 이전 벤치마크의 결과입니다. 게시하려면 테스트를 다시 실행하세요.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>최근 테스트</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>순위표 프로필</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>표시 이름 (비워 두면 첫 업로드 때 묻습니다)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>예: {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>벤치마크 열림</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>벤치마크 창이 열려 있습니다. 레이스가 끝나는 즉시 결과가 여기에 표시됩니다.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>엔진 준비됨</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>엔진 없음</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>benchmark 폴더에서 hotcpu-benchmark.exe를 빌드하세요 ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>게시 중…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>{0}에서 PC 등록 확인 중…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>{0}의 점수 업데이트 중…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>게시가 취소되었습니다.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>{0}에 점수 업로드 중…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>{0}(으)로 업데이트됨 · {1}위 · 최고 {2}k · 최근 {3}k Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>{0}(으)로 게시됨 · {1}위 · 최고 {2}k · 최근 {3}k Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>업로드 실패: {0}</value>
+  </data>
+  <data name="Bench_ChooseName" xml:space="preserve">
+    <value>순위표 사용자 이름 선택</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>이 PC에서 처음 게시합니다!
+{0}에 표시할 사용자 이름을 입력하세요:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>게시</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>아직 결과가 없습니다</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>'테스트 시작'을 클릭하면 30초 멀티스레드 CPU 레이스가 시작됩니다.
+HotCPU가 점수, 최고 온도, CPU 전력을 자동으로 기록합니다.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>최고 아폴로 파워</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>최근: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>최고 {0}  (평균 {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>샘플 {0}</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>첫 테스트 후 기록이 여기에 표시됩니다.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>대의 아폴로 달 컴퓨터</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>아폴로 달 컴퓨터(1969 AGC) 약 {0}대의 연산 성능입니다.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>소형 기기</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>일반 노트북</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>일반 데스크톱</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>고급 데스크톱</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>워크스테이션급</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>초멀티코어</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>샘플</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU 전력</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>벤치마크를 찾을 수 없음</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>HotCPU 벤치마크 프로그램을 찾을 수 없습니다.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>벤치마크를 시작하지 못했습니다:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>레이스 중</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>준비됨</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>멀티코어 테스트 실행 중 ({0}초), 스레드 {1}개…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>완료 · {0} · 저장됨</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>완료 · {0} · 저장 실패: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>이 결과를 업로드하려면 사용자 이름을 입력하세요.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>결과 업로드 중…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>{0}에 게시됨 · {1}위 · 최고 {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>{0}에서 업데이트됨 · {1}위 · 최고 {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>업로드했습니다.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>사용자 이름</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>사용자 이름 입력</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>결과를 업로드하려면 사용자 이름이 필요합니다.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>업로드 중…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>업로드 (설정 안 됨)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>결과 업로드</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D 레이 트레이싱</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>아래의 '{0}'을(를) 누르면 {1}초 CPU 테스트가 시작됩니다</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>다시 실행</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>레이스 시작</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>아폴로 파워</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>테스트 세부 정보</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>코어</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>처리 속도</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M 샘플/초 (총 {1}M)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D 레이 트레이싱 (멀티코어)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>진행률</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>경과</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>{0}초 남음</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>추적한 광선</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>테스트 준비 완료</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>모든 CPU 스레드에서 {0}초 동안 3D 레이 트레이싱을 실행하고 CPU를 아폴로 달 컴퓨터(1969 AGC) 단위로 평가합니다.</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>프로세서</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>스레드</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>참고 기준</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>최신 데스크톱 CPU</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>초멀티코어 워크스테이션</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M 광선/초</value>
+  </data>
+  <data name="BenchWin_Comparison" xml:space="preserve">
+    <value>아폴로 컴퓨터 1,000대와 비교</value>
+  </data>
+  <data name="BenchWin_You" xml:space="preserve">
+    <value>나</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>새로운 1위!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>시상대 진입!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>점수 업데이트!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>점수 게시!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>{0}위</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>최고 {0} · 최근 {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>결과가 {0}에 게시되었습니다</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>순위표 보기</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>이 컴퓨터는 함께 작동하는 아폴로 달 컴퓨터(1969년 아폴로 유도 컴퓨터) 약 {0}대와 맞먹는 성능입니다.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>이 테스트에서 측정 가능한 작업이 완료되지 않았습니다.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>이 PC에서 처음 업로드합니다. 위에 사용자 이름을 입력하세요.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>서버가 HTTP {0}을(를) 반환했습니다: {1}</value>
+  </data>
 </root>
 
 

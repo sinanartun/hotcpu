@@ -237,4 +237,710 @@
 
 HotCPU اکنون با دسترسی مدیر دوباره راه‌اندازی شود؟</value>
   </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>ابزارک‌ها</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>ابزارک‌های میز کار</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>ابزارک CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>ابزارک GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>ابزارک RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>ابزارک شبکه</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>ابزارک هزینه نشست</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>هزینه نشست</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>قلم متن سینی سیستم</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>آستانه‌های دما</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>گرم</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>داغ</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>بحرانی</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>سبک ابزارک را انتخاب کنید (برای پیش‌نمایش زنده کلیک کنید):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>ماتی:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>بازنشانی جایگاه‌ها</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>همیشه رو</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>قفل جایگاه</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>قفل جایگاه ابزارک‌ها</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>پویانمایی نرم</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>پنهان شدن در برنامه‌ها / بازی‌های تمام‌صفحه</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>تنظیمات هزینه نشست</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>نرخ / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>واحد پول:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>مصرف اضافه (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>بازده پاور:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>نمایشگرها:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>تازه‌سازی</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>نمایشگری پیدا نشد</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>حدود 20-30 وات برای نمایشگر LED بیست‌وهفت اینچی و 40-60 وات برای نمایشگرهای بزرگ یا HDR.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>پوسته</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>سبک ابزارک</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>پنهان کردن ابزارک</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>بازنشانی نشست</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>بازنشانی ترافیک نشست</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>کارت Bento</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>گیج گرد</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>کابین دوتایی</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>ماتریس حلقه‌ای</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>عقربه آنالوگ</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>کارت هیستوگرام</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>نوارهای انباشته</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>نقطه‌ای کلاسیک</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>سبک سوئیسی</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>علمی‌تخیلی</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>پایانه</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>نوار پهن</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>ستون عمودی</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>نوار فشرده</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>سبک ساده</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>دما</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>بار</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>بسامد</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>توان</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>بار</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>کلاک</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>توان</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>دما</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>استفاده</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>سرعت کلاک</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>توان پکیج</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>بار GPU</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>فعالیت</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>بار {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>سنجش {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>سنجه آنالوگ {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>زنده</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>در حال بارگذاری...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>هزینه</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>پریز</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>انرژی</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>نرخ</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>مصرف تخمینی · پاور {0}%</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>حسگر مستقیم پاور</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/ساعت</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/روز</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>مصرف از پریز</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>سیستم</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>نمایشگر</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>روند توان</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>بیشینه {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>در استفاده</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>آزاد</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>کل</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>حافظه</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>در حال خواندن…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>در دسترس</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>روند حافظه</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>شبکه</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>دریافت</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>ارسال</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>نشست</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>دریافت</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>ارسال</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>نشست {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>روند ترافیک</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows جلوی اجرای خودکار HotCPU را گرفته است.
+
+Task Manager ← Startup apps را باز کنید و HotCPU را فعال کنید، یا آن را از Settings ← Apps ← Startup فعال کنید.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>سیاست سازمان شما اجازه نمی‌دهد برنامه‌ها همراه با Windows اجرا شوند.
+
+برای فعال کردن آن با مدیر فناوری اطلاعات تماس بگیرید.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>«اجرا همراه با Windows» فعال نشد. دوباره تلاش کنید یا آن را دستی از Windows Settings ← Apps ← Startup تنظیم کنید.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU اجرا نشد. جزئیات در گزارش نوشته شد: {0}</value>
+  </data>
+  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
+    <value>درایور PawnIO پاسخ نمی‌دهد</value>
+  </data>
+  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
+    <value>به نظر می‌رسد PawnIO نصب است، اما HotCPU هنوز نمی‌تواند دمای CPU را بخواند.
+
+برای اجرای دوباره HotCPU «Yes»، برای نصب دوباره PawnIO «No» و برای بستن «Cancel» را انتخاب کنید.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>یک ورودی درایور PawnIO در این رایانه پیدا شد، اما سرویس آن در حال اجرا نیست (متوقف شده یا نصب کامل نشده است).</value>
+  </data>
+  <data name="PawnIO_Install_Title" xml:space="preserve">
+    <value>نصب درایور PawnIO</value>
+  </data>
+  <data name="PawnIO_Install_Text" xml:space="preserve">
+    <value>HotCPU درایور رسمی PawnIO (PawnIO_setup.exe، حدود 3 مگابایت) را از github.com/namazso/PawnIO.Setup دریافت و در پس‌زمینه نصب می‌کند.
+
+HotCPU پیش از اجرا، SHA-256 و امضای دیجیتال فایل را بررسی می‌کند. Windows یک بار برای نصب درایور از شما اجازه می‌گیرد و پنجره راهنمای نصب وجود ندارد.
+
+برای باز کردن صفحه دریافت PawnIO و نصب آن توسط خودتان، «No» را انتخاب کنید.
+
+ادامه می‌دهید؟</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO نصب شد، اما برای کامل شدن فعال‌سازی درایور باید Windows دوباره راه‌اندازی شود.
+
+پس از راه‌اندازی دوباره، دمای CPU خودکار نمایش داده می‌شود.</value>
+  </data>
+  <data name="PawnIO_Active" xml:space="preserve">
+    <value>PawnIO نصب شده و دمای CPU اکنون خوانده می‌شود.</value>
+  </data>
+  <data name="PawnIO_NeedRestart" xml:space="preserve">
+    <value>PawnIO نصب شده است، اما برای فعال شدن درایور باید HotCPU دوباره اجرا شود.
+
+HotCPU اکنون دوباره اجرا شود؟</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>نصب‌کننده دریافت‌شده PawnIO تأیید نشد و کنار گذاشته شد.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>دریافت نصب‌کننده PawnIO ممکن نشد.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>نصب‌کننده PawnIO خطا گزارش کرد.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>دلیل: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>کد خروج: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>کد خروجی گزارش نشد</value>
+  </data>
+  <data name="PawnIO_InstallManually" xml:space="preserve">
+    <value>می‌توانید آن را دستی از صفحه رسمی نصب کنید.</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>می‌توانید دوباره تلاش کنید یا آن را دستی از صفحه رسمی نصب کنید.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>فایل دریافتی بزرگ‌تر از حد انتظار است</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>برای این نسخه چکیده SHA-256 منتشر نشده است</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>اندازه فایل مطابقت ندارد</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>نصب‌کننده امضای معتبر ندارد</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>نصب تمام شد، اما PawnIO هنوز شناسایی نمی‌شود</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>بنچمارک CPU</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>در حال بررسی موتور…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30 ثانیه رهگیری پرتو سه‌بعدی روی همه هسته‌ها · 1.0k = 1,000 رایانه آپولو.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>شروع آزمون</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>انتشار امتیاز</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>رتبه‌بندی</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>کپی</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>کپی شد!</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>پوشه</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>پاک کردن</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>انتشار، امتیاز شما را با یک شناسه سخت‌افزاری ناشناس در {0} به اشتراک می‌گذارد.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>آخرین نتیجه شما از بنچمارک قدیمی است که دیگر رتبه‌بندی نمی‌شود. برای انتشار، آزمون را دوباره اجرا کنید.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>آزمون‌های اخیر</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>نمایه رتبه‌بندی</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>نام نمایشی (اگر خالی باشد در اولین بارگذاری پرسیده می‌شود)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>مثلاً {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>بنچمارک باز است</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>پنجره بنچمارک باز است. هر نتیجه پس از پایان مسابقه همین‌جا نمایش داده می‌شود.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>موتور آماده</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>موتور پیدا نشد</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>فایل hotcpu-benchmark.exe را در پوشه benchmark بسازید ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>در حال انتشار…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>در حال بررسی ثبت این رایانه در {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>در حال به‌روزرسانی امتیاز {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>انتشار لغو شد.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>در حال بارگذاری امتیاز در {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>به‌روزرسانی با نام {0} · رتبه {1} · بهترین {2}k · آخرین {3}k Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>انتشار با نام {0} · رتبه {1} · بهترین {2}k · آخرین {3}k Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>بارگذاری ناموفق بود: {0}</value>
+  </data>
+  <data name="Bench_ChooseName" xml:space="preserve">
+    <value>انتخاب نام برای رتبه‌بندی</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>اولین انتشار از این رایانه!
+نامی برای نمایش در {0} وارد کنید:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>انتشار</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>هنوز نتیجه‌ای نیست</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>برای شروع مسابقه 30 ثانیه‌ای CPU روی همه رشته‌ها، «شروع آزمون» را بزنید.
+HotCPU امتیاز، بیشینه دما و توان CPU را خودکار ثبت می‌کند.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>بهترین قدرت آپولو</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>آخرین: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>بیشینه {0}  (میانگین {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} نمونه</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>تاریخچه پس از اولین آزمون اینجا نمایش داده می‌شود.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>رایانه ماه‌پیمای آپولو</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>توان محاسباتی حدود {0} رایانه ماه‌پیمای آپولو (AGC 1969).</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>دستگاه کوچک</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>لپ‌تاپ روزمره</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>رومیزی معمولی</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>رومیزی پیشرفته</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>رده ایستگاه کاری</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>هسته‌های بسیار زیاد</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>مدت</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>نمونه‌ها</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>توان CPU</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>پایان</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>بنچمارک پیدا نشد</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>برنامه بنچمارک HotCPU پیدا نشد.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>اجرای بنچمارک ممکن نشد:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>در مسابقه</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>کامل شد</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>آماده</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>آزمون چندهسته‌ای در حال اجرا ({0} ثانیه) روی {1} رشته…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>پایان · {0} · ذخیره شد</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>پایان · {0} · ذخیره نشد: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>برای بارگذاری این نتیجه نام کاربری وارد کنید.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>در حال بارگذاری نتیجه…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>منتشر شد در {0} · رتبه {1} · بهترین {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>به‌روز شد در {0} · رتبه {1} · بهترین {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>با موفقیت بارگذاری شد.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>نام کاربری</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>نام کاربری خود را وارد کنید</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>برای بارگذاری نتیجه نام کاربری لازم است.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>در حال بارگذاری…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>بارگذاری (تنظیم نشده)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>بارگذاری نتیجه</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>نمایش رهگیری پرتو سه‌بعدی</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>برای شروع آزمون {1} ثانیه‌ای CPU، دکمه {0} را در پایین بزنید</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>اجرای دوباره</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>شروع مسابقه</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>قدرت آپولو</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>جزئیات آزمون</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>هسته‌ها</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>سرعت پردازش</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M نمونه/ثانیه (کل {1}M)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>رهگیری پرتو (همه هسته‌ها)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>پیشرفت</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>زمان گذشته</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>{0} ثانیه مانده</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>پرتوهای رهگیری‌شده</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>آماده برای آزمون</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>رهگیری پرتو سه‌بعدی را {0} ثانیه روی همه رشته‌های CPU اجرا می‌کند و CPU شما را با رایانه‌های ماه‌پیمای آپولو (AGC 1969) می‌سنجد.</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>پردازنده</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>رشته‌ها</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>مقیاس مرجع</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>CPU رومیزی امروزی</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>ایستگاه کاری با هسته‌های بسیار</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M پرتو/ثانیه</value>
+  </data>
+  <data name="BenchWin_Comparison" xml:space="preserve">
+    <value>مقایسه با 1,000 رایانه آپولو</value>
+  </data>
+  <data name="BenchWin_You" xml:space="preserve">
+    <value>شما</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>نفر اول جدید!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>روی سکو!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>امتیاز به‌روز شد!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>امتیاز منتشر شد!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>رتبه {0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>بهترین {0} · آخرین {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>نتیجه شما اکنون در {0} است</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>دیدن رتبه‌بندی</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>رایانه شما به اندازه حدود {0} رایانه ماه‌پیمای آپولو (رایانه هدایت آپولو 1969) که با هم کار کنند قدرت دارد.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>در این آزمون کار قابل اندازه‌گیری انجام نشد.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>اولین بارگذاری از این رایانه. نام کاربری را در بالا وارد کنید.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>سرور HTTP {0} برگرداند: {1}</value>
+  </data>
 </root>

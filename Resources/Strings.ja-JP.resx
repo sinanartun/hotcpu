@@ -237,6 +237,712 @@ PawnIO はハードウェアへのアクセスを管理者プロセスに制限�
 
 今すぐ HotCPU を管理者として再起動しますか?</value>
   </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>ウィジェット</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>デスクトップウィジェット</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU ウィジェット</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU ウィジェット</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM ウィジェット</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>ネットワークウィジェット</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>セッション料金ウィジェット</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>セッション料金</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>トレイの文字フォント</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>温度のしきい値</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>ぬるい</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>熱い</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>危険</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>スタイルを選択 (クリックでライブプレビュー):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>不透明度:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>位置をリセット</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>常に手前に表示</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>位置を固定</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>ウィジェットの位置を固定</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>なめらかなアニメーション</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>全画面アプリ / ゲーム中は隠す</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>セッション料金の設定</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>単価 / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>通貨:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>その他 (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>電源の効率:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>モニター:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>モニターが見つかりません</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>27 インチ LED モニターは約 20-30 W、大型 / HDR ディスプレイは 40-60 W。</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>ウィジェットのスタイル</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>ウィジェットを隠す</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>セッションをリセット</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>セッションの通信量をリセット</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento カード</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>円形ゲージ</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>デュアルコックピット</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>リングマトリックス</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>アナログ針</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>ヒストグラム</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>積み重ねバー</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>レトロドット</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>スイススタイル</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>SF 風 HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>ターミナル</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>ワイドバナー</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>縦型ピラー</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>コンパクト</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>ミニマル HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>温度</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>負荷</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>周波数</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>電力</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>負荷</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>クロック</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>電力</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>温度</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>使用率</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>クロック速度</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>パッケージ電力</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU 負荷</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>アクティビティ</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>負荷 {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0} テレメトリ</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0} アナログメーター</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>ライブ</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>読み込み中...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>料金</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>壁電源</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>電力量</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>単価</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>推定消費電力 · 電源 {0}%</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>電源の直接センサー</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/時</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/日</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>消費電力</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>システム</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>画面</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>電力の推移</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>最大 {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>使用中</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>空き</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>合計</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>メモリ</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>読み取り中…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>利用可能</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>メモリの推移</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>ネットワーク</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>下り</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>上り</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>累計</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>ダウンロード</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>アップロード</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>累計 {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>通信量の推移</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows が HotCPU の自動起動をブロックしています。
+
+タスク マネージャー → スタートアップ アプリで HotCPU を有効にするか、設定 → アプリ → スタートアップで有効にしてください。</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>組織のポリシーにより、アプリを Windows と同時に起動できません。
+
+有効にするには IT 管理者にお問い合わせください。</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>「Windows 起動時に開始」を有効にできませんでした。もう一度試すか、Windows の設定 → アプリ → スタートアップで手動で設定してください。</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU を起動できませんでした。詳細はログに記録されました: {0}</value>
+  </data>
+  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
+    <value>PawnIO ドライバーが応答しません</value>
+  </data>
+  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
+    <value>PawnIO はインストールされているようですが、HotCPU はまだ CPU 温度を読み取れません。
+
+今すぐ HotCPU を再起動するには「はい」、PawnIO を再インストールするには「いいえ」、閉じるには「キャンセル」を選択してください。</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>この PC に PawnIO ドライバーの登録が見つかりましたが、ドライバーサービスが動作していません (停止中またはインストール未完了)。</value>
+  </data>
+  <data name="PawnIO_Install_Title" xml:space="preserve">
+    <value>PawnIO ドライバーのインストール</value>
+  </data>
+  <data name="PawnIO_Install_Text" xml:space="preserve">
+    <value>HotCPU は公式の PawnIO ドライバー (PawnIO_setup.exe、約 3 MB) を github.com/namazso/PawnIO.Setup からダウンロードし、バックグラウンドでインストールします。
+
+実行前に、ダウンロードしたファイルの SHA-256 とデジタル署名を確認します。Windows がドライバーのインストール許可を一度だけ求めます。ウィザードの操作はありません。
+
+「いいえ」を選ぶと PawnIO のダウンロードページが開き、自分でインストールできます。
+
+続行しますか?</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO はインストールされましたが、ドライバーを有効にするには Windows の再起動が必要です。
+
+Windows を再起動すると、CPU 温度が自動的に表示されます。</value>
+  </data>
+  <data name="PawnIO_Active" xml:space="preserve">
+    <value>PawnIO がインストールされ、CPU 温度を読み取れるようになりました。</value>
+  </data>
+  <data name="PawnIO_NeedRestart" xml:space="preserve">
+    <value>PawnIO はインストールされましたが、ドライバーを有効にするには HotCPU の再起動が必要です。
+
+今すぐ HotCPU を再起動しますか?</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>ダウンロードした PawnIO インストーラーは検証に失敗したため、破棄されました。</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>PawnIO インストーラーをダウンロードできませんでした。</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PawnIO インストーラーがエラーを報告しました。</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>理由: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>終了コード: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>終了コードは報告されませんでした</value>
+  </data>
+  <data name="PawnIO_InstallManually" xml:space="preserve">
+    <value>公式ページから手動でインストールできます。</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>もう一度試すか、公式ページから手動でインストールできます。</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>ダウンロードしたファイルが想定より大きいです</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>このリリースには SHA-256 ダイジェストが公開されていません</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>ファイルサイズが一致しません</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>インストーラーに有効な署名がありません</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>インストーラーは終了しましたが、PawnIO がまだ検出されません</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU ベンチマーク</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>エンジンを確認中…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30 秒のマルチコア 3D レイトレース · 1.0k = アポロコンピューター 1,000 台分。</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>テスト開始</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>スコアを公開</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>ランキング</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>完了!</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>消去</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>公開すると、匿名のハードウェア ID でスコアが {0} に共有されます。</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>最新の結果は、ランキング対象外になった旧ベンチマークのものです。公開するにはもう一度テストを実行してください。</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>最近のテスト</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>ランキングのプロフィール</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>表示名 (空欄の場合、初回アップロード時に確認します)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>例: {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>ベンチマーク実行中</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>ベンチマークのウィンドウが開いています。レースが終わると、結果がすぐここに表示されます。</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>エンジン準備完了</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>エンジンなし</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>benchmark フォルダーで hotcpu-benchmark.exe をビルドしてください ({0})。</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>公開中…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>{0} で PC の登録を確認中…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>{0} のスコアを更新中…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>公開をキャンセルしました。</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>スコアを {0} にアップロード中…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>{0} として更新 · {1} 位 · 最高 {2}k · 最新 {3}k Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>{0} として公開 · {1} 位 · 最高 {2}k · 最新 {3}k Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>アップロードに失敗しました: {0}</value>
+  </data>
+  <data name="Bench_ChooseName" xml:space="preserve">
+    <value>ランキングのユーザー名を選択</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>この PC からの初公開です!
+{0} に表示するユーザー名を入力してください:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>公開</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>まだ結果がありません</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>「テスト開始」をクリックすると、30 秒のマルチスレッド CPU レースが始まります。
+スコア、最高温度、CPU 電力は自動的に記録されます。</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>最高アポロパワー</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>最新: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>最大 {0}  (平均 {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} サンプル</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>最初のテストの後、履歴がここに表示されます。</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>台分のアポロ月面コンピューター</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>アポロ月面コンピューター (1969 AGC) 約 {0} 台分の計算能力。</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>小型デバイス</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>普段使いのノート PC</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>一般的なデスクトップ</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>高性能デスクトップ</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>ワークステーション級</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>超マルチコア</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>時間</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>サンプル</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU 電力</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>ベンチマークが見つかりません</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>HotCPU ベンチマークのプログラムが見つかりませんでした。</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>ベンチマークを開始できませんでした:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>レース中</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>マルチコアテストを実行中 ({0} 秒)、{1} スレッド…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>終了 · {0} · 保存済み</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>終了 · {0} · 保存に失敗: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>この結果をアップロードするにはユーザー名を入力してください。</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>結果をアップロード中…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>{0} に公開 · {1} 位 · 最高 {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>{0} で更新 · {1} 位 · 最高 {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>アップロードしました。</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>ユーザー名を入力</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>結果のアップロードにはユーザー名が必要です。</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>アップロード中…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>アップロード (未設定)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>結果をアップロード</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D レイトレース</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>下の「{0}」を押すと {1} 秒の CPU テストが始まります</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>もう一度</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>レース開始</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>アポロパワー</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>テストの詳細</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>コア</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>処理速度</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M サンプル/秒 (合計 {1}M)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D レイトレース (マルチコア)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>進行状況</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>経過</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>残り {0} 秒</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>追跡した光線</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>テストの準備完了</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>すべての CPU スレッドで {0} 秒間 3D レイトレースを実行し、CPU をアポロ月面コンピューター (1969 AGC) の台数で採点します。</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>プロセッサ</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>スレッド</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>目安</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>最新のデスクトップ CPU</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>超マルチコアのワークステーション</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M 光線/秒</value>
+  </data>
+  <data name="BenchWin_Comparison" xml:space="preserve">
+    <value>アポロコンピューター 1,000 台との比較</value>
+  </data>
+  <data name="BenchWin_You" xml:space="preserve">
+    <value>あなた</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>新しい 1 位!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>表彰台入り!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>スコアを更新!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>スコアを公開!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>{0} 位</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>最高 {0} · 最新 {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>結果が {0} に公開されました</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>ランキングを見る</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>このコンピューターは、アポロ月面コンピューター (1969 年のアポロ誘導コンピューター) 約 {0} 台が協力した場合と同じ性能です。</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>このテストでは測定可能な処理が完了しませんでした。</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>この PC からの初回アップロードです。上にユーザー名を入力してください。</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>サーバーが HTTP {0} を返しました: {1}</value>
+  </data>
 </root>
 
 

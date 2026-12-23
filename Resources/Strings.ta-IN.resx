@@ -237,4 +237,548 @@ PawnIO வன்பொருள் அணுகலை நிர்வாகி �
 
 HotCPU-ஐ இப்போது நிர்வாகியாக மறுதொடக்கம் செய்யவா?</value>
   </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>விட்ஜெட்கள்</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>டெஸ்க்டாப் விட்ஜெட்கள்</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU விட்ஜெட்</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU விட்ஜெட்</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM விட்ஜெட்</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>நெட்வொர்க் விட்ஜெட்</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>அமர்வு செலவு விட்ஜெட்</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>அமர்வு செலவு</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>ட்ரே எழுத்துரு</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>வெப்பநிலை வரம்புகள்</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>இளஞ்சூடு</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>சூடு</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>அபாயம்</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>விட்ஜெட் பாணியைத் தேர்வுசெய்க (நேரலையில் பார்க்க கிளிக்):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>ஒளிபுகாமை:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>இடங்களை மீட்டமை</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>எப்போதும் மேலே</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>இடத்தைப் பூட்டு</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>விட்ஜெட் இடத்தைப் பூட்டு</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>மென்மையான அனிமேஷன்</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>முழுத்திரை ஆப் / கேமில் மறை</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>அமர்வு செலவு அமைப்புகள்</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>விலை / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>நாணயம்:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>கூடுதல் (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>PSU திறன்:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>திரைகள்:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>புதுப்பி</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>திரை எதுவும் கண்டறியப்படவில்லை</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>27" LED திரைக்கு ~20-30 W, பெரிய / HDR திரைகளுக்கு 40-60 W.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>தீம்</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>விட்ஜெட் பாணி</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>விட்ஜெட்டை மறை</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>அமர்வை மீட்டமை</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>அமர்வு டேட்டாவை மீட்டமை</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento அட்டை</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>வட்ட அளவி</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>இரட்டை காக்பிட்</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>வளைய அணி</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>அனலாக் முள்</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>ஹிஸ்டோகிராம்</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>அடுக்கு பட்டைகள்</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>ரெட்ரோ புள்ளி</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>சுவிஸ் பாணி</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>அறிபுனை HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>டெர்மினல்</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>அகல பேனர்</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>செங்குத்து தூண்</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>சிறு பட்டை</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>எளிய HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>வெப்பம்</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>சுமை</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>வேகம்</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>சக்தி</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>சுமை</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>கடிகாரம்</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>மின்சக்தி</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>வெப்பநிலை</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>பயன்பாடு</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>கடிகார வேகம்</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>மொத்த மின்சக்தி</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU சுமை</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>செயல்பாடு</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>சுமை {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0} அளவீடு</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0} அனலாக் மீட்டர்</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>நேரலை</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>ஏற்றுகிறது...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>செலவு</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>பிளக்</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>ஆற்றல்</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>கட்டணம்</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>மதிப்பிட்ட நுகர்வு · PSU {0}%</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>நேரடி PSU உணரி</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/மணி</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/நாள்</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>மின் நுகர்வு</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>கணினி</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>திரை</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>மின்சக்தி போக்கு</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>உச்சம் {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>பயன்பாட்டில்</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>காலி</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>மொத்தம்</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>நினைவகம்</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>படிக்கிறது…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>கிடைப்பது</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>நினைவகப் போக்கு</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>நெட்வொர்க்</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>கீழ்</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>மேல்</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>அமர்வு</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>பதிவிறக்கம்</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>பதிவேற்றம்</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>அமர்வு {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>டேட்டா போக்கு</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>HotCPU தானாகத் தொடங்குவதை Windows தடுக்கிறது.
+
+Task Manager → Startup apps திறந்து HotCPU-ஐ இயக்கவும், அல்லது Settings → Apps → Startup இல் இயக்கவும்.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>உங்கள் நிறுவனத்தின் கொள்கை, Windows உடன் ஆப்ஸ் தொடங்குவதைத் தடுக்கிறது.
+
+இதை இயக்க உங்கள் IT நிர்வாகியைத் தொடர்புகொள்ளவும்.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>"Windows உடன் தொடங்கு" இயக்க முடியவில்லை. மீண்டும் முயலவும் அல்லது Windows Settings → Apps → Startup இல் நீங்களே அமைக்கவும்.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU தொடங்க முடியவில்லை. விவரங்கள் பதிவில் எழுதப்பட்டன: {0}</value>
+  </data>
+  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
+    <value>PawnIO இயக்கி பதிலளிக்கவில்லை</value>
+  </data>
+  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
+    <value>PawnIO நிறுவப்பட்டதாகத் தெரிகிறது, ஆனால் HotCPU இன்னும் CPU வெப்பநிலையைப் படிக்க முடியவில்லை.
+
+HotCPU-ஐ இப்போது மறுதொடக்கம் செய்ய "Yes", PawnIO-ஐ மீண்டும் நிறுவ "No", அல்லது மூட "Cancel" தேர்வுசெய்யவும்.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>இந்த PC இல் PawnIO இயக்கியின் பதிவு உள்ளது, ஆனால் அதன் சேவை இயங்கவில்லை (நிறுத்தப்பட்டது அல்லது முழுமையற்ற நிறுவல்).</value>
+  </data>
+  <data name="PawnIO_Install_Title" xml:space="preserve">
+    <value>PawnIO இயக்கியை நிறுவு</value>
+  </data>
+  <data name="PawnIO_Install_Text" xml:space="preserve">
+    <value>HotCPU அதிகாரப்பூர்வ PawnIO இயக்கியை (PawnIO_setup.exe, ~3 MB) github.com/namazso/PawnIO.Setup இலிருந்து பதிவிறக்கி பின்னணியில் நிறுவும்.
+
+இயக்கும் முன் HotCPU கோப்பின் SHA-256 மற்றும் டிஜிட்டல் கையொப்பத்தைச் சரிபார்க்கிறது. இயக்கியை நிறுவ Windows ஒருமுறை அனுமதி கேட்கும்; நிறுவல் வழிகாட்டி சாளரங்கள் இல்லை.
+
+PawnIO பதிவிறக்கப் பக்கத்தைத் திறந்து நீங்களே நிறுவ "No" தேர்வுசெய்யவும்.
+
+தொடரவா?</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO நிறுவப்பட்டது, ஆனால் இயக்கியை முழுமையாகச் செயல்படுத்த Windows மறுதொடக்கம் தேவை.
+
+Windows மறுதொடக்கத்திற்குப் பிறகு CPU வெப்பநிலை தானாகத் தோன்றும்.</value>
+  </data>
+  <data name="PawnIO_Active" xml:space="preserve">
+    <value>PawnIO நிறுவப்பட்டுள்ளது, CPU வெப்பநிலை இப்போது படிக்கப்படுகிறது.</value>
+  </data>
+  <data name="PawnIO_NeedRestart" xml:space="preserve">
+    <value>PawnIO நிறுவப்பட்டுள்ளது, ஆனால் இயக்கியைச் செயல்படுத்த HotCPU மறுதொடக்கம் தேவை.
+
+HotCPU-ஐ இப்போது மறுதொடக்கம் செய்யவா?</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>பதிவிறக்கிய PawnIO நிறுவி சரிபார்ப்பில் தோல்வியடைந்ததால் நீக்கப்பட்டது.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>PawnIO நிறுவியைப் பதிவிறக்க முடியவில்லை.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PawnIO நிறுவி பிழையைத் தெரிவித்தது.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>காரணம்: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>வெளியேறும் குறியீடு: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>வெளியேறும் குறியீடு இல்லை</value>
+  </data>
+  <data name="PawnIO_InstallManually" xml:space="preserve">
+    <value>அதிகாரப்பூர்வ பக்கத்திலிருந்து நீங்களே நிறுவலாம்.</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>மீண்டும் முயலலாம் அல்லது அதிகாரப்பூர்வ பக்கத்திலிருந்து நீங்களே நிறுவலாம்.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>பதிவிறக்கம் எதிர்பார்த்ததை விடப் பெரியது</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>இந்த வெளியீட்டிற்கு SHA-256 வெளியிடப்படவில்லை</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>கோப்பின் அளவு பொருந்தவில்லை</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>நிறுவியில் சரியான கையொப்பம் இல்லை</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>நிறுவல் முடிந்தது, ஆனால் PawnIO இன்னும் கண்டறியப்படவில்லை</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU பெஞ்ச்மார்க்</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>எஞ்சினைச் சரிபார்க்கிறது…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>எல்லா கோர்களிலும் 30 விநாடி 3D ரே டிரேசிங் · 1.0k = 1,000 அப்போலோ கணினிகள்.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>சோதனையைத் தொடங்கு</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>வெளியிடு</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>தரவரிசை</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>நகலெடு</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>ஆயிற்று!</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>கோப்புறை</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>அழி</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>வெளியிட்டால் உங்கள் மதிப்பெண் அடையாளமற்ற வன்பொருள் ID உடன் {0} இல் பகிரப்படும்.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>உங்கள் கடைசி முடிவு, இனி தரவரிசையில் சேராத பழைய சோதனையின் முடிவு. வெளியிட சோதனையை மீண்டும் இயக்கவும்.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>சமீபத்திய சோதனைகள்</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>தரவரிசை சுயவிவரம்</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>காட்சிப் பெயர் (காலியாக இருந்தால் முதல் பதிவேற்றத்தில் கேட்கப்படும்)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>எ.கா. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>பெஞ்ச்மார்க் திறந்துள்ளது</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>பெஞ்ச்மார்க் சாளரம் திறந்துள்ளது. பந்தயம் முடிந்தவுடன் ஒவ்வொரு முடிவும் இங்கே தோன்றும்.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>எஞ்சின் தயார்</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>எஞ்சின் இல்லை</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>benchmark கோப்புறையில் hotcpu-benchmark.exe உருவாக்கவும் ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>வெளியிடுகிறது…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>{0} இல் இந்த PC பதிவைச் சரிபார்க்கிறது…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>{0} மதிப்பெண்ணைப் புதுப்பிக்கிறது…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>வெளியீடு ரத்து செய்யப்பட்டது.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>மதிப்பெண்ணை {0} இல் பதிவேற்றுகிறது…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>{0} எனப் புதுப்பிக்கப்பட்டது · இடம் {1} · சிறந்தது {2}k · கடைசி {3}k Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>{0} என வெளியிடப்பட்டது · இடம் {1} · சிறந்தது {2}k · கடைசி {3}k Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>பதிவேற்றம் தோல்வி: {0}</value>
+  </data>
+  <data name="Bench_ChooseName" xml:space="preserve">
+    <value>தரவரிசைக்கான பெயரைத் தேர்வுசெய்க</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>இந்த PC இலிருந்து முதல் வெளியீடு!
+{0} இல் தோன்ற ஒரு பெயரை உள்ளிடவும்:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>அனுப்பு</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>இன்னும் முடிவு இல்லை</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>எல்லா த்ரெட்களிலும் 30 விநாடி CPU பந்தயத்தைத் தொடங்க "சோதனையைத் தொடங்கு" கிளிக் செய்யவும்.
+HotCPU மதிப்பெண், உச்ச வெப்பநிலை, CPU மின்சக்தியைத் தானாகப் பதிவுசெய்யும்.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>சிறந்த அப்போலோ திறன்</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>கடைசி: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>உச்சம் {0}  (சராசரி {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} மாதிரிகள்</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>முதல் சோதனைக்குப் பிறகு வரலாறு இங்கே தோன்றும்.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>அப்போலோ நிலவுக் கணினிகள்</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>சுமார் {0} அப்போலோ நிலவுக் கணினிகளின் (AGC 1969) கணிப்புத் திறன்.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>சிறிய சாதனம்</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>அன்றாட லேப்டாப்</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>வழக்கமான டெஸ்க்டாப்</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>உயர்நிலை டெஸ்க்டாப்</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>ஒர்க்ஸ்டேஷன் வகை</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>மிக அதிக கோர்கள்</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>கால அளவு</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>மாதிரிகள்</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU மின்சக்தி</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>முடிந்தது</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>பெஞ்ச்மார்க் இல்லை</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>HotCPU பெஞ்ச்மார்க் நிரல் கிடைக்கவில்லை.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>பெஞ்ச்மார்க்கைத் தொடங்க முடியவில்லை:
+{0}</value>
+  </data>
 </root>

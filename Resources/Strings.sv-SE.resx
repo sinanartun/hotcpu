@@ -237,4 +237,710 @@ Eftersom PawnIO begränsar maskinvaruåtkomsten till administratörsprocesser m�
 
 Vill du starta om HotCPU som administratör nu?</value>
   </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Widgetar</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Skrivbordswidgetar</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU-widget</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU-widget</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM-widget</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Nätverkswidget</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Sessionskostnadswidget</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Sessionskostnad</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Teckensnitt i fältet</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Temperaturgränser</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Varm</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Het</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Kritisk</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Välj en widgetstil (klicka för förhandsvisning):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Opacitet:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Återställ positioner</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Alltid överst</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Lås position</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Lås widgetarnas position</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Mjuka animationer</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Dölj i appar / spel i helskärm</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Inställningar för sessionskostnad</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Pris / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Valuta:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Extra (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>PSU-effektivitet:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Skärmar:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Uppdatera</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Inga skärmar hittades</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W för en 27"-LED-skärm, 40-60 W för stora / HDR-skärmar.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Widgetstil</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Dölj widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Nollställ session</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Nollställ sessionstrafik</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento-kort</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Rund mätare</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Dubbel cockpit</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Ringmatris</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Analog nål</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Histogramkort</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Staplade fält</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Retroprickar</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Schweizisk stil</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Sci-fi-HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Bred banner</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Vertikal pelare</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Kompakt remsa</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Minimal HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMP</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>LAST</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREK</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>EFF</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Last</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Klocka</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Effekt</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Användning</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Klockfrekvens</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Total effekt</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU-last</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Aktivitet</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>{0} last</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0}-telemetri</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>Analog {0}-mätare</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Läser in...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Kostnad</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Uttag</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Energi</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Pris</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Beräknad effekt · {0} % PSU</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Direkt PSU-sensor</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/tim</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/dag</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Effekt i uttag</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Skärm</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Effekt</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Topp {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Används</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Ledigt</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Totalt</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Minne</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Läser…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Tillgängligt</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Minne</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Nätverk</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Ned</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Upp</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Nedladdning</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Uppladdning</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Session {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Trafik</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows hindrar HotCPU från att starta automatiskt.
+
+Öppna Aktivitetshanteraren → Autostartappar och aktivera HotCPU, eller aktivera det i Inställningar → Appar → Autostart.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Din organisations princip hindrar appar från att starta med Windows.
+
+Kontakta IT-administratören för att tillåta detta.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Det gick inte att aktivera "Starta med Windows". Försök igen eller ställ in det manuellt i Windows-inställningar → Appar → Autostart.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU kunde inte starta. Detaljerna finns i loggen: {0}</value>
+  </data>
+  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
+    <value>PawnIO-drivrutinen svarar inte</value>
+  </data>
+  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
+    <value>PawnIO verkar vara installerat, men HotCPU kan fortfarande inte läsa CPU-temperaturen.
+
+Välj Ja för att starta om HotCPU nu, Nej för att installera om PawnIO eller Avbryt för att stänga.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>En post för PawnIO-drivrutinen hittades på datorn, men tjänsten körs inte (stoppad eller ofullständig installation).</value>
+  </data>
+  <data name="PawnIO_Install_Title" xml:space="preserve">
+    <value>Installera PawnIO-drivrutinen</value>
+  </data>
+  <data name="PawnIO_Install_Text" xml:space="preserve">
+    <value>HotCPU laddar ned den officiella PawnIO-drivrutinen (PawnIO_setup.exe, ~3 MB) från github.com/namazso/PawnIO.Setup och installerar den i bakgrunden.
+
+HotCPU kontrollerar nedladdningens SHA-256 och digitala signatur innan den körs. Windows ber dig en gång att godkänna installationen; det finns inga guidefönster att klicka igenom.
+
+Välj Nej för att öppna PawnIO:s nedladdningssida och installera den själv.
+
+Fortsätta?</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO har installerats, men Windows måste startas om för att drivrutinen ska aktiveras.
+
+CPU-temperaturerna visas automatiskt när du har startat om Windows.</value>
+  </data>
+  <data name="PawnIO_Active" xml:space="preserve">
+    <value>PawnIO är installerat och CPU-temperaturen läses nu.</value>
+  </data>
+  <data name="PawnIO_NeedRestart" xml:space="preserve">
+    <value>PawnIO är installerat, men HotCPU måste startas om för att aktivera drivrutinen.
+
+Starta om HotCPU nu?</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Det nedladdade PawnIO-installationsprogrammet klarade inte kontrollen och togs bort.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Det gick inte att ladda ned PawnIO-installationsprogrammet.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PawnIO-installationsprogrammet rapporterade ett fel.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Orsak: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Slutkod: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Ingen slutkod rapporterades</value>
+  </data>
+  <data name="PawnIO_InstallManually" xml:space="preserve">
+    <value>Du kan installera det manuellt från den officiella sidan.</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Du kan försöka igen eller installera det manuellt från den officiella sidan.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Nedladdningen är större än väntat</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Ingen SHA-256-summa har publicerats för versionen</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Filstorleken stämmer inte</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Installationsprogrammet saknar giltig signatur</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Installationen är klar, men PawnIO hittas fortfarande inte</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU-benchmark</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Kontrollerar motorn…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30 sekunders 3D-strålspårning på alla kärnor · 1,0k = 1 000 Apollo-datorer.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Starta test</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Publicera</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Topplista</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopiera</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Kopierat!</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Mapp</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Rensa</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Publicera delar din poäng på {0} med ett anonymt maskinvaru-ID.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Ditt senaste resultat kommer från ett äldre test som inte längre rankas. Kör testet igen för att publicera.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Senaste testerna</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Profil på topplistan</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Visningsnamn (efterfrågas vid första uppladdningen om det är tomt)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>t.ex. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Benchmark öppen</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Benchmarkfönstret är öppet. Varje resultat visas här så snart loppet är klart.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Motorn redo</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Motorn saknas</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Bygg hotcpu-benchmark.exe i mappen benchmark ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Publicerar…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Kontrollerar datorns registrering på {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Uppdaterar poängen för {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Publiceringen avbröts.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Laddar upp poängen till {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Uppdaterad som {0} · Plats {1} · Bästa {2}k · Senaste {3}k Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Publicerad som {0} · Plats {1} · Bästa {2}k · Senaste {3}k Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Uppladdningen misslyckades: {0}</value>
+  </data>
+  <data name="Bench_ChooseName" xml:space="preserve">
+    <value>Välj ett namn till topplistan</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Första publiceringen från den här datorn!
+Ange ett namn som visas på {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Publicera</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Inget resultat ännu</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Klicka på "Starta test" för ett 30 sekunder långt CPU-lopp på alla trådar.
+HotCPU sparar poäng, högsta temperatur och CPU-effekt automatiskt.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Bästa Apollo-kraft</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Senaste: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Topp {0}  (medel {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} sampel</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Historiken visas här efter ditt första test.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo-måndatorer</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Beräkningskraft som cirka {0} Apollo-måndatorer (AGC, 1969).</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Kompakt enhet</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Vardagslaptop</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Vanlig stationär dator</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Kraftfull stationär dator</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Arbetsstationsklass</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Extremt många kärnor</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Tid</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Sampel</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU-effekt</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Klart</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Benchmark hittades inte</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>HotCPU:s benchmarkprogram hittades inte.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Det gick inte att starta benchmark:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Kör</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Klart</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Kör flerkärnigt test ({0} s) på {1} trådar…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Klart · {0} · sparat</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Klart · {0} · kunde inte sparas: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Ange ett användarnamn för att ladda upp resultatet.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Laddar upp resultatet…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Publicerat på {0} · Plats {1} · Bästa {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Uppdaterat på {0} · Plats {1} · Bästa {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Uppladdningen lyckades.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Användarnamn</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Ange ditt användarnamn</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Ett användarnamn krävs för att ladda upp resultatet.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Laddar upp…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Ladda upp (inte konfigurerat)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Ladda upp resultat</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D-strålspårning</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Tryck på {0} nedan för att starta CPU-testet på {1} sekunder</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Kör igen</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Starta loppet</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Apollo-kraft</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Testdetaljer</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Kärnor</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Kapacitet</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0} mn sampel/s ({1} mn totalt)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D-strålspårning (alla kärnor)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Förlopp</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Förfluten tid</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>{0} s kvar</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Spårade strålar</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Redo att testa</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Kör {0} sekunder 3D-strålspårning på varje CPU-tråd och mäter din CPU i Apollo-måndatorer (AGC, 1969).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Trådar</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Referensskala</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Modern stationär CPU</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Arbetsstation med extremt många kärnor</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0} mn strålar/s</value>
+  </data>
+  <data name="BenchWin_Comparison" xml:space="preserve">
+    <value>Jämförelse med 1 000 Apollo-datorer</value>
+  </data>
+  <data name="BenchWin_You" xml:space="preserve">
+    <value>Du</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Ny etta!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>På pallen!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Poängen uppdaterad!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Poängen publicerad!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Plats {0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Bästa {0} · Senaste {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Ditt resultat finns nu på {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Visa topplistan</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Din dator har kraften hos cirka {0} Apollo-måndatorer (Apollo Guidance Computer, 1969) som arbetar tillsammans.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Inget mätbart arbete utfördes i det här testet.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Första uppladdningen från den här datorn. Ange ett användarnamn ovan.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Servern svarade HTTP {0}: {1}</value>
+  </data>
 </root>

@@ -237,4 +237,710 @@ Karena PawnIO membatasi akses perangkat keras hanya untuk proses Administrator, 
 
 Mulai ulang HotCPU sebagai Administrator sekarang?</value>
   </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Widget</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Widget Desktop</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>Widget CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>Widget GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>Widget RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Widget Jaringan</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Widget Biaya Sesi</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Biaya Sesi</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Font Teks Baki</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Ambang Suhu</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Hangat</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Panas</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Kritis</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Pilih gaya widget (klik untuk pratinjau langsung):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Opasitas:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Atur ulang posisi</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Selalu di atas</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Kunci posisi</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Kunci posisi widget</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Animasi halus</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Sembunyikan di aplikasi / game layar penuh</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Pengaturan biaya sesi</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Tarif / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Mata uang:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Tambahan (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Efisiensi PSU:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Monitor:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Segarkan</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Tidak ada monitor terdeteksi</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W untuk monitor LED 27", 40-60 W untuk layar besar / HDR.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Gaya widget</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Sembunyikan widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Atur ulang sesi</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Atur ulang lalu lintas sesi</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Kartu Bento</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Pengukur Bulat</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Kokpit Ganda</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Matriks Cincin</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Jarum Analog</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Histogram</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Batang Bertumpuk</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Titik Retro</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Gaya Swiss</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>HUD Fiksi Ilmiah</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Banner Lebar</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Pilar Vertikal</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Strip Ringkas</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>HUD Minimal</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>SUHU</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>BEBAN</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREK</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>DAYA</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Beban</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Clock</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Daya</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Suhu</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Penggunaan</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Kecepatan clock</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Daya total</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>Beban GPU</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Aktivitas</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>Beban {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>Telemetri {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>Meter Analog {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Langsung</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Memuat...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Biaya</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Listrik</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Energi</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Tarif</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Perkiraan daya · PSU {0}%</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Sensor PSU langsung</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/jam</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/hari</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Daya listrik</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Layar</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Tren daya</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Puncak {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Terpakai</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Bebas</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Memori</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Membaca…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Tersedia</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Tren memori</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Jaringan</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Unduh</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Unggah</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Sesi</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Unduh</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Unggah</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Sesi {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Lalu lintas</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows memblokir HotCPU agar tidak mulai otomatis.
+
+Buka Task Manager → Aplikasi startup lalu aktifkan HotCPU, atau aktifkan di Pengaturan → Aplikasi → Startup.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Kebijakan organisasi Anda mencegah aplikasi mulai bersama Windows.
+
+Hubungi administrator TI untuk mengaktifkannya.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Tidak dapat mengaktifkan "Mulai bersama Windows". Coba lagi atau atur secara manual di Pengaturan Windows → Aplikasi → Startup.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU gagal dimulai. Rinciannya ditulis ke log: {0}</value>
+  </data>
+  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
+    <value>Driver PawnIO tidak merespons</value>
+  </data>
+  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
+    <value>PawnIO tampaknya sudah terinstal, tetapi HotCPU masih tidak dapat membaca suhu CPU.
+
+Pilih Ya untuk memulai ulang HotCPU sekarang, Tidak untuk menginstal ulang PawnIO, atau Batal untuk menutup.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>Entri driver PawnIO ditemukan di PC ini, tetapi layanannya tidak berjalan (berhenti atau instalasi tidak lengkap).</value>
+  </data>
+  <data name="PawnIO_Install_Title" xml:space="preserve">
+    <value>Instal driver PawnIO</value>
+  </data>
+  <data name="PawnIO_Install_Text" xml:space="preserve">
+    <value>HotCPU akan mengunduh driver PawnIO resmi (PawnIO_setup.exe, ~3 MB) dari github.com/namazso/PawnIO.Setup dan menginstalnya di latar belakang.
+
+HotCPU memeriksa SHA-256 dan tanda tangan digital unduhan sebelum menjalankannya. Windows akan meminta persetujuan Anda satu kali; tidak ada jendela panduan instalasi.
+
+Pilih Tidak untuk membuka halaman unduhan PawnIO dan menginstalnya sendiri.
+
+Lanjutkan?</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO telah terinstal, tetapi Windows perlu dimulai ulang untuk mengaktifkan driver.
+
+Suhu CPU akan muncul otomatis setelah Windows dimulai ulang.</value>
+  </data>
+  <data name="PawnIO_Active" xml:space="preserve">
+    <value>PawnIO sudah terinstal dan suhu CPU kini terbaca.</value>
+  </data>
+  <data name="PawnIO_NeedRestart" xml:space="preserve">
+    <value>PawnIO sudah terinstal, tetapi HotCPU perlu dimulai ulang untuk mengaktifkan driver.
+
+Mulai ulang HotCPU sekarang?</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Penginstal PawnIO yang diunduh gagal diverifikasi dan telah dihapus.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Tidak dapat mengunduh penginstal PawnIO.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>Penginstal PawnIO melaporkan kesalahan.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Alasan: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Kode keluar: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Tidak ada kode keluar yang dilaporkan</value>
+  </data>
+  <data name="PawnIO_InstallManually" xml:space="preserve">
+    <value>Anda dapat menginstalnya secara manual dari halaman resmi.</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Anda dapat mencoba lagi atau menginstalnya secara manual dari halaman resmi.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Unduhan lebih besar dari yang diperkirakan</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Rilis ini tidak menerbitkan hash SHA-256</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Ukuran file tidak cocok</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Penginstal tidak memiliki tanda tangan yang sah</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Instalasi selesai, tetapi PawnIO masih tidak terdeteksi</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Benchmark CPU</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Memeriksa mesin…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Ray tracing 3D 30 detik di semua inti · 1,0k = 1.000 komputer Apollo.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Mulai tes</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Publikasikan</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Peringkat</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Disalin!</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Publikasikan membagikan skor Anda ke {0} dengan ID perangkat keras anonim.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Hasil terakhir Anda berasal dari benchmark lama yang tidak lagi diperingkat. Jalankan tes lagi untuk memublikasikan.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Tes terbaru</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Profil peringkat</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Nama tampilan (ditanyakan saat unggahan pertama jika kosong)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>mis. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Benchmark terbuka</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Jendela benchmark sedang terbuka. Setiap hasil muncul di sini begitu balapan selesai.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Mesin siap</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Mesin tidak ada</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Buat hotcpu-benchmark.exe di folder benchmark ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Mengirim…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Memeriksa pendaftaran PC di {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Memperbarui skor untuk {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Publikasi dibatalkan.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Mengunggah skor ke {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Diperbarui sebagai {0} · Peringkat {1} · Terbaik {2}k · Terakhir {3}k Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Dipublikasikan sebagai {0} · Peringkat {1} · Terbaik {2}k · Terakhir {3}k Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Gagal mengunggah: {0}</value>
+  </data>
+  <data name="Bench_ChooseName" xml:space="preserve">
+    <value>Pilih nama untuk peringkat</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Publikasi pertama dari PC ini!
+Masukkan nama yang tampil di {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Kirim</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Belum ada hasil</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Klik "Mulai tes" untuk memulai balapan CPU 30 detik di semua thread.
+HotCPU mencatat skor, suhu puncak, dan daya CPU secara otomatis.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Daya Apollo terbaik</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Terakhir: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Puncak {0}  (rata-rata {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} sampel</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Riwayat akan muncul di sini setelah tes pertama Anda.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Komputer Bulan Apollo</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Daya komputasi sekitar {0} Komputer Bulan Apollo (AGC 1969).</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Perangkat ringkas</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Laptop harian</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Desktop umum</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Desktop kelas atas</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Kelas workstation</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Multi-inti ekstrem</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Durasi</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Sampel</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Daya CPU</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Benchmark tidak ditemukan</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Program benchmark HotCPU tidak ditemukan.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Gagal memulai benchmark:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Balapan</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Siap</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Menjalankan tes multi-inti ({0} dtk) pada {1} thread…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Selesai · {0} · disimpan</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Selesai · {0} · gagal menyimpan: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Masukkan nama pengguna untuk mengunggah hasil ini.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Mengunggah hasil…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Dipublikasikan di {0} · Peringkat {1} · Terbaik {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Diperbarui di {0} · Peringkat {1} · Terbaik {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Berhasil diunggah.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Nama pengguna</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Masukkan nama pengguna Anda</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Nama pengguna diperlukan untuk mengunggah hasil.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Mengunggah…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Unggah (belum diatur)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Unggah hasil</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>Tampilan ray tracing 3D</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Tekan {0} di bawah untuk memulai tes CPU {1} detik</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Ulangi</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Mulai balapan</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Daya Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Rincian tes</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Inti</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Kecepatan</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0} jt sampel/dtk (total {1} jt)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>Ray tracing 3D (multi-inti)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Kemajuan</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Berlalu</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>sisa {0} dtk</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Sinar dihitung</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Siap untuk tes</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Menjalankan ray tracing 3D selama {0} detik di setiap thread dan menilai CPU Anda dalam Komputer Bulan Apollo (AGC 1969).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Prosesor</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Thread</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Skala acuan</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>CPU desktop modern</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Workstation multi-inti ekstrem</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0} jt sinar/dtk</value>
+  </data>
+  <data name="BenchWin_Comparison" xml:space="preserve">
+    <value>Perbandingan dengan 1.000 komputer Apollo</value>
+  </data>
+  <data name="BenchWin_You" xml:space="preserve">
+    <value>Anda</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Nomor 1 baru!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Naik podium!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Skor diperbarui!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Skor dipublikasikan!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Peringkat {0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Terbaik {0} · Terakhir {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Hasil Anda kini tampil di {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Lihat peringkat</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Komputer Anda setara dengan sekitar {0} Komputer Bulan Apollo (Apollo Guidance Computer 1969) yang bekerja bersama.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Tidak ada pekerjaan terukur yang selesai dalam tes ini.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Unggahan pertama dari PC ini. Masukkan nama pengguna di atas.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Server mengembalikan HTTP {0}: {1}</value>
+  </data>
 </root>

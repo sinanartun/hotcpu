@@ -237,4 +237,710 @@
 
 Перезапустити HotCPU від імені адміністратора зараз?</value>
   </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Віджети</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Віджети робочого столу</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>Віджет ЦП</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>Віджет ГП</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>Віджет ОЗП</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Віджет мережі</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Віджет вартості сеансу</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Вартість сеансу</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Шрифт у треї</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Пороги температури</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Теплий</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Гарячий</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Критичний</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Виберіть стиль віджета (натисніть для перегляду):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Щільність:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Скинути позиції</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Поверх усіх вікон</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Закріпити положення</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Закріпити віджети</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Плавна анімація</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Ховати в повноекранних програмах / іграх</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Налаштування вартості сеансу</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Ціна / кВт·год:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Валюта:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Інше (Вт):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>ККД блока жив.:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Монітори:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Оновити</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Монітори не знайдено</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 Вт для LED-монітора 27", 40-60 Вт для великих екранів / HDR.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Стиль віджета</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Сховати віджет</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Скинути сеанс</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Скинути трафік сеансу</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Картка Bento</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Кругла шкала</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Подвійна панель</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Матриця кілець</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Аналогова стрілка</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Гістограма</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Смуги</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Ретроточки</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Швейцарський стиль</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Фантастика HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Термінал</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Широкий банер</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Вертикальний стовп</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Компактна смуга</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Мінімальний HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>ТЕМП</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>НАВ.</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>ЧАСТ</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>ПОТ.</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Навантаження</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Частота</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Потужність</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Температура</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Використання</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Частота</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Загальна потужність</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>Навантаження ГП</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Активність</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>Навант. {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>Телеметрія {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>Аналогова шкала {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Наживо</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Завантаження...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Ціна</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Розетка</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Енергія</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Тариф</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Оцінка споживання · БЖ {0} %</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Прямий датчик БЖ</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/год</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/день</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>З розетки</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Екран</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Потужність</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Макс. {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Зайнято</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Вільно</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Усього</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Пам'ять</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Читання…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Доступно</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Пам'ять</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Мережа</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Вниз</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Вгору</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Сеанс</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Отримання</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Надсилання</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Сеанс {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Трафік</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows не дає HotCPU запускатися автоматично.
+
+Відкрийте Диспетчер завдань → Автозавантаження програм і увімкніть HotCPU або увімкніть його в розділі Параметри → Програми → Автозавантаження.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Політика вашої організації забороняє програмам запускатися разом із Windows.
+
+Щоб дозволити це, зверніться до ІТ-адміністратора.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Не вдалося ввімкнути «Запускати з Windows». Спробуйте ще раз або налаштуйте вручну в розділі Параметри Windows → Програми → Автозавантаження.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>Не вдалося запустити HotCPU. Подробиці записано в журнал: {0}</value>
+  </data>
+  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
+    <value>Драйвер PawnIO не відповідає</value>
+  </data>
+  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
+    <value>PawnIO, схоже, встановлено, але HotCPU досі не може прочитати температуру ЦП.
+
+Натисніть «Так», щоб перезапустити HotCPU, «Ні», щоб перевстановити PawnIO, або «Скасувати», щоб закрити вікно.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>На цьому комп'ютері знайдено запис драйвера PawnIO, але його служба не працює (зупинена або встановлення не завершено).</value>
+  </data>
+  <data name="PawnIO_Install_Title" xml:space="preserve">
+    <value>Встановлення драйвера PawnIO</value>
+  </data>
+  <data name="PawnIO_Install_Text" xml:space="preserve">
+    <value>HotCPU завантажить офіційний драйвер PawnIO (PawnIO_setup.exe, ~3 МБ) з github.com/namazso/PawnIO.Setup і встановить його у фоновому режимі.
+
+Перед запуском HotCPU перевіряє SHA-256 і цифровий підпис файлу. Windows один раз попросить підтвердити встановлення драйвера; вікон майстра не буде.
+
+Натисніть «Ні», щоб відкрити сторінку завантаження PawnIO і встановити його самостійно.
+
+Продовжити?</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO встановлено, але для завершення активації драйвера потрібно перезавантажити Windows.
+
+Температура ЦП з'явиться автоматично після перезавантаження.</value>
+  </data>
+  <data name="PawnIO_Active" xml:space="preserve">
+    <value>PawnIO встановлено, температура ЦП тепер зчитується.</value>
+  </data>
+  <data name="PawnIO_NeedRestart" xml:space="preserve">
+    <value>PawnIO встановлено, але для активації драйвера потрібно перезапустити HotCPU.
+
+Перезапустити HotCPU зараз?</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Завантажений інсталятор PawnIO не пройшов перевірку й був видалений.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Не вдалося завантажити інсталятор PawnIO.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>Інсталятор PawnIO повідомив про помилку.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Причина: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Код завершення: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Код завершення не отримано</value>
+  </data>
+  <data name="PawnIO_InstallManually" xml:space="preserve">
+    <value>Ви можете встановити його вручну з офіційної сторінки.</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Ви можете спробувати ще раз або встановити його вручну з офіційної сторінки.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Файл більший, ніж очікувалося</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Для цього випуску не опубліковано суму SHA-256</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Розмір файлу не збігається</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Інсталятор не має дійсного підпису</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Встановлення завершено, але PawnIO досі не виявлено</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Тест продуктивності ЦП</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Перевірка модуля…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30 с трасування променів 3D на всіх ядрах · 1,0k = 1000 комп'ютерів «Аполлон».</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Запустити тест</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Опублікувати</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Рейтинг</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Копія</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Готово!</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Очистити</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Під час публікації ваш результат з'явиться на {0} з анонімним ідентифікатором обладнання.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Останній результат отримано в старому тесті, який більше не бере участі в рейтингу. Запустіть тест ще раз, щоб опублікувати.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Останні тести</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Профіль у рейтингу</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Видиме ім'я (якщо порожнє, запитаємо під час першого надсилання)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>напр. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Тест відкрито</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Вікно тесту відкрито. Кожен результат з'являється тут одразу після завершення перегонів.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Модуль готовий</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Модуль не знайдено</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Зберіть hotcpu-benchmark.exe у папці benchmark ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Публікація…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Перевірка реєстрації комп'ютера на {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Оновлення результату для {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Публікацію скасовано.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Надсилання результату на {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Оновлено як {0} · Місце {1} · Найкращий {2}k · Останній {3}k Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Опубліковано як {0} · Місце {1} · Найкращий {2}k · Останній {3}k Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Не вдалося надіслати: {0}</value>
+  </data>
+  <data name="Bench_ChooseName" xml:space="preserve">
+    <value>Виберіть ім'я для рейтингу</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Перша публікація з цього комп'ютера!
+Введіть ім'я, яке побачать на {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Надіслати</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Результатів ще немає</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Натисніть «Запустити тест», щоб почати 30-секундні перегони ЦП на всіх потоках.
+HotCPU сам збереже результат, максимальну температуру та потужність ЦП.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Найкраща потужність Apollo</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Останній: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Макс. {0}  (сер. {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} вибірок</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Історія з'явиться тут після першого тесту.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>місячних комп'ютерів «Аполлон»</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Потужність приблизно {0} місячних комп'ютерів «Аполлон» (AGC, 1969).</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Компактний пристрій</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Звичайний ноутбук</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Звичайний ПК</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Потужний ПК</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Робоча станція</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Екстремальна багатоядерність</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Тривалість</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Вибірки</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Потужність ЦП</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Тест не знайдено</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Програму тесту HotCPU не знайдено.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Не вдалося запустити тест:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Перегони</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Готовий</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Триває багатоядерний тест ({0} с), потоків: {1}…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Готово · {0} · збережено</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Готово · {0} · не вдалося зберегти: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Введіть ім'я користувача, щоб надіслати результат.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Надсилання результату…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Опубліковано на {0} · Місце {1} · Найкращий {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Оновлено на {0} · Місце {1} · Найкращий {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Успішно надіслано.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Ім'я користувача</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Введіть ім'я користувача</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Щоб надіслати результат, потрібне ім'я користувача.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Надсилання…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Надіслати (не налаштовано)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Надіслати результат</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>Трасування променів 3D</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Натисніть «{0}» нижче, щоб почати {1}-секундний тест ЦП</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Ще раз</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Почати перегони</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Потужність Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Подробиці тесту</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Ядра</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Швидкість</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0} млн вибірок/с (усього {1} млн)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>Трасування променів 3D (усі ядра)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Перебіг тесту</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Минуло</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>лишилося {0} с</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Променів обчислено</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Усе готово до тесту</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Запускає {0}-секундне трасування променів 3D на кожному потоці й оцінює ЦП у місячних комп'ютерах «Аполлон» (AGC, 1969).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Процесор</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Потоки</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Шкала для порівняння</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Сучасний настільний ЦП</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Робоча станція з величезною кількістю ядер</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0} млн променів/с</value>
+  </data>
+  <data name="BenchWin_Comparison" xml:space="preserve">
+    <value>Порівняння з 1000 комп'ютерів «Аполлон»</value>
+  </data>
+  <data name="BenchWin_You" xml:space="preserve">
+    <value>Ви</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Новий лідер!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Ви в трійці найкращих!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Результат оновлено!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Результат опубліковано!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Місце {0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Найкращий {0} · Останній {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Ваш результат тепер на {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Відкрити рейтинг</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Ваш комп'ютер за потужністю дорівнює приблизно {0} місячних комп'ютерів «Аполлон» (Apollo Guidance Computer, 1969), що працюють разом.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>У цьому тесті не виконано вимірюваної роботи.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Перше надсилання з цього комп'ютера. Введіть ім'я користувача вище.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Сервер повернув HTTP {0}: {1}</value>
+  </data>
 </root>

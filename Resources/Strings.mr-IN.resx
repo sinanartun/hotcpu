@@ -237,4 +237,548 @@ PawnIO फक्त प्रशासक प्रक्रियांना �
 
 आता HotCPU प्रशासक म्हणून रीस्टार्ट करायचे का?</value>
   </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>विजेट</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>डेस्कटॉप विजेट</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU विजेट</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU विजेट</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM विजेट</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>नेटवर्क विजेट</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>सत्र खर्च विजेट</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>सत्राचा खर्च</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>ट्रेचा फॉन्ट</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>तापमान मर्यादा</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>कोमट</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>गरम</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>गंभीर</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>विजेटची शैली निवडा (थेट पाहण्यासाठी क्लिक करा):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>अपारदर्शकता:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>स्थाने रीसेट करा</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>नेहमी वर ठेवा</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>स्थान लॉक करा</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>विजेटचे स्थान लॉक करा</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>सहज ॲनिमेशन</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>फुलस्क्रीन ॲप / गेममध्ये लपवा</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>सत्र खर्च सेटिंग्ज</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>दर / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>चलन:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>अतिरिक्त (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>PSU क्षमता:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>मॉनिटर:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>रीफ्रेश</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>मॉनिटर आढळला नाही</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>27" LED मॉनिटरसाठी ~20-30 W, मोठ्या / HDR डिस्प्लेसाठी 40-60 W.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>थीम</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>विजेटची शैली</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>विजेट लपवा</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>सत्र रीसेट करा</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>सत्राचा डेटा रीसेट करा</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento कार्ड</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>गोल गेज</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>दुहेरी कॉकपिट</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>रिंग मॅट्रिक्स</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>ॲनालॉग काटा</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>हिस्टोग्राम कार्ड</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>स्टॅक बार</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>रेट्रो डॉट</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>स्विस शैली</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>साय-फाय HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>टर्मिनल</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>रुंद बॅनर</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>उभा स्तंभ</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>लहान पट्टी</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>साधा HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>ताप</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>लोड</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>वेग</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>पॉवर</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>लोड</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>क्लॉक</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>पॉवर</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>तापमान</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>वापर</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>क्लॉक वेग</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>पॅकेज पॉवर</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU लोड</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>क्रियाकलाप</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>लोड {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0} टेलिमेट्री</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0} ॲनालॉग मीटर</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>थेट</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>लोड होत आहे...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>खर्च</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>सॉकेट</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>ऊर्जा</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>दर</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>अंदाजे वापर · PSU {0}%</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>थेट PSU सेन्सर</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/तास</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/दिवस</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>वीज वापर</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>सिस्टम</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>डिस्प्ले</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>पॉवर कल</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>कमाल {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>वापरात</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>मोकळी</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>एकूण</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>मेमरी</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>वाचत आहे…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>उपलब्ध</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>मेमरी कल</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>नेटवर्क</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>डाउन</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>अप</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>सत्र</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>डाउनलोड</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>अपलोड</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>सत्र {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>ट्रॅफिक कल</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows HotCPU ला आपोआप सुरू होण्यापासून रोखत आहे.
+
+Task Manager → Startup apps उघडून HotCPU चालू करा, किंवा ते Settings → Apps → Startup मध्ये चालू करा.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>तुमच्या संस्थेचे धोरण ॲप्सना Windows सोबत सुरू होऊ देत नाही.
+
+हे चालू करण्यासाठी तुमच्या IT प्रशासकाशी संपर्क साधा.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>"Windows सोबत सुरू करा" चालू करता आले नाही. पुन्हा प्रयत्न करा किंवा Windows Settings → Apps → Startup मध्ये स्वतः सेट करा.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU सुरू झाले नाही. तपशील लॉगमध्ये लिहिले आहेत: {0}</value>
+  </data>
+  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
+    <value>PawnIO ड्रायव्हर प्रतिसाद देत नाही</value>
+  </data>
+  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
+    <value>PawnIO इंस्टॉल असल्याचे दिसते, पण HotCPU अजूनही CPU तापमान वाचू शकत नाही.
+
+HotCPU आता रीस्टार्ट करण्यासाठी "Yes", PawnIO पुन्हा इंस्टॉल करण्यासाठी "No", किंवा बंद करण्यासाठी "Cancel" निवडा.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>या PC वर PawnIO ड्रायव्हरची नोंद आढळली, पण ड्रायव्हर सेवा चालू नाही (थांबलेली किंवा अपूर्ण इंस्टॉल).</value>
+  </data>
+  <data name="PawnIO_Install_Title" xml:space="preserve">
+    <value>PawnIO ड्रायव्हर इंस्टॉल करा</value>
+  </data>
+  <data name="PawnIO_Install_Text" xml:space="preserve">
+    <value>HotCPU अधिकृत PawnIO ड्रायव्हर (PawnIO_setup.exe, ~3 MB) github.com/namazso/PawnIO.Setup वरून डाउनलोड करून पार्श्वभूमीत इंस्टॉल करेल.
+
+चालवण्यापूर्वी HotCPU फाइलचे SHA-256 आणि डिजिटल स्वाक्षरी तपासते. Windows ड्रायव्हर इंस्टॉल करण्याची परवानगी एकदा विचारेल; विझार्डच्या विंडो नाहीत.
+
+PawnIO चे डाउनलोड पान उघडून स्वतः इंस्टॉल करण्यासाठी "No" निवडा.
+
+पुढे जायचे?</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO इंस्टॉल झाले, पण ड्रायव्हर पूर्णपणे सक्रिय करण्यासाठी Windows रीस्टार्ट करणे आवश्यक आहे.
+
+Windows रीस्टार्ट केल्यानंतर CPU तापमान आपोआप दिसेल.</value>
+  </data>
+  <data name="PawnIO_Active" xml:space="preserve">
+    <value>PawnIO इंस्टॉल आहे आणि CPU तापमान आता वाचले जात आहे.</value>
+  </data>
+  <data name="PawnIO_NeedRestart" xml:space="preserve">
+    <value>PawnIO इंस्टॉल आहे, पण ड्रायव्हर सक्रिय करण्यासाठी HotCPU रीस्टार्ट करणे आवश्यक आहे.
+
+HotCPU आता रीस्टार्ट करायचे?</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>डाउनलोड केलेला PawnIO इंस्टॉलर पडताळणीत अयशस्वी झाला आणि काढून टाकला.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>PawnIO इंस्टॉलर डाउनलोड करता आला नाही.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PawnIO इंस्टॉलरने त्रुटी नोंदवली.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>कारण: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>एक्झिट कोड: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>एक्झिट कोड मिळाला नाही</value>
+  </data>
+  <data name="PawnIO_InstallManually" xml:space="preserve">
+    <value>तुम्ही तो अधिकृत पानावरून स्वतः इंस्टॉल करू शकता.</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>तुम्ही पुन्हा प्रयत्न करू शकता किंवा तो अधिकृत पानावरून स्वतः इंस्टॉल करू शकता.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>डाउनलोड अपेक्षेपेक्षा मोठे आहे</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>या आवृत्तीसाठी SHA-256 प्रकाशित केलेले नाही</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>फाइलचा आकार जुळत नाही</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>इंस्टॉलरवर वैध स्वाक्षरी नाही</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>इंस्टॉलर पूर्ण झाला, पण PawnIO अजूनही आढळले नाही</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU बेंचमार्क</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>इंजिन तपासत आहे…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>सर्व कोअरवर 30 सेकंदांचे 3D रे ट्रेसिंग · 1.0k = 1,000 अपोलो संगणक.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>चाचणी सुरू करा</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>प्रकाशित करा</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>लीडरबोर्ड</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>कॉपी</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>झाले!</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>फोल्डर</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>साफ करा</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>प्रकाशित केल्यास तुमचा स्कोअर एका निनावी हार्डवेअर ID सह {0} वर शेअर होतो.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>तुमचा शेवटचा निकाल जुन्या बेंचमार्कचा आहे ज्याला आता क्रमांक दिला जात नाही. प्रकाशित करण्यासाठी चाचणी पुन्हा चालवा.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>अलीकडील चाचण्या</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>लीडरबोर्ड प्रोफाइल</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>दिसणारे नाव (रिकामे असल्यास पहिल्या अपलोडवेळी विचारले जाईल)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>उदा. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>बेंचमार्क उघडे आहे</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>बेंचमार्क विंडो उघडी आहे. शर्यत संपताच प्रत्येक निकाल येथे दिसतो.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>इंजिन तयार</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>इंजिन नाही</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>benchmark फोल्डरमध्ये hotcpu-benchmark.exe तयार करा ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>प्रकाशित होत आहे…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>{0} वर या PC ची नोंदणी तपासत आहे…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>{0} चा स्कोअर अपडेट होत आहे…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>प्रकाशन रद्द केले.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>स्कोअर {0} वर अपलोड होत आहे…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>{0} नावाने अपडेट · क्रमांक {1} · सर्वोत्तम {2}k · शेवटचा {3}k Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>{0} नावाने प्रकाशित · क्रमांक {1} · सर्वोत्तम {2}k · शेवटचा {3}k Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>अपलोड अयशस्वी: {0}</value>
+  </data>
+  <data name="Bench_ChooseName" xml:space="preserve">
+    <value>लीडरबोर्डसाठी नाव निवडा</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>या PC वरून पहिले प्रकाशन!
+{0} वर दिसण्यासाठी नाव टाका:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>पाठवा</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>अजून निकाल नाही</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>सर्व थ्रेडवर 30 सेकंदांची CPU शर्यत सुरू करण्यासाठी "चाचणी सुरू करा" वर क्लिक करा.
+HotCPU स्कोअर, कमाल तापमान आणि CPU पॉवर आपोआप नोंदवते.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>सर्वोत्तम अपोलो पॉवर</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>शेवटचा: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>कमाल {0}  (सरासरी {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} नमुने</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>पहिल्या चाचणीनंतर इतिहास येथे दिसेल.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>अपोलो चांद्र संगणक</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>सुमारे {0} अपोलो चांद्र संगणकांइतकी (AGC 1969) संगणन शक्ती.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>लहान उपकरण</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>रोजचा लॅपटॉप</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>सामान्य डेस्कटॉप</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>शक्तिशाली डेस्कटॉप</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>वर्कस्टेशन श्रेणी</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>अत्यंत मल्टी-कोअर</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>कालावधी</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>नमुने</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU पॉवर</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>पूर्ण</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>बेंचमार्क सापडले नाही</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>HotCPU बेंचमार्क प्रोग्राम सापडला नाही.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>बेंचमार्क सुरू करता आले नाही:
+{0}</value>
+  </data>
 </root>

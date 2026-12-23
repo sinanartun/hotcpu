@@ -10,6 +10,8 @@ namespace HotCPU.Tests
     {
         private static readonly ResourceManager Resources = new("HotCPU.Resources.Strings", typeof(LocalizationService).Assembly);
 
+        private static readonly string[] EnglishBenchmarkWindow = { "hi-IN", "bn-BD", "pa-IN", "ta-IN", "te-IN", "mr-IN" };
+
         public static IEnumerable<object[]> TranslatedCultures =>
             LocalizationService.SupportedCultures.Where(c => c != "en-US").Select(c => new object[] { c });
 
@@ -27,7 +29,9 @@ namespace HotCPU.Tests
             var english = Load(CultureInfo.InvariantCulture);
             var translated = Load(CultureInfo.GetCultureInfo(code));
 
-            Assert.Equal(english.Keys.OrderBy(k => k), translated.Keys.OrderBy(k => k));
+            // The benchmark window cannot draw these scripts, so it stays English for them.
+            var expected = english.Keys.Where(k => !k.StartsWith("BenchWin_") || !EnglishBenchmarkWindow.Contains(code));
+            Assert.Equal(expected.OrderBy(k => k), translated.Keys.OrderBy(k => k));
             Assert.All(translated, entry => Assert.False(string.IsNullOrWhiteSpace(entry.Value), entry.Key));
             Assert.NotEqual(english["Common_Save"], translated["Common_Save"]);
             Assert.NotEqual(english["SettingsForm_General_Theme_Dark"], translated["SettingsForm_General_Theme_Dark"]);

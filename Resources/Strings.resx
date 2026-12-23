@@ -237,6 +237,712 @@ Because PawnIO restricts hardware access to Administrator processes, HotCPU need
 
 Restart HotCPU as Administrator now?</value>
   </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Widgets</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Desktop Widgets</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU Widget</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU Widget</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM Widget</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Network Widget</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Session Cost Widget</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Session Cost</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Tray Text Font</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Temperature Thresholds</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Hot</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Critical</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Choose a Widget Style (click to preview live):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Opacity:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Reset Positions</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Always on Top</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Lock Position</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Lock Widget Position</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Smooth gauge &amp; bar animations</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Auto-hide in fullscreen apps / games</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Session Cost Settings</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Rate / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Currency:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Overhead (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>PSU Efficiency:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Monitors:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>No monitors detected</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W for a 27" LED monitor, 40-60 W for large / HDR displays.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Widget Style</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Hide Widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Reset Session</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Reset Session Traffic</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento Card</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Radial Gauge</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Dual Cockpit</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Ring Matrix</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Analog Needle</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Histogram Card</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Stacked Bars</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Retro Dot</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Swiss Editorial</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Sci-Fi HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Wide Banner</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Vertical Pillar</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Compact Strip</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Minimal HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMP</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>LOAD</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREQ</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>PWR</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Clock</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Power</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Temperature</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Utilization</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Clock Speed</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Package Power</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU Load</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>{0} Load</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0} Telemetry</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0} Analog Meter</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Wall</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Energy</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Rate</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Est. Wall Draw · {0}% PSU</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Direct PSU Sensor</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/hr</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/day</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Wall Power</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Power Trend</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Peak {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>In Use</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Reading…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Memory Trend</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Up</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Session {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Traffic Trend</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows is blocking HotCPU from starting automatically.
+
+Open Task Manager → Startup apps and enable HotCPU, or enable it in Settings → Apps → Startup.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Your organization's policy prevents apps from starting with Windows.
+
+Contact your IT administrator to enable this.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Could not enable 'Start with Windows'. Please try again or set it manually from Windows Settings → Apps → Startup.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU failed to start. Details were written to the log in {0}</value>
+  </data>
+  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
+    <value>PawnIO driver not responding</value>
+  </data>
+  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
+    <value>PawnIO appears to be installed, but HotCPU still cannot read your CPU temperature.
+
+Choose Yes to restart HotCPU now, No to reinstall PawnIO, or Cancel to close.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>A PawnIO driver entry was found on this PC, but the driver service is not running (stopped or incomplete install).</value>
+  </data>
+  <data name="PawnIO_Install_Title" xml:space="preserve">
+    <value>Install PawnIO driver</value>
+  </data>
+  <data name="PawnIO_Install_Text" xml:space="preserve">
+    <value>HotCPU will download the official PawnIO driver (PawnIO_setup.exe, ~3 MB) from github.com/namazso/PawnIO.Setup and install it silently.
+
+HotCPU checks the download's SHA-256 and its digital signature before running it. Windows will ask you once to approve the driver installation - no wizard windows to click through.
+
+Choose No to open the PawnIO download page and install it yourself.
+
+Continue?</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO was installed, but Windows requires a reboot to finish activating the driver.
+
+CPU temperatures will appear automatically after you restart Windows.</value>
+  </data>
+  <data name="PawnIO_Active" xml:space="preserve">
+    <value>PawnIO is installed and CPU temperature readings are now active.</value>
+  </data>
+  <data name="PawnIO_NeedRestart" xml:space="preserve">
+    <value>PawnIO is installed, but HotCPU needs to restart to activate the driver.
+
+Restart HotCPU now?</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>The downloaded PawnIO installer failed verification and was discarded.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Could not download the PawnIO installer.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>The PawnIO installer reported an error.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Reason: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Exit code: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>No exit code reported</value>
+  </data>
+  <data name="PawnIO_InstallManually" xml:space="preserve">
+    <value>You can install it manually from the official page.</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>You can retry or install it manually from the official page.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>The download is larger than expected</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>The release did not publish a SHA-256 digest</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>File size mismatch</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>The installer is not validly signed</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>The installer finished, but PawnIO is still not detected</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU Benchmark</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Checking engine…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30-second multi-core 3D ray-trace · 1.0k = 1,000 Apollo Computers.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Run Benchmark</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Publish Score</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Leaderboard</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Copied!</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Publish shares your score to {0} using an anonymous hardware ID.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Your latest result is from an older benchmark that is no longer ranked. Run the benchmark again to publish.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Recent Runs</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Leaderboard Profile</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Display Name (asked automatically on first upload if left blank)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>e.g. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Benchmark Open</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>The benchmark window is open. Each result appears here as soon as its race finishes.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Engine Ready</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Engine Missing</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Build hotcpu-benchmark.exe in the benchmark folder ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Publishing…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Checking machine registration on {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Updating score for {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Publish cancelled.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Uploading score to {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Updated as {0} · Rank #{1} · Best {2}k · Last {3}k Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Published as {0} · Rank #{1} · Best {2}k · Last {3}k Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Upload failed: {0}</value>
+  </data>
+  <data name="Bench_ChooseName" xml:space="preserve">
+    <value>Choose Leaderboard Username</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>First time publishing from this PC!
+Enter a username to appear on {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>No Benchmark Result Yet</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Click Run Benchmark to start a 30-second multi-threaded CPU race.
+HotCPU will automatically record your score, peak temperature, and CPU power.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Best Apollo Power</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Last: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Peak {0}  (Avg {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} samples</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Run history will appear here after your first benchmark.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon Computers</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>About {0} Apollo Moon Computers (1969 AGC) of compute power.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Compact Device</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Everyday Laptop</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Mainstream Desktop</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>High-End Desktop</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Workstation Class</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Extreme Multi-Core</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Samples</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU Power</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Finished</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Benchmark Not Found</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>The HotCPU benchmark program was not found.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Failed to start benchmark:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Racing</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Running multi-core benchmark ({0}s) across {1} threads…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Finished · {0} · saved</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Finished · {0} · save failed: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Enter a username to upload this result.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Uploading benchmark result…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Published on {0} · Rank #{1} · Best {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Updated on {0} · Rank #{1} · Best {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Uploaded successfully.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Enter your username</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>A username is required to upload your result.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Uploading…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Upload (not configured)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Upload Result</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D Ray-Trace Showcase</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Press {0} below to begin the {1}-second CPU benchmark</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Run Again</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Start Race</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Apollo Power</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Run Details</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Throughput</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M samples/s ({1}M total)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D Ray-Trace (Multi-Core)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Elapsed</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>{0}s left</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Rays traced</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Ready to Benchmark</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Runs a {0}-second 3D ray-trace on every CPU thread and scores your CPU in Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Reference Scale</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Modern desktop CPU</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Extreme multi-core workstation</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M rays/s</value>
+  </data>
+  <data name="BenchWin_Comparison" xml:space="preserve">
+    <value>Comparison vs 1,000 Apollo Computers</value>
+  </data>
+  <data name="BenchWin_You" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>New #1 Leader!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Podium Finish!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Score Updated!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Score Published!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Rank #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Best {0} · Last {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Your benchmark is now live on {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>View Leaderboard</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Your computer has the power of about {0} Apollo Moon Computers (1969 Apollo Guidance Computers) working together.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>No measurable work was completed in this run.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>First upload from this PC. Please enter a username above.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Server returned HTTP {0}: {1}</value>
+  </data>
 </root>
 
 
