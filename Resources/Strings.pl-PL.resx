@@ -230,13 +230,6 @@ Sprawdź zasobnik systemowy.</value>
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Zainstaluj PawnIO, aby włączyć czujniki Ryzen / Intel (prawy przycisk na ikonie → Zainstaluj sterownik PawnIO...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO jest zainstalowany i działa.
-
-Ponieważ PawnIO ogranicza dostęp do sprzętu do procesów administratora, HotCPU musi zostać ponownie uruchomiony jako administrator, aby odczytać temperaturę procesora.
-
-Czy uruchomić teraz HotCPU ponownie jako administrator?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>Widżety</value>
   </data>
@@ -544,41 +537,13 @@ Skontaktuj się z administratorem IT, aby to włączyć.</value>
   <data name="App_StartFailed" xml:space="preserve">
     <value>Nie udało się uruchomić HotCPU. Szczegóły zapisano w dzienniku: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>Sterownik PawnIO nie odpowiada</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO wygląda na zainstalowany, ale HotCPU nadal nie może odczytać temperatury CPU.
-
-Wybierz Tak, aby teraz ponownie uruchomić HotCPU, Nie, aby ponownie zainstalować PawnIO, lub Anuluj, aby zamknąć.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>Na tym komputerze znaleziono wpis sterownika PawnIO, ale jego usługa nie działa (zatrzymana lub niepełna instalacja).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>Zainstaluj sterownik PawnIO</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU pobierze oficjalny sterownik PawnIO (PawnIO_setup.exe, ~3 MB) z github.com/namazso/PawnIO.Setup i zainstaluje go w tle.
-
-Przed uruchomieniem HotCPU sprawdza sumę SHA-256 i podpis cyfrowy pobranego pliku. Windows raz poprosi o zgodę na instalację sterownika; nie ma żadnych okien kreatora.
-
-Wybierz Nie, aby otworzyć stronę pobierania PawnIO i zainstalować go samodzielnie.
-
-Kontynuować?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO został zainstalowany, ale trzeba ponownie uruchomić system Windows, aby aktywować sterownik.
 
 Temperatury CPU pojawią się automatycznie po ponownym uruchomieniu.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO jest zainstalowany, a temperatura CPU jest już odczytywana.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO jest zainstalowany, ale HotCPU musi zostać ponownie uruchomiony, aby aktywować sterownik.
-
-Uruchomić teraz ponownie HotCPU?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>Pobrany instalator PawnIO nie przeszedł weryfikacji i został usunięty.</value>
@@ -597,9 +562,6 @@ Uruchomić teraz ponownie HotCPU?</value>
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>Nie zgłoszono kodu wyjścia</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>Możesz zainstalować go ręcznie z oficjalnej strony.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>Możesz spróbować ponownie lub zainstalować go ręcznie z oficjalnej strony.</value>
@@ -1077,5 +1039,65 @@ HotCPU automatycznie zapisze wynik, najwyższą temperaturę i moc CPU.</value>
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>Ustawienia HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Skonfiguruj temperaturę CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU potrzebuje bezpłatnego sterownika PawnIO, aby odczytać temperaturę CPU. PawnIO pochodzi od innego twórcy. Bez niego HotCPU pokazuje dla CPU „--”, a wszystko inne nadal działa.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU pobiera PawnIO z github.com/namazso/PawnIO.Setup, sprawdza, czy plik jest autentyczny, i go instaluje.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows poprosi o zgodę, a HotCPU otworzy się ponownie jako administrator. Z PawnIO mogą korzystać tylko administratorzy, więc Windows zapyta także przy późniejszym otwieraniu HotCPU.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Zainstaluj</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Nie teraz</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Sterownik PawnIO jest zainstalowany, ale mogą z niego korzystać tylko administratorzy. Otwórz HotCPU ponownie jako administrator, aby zobaczyć temperaturę CPU.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Otwórz ponownie jako administrator</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Twoje konto Windows nie jest kontem administratora. Jeśli podasz hasło administratora, HotCPU będzie działać na jego koncie i używać jego ustawień.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Oczekiwanie na zgodę w systemie Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Odczytywanie temperatury CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Temperatura CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Konfiguracja została zakończona.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Nie wyrażono zgody w systemie Windows, więc nic się nie zmieniło.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>Nie udało się ponownie otworzyć HotCPU jako administrator.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Sterownik PawnIO jest zainstalowany, ale HotCPU nadal nie może odczytać temperatury CPU.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Spróbuj ponownie</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Otwórz stronę pobierania PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Kliknij, aby skonfigurować temperaturę CPU</value>
   </data>
 </root>

@@ -230,13 +230,6 @@
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Ryzen / Intel సెన్సార్ల కోసం PawnIOని ఇన్‌స్టాల్ చేయండి (ట్రే చిహ్నంపై కుడి-క్లిక్ → PawnIO డ్రైవర్‌ను ఇన్‌స్టాల్ చేయండి...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO ఇన్‌స్టాల్ అయి నడుస్తోంది.
-
-PawnIO హార్డ్‌వేర్ యాక్సెస్‌ను నిర్వాహక ప్రాసెస్‌లకు మాత్రమే ఇస్తుంది కాబట్టి, CPU ఉష్ణోగ్రతను చదవడానికి HotCPUని నిర్వాహకుడిగా పునఃప్రారంభించాలి.
-
-HotCPUని ఇప్పుడే నిర్వాహకుడిగా పునఃప్రారంభించాలా?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>విడ్జెట్లు</value>
   </data>
@@ -544,41 +537,13 @@ Task Manager → Startup apps తెరిచి HotCPUను ప్రారం
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU ప్రారంభం కాలేదు. వివరాలు లాగ్‌లో రాయబడ్డాయి: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>PawnIO డ్రైవర్ స్పందించడం లేదు</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO ఇన్‌స్టాల్ అయినట్లు కనిపిస్తోంది, కానీ HotCPU ఇప్పటికీ CPU ఉష్ణోగ్రతను చదవలేకపోతోంది.
-
-HotCPUను ఇప్పుడే పునఃప్రారంభించడానికి "Yes", PawnIOను మళ్లీ ఇన్‌స్టాల్ చేయడానికి "No", లేదా మూసివేయడానికి "Cancel" ఎంచుకోండి.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>ఈ PCలో PawnIO డ్రైవర్ ఎంట్రీ కనబడింది, కానీ డ్రైవర్ సర్వీస్ నడవడం లేదు (ఆగిపోయింది లేదా ఇన్‌స్టాల్ పూర్తికాలేదు).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>PawnIO డ్రైవర్‌ను ఇన్‌స్టాల్ చేయండి</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU అధికారిక PawnIO డ్రైవర్‌ను (PawnIO_setup.exe, ~3 MB) github.com/namazso/PawnIO.Setup నుండి డౌన్‌లోడ్ చేసి నేపథ్యంలో ఇన్‌స్టాల్ చేస్తుంది.
-
-నడిపే ముందు HotCPU ఫైల్ SHA-256ను, డిజిటల్ సంతకాన్ని తనిఖీ చేస్తుంది. డ్రైవర్ ఇన్‌స్టాల్‌కు Windows ఒకసారి మీ అనుమతి అడుగుతుంది; విజార్డ్ విండోలు ఉండవు.
-
-PawnIO డౌన్‌లోడ్ పేజీని తెరిచి మీరే ఇన్‌స్టాల్ చేసుకోవడానికి "No" ఎంచుకోండి.
-
-కొనసాగించాలా?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO ఇన్‌స్టాల్ అయింది, కానీ డ్రైవర్ పూర్తిగా సక్రియం కావడానికి Windowsను పునఃప్రారంభించాలి.
 
 Windows పునఃప్రారంభించిన తర్వాత CPU ఉష్ణోగ్రత దానంతట అదే కనిపిస్తుంది.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO ఇన్‌స్టాల్ అయింది, CPU ఉష్ణోగ్రత ఇప్పుడు చదవబడుతోంది.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO ఇన్‌స్టాల్ అయింది, కానీ డ్రైవర్ సక్రియం కావడానికి HotCPUను పునఃప్రారంభించాలి.
-
-HotCPUను ఇప్పుడే పునఃప్రారంభించాలా?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>డౌన్‌లోడ్ చేసిన PawnIO ఇన్‌స్టాలర్ ధృవీకరణలో విఫలమైంది, కాబట్టి తొలగించబడింది.</value>
@@ -597,9 +562,6 @@ HotCPUను ఇప్పుడే పునఃప్రారంభించా
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>ఎగ్జిట్ కోడ్ రాలేదు</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>మీరు అధికారిక పేజీ నుండి మీరే ఇన్‌స్టాల్ చేసుకోవచ్చు.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>మీరు మళ్లీ ప్రయత్నించవచ్చు లేదా అధికారిక పేజీ నుండి మీరే ఇన్‌స్టాల్ చేసుకోవచ్చు.</value>
@@ -915,5 +877,65 @@ HotCPU స్కోరు, గరిష్ఠ ఉష్ణోగ్రత, CPU �
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>HotCPU సెట్టింగ్‌లు</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>CPU ఉష్ణోగ్రతను సెటప్ చేయండి</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>CPU ఉష్ణోగ్రతను చదవడానికి HotCPUకి ఉచిత PawnIO డ్రైవర్ అవసరం. PawnIO వేరే డెవలపర్‌ది. అది లేకుండా HotCPU, CPU కోసం "--" చూపిస్తుంది, మిగతావన్నీ పని చేస్తూనే ఉంటాయి.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU, PawnIOను github.com/namazso/PawnIO.Setup నుండి డౌన్‌లోడ్ చేసి, ఫైల్ అసలైనదేనా అని తనిఖీ చేసి ఇన్‌స్టాల్ చేస్తుంది.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows మీ ఆమోదం అడుగుతుంది, HotCPU నిర్వాహకుడిగా మళ్లీ తెరుచుకుంటుంది. నిర్వాహకులు మాత్రమే PawnIOను ఉపయోగించగలరు, కాబట్టి తర్వాత HotCPU తెరిచినప్పుడు కూడా Windows అడుగుతుంది.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>ఇన్‌స్టాల్ చేయండి</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>ఇప్పుడు కాదు</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO డ్రైవర్ ఇన్‌స్టాల్ అయింది, కానీ నిర్వాహకులు మాత్రమే దాన్ని ఉపయోగించగలరు. CPU ఉష్ణోగ్రతను చూడటానికి HotCPUను నిర్వాహకుడిగా మళ్లీ తెరవండి.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>నిర్వాహకుడిగా మళ్లీ తెరవండి</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>మీ Windows ఖాతా నిర్వాహక ఖాతా కాదు. మీరు ఒక నిర్వాహకుడి పాస్‌వర్డ్‌ను నమోదు చేస్తే, HotCPU ఆ ఖాతాతో నడుస్తుంది మరియు దాని సెట్టింగ్‌లను ఉపయోగిస్తుంది.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Windowsలో మీ ఆమోదం కోసం వేచి ఉంది...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>CPU ఉష్ణోగ్రతను చదువుతోంది...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU ఉష్ణోగ్రత: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>సెటప్ పూర్తయింది.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>మీరు Windowsలో ఆమోదం ఇవ్వలేదు, కాబట్టి ఏదీ మారలేదు.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPUను నిర్వాహకుడిగా మళ్లీ తెరవడం సాధ్యం కాలేదు.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO డ్రైవర్ ఇన్‌స్టాల్ అయింది, కానీ HotCPU ఇప్పటికీ CPU ఉష్ణోగ్రతను చదవలేకపోతోంది.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>మళ్లీ ప్రయత్నించండి</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>మూసివేయండి</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>PawnIO డౌన్‌లోడ్ పేజీని తెరవండి</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>CPU ఉష్ణోగ్రతను సెటప్ చేయడానికి క్లిక్ చేయండి</value>
   </data>
 </root>

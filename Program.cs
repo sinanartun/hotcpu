@@ -21,6 +21,15 @@ namespace HotCPU
         /// <summary>Starts this executable as the GPU worker (see <see cref="GpuSensorProcess"/>).</summary>
         internal const string GpuWorkerArg = "--gpu-worker";
 
+        /// <summary>
+        /// Continues the CPU temperature setup after the restart as Administrator. The user has
+        /// already chosen Install, so the driver is installed right away (see <see cref="DriverSetup"/>).
+        /// </summary>
+        internal const string SetupDriverArg = "--setup-driver";
+
+        /// <summary>Like <see cref="SetupDriverArg"/>, but also when the driver seems to be ready.</summary>
+        internal const string ReinstallDriverArg = "--reinstall-driver";
+
         [STAThread]
         static void Main(string[] args)
         {
@@ -105,9 +114,11 @@ namespace HotCPU
                     return;
 
                 ApplicationConfiguration.Initialize();
+                var setup = GetDriverSetupMode(args, CpuDriverHelper.IsRunningAsAdministrator());
                 try
                 {
-                    Application.Run(new SplashForm());
+                    // Someone in the middle of the setup is waiting for its window.
+                    if (setup == DriverSetupMode.WhenNeeded) Application.Run(new SplashForm());
                 }
                 catch (Exception ex)
                 {
@@ -118,7 +129,7 @@ namespace HotCPU
                 // Dispose the context on every exit path (menu Exit, Application.Exit
                 // from Settings' restart, session end) so tray icons and the
                 // LHM / NvAPI handles are always released.
-                using var context = new TrayApplicationContext(settings);
+                using var context = new TrayApplicationContext(settings, setup);
                 Application.Run(context);
             }
             catch (Exception ex)
@@ -148,6 +159,17 @@ namespace HotCPU
             }
         }
 
+        /// <summary>
+        /// Without Administrator rights the arguments mean nothing: the approval in Windows is what
+        /// shows that the user wants the driver.
+        /// </summary>
+        internal static DriverSetupMode GetDriverSetupMode(string[]? args, bool isAdmin)
+        {
+            if (args == null || !isAdmin) return DriverSetupMode.WhenNeeded;
+            if (args.Contains(ReinstallDriverArg)) return DriverSetupMode.Reinstall;
+            return args.Contains(SetupDriverArg) ? DriverSetupMode.Continue : DriverSetupMode.WhenNeeded;
+        }
+
         internal static bool ShouldAutoElevateAtStartup(
             string[]? args,
             bool isAdmin,
@@ -170,7 +192,7 @@ namespace HotCPU
         /// True when Windows started this packaged app through its startup task
         /// (at sign-in). Returns false when unpackaged or on any API failure.
         /// </summary>
-        private static bool IsLaunchedByStartupTask()
+        internal static bool IsLaunchedByStartupTask()
         {
             try
             {
@@ -320,6 +342,15 @@ namespace HotCPU
         }
     }
 
+    internal enum DriverSetupMode
+    {
+        /// <summary>A normal start: the setup only offers itself when there is no CPU temperature.</summary>
+        WhenNeeded,
+        /// <summary>The user chose Install before the restart as Administrator.</summary>
+        Continue,
+        Reinstall,
+    }
+
     /// <summary>
     /// Application context that manages the tray icon without a main window.
     /// </summary>
@@ -329,8 +360,9 @@ namespace HotCPU
         private readonly TemperatureService _temperatureService;
         private readonly LoggerService _loggerService;
         private readonly TrayIconManager _trayIconManager;
+        private Task? _sensorStart;
 
-        public TrayApplicationContext(AppSettings settings)
+        public TrayApplicationContext(AppSettings settings, DriverSetupMode setup)
         {
             _settings = settings;
             TemperatureService? temperatureService = null;
@@ -339,20 +371,13 @@ namespace HotCPU
             {
                 temperatureService = new TemperatureService(_settings, HardwareCrashGuard.CreateDefault(), new GpuSensorProcess());
                 loggerService = new LoggerService(temperatureService, _settings);
-                _trayIconManager = new TrayIconManager(temperatureService, loggerService, _settings, ExitApplication);
+                _trayIconManager = new TrayIconManager(temperatureService, loggerService, _settings, ExitApplication, StartSensorsAsync);
                 _temperatureService = temperatureService;
                 _loggerService = loggerService;
                 Microsoft.Win32.SystemEvents.SessionEnded += OnSessionEnded;
-                // Opening LibreHardwareMonitor can take several seconds (driver
-                // and SMART probing). Doing it here, on the UI thread before the
-                // message loop runs, made Windows report HotCPU as not
-                // responding. The tray shows "--" until the first reading.
-                var service = _temperatureService;
-                Task.Run(() =>
-                {
-                    try { service.Start(); }
-                    catch (Exception ex) { DebugLog.Error("App", "Temperature service start failed", ex); }
-                });
+                // The setup installs the driver first and then starts the sensors itself.
+                if (setup == DriverSetupMode.WhenNeeded) StartSensorsAsync();
+                else _trayIconManager.ContinueDriverSetup(reinstall: setup == DriverSetupMode.Reinstall);
             }
             catch (Exception ex)
             {
@@ -368,6 +393,17 @@ namespace HotCPU
                 throw;
             }
         }
+
+        /// <summary>
+        /// Opening LibreHardwareMonitor can take several seconds (driver and SMART probing). Doing
+        /// it on the UI thread before the message loop runs made Windows report HotCPU as not
+        /// responding. The tray shows "--" until the first reading.
+        /// </summary>
+        private Task StartSensorsAsync() => _sensorStart ??= Task.Run(() =>
+        {
+            try { _temperatureService.Start(); }
+            catch (Exception ex) { DebugLog.Error("App", "Temperature service start failed", ex); }
+        });
 
         private void OnSessionEnded(object? sender, Microsoft.Win32.SessionEndedEventArgs e) =>
             _temperatureService.PrepareForShutdown();

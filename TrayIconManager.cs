@@ -18,6 +18,7 @@ namespace HotCPU
         private readonly LoggerService _loggerService;
         private readonly AppSettings _settings;
         private readonly Action _exitAction;
+        private readonly Func<Task> _startSensors;
         private readonly ContextMenuStrip _contextMenu;
         private bool _disposed;
 
@@ -44,12 +45,13 @@ namespace HotCPU
         private bool _skippedHardwareShown;
         private readonly TemperatureAlertMonitor _alertMonitor = new();
 
-        public TrayIconManager(TemperatureService temperatureService, LoggerService loggerService, AppSettings settings, Action exitAction)
+        public TrayIconManager(TemperatureService temperatureService, LoggerService loggerService, AppSettings settings, Action exitAction, Func<Task> startSensors)
         {
             _temperatureService = temperatureService;
             _loggerService = loggerService;
             _settings = settings;
             _exitAction = exitAction;
+            _startSensors = startSensors;
             _powerTracker = new SessionPowerTracker(settings);
             _ = _uiInvoker.Handle; // force handle creation on the UI thread
 
@@ -109,7 +111,12 @@ namespace HotCPU
                 NameKey = "Widget_Cpu",
                 IsEnabled = () => _settings.ShowCpuWidget,
                 SetEnabled = v => _settings.ShowCpuWidget = v,
-                Create = () => new DesktopWidgetForm(DesktopWidgetKind.Cpu, _settings),
+                Create = () =>
+                {
+                    var widget = new DesktopWidgetForm(DesktopWidgetKind.Cpu, _settings);
+                    widget.DriverSetupRequested += ShowDriverSetup;
+                    return widget;
+                },
                 Update = (w, reading) => ((DesktopWidgetForm)w).UpdateData(reading),
             },
             new()
@@ -342,7 +349,7 @@ namespace HotCPU
             _driverStatusItem.Click += (s, e) =>
             {
                 DebugLog.Info("Menu", "Install PawnIO clicked");
-                PromptInstallPawnIo();
+                ShowDriverSetup();
             };
 
             _retrySensorsItem = new ToolStripMenuItem(S("Tray_Menu_RetrySensors"))
@@ -439,25 +446,6 @@ namespace HotCPU
             return menu;
         }
 
-        private static void OpenPawnIoReleases()
-        {
-            try
-            {
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-                {
-                    FileName = CpuDriverHelper.PawnIoReleasesUrl,
-                    UseShellExecute = true,
-                });
-            }
-            catch
-            {
-                // Best-effort: if the shell cannot open a browser, there is
-                // nothing useful to show the user here.
-            }
-        }
-
-        private bool _driverInstallInProgress;
-
         /// <summary>
         /// Reload re-opens LibreHardwareMonitor, which can take seconds. Run it
         /// off the UI thread so the tray and menus stay responsive.
@@ -474,7 +462,107 @@ namespace HotCPU
             }
         }
 
-        private void RestartApplication(bool asAdmin = false)
+        private DriverSetupForm? _driverSetupForm;
+        private DriverSetup? _driverSetup;
+        private bool _sensorsStarted = true; // Except while the setup installs the driver first.
+        private bool _balloonOpensDriverSetup;
+
+        private Task StartSensorsAsync()
+        {
+            _sensorsStarted = true;
+            return _startSensors();
+        }
+
+        /// <summary>
+        /// Goes on with the setup after the restart as Administrator. The sensors stay closed until
+        /// the driver is installed; the setup opens them, or closing its window does.
+        /// </summary>
+        public void ContinueDriverSetup(bool reinstall)
+        {
+            _sensorsStarted = false;
+            // Not before the message loop runs: the setup needs it to get back to this thread.
+            _uiInvoker.BeginInvoke(() => ShowDriverSetup(setup => setup.ContinueAsync(reinstall)));
+        }
+
+        private void ShowDriverSetup() => ShowDriverSetup(setup => setup.BeginAsync());
+
+        private async void ShowDriverSetup(Func<DriverSetup, Task> begin)
+        {
+            if (_disposed) return;
+            if (_driverSetupForm is { IsDisposed: false })
+            {
+                _driverSetupForm.Activate();
+                return;
+            }
+
+            _balloonOpensDriverSetup = false;
+            DebugLog.Info("Setup", $"Opening; driver={CpuDriverHelper.GetPawnIoDriverState()}, isAdmin={CpuDriverHelper.IsRunningAsAdministrator()}");
+            try
+            {
+                var host = new DriverSetupHost(this);
+                var setup = new DriverSetup(host);
+                DriverSetupForm form;
+                using (Helpers.ScalingScope.MainMonitor())
+                {
+                    form = new DriverSetupForm(setup, Helpers.ThemeHelper.GetTheme(_settings), () => host.CpuTemperature,
+                        host.IsAdministrator, CpuDriverHelper.NeedsOtherAccountToElevate());
+                }
+                form.FormClosed += (_, _) =>
+                {
+                    _driverSetupForm = null;
+                    _driverSetup = null;
+                    if (!_disposed && !_sensorsStarted) _ = StartSensorsAsync();
+                };
+                (_driverSetup, _driverSetupForm) = (setup, form);
+
+                // The window opens when the first step is known, not with a step that is then replaced.
+                var started = form.RunAsync(() => begin(setup));
+                using (Helpers.ScalingScope.MainMonitor()) form.Show();
+                form.Activate();
+                await started;
+            }
+            catch (Exception ex)
+            {
+                DebugLog.Error("Setup", "Opening the setup window failed", ex);
+                if (!_disposed && !_sensorsStarted) _ = StartSensorsAsync();
+            }
+        }
+
+        /// <summary>Connects the setup to the sensors, the installer and the restart.</summary>
+        private sealed class DriverSetupHost(TrayIconManager tray) : IDriverSetupHost
+        {
+            public PawnIoDriverState DriverState => CpuDriverHelper.GetPawnIoDriverState();
+            public bool IsAdministrator { get; } = CpuDriverHelper.IsRunningAsAdministrator();
+            public bool SensorsUntouched => !tray._sensorsStarted;
+
+            public float? CpuTemperature =>
+                tray._temperatureService.CurrentReading is { HasCpuTemperature: true } reading ? reading.Temperature : null;
+
+            public Task<RelaunchResult> RelaunchForSetupAsync(bool reinstall) =>
+                tray.RestartAsAdministratorAsync(reinstall ? Program.ReinstallDriverArg : Program.SetupDriverArg);
+
+            // Checking the signature can wait for the network, so not on the UI thread.
+            public Task<PawnIoInstallResult> InstallAsync(IProgress<double> progress, System.Threading.CancellationToken cancellation) =>
+                Task.Run(() => PawnIoInstaller.DownloadAndRunAsync(silent: true, progress, cancellation));
+
+            public async Task<float?> ReadCpuTemperatureAsync()
+            {
+                if (tray._sensorsStarted)
+                {
+                    await tray.ReloadInBackgroundAsync();
+                }
+                else
+                {
+                    // The driver may need a moment after its installation.
+                    for (int i = 0; i < 10 && DriverState != PawnIoDriverState.Ready; i++) await Task.Delay(500);
+                    await tray.StartSensorsAsync();
+                }
+                for (int i = 0; i < 12 && CpuTemperature == null; i++) await Task.Delay(500);
+                return CpuTemperature;
+            }
+        }
+
+        private async Task<RelaunchResult> RestartAsAdministratorAsync(string setupArg)
         {
             try
             {
@@ -484,259 +572,71 @@ namespace HotCPU
                 var psi = new System.Diagnostics.ProcessStartInfo
                 {
                     FileName = exe,
-                    Arguments = asAdmin ? $"{Program.RestartedArg} {Program.NoElevateArg}" : Program.RestartedArg,
+                    Arguments = $"{Program.RestartedArg} {Program.NoElevateArg} {setupArg}",
                     UseShellExecute = true,
+                    Verb = "runas",
                 };
-                if (asAdmin)
-                    psi.Verb = "runas";
 
-                System.Diagnostics.Process.Start(psi);
+                // Waits for the approval; meanwhile the window keeps working.
+                using var started = await Task.Run(() => System.Diagnostics.Process.Start(psi));
+                if (started == null) return RelaunchResult.Failed;
 
-                if (asAdmin && !_settings.AutoElevateAtStartup)
+                // The new copy now waits for this one to close. If it is already gone, it could not
+                // run, for example as another user, and closing this one would leave nothing.
+                await Task.Delay(1500);
+                if (HasExited(started))
                 {
-                    // The user chose admin mode again: allow the startup prompt
-                    // on later manual launches (never at logon).
-                    _settings.AutoElevateAtStartup = true;
-                    try { _settings.Save(); } catch (Exception saveEx) { DebugLog.Error("Tray", "Save AutoElevateAtStartup failed", saveEx); }
+                    DebugLog.Error("Setup", "The copy with Administrator rights closed right away");
+                    return RelaunchResult.Failed;
                 }
             }
-            catch (System.ComponentModel.Win32Exception ex) when (asAdmin && (unchecked((uint)ex.NativeErrorCode) == 0x800704C7u || ex.NativeErrorCode == 1223))
+            catch (System.ComponentModel.Win32Exception ex) when (unchecked((uint)ex.NativeErrorCode) == 0x800704C7u || ex.NativeErrorCode == 1223)
             {
-                // User cancelled the UAC elevation prompt - keep the current instance running.
-                DebugLog.Info("Tray", "Restart as Administrator cancelled by user");
-                return;
+                DebugLog.Info("Setup", "The approval was refused");
+                return RelaunchResult.Refused;
             }
             catch (Exception ex)
             {
-                DebugLog.Error("Tray", $"Restart (asAdmin={asAdmin}) failed", ex);
-                return;
+                DebugLog.Error("Setup", "Restarting as Administrator failed", ex);
+                return RelaunchResult.Failed;
+            }
+
+            if (!_settings.AutoElevateAtStartup)
+            {
+                // The user chose admin mode again: allow the startup prompt
+                // on later manual launches (never at logon).
+                _settings.AutoElevateAtStartup = true;
+                _settings.Save();
             }
             _exitAction();
+            return RelaunchResult.Started;
         }
 
-        private async void PromptInstallPawnIo()
+        private static bool HasExited(System.Diagnostics.Process process)
         {
-            if (_driverInstallInProgress) return;
-
-            var driverState = CpuDriverHelper.GetPawnIoDriverState();
-            bool isAdmin = CpuDriverHelper.IsRunningAsAdministrator();
-            DebugLog.Info("PawnIO", $"PromptInstallPawnIo invoked; driverState={driverState}, isAdmin={isAdmin}");
-
-            if (driverState == PawnIoDriverState.AccessDenied && !isAdmin)
-            {
-                // PawnIO is already installed and running, but its device ACL
-                // restricts \\.\PawnIO to Administrators/SYSTEM. Restart elevated.
-                RestartApplication(asAdmin: true);
-                return;
-            }
-
-            bool skipConfirm = false;
-
-            if (driverState == PawnIoDriverState.Ready)
-            {
-                // PawnIO is installed and \\.\PawnIO opened cleanly. First try
-                // reloading LHM in case the driver finished starting after HotCPU.
-                await ReloadInBackgroundAsync();
-                if (_temperatureService.CurrentReading.HasCpuTemperature)
-                {
-                    _driverWarningShown = false;
-                    return;
-                }
-
-                // Still no CPU temperature even though \\.\PawnIO opened: LHM
-                // may have cached PawnIo.IsInstalled=false before the driver was
-                // installed, or the driver needs a fresh install.
-                var readyChoice = RtlLayout.ShowMessage(
-                    S("PawnIO_NotResponding_Text"),
-                    S("PawnIO_NotResponding_Title"),
-                    MessageBoxButtons.YesNoCancel,
-                    MessageBoxIcon.Information,
-                    MessageBoxDefaultButton.Button1);
-
-                if (readyChoice == DialogResult.Cancel) return;
-                if (readyChoice == DialogResult.Yes)
-                {
-                    RestartApplication(asAdmin: false);
-                    return;
-                }
-
-                // User chose No -> proceed to download and reinstall.
-                skipConfirm = true;
-            }
-
-            if (!skipConfirm)
-            {
-                string statePrefix = driverState switch
-                {
-                    PawnIoDriverState.NotRunning => S("PawnIO_NotRunning") + "\n\n",
-                    _ => string.Empty
-                };
-
-                var choice = RtlLayout.ShowMessage(
-                    statePrefix + S("PawnIO_Install_Text"),
-                    S("PawnIO_Install_Title"),
-                    MessageBoxButtons.YesNoCancel,
-                    MessageBoxIcon.Information,
-                    MessageBoxDefaultButton.Button1);
-
-                if (choice == DialogResult.Cancel) return;
-
-                if (choice == DialogResult.No)
-                {
-                    // Offer the manual link as a fallback so users can audit
-                    // the binary themselves before installing.
-                    OpenPawnIoReleases();
-                    return;
-                }
-            }
-
-            _driverInstallInProgress = true;
-            if (_driverStatusItem != null)
-            {
-                _driverStatusItem.Enabled = false;
-                _driverStatusItem.Text = S("Tray_Menu_DownloadingPawnIo");
-            }
-
-            // Two-phase progress indicator: flip to "Installing..." once the
-            // download finishes so the user knows something is still
-            // happening during the silent install.
-            var progress = new Progress<double>(pct =>
-            {
-                if (_driverStatusItem == null) return;
-                if (pct >= 1.0)
-                {
-                    _driverStatusItem.Text = S("Tray_Menu_InstallingPawnIo");
-                }
-            });
-
-            PawnIoInstallResult result;
-            try
-            {
-                // Silent install: passes "-install -silent" to PawnIO_setup.exe.
-                // The UAC prompt still surfaces because it's enforced by Windows.
-                result = await PawnIoInstaller.DownloadAndRunAsync(silent: true, progress);
-            }
-            finally
-            {
-                _driverInstallInProgress = false;
-                if (_driverStatusItem != null)
-                {
-                    _driverStatusItem.Enabled = true;
-                    _driverStatusItem.Text = S("Tray_Menu_InstallPawnIo");
-                }
-            }
-
-            switch (result.Outcome)
-            {
-                case PawnIoInstallOutcome.Installed:
-                    const int ErrorSuccessRebootRequired = 3010;
-                    _driverWarningShown = false;
-
-                    if (result.ExitCode == ErrorSuccessRebootRequired)
-                    {
-                        RtlLayout.ShowMessage(
-                            S("PawnIO_Reboot"),
-                            "HotCPU",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Information);
-                        break;
-                    }
-
-                    var postInstallState = CpuDriverHelper.GetPawnIoDriverState();
-                    if (postInstallState == PawnIoDriverState.AccessDenied && !CpuDriverHelper.IsRunningAsAdministrator())
-                    {
-                        var elevate = RtlLayout.ShowMessage(
-                            S("Tray_Dialog_RestartAsAdminAfterInstall"),
-                            "HotCPU",
-                            MessageBoxButtons.YesNo,
-                            MessageBoxIcon.Information,
-                            MessageBoxDefaultButton.Button1);
-
-                        if (elevate == DialogResult.Yes)
-                        {
-                            RestartApplication(asAdmin: true);
-                        }
-                        break;
-                    }
-
-                    // Re-open LHM so the freshly-registered driver is picked
-                    // up immediately.
-                    await ReloadInBackgroundAsync();
-
-                    if (_temperatureService.CurrentReading.HasCpuTemperature)
-                    {
-                        RtlLayout.ShowMessage(
-                            S("PawnIO_Active"),
-                            "HotCPU",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Information);
-                    }
-                    else
-                    {
-                        // LibreHardwareMonitor caches PawnIo.IsInstalled in a
-                        // static constructor on startup; restarting HotCPU
-                        // lets it re-evaluate the newly installed driver.
-                        var restart = RtlLayout.ShowMessage(
-                            S("PawnIO_NeedRestart"),
-                            "HotCPU",
-                            MessageBoxButtons.YesNo,
-                            MessageBoxIcon.Information,
-                            MessageBoxDefaultButton.Button1);
-
-                        if (restart == DialogResult.Yes)
-                        {
-                            RestartApplication(asAdmin: false);
-                        }
-                    }
-                    break;
-
-                case PawnIoInstallOutcome.UserCancelled:
-                    // User cancelled the UAC prompt or closed the wizard - no-op.
-                    break;
-
-                case PawnIoInstallOutcome.HashMismatch:
-                    RtlLayout.ShowMessage(
-                        S("PawnIO_VerifyFailed") +
-                        (result.Detail != null ? "\n" + LocalizationService.Format("PawnIO_Reason", result.Detail) : string.Empty) +
-                        "\n\n" + S("PawnIO_InstallManually"),
-                        "HotCPU",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    OpenPawnIoReleases();
-                    break;
-
-                case PawnIoInstallOutcome.DownloadFailed:
-                case PawnIoInstallOutcome.NotAvailable:
-                    RtlLayout.ShowMessage(
-                        S("PawnIO_DownloadFailed") +
-                        (result.Detail != null ? "\n" + LocalizationService.Format("PawnIO_Reason", result.Detail) : string.Empty) +
-                        "\n\n" + S("PawnIO_InstallManually"),
-                        "HotCPU",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    OpenPawnIoReleases();
-                    break;
-
-                case PawnIoInstallOutcome.InstallerFailed:
-                    // Surface the exit code and any captured detail so users
-                    // (and we) can tell the difference between "rejected
-                    // because already installed", "access denied" and a real
-                    // failure. PawnIO.Setup 2.2.0 uses DOS error codes, so
-                    // looking up the exit code in `net helpmsg <code>` gives
-                    // a human-readable explanation.
-                    var exitInfo = result.ExitCode.HasValue
-                        ? LocalizationService.Format("PawnIO_ExitCode", $"{result.ExitCode.Value} (0x{result.ExitCode.Value:X})")
-                        : S("PawnIO_NoExitCode");
-                    RtlLayout.ShowMessage(
-                        S("PawnIO_InstallerError") + "\n\n" + exitInfo +
-                        (result.Detail != null ? $"\n{result.Detail}" : string.Empty) +
-                        "\n\n" + S("PawnIO_Retry"),
-                        "HotCPU",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-                    break;
-            }
+            try { return process.HasExited; }
+            catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException) { return false; }
         }
+
+        /// <summary>
+        /// Opens the setup by itself, once: on the first start by hand that finds no driver. Never at
+        /// sign-in, and not over a game or video.
+        /// </summary>
+        private bool TryOfferDriverSetup(TemperatureReading reading)
+        {
+            if (!ShouldOfferDriverSetup(_settings, reading.CpuStatus, CpuDriverHelper.GetPawnIoDriverState(), Program.IsLaunchedByStartupTask())
+                || Helpers.FullscreenDetector.IsFullscreenAppActive())
+                return false;
+            _settings.DriverSetupOffered = true;
+            _settings.Save();
+            ShowDriverSetup();
+            return true;
+        }
+
+        internal static bool ShouldOfferDriverSetup(AppSettings settings, CpuSensorStatus status, PawnIoDriverState driver, bool launchedAtLogon) =>
+            !settings.DriverSetupOffered && !launchedAtLogon
+            && status == CpuSensorStatus.DriverMissing
+            && (driver is PawnIoDriverState.NotInstalled or PawnIoDriverState.NotRunning);
 
         private SettingsForm? _currentSettingsForm;
 
@@ -756,7 +656,8 @@ namespace HotCPU
             }
  
             using var scaling = Helpers.ScalingScope.MainMonitor();
-            _currentSettingsForm = new SettingsForm(_settings, OnSettingsChanged, hardware, _temperatureService, ShowTestAlert, _hotkey.IsAvailable);
+            _currentSettingsForm = new SettingsForm(_settings, OnSettingsChanged, hardware, _temperatureService, ShowTestAlert, _hotkey.IsAvailable,
+                NeedsDriverSetup(_temperatureService.CurrentReading) ? ShowDriverSetup : null);
             _currentSettingsForm.FormClosed += (s, e) => _currentSettingsForm = null;
             _currentSettingsForm.Show();
         }
@@ -800,6 +701,7 @@ namespace HotCPU
                 _powerTracker.RecordReading(reading);
                 _systemMetricsTracker.RecordReading(reading);
                 UpdateTrayIcons();
+                _driverSetup?.OnReading();
                 foreach (var alert in _alertMonitor.Update(reading, _settings, DateTime.UtcNow))
                     ShowTemperatureAlert(alert, _settings.TemperatureAlertSound);
             }
@@ -869,6 +771,7 @@ namespace HotCPU
                     };
                     newIcon.DoubleClick += OnNotifyIconDoubleClick;
                     newIcon.MouseClick += OnNotifyIconMouseClick;
+                    newIcon.BalloonTipClicked += OnBalloonClicked;
                     _notifyIcons[id] = newIcon;
                 }
 
@@ -1045,14 +948,22 @@ namespace HotCPU
             }
         }
 
+        private static bool NeedsDriverSetup(TemperatureReading? reading) =>
+            reading?.CpuStatus is CpuSensorStatus.DriverMissing or CpuSensorStatus.ElevationRequired;
+
+        private void OnBalloonClicked(object? sender, EventArgs e)
+        {
+            if (_balloonOpensDriverSetup) ShowDriverSetup();
+        }
+
         private void UpdateDriverStatusMenu(TemperatureReading reading)
         {
-            bool needsAction = reading.CpuStatus is CpuSensorStatus.DriverMissing or CpuSensorStatus.ElevationRequired;
+            bool needsAction = NeedsDriverSetup(reading);
 
             if (_driverStatusItem != null)
             {
                 _driverStatusItem.Visible = needsAction;
-                if (needsAction && !_driverInstallInProgress)
+                if (needsAction)
                 {
                     _driverStatusItem.Text = reading.CpuStatus == CpuSensorStatus.ElevationRequired
                         ? S("Tray_Menu_RestartAsAdmin")
@@ -1078,7 +989,11 @@ namespace HotCPU
             if (needsAction && !_driverWarningShown)
             {
                 _driverWarningShown = true;
-                ShowBalloon("Tray_Balloon_SensorTitle", "Tray_Balloon_SensorText");
+                if (_driverSetupForm == null && !TryOfferDriverSetup(reading))
+                {
+                    ShowBalloon("Tray_Balloon_SensorTitle", "Tray_Balloon_SensorText");
+                    _balloonOpensDriverSetup = true;
+                }
             }
         }
 
@@ -1114,6 +1029,7 @@ namespace HotCPU
 
         private void ShowBalloonText(string title, string text)
         {
+            _balloonOpensDriverSetup = false;
             // Use the first visible tray icon to host the balloon. There will
             // always be at least one by the time this runs because
             // UpdateTrayIcons creates DEFAULT_CPU on the first call.
@@ -1157,6 +1073,7 @@ namespace HotCPU
             }
             _notifyIcons.Clear();
             
+            _driverSetupForm?.Dispose();
             _contextMenu.Dispose();
             foreach (var entry in _widgets) entry.Window?.Dispose();
             _hotkey.Dispose();

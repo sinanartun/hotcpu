@@ -101,6 +101,26 @@ namespace HotCPU
         }
 
         /// <summary>
+        /// True when an approval in Windows would run HotCPU as another user: the account is not an
+        /// administrator, so Windows asks for the password of one that is.
+        /// </summary>
+        public static bool NeedsOtherAccountToElevate()
+        {
+            const int tokenElevationType = 18, typeLimited = 3; // "Limited": an administrator without the rights switched on.
+            try
+            {
+                using var identity = WindowsIdentity.GetCurrent();
+                return !IsRunningAsAdministrator()
+                    && GetTokenInformation(identity.Token, tokenElevationType, out int type, sizeof(int), out _)
+                    && type != typeLimited;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
         /// Returns true only when PawnIO is properly installed, running, and
         /// accessible to this process.
         /// </summary>
@@ -213,6 +233,10 @@ namespace HotCPU
                 return -1;
             }
         }
+
+        [DllImport("advapi32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetTokenInformation(IntPtr token, int informationClass, out int information, int length, out int returnLength);
 
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         private static extern SafeFileHandle CreateFileW(

@@ -230,13 +230,6 @@ Hãy kiểm tra khay hệ thống.</value>
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Cài đặt PawnIO để bật cảm biến Ryzen / Intel (nhấp chuột phải biểu tượng khay → Cài đặt trình điều khiển PawnIO...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO đã được cài đặt và đang chạy.
-
-Vì PawnIO chỉ cho phép các tiến trình có quyền Quản trị viên truy cập phần cứng, HotCPU cần khởi động lại với quyền Quản trị viên để đọc nhiệt độ CPU.
-
-Khởi động lại HotCPU với quyền Quản trị viên ngay bây giờ?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>Tiện ích</value>
   </data>
@@ -544,41 +537,13 @@ Hãy liên hệ quản trị viên CNTT để bật tính năng này.</value>
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU không khởi động được. Chi tiết đã được ghi vào nhật ký: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>Trình điều khiển PawnIO không phản hồi</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>Có vẻ PawnIO đã được cài đặt nhưng HotCPU vẫn không đọc được nhiệt độ CPU.
-
-Chọn Có để khởi động lại HotCPU ngay, Không để cài lại PawnIO, hoặc Hủy để đóng.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>Tìm thấy mục trình điều khiển PawnIO trên máy này nhưng dịch vụ của nó không chạy (đã dừng hoặc cài đặt chưa hoàn tất).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>Cài đặt trình điều khiển PawnIO</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU sẽ tải trình điều khiển PawnIO chính thức (PawnIO_setup.exe, ~3 MB) từ github.com/namazso/PawnIO.Setup và cài đặt trong nền.
-
-HotCPU kiểm tra SHA-256 và chữ ký số của tệp trước khi chạy. Windows sẽ hỏi bạn một lần để cho phép cài đặt; không có cửa sổ hướng dẫn nào phải bấm qua.
-
-Chọn Không để mở trang tải PawnIO và tự cài đặt.
-
-Tiếp tục?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO đã được cài đặt nhưng cần khởi động lại Windows để kích hoạt trình điều khiển.
 
 Nhiệt độ CPU sẽ tự xuất hiện sau khi bạn khởi động lại Windows.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO đã được cài đặt và nhiệt độ CPU đang được đọc.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO đã được cài đặt nhưng HotCPU cần khởi động lại để kích hoạt trình điều khiển.
-
-Khởi động lại HotCPU ngay?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>Bộ cài PawnIO đã tải không qua được bước xác minh và đã bị xóa.</value>
@@ -597,9 +562,6 @@ Khởi động lại HotCPU ngay?</value>
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>Không có mã thoát</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>Bạn có thể cài đặt thủ công từ trang chính thức.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>Bạn có thể thử lại hoặc cài đặt thủ công từ trang chính thức.</value>
@@ -1077,5 +1039,65 @@ HotCPU sẽ tự ghi lại điểm, nhiệt độ cao nhất và công suất CP
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>Cài đặt HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Thiết lập nhiệt độ CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU cần trình điều khiển miễn phí PawnIO để đọc nhiệt độ CPU. PawnIO do một nhà phát triển khác làm ra. Nếu không có nó, HotCPU hiển thị "--" cho CPU và mọi thứ khác vẫn hoạt động.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU tải PawnIO từ github.com/namazso/PawnIO.Setup, kiểm tra tệp có phải là bản gốc không rồi cài đặt.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows hỏi ý kiến bạn và HotCPU mở lại với quyền quản trị viên. Chỉ quản trị viên mới dùng được PawnIO, nên Windows cũng sẽ hỏi khi bạn mở HotCPU sau này.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Để sau</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Trình điều khiển PawnIO đã được cài đặt, nhưng chỉ quản trị viên mới dùng được. Hãy mở lại HotCPU với quyền quản trị viên để xem nhiệt độ CPU.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Mở lại với quyền quản trị viên</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Tài khoản Windows của bạn không phải là quản trị viên. Nếu bạn nhập mật khẩu của quản trị viên, HotCPU sẽ chạy bằng tài khoản đó và dùng cài đặt của tài khoản đó.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Đang chờ bạn chấp thuận trong Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Đang đọc nhiệt độ CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Nhiệt độ CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Đã thiết lập xong.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Bạn chưa chấp thuận trong Windows nên không có gì thay đổi.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>Không thể mở lại HotCPU với quyền quản trị viên.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Trình điều khiển PawnIO đã được cài đặt, nhưng HotCPU vẫn không đọc được nhiệt độ CPU.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Thử lại</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Mở trang tải xuống PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Nhấp để thiết lập nhiệt độ CPU</value>
   </data>
 </root>

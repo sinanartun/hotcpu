@@ -195,10 +195,13 @@ namespace HotCPU
 
         // Live Updates
         private readonly TemperatureService? _tempService;
+        /// <summary>Set only when there is no CPU temperature and the setup may help.</summary>
+        private readonly Action? _openDriverSetup;
         private System.Windows.Forms.Timer? _refreshTimer;
 
-        public SettingsForm(AppSettings settings, Action onSettingsChanged, List<HardwareTemps> availableHardware, TemperatureService? tempService = null, Action<bool>? showTestAlert = null, Func<HotkeyCombo, bool>? isHotkeyAvailable = null)
+        public SettingsForm(AppSettings settings, Action onSettingsChanged, List<HardwareTemps> availableHardware, TemperatureService? tempService = null, Action<bool>? showTestAlert = null, Func<HotkeyCombo, bool>? isHotkeyAvailable = null, Action? openDriverSetup = null)
         {
+            _openDriverSetup = openDriverSetup;
             _isHotkeyAvailable = isHotkeyAvailable;
             _showTestAlert = showTestAlert;
             _settings = settings;
@@ -1508,6 +1511,23 @@ namespace HotCPU
         {
             const int x = 20;
             int y = 20;
+
+            if (_openDriverSetup != null)
+            {
+                page.Controls.Add(new Label { Text = S("Tray_Balloon_SensorTitle"), Font = BoldUiFont, Location = new Point(x, y), AutoSize = true });
+                y += 26;
+                string setupText = S("Setup_Title") + "...";
+                var setupButton = new Button
+                {
+                    Text = setupText,
+                    Location = new Point(x, y),
+                    Size = new Size(Math.Max(130, TextW(setupText) + 24), 28),
+                    Cursor = Cursors.Hand,
+                };
+                setupButton.Click += (_, _) => _openDriverSetup();
+                page.Controls.Add(setupButton);
+                y += 44;
+            }
 
             string unitText = S("SettingsForm_Temp_Unit");
             AddLabel(page, unitText, x, y);

@@ -230,13 +230,6 @@ Kijk in het systeemvak.</value>
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Installeer PawnIO om Ryzen-/Intel-sensoren in te schakelen (rechtsklik op pictogram → PawnIO-stuurprogramma installeren...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO is geïnstalleerd en actief.
-
-Omdat PawnIO de hardwaretoegang beperkt tot administratorprocessen, moet HotCPU opnieuw worden gestart als administrator om de CPU-temperatuur uit te lezen.
-
-HotCPU nu opnieuw starten als administrator?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>Widgets</value>
   </data>
@@ -544,41 +537,13 @@ Neem contact op met je IT-beheerder om dit toe te staan.</value>
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU kon niet starten. De details staan in het logboek: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>PawnIO-stuurprogramma reageert niet</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO lijkt geïnstalleerd, maar HotCPU kan de CPU-temperatuur nog steeds niet lezen.
-
-Kies Ja om HotCPU nu opnieuw te starten, Nee om PawnIO opnieuw te installeren of Annuleren om te sluiten.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>Op deze pc is een vermelding van het PawnIO-stuurprogramma gevonden, maar de service is niet actief (gestopt of onvolledig geïnstalleerd).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>PawnIO-stuurprogramma installeren</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU downloadt het officiële PawnIO-stuurprogramma (PawnIO_setup.exe, ~3 MB) van github.com/namazso/PawnIO.Setup en installeert het op de achtergrond.
-
-HotCPU controleert de SHA-256 en de digitale handtekening van de download voordat deze wordt uitgevoerd. Windows vraagt je één keer om de installatie goed te keuren; er zijn geen wizardvensters.
-
-Kies Nee om de downloadpagina van PawnIO te openen en het zelf te installeren.
-
-Doorgaan?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO is geïnstalleerd, maar Windows moet opnieuw worden opgestart om het stuurprogramma te activeren.
 
 De CPU-temperaturen verschijnen automatisch nadat je Windows opnieuw hebt gestart.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO is geïnstalleerd en de CPU-temperatuur wordt nu gelezen.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO is geïnstalleerd, maar HotCPU moet opnieuw starten om het stuurprogramma te activeren.
-
-HotCPU nu opnieuw starten?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>Het gedownloade PawnIO-installatieprogramma is niet door de controle gekomen en is verwijderd.</value>
@@ -597,9 +562,6 @@ HotCPU nu opnieuw starten?</value>
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>Geen afsluitcode gemeld</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>Je kunt het handmatig installeren via de officiële pagina.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>Je kunt het opnieuw proberen of het handmatig installeren via de officiële pagina.</value>
@@ -1077,5 +1039,65 @@ HotCPU legt je score, piektemperatuur en CPU-vermogen automatisch vast.</value>
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>HotCPU-instellingen</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>CPU-temperatuur instellen</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU heeft het gratis PawnIO-stuurprogramma nodig om de CPU-temperatuur te lezen. PawnIO is van een andere ontwikkelaar. Zonder PawnIO toont HotCPU "--" voor de CPU en blijft al het andere werken.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU downloadt PawnIO van github.com/namazso/PawnIO.Setup, controleert of het bestand echt is en installeert het.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows vraagt om je toestemming en HotCPU wordt opnieuw geopend als administrator. Alleen administrators kunnen PawnIO gebruiken, dus Windows vraagt het ook als je HotCPU later opent.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Installeren</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Niet nu</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Het PawnIO-stuurprogramma is geïnstalleerd, maar alleen administrators kunnen het gebruiken. Open HotCPU opnieuw als administrator om de CPU-temperatuur te zien.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Opnieuw openen als administrator</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Je Windows-account is geen administrator. Als je het wachtwoord van een administrator invoert, draait HotCPU onder dat account en gebruikt het de instellingen daarvan.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Wachten op je toestemming in Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>CPU-temperatuur lezen...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU-temperatuur: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>De installatie is voltooid.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Je hebt in Windows geen toestemming gegeven, dus er is niets gewijzigd.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU kon niet opnieuw worden geopend als administrator.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Het PawnIO-stuurprogramma is geïnstalleerd, maar HotCPU kan de CPU-temperatuur nog steeds niet lezen.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Downloadpagina van PawnIO openen</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Klik om de CPU-temperatuur in te stellen</value>
   </data>
 </root>

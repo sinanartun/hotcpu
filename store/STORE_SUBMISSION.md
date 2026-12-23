@@ -24,7 +24,7 @@ Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına g
 
 ## Store açıklaması (English – Description)
 
-> Optional dependency: on AMD Ryzen and some Intel CPUs, reading the CPU temperature requires the free, third-party PawnIO driver (https://github.com/namazso/PawnIO.Setup). HotCPU works without it, and only installs it if you choose to from the tray menu.
+> Optional dependency: on AMD Ryzen and some Intel CPUs, reading the CPU temperature requires the free, third-party PawnIO driver (https://github.com/namazso/PawnIO.Setup). HotCPU works without it, and only installs it if you choose to.
 
 HotCPU is a lightweight system tray app that shows your CPU temperature right in the notification area, with optional GPU readings.
 
@@ -39,7 +39,7 @@ Features
 
 ## Store açıklaması (Türkçe – Açıklama)
 
-> İsteğe bağlı bağımlılık: AMD Ryzen ve bazı Intel işlemcilerde CPU sıcaklığını okumak için ücretsiz, üçüncü taraf PawnIO sürücüsü gerekir (https://github.com/namazso/PawnIO.Setup). HotCPU onsuz da çalışır ve sürücüyü yalnızca siz tepsi menüsünden seçerseniz kurar.
+> İsteğe bağlı bağımlılık: AMD Ryzen ve bazı Intel işlemcilerde CPU sıcaklığını okumak için ücretsiz, üçüncü taraf PawnIO sürücüsü gerekir (https://github.com/namazso/PawnIO.Setup). HotCPU onsuz da çalışır ve sürücüyü yalnızca siz seçerseniz kurar.
 
 HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir sistem tepsisi uygulamasıdır. İsterseniz GPU sıcaklığını da gösterir.
 
@@ -80,9 +80,9 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 
 HotCPU is a Win32 (Desktop Bridge) tray app that reads hardware sensors through LibreHardwareMonitorLib.
 
-Dependency disclosure (policy 10.2.4): on AMD Ryzen and some Intel CPUs, CPU temperature can only be read through the third-party PawnIO kernel driver (https://github.com/namazso/PawnIO.Setup). The driver is NOT bundled in the package. The app works without it (it shows GPU and other sensors, and "--" for CPU). Only when the user explicitly clicks "Install PawnIO driver" in the tray menu does the app download the official signed installer from the PawnIO GitHub release, verify its SHA-256 and Authenticode signature, and launch it with a Windows UAC prompt. PawnIO is installed in its default (restricted) mode, which only allows Administrator processes, so the app offers to restart itself as Administrator; it never prompts at sign-in, and it stops prompting at startup once the user declines. The dependency is disclosed at the beginning of the Store description.
+Dependency disclosure (policy 10.2.4): on AMD Ryzen and some Intel CPUs, CPU temperature can only be read through the third-party PawnIO kernel driver (https://github.com/namazso/PawnIO.Setup). The driver is NOT bundled in the package. The app works without it (it shows GPU and other sensors, and "--" for CPU). From 1.0.13.0 a single window, "Set up CPU temperature", explains the driver and offers Install and Not now. It opens by itself once, on the first start by hand that finds no driver, and afterwards only from the tray menu, the notification about the missing sensor, the CPU widget or Settings. Nothing is downloaded before the user clicks Install. The app then restarts itself as Administrator, with one Windows UAC prompt, downloads the official signed installer from the PawnIO GitHub release, verifies its SHA-256 and Authenticode signature, runs it and shows the result in the same window. If the user refuses the UAC prompt, nothing is downloaded or installed. PawnIO is installed in its default (restricted) mode, which only allows Administrator processes, so on later starts by hand the app asks to run as Administrator; it never prompts at sign-in, and it stops prompting at startup once the user declines. The dependency is disclosed at the beginning of the Store description.
 
-How to test: right-click the tray icon to open Settings, the desktop widgets and the CPU benchmark. No account or sign-in is required.
+How to test: on a PC without PawnIO, the setup window opens after the first start; choose Not now to use the app without the driver. Right-click the tray icon to open Settings, the desktop widgets and the CPU benchmark. No account or sign-in is required.
 
 Background process: HotCPU starts a second, windowless copy of itself (HotCPU.exe --gpu-worker) that reads the graphics card sensors, so that a crash inside a graphics driver library does not close the app. It ends together with HotCPU.
 
@@ -100,4 +100,4 @@ Partner Center'daki veri toplama sorularını da buna göre yanıtlayın: kullan
 
 ## Bilinen risk: PawnIO sürücüsü
 
-Store politikası 10.2.4'e göre Microsoft dışı sürücülere bağımlılık "genellikle izin verilmez", ancak WHCP sertifikalı sürücüler için duruma göre değerlendirilir. Bu yüzden sertifikasyon bu maddeden reddedebilir. Reddedilirse en basit çözüm, Store sürümünde otomatik indirme/kurma yerine yalnızca PawnIO sayfasını açan bir bağlantı bırakmaktır (kod tarafında `OpenPawnIoReleases()` zaten var).
+Store politikası 10.2.4'e göre Microsoft dışı sürücülere bağımlılık "genellikle izin verilmez", ancak WHCP sertifikalı sürücüler için duruma göre değerlendirilir. Bu yüzden sertifikasyon bu maddeden reddedebilir. Reddedilirse en basit çözüm, Store sürümünde otomatik indirme/kurma yerine yalnızca PawnIO sayfasını açan bir bağlantı bırakmaktır (kurulum penceresinde, `DriverSetupForm.OpenDownloadPage()`, zaten var).

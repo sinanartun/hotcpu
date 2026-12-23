@@ -230,13 +230,6 @@
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Ryzen / Intel உணரிகளை இயக்க PawnIO-ஐ நிறுவவும் (ட்ரே ஐகானை வலது கிளிக் → PawnIO இயக்கியை நிறுவு...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO நிறுவப்பட்டு இயங்குகிறது.
-
-PawnIO வன்பொருள் அணுகலை நிர்வாகி செயல்முறைகளுக்கு மட்டுமே வழங்குவதால், CPU வெப்பநிலையைப் படிக்க HotCPU நிர்வாகியாக மறுதொடக்கம் செய்யப்பட வேண்டும்.
-
-HotCPU-ஐ இப்போது நிர்வாகியாக மறுதொடக்கம் செய்யவா?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>விட்ஜெட்கள்</value>
   </data>
@@ -544,41 +537,13 @@ Task Manager → Startup apps திறந்து HotCPU-ஐ இயக்க�
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU தொடங்க முடியவில்லை. விவரங்கள் பதிவில் எழுதப்பட்டன: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>PawnIO இயக்கி பதிலளிக்கவில்லை</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO நிறுவப்பட்டதாகத் தெரிகிறது, ஆனால் HotCPU இன்னும் CPU வெப்பநிலையைப் படிக்க முடியவில்லை.
-
-HotCPU-ஐ இப்போது மறுதொடக்கம் செய்ய "Yes", PawnIO-ஐ மீண்டும் நிறுவ "No", அல்லது மூட "Cancel" தேர்வுசெய்யவும்.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>இந்த PC இல் PawnIO இயக்கியின் பதிவு உள்ளது, ஆனால் அதன் சேவை இயங்கவில்லை (நிறுத்தப்பட்டது அல்லது முழுமையற்ற நிறுவல்).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>PawnIO இயக்கியை நிறுவு</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU அதிகாரப்பூர்வ PawnIO இயக்கியை (PawnIO_setup.exe, ~3 MB) github.com/namazso/PawnIO.Setup இலிருந்து பதிவிறக்கி பின்னணியில் நிறுவும்.
-
-இயக்கும் முன் HotCPU கோப்பின் SHA-256 மற்றும் டிஜிட்டல் கையொப்பத்தைச் சரிபார்க்கிறது. இயக்கியை நிறுவ Windows ஒருமுறை அனுமதி கேட்கும்; நிறுவல் வழிகாட்டி சாளரங்கள் இல்லை.
-
-PawnIO பதிவிறக்கப் பக்கத்தைத் திறந்து நீங்களே நிறுவ "No" தேர்வுசெய்யவும்.
-
-தொடரவா?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO நிறுவப்பட்டது, ஆனால் இயக்கியை முழுமையாகச் செயல்படுத்த Windows மறுதொடக்கம் தேவை.
 
 Windows மறுதொடக்கத்திற்குப் பிறகு CPU வெப்பநிலை தானாகத் தோன்றும்.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO நிறுவப்பட்டுள்ளது, CPU வெப்பநிலை இப்போது படிக்கப்படுகிறது.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO நிறுவப்பட்டுள்ளது, ஆனால் இயக்கியைச் செயல்படுத்த HotCPU மறுதொடக்கம் தேவை.
-
-HotCPU-ஐ இப்போது மறுதொடக்கம் செய்யவா?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>பதிவிறக்கிய PawnIO நிறுவி சரிபார்ப்பில் தோல்வியடைந்ததால் நீக்கப்பட்டது.</value>
@@ -597,9 +562,6 @@ HotCPU-ஐ இப்போது மறுதொடக்கம் செய்�
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>வெளியேறும் குறியீடு இல்லை</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>அதிகாரப்பூர்வ பக்கத்திலிருந்து நீங்களே நிறுவலாம்.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>மீண்டும் முயலலாம் அல்லது அதிகாரப்பூர்வ பக்கத்திலிருந்து நீங்களே நிறுவலாம்.</value>
@@ -915,5 +877,65 @@ HotCPU மதிப்பெண், உச்ச வெப்பநிலை, CP
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>HotCPU அமைப்புகள்</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>CPU வெப்பநிலையை அமைக்கவும்</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>CPU வெப்பநிலையைப் படிக்க HotCPU-க்கு இலவச PawnIO இயக்கி தேவை. PawnIO வேறொரு டெவலப்பருடையது. அது இல்லாமல் HotCPU, CPU-க்கு "--" காட்டும்; மற்ற அனைத்தும் தொடர்ந்து இயங்கும்.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU, PawnIO-ஐ github.com/namazso/PawnIO.Setup இலிருந்து பதிவிறக்கி, கோப்பு உண்மையானதா எனச் சரிபார்த்து நிறுவும்.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows உங்கள் ஒப்புதலைக் கேட்கும், HotCPU நிர்வாகியாக மீண்டும் திறக்கும். நிர்வாகிகள் மட்டுமே PawnIO-ஐப் பயன்படுத்த முடியும், எனவே பின்னர் HotCPU-ஐத் திறக்கும்போதும் Windows கேட்கும்.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>நிறுவு</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>இப்போது வேண்டாம்</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO இயக்கி நிறுவப்பட்டுள்ளது, ஆனால் நிர்வாகிகள் மட்டுமே அதைப் பயன்படுத்த முடியும். CPU வெப்பநிலையைக் காண HotCPU-ஐ நிர்வாகியாக மீண்டும் திறக்கவும்.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>நிர்வாகியாக மீண்டும் திற</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>உங்கள் Windows கணக்கு நிர்வாகி கணக்கு அல்ல. ஒரு நிர்வாகியின் கடவுச்சொல்லை உள்ளிட்டால், HotCPU அந்தக் கணக்கில் இயங்கி அதன் அமைப்புகளைப் பயன்படுத்தும்.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Windows இல் உங்கள் ஒப்புதலுக்காகக் காத்திருக்கிறது...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>CPU வெப்பநிலை படிக்கப்படுகிறது...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU வெப்பநிலை: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>அமைப்பு முடிந்தது.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Windows இல் நீங்கள் ஒப்புதல் அளிக்கவில்லை, எனவே எதுவும் மாறவில்லை.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU-ஐ நிர்வாகியாக மீண்டும் திறக்க முடியவில்லை.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO இயக்கி நிறுவப்பட்டுள்ளது, ஆனால் HotCPU இன்னும் CPU வெப்பநிலையைப் படிக்க முடியவில்லை.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>மீண்டும் முயல்</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>மூடு</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>PawnIO பதிவிறக்கப் பக்கத்தைத் திற</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>CPU வெப்பநிலையை அமைக்க கிளிக் செய்யவும்</value>
   </data>
 </root>

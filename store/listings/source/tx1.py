@@ -3,7 +3,7 @@ URL = "https://github.com/namazso/PawnIO.Setup"
 T = {}
 
 T["de"] = dict(
-p1=f"Optionale Abhängigkeit: Auf AMD-Ryzen- und einigen Intel-CPUs braucht HotCPU zum Auslesen der CPU-Temperatur den kostenlosen PawnIO-Treiber eines Drittanbieters ({URL}). HotCPU funktioniert auch ohne ihn und installiert ihn nur, wenn Sie das im Infobereich-Menü auswählen. PawnIO kann nur von Programmen mit Administratorrechten genutzt werden, deshalb bietet HotCPU an, sich als Administrator neu zu starten, um die CPU-Temperatur zu lesen.",
+p1=f"Optionale Abhängigkeit: Auf AMD-Ryzen- und einigen Intel-CPUs braucht HotCPU zum Auslesen der CPU-Temperatur den kostenlosen PawnIO-Treiber eines Drittanbieters ({URL}). HotCPU funktioniert auch ohne ihn und installiert ihn nur, wenn Sie das auswählen. PawnIO kann nur von Programmen mit Administratorrechten genutzt werden, deshalb bietet HotCPU an, sich als Administrator neu zu starten, um die CPU-Temperatur zu lesen.",
 p2="HotCPU ist eine schlanke App für den Infobereich der Taskleiste, die die Temperaturen Ihrer Hardware in Echtzeit anzeigt. Das Symbol ändert seine Farbe mit der Temperatur: grün für kühl, gelb für warm und rot für heiß.",
 head="Funktionen:",
 b=["CPU-, GPU-, Mainboard- und Laufwerkstemperaturen",
@@ -34,7 +34,7 @@ f=["CPU-, GPU- und Laufwerkstemperaturen in Echtzeit",
    "Open Source unter MIT-Lizenz"])
 
 T["fr"] = dict(
-p1=f"Dépendance facultative : sur les processeurs AMD Ryzen et certains processeurs Intel, la lecture de la température du processeur nécessite le pilote tiers gratuit PawnIO ({URL}). HotCPU fonctionne sans lui et ne l'installe que si vous le choisissez dans le menu de la zone de notification. PawnIO n'est utilisable que par les programmes exécutés en tant qu'administrateur ; HotCPU propose donc de redémarrer en tant qu'administrateur pour lire la température du processeur.",
+p1=f"Dépendance facultative : sur les processeurs AMD Ryzen et certains processeurs Intel, la lecture de la température du processeur nécessite le pilote tiers gratuit PawnIO ({URL}). HotCPU fonctionne sans lui et ne l'installe que si vous le choisissez. PawnIO n'est utilisable que par les programmes exécutés en tant qu'administrateur ; HotCPU propose donc de redémarrer en tant qu'administrateur pour lire la température du processeur.",
 p2="HotCPU est une application légère de la zone de notification qui affiche en temps réel les températures de votre matériel. L'icône change de couleur selon la température : vert pour frais, jaune pour chaud et rouge pour très chaud.",
 head="Fonctionnalités :",
 b=["Températures du processeur, du GPU, de la carte mère et des disques",
@@ -65,7 +65,7 @@ f=["Surveillance en temps réel des températures du processeur, du GPU et des d
    "Open source sous licence MIT"])
 
 T["es"] = dict(
-p1=f"Dependencia opcional: en los procesadores AMD Ryzen y en algunos Intel, para leer la temperatura de la CPU se necesita el controlador gratuito de terceros PawnIO ({URL}). HotCPU funciona sin él y solo lo instala si lo eliges en el menú del área de notificación. PawnIO solo puede usarse desde programas que se ejecutan como administrador, así que HotCPU ofrece reiniciarse como administrador para leer la temperatura de la CPU.",
+p1=f"Dependencia opcional: en los procesadores AMD Ryzen y en algunos Intel, para leer la temperatura de la CPU se necesita el controlador gratuito de terceros PawnIO ({URL}). HotCPU funciona sin él y solo lo instala si tú lo eliges. PawnIO solo puede usarse desde programas que se ejecutan como administrador, así que HotCPU ofrece reiniciarse como administrador para leer la temperatura de la CPU.",
 p2="HotCPU es una aplicación ligera para el área de notificación que muestra en tiempo real las temperaturas de tu hardware. El icono cambia de color según la temperatura: verde si está fresco, amarillo si está templado y rojo si está caliente.",
 head="Funciones:",
 b=["Temperaturas de CPU, GPU, placa base y discos",
@@ -96,7 +96,7 @@ f=["Temperaturas de CPU, GPU y discos en tiempo real",
    "Código abierto con licencia MIT"])
 
 T["it"] = dict(
-p1=f"Dipendenza facoltativa: sui processori AMD Ryzen e su alcuni Intel, per leggere la temperatura della CPU serve il driver gratuito di terze parti PawnIO ({URL}). HotCPU funziona anche senza e lo installa solo se lo scegli dal menu dell'area di notifica. PawnIO può essere usato solo da programmi eseguiti come amministratore, quindi HotCPU propone di riavviarsi come amministratore per leggere la temperatura della CPU.",
+p1=f"Dipendenza facoltativa: sui processori AMD Ryzen e su alcuni Intel, per leggere la temperatura della CPU serve il driver gratuito di terze parti PawnIO ({URL}). HotCPU funziona anche senza e lo installa solo se lo scegli tu. PawnIO può essere usato solo da programmi eseguiti come amministratore, quindi HotCPU propone di riavviarsi come amministratore per leggere la temperatura della CPU.",
 p2="HotCPU è un'app leggera per l'area di notifica che mostra in tempo reale le temperature del tuo hardware. L'icona cambia colore con la temperatura: verde se fresco, giallo se caldo e rosso se molto caldo.",
 head="Funzionalità:",
 b=["Temperature di CPU, GPU, scheda madre e unità di archiviazione",
@@ -127,7 +127,7 @@ f=["Monitoraggio in tempo reale delle temperature di CPU, GPU e unità",
    "Open source con licenza MIT"])
 
 T["pt-br"] = dict(
-p1=f"Dependência opcional: em processadores AMD Ryzen e em alguns Intel, ler a temperatura da CPU exige o driver gratuito de terceiros PawnIO ({URL}). O HotCPU funciona sem ele e só o instala se você escolher isso no menu da área de notificação. O PawnIO só pode ser usado por programas executados como administrador, por isso o HotCPU oferece reiniciar como administrador para ler a temperatura da CPU.",
+p1=f"Dependência opcional: em processadores AMD Ryzen e em alguns Intel, ler a temperatura da CPU exige o driver gratuito de terceiros PawnIO ({URL}). O HotCPU funciona sem ele e só o instala se você escolher isso. O PawnIO só pode ser usado por programas executados como administrador, por isso o HotCPU oferece reiniciar como administrador para ler a temperatura da CPU.",
 p2="O HotCPU é um aplicativo leve para a área de notificação que mostra as temperaturas do seu hardware em tempo real. O ícone muda de cor conforme a temperatura: verde para frio, amarelo para morno e vermelho para quente.",
 head="Recursos:",
 b=["Temperaturas de CPU, GPU, placa-mãe e armazenamento",
@@ -158,7 +158,7 @@ f=["Monitoramento em tempo real das temperaturas de CPU, GPU e armazenamento",
    "Código aberto sob licença MIT"])
 
 T["nl"] = dict(
-p1=f"Optionele afhankelijkheid: op AMD Ryzen- en sommige Intel-processors is voor het uitlezen van de CPU-temperatuur het gratis stuurprogramma PawnIO van een derde partij nodig ({URL}). HotCPU werkt ook zonder en installeert het alleen als u dat kiest in het menu van het systeemvak. PawnIO kan alleen worden gebruikt door programma's die als beheerder draaien, daarom biedt HotCPU aan om opnieuw te starten als beheerder om de CPU-temperatuur te lezen.",
+p1=f"Optionele afhankelijkheid: op AMD Ryzen- en sommige Intel-processors is voor het uitlezen van de CPU-temperatuur het gratis stuurprogramma PawnIO van een derde partij nodig ({URL}). HotCPU werkt ook zonder en installeert het alleen als u daarvoor kiest. PawnIO kan alleen worden gebruikt door programma's die als beheerder draaien, daarom biedt HotCPU aan om opnieuw te starten als beheerder om de CPU-temperatuur te lezen.",
 p2="HotCPU is een lichte app voor het systeemvak die de temperaturen van uw hardware in realtime toont. Het pictogram verandert van kleur met de temperatuur: groen voor koel, geel voor warm en rood voor heet.",
 head="Functies:",
 b=["Temperaturen van CPU, GPU, moederbord en opslag",
@@ -189,7 +189,7 @@ f=["Realtime temperaturen van CPU, GPU en opslag",
    "Open source onder MIT-licentie"])
 
 T["sv"] = dict(
-p1=f"Valfritt beroende: på AMD Ryzen- och vissa Intel-processorer krävs den kostnadsfria drivrutinen PawnIO från tredje part för att läsa processortemperaturen ({URL}). HotCPU fungerar utan den och installerar den bara om du väljer det i menyn i meddelandefältet. PawnIO kan bara användas av program som körs som administratör, så HotCPU erbjuder att starta om som administratör för att läsa processortemperaturen.",
+p1=f"Valfritt beroende: på AMD Ryzen- och vissa Intel-processorer krävs den kostnadsfria drivrutinen PawnIO från tredje part för att läsa processortemperaturen ({URL}). HotCPU fungerar utan den och installerar den bara om du väljer det. PawnIO kan bara användas av program som körs som administratör, så HotCPU erbjuder att starta om som administratör för att läsa processortemperaturen.",
 p2="HotCPU är en lätt app för meddelandefältet som visar maskinvarans temperaturer i realtid. Ikonen byter färg efter temperaturen: grönt för svalt, gult för varmt och rött för hett.",
 head="Funktioner:",
 b=["Temperaturer för processor, grafikkort, moderkort och lagring",
@@ -220,7 +220,7 @@ f=["Temperaturer för processor, grafikkort och lagring i realtid",
    "Öppen källkod under MIT-licens"])
 
 T["pl"] = dict(
-p1=f"Opcjonalna zależność: na procesorach AMD Ryzen i niektórych Intel odczyt temperatury procesora wymaga bezpłatnego sterownika PawnIO innej firmy ({URL}). HotCPU działa bez niego i instaluje go tylko wtedy, gdy wybierzesz to w menu w obszarze powiadomień. Z PawnIO mogą korzystać tylko programy uruchomione jako administrator, dlatego HotCPU proponuje ponowne uruchomienie jako administrator, aby odczytać temperaturę procesora.",
+p1=f"Opcjonalna zależność: na procesorach AMD Ryzen i niektórych Intel odczyt temperatury procesora wymaga bezpłatnego sterownika PawnIO innej firmy ({URL}). HotCPU działa bez niego i instaluje go tylko wtedy, gdy to wybierzesz. Z PawnIO mogą korzystać tylko programy uruchomione jako administrator, dlatego HotCPU proponuje ponowne uruchomienie jako administrator, aby odczytać temperaturę procesora.",
 p2="HotCPU to lekka aplikacja w obszarze powiadomień, która pokazuje temperatury podzespołów w czasie rzeczywistym. Ikona zmienia kolor zależnie od temperatury: zielony to chłodno, żółty to ciepło, a czerwony to gorąco.",
 head="Funkcje:",
 b=["Temperatury procesora, karty graficznej, płyty głównej i dysków",
@@ -251,7 +251,7 @@ f=["Temperatury procesora, karty graficznej i dysków w czasie rzeczywistym",
    "Otwarty kod na licencji MIT"])
 
 T["cs"] = dict(
-p1=f"Volitelná závislost: na procesorech AMD Ryzen a některých Intel je ke čtení teploty procesoru potřeba bezplatný ovladač PawnIO od třetí strany ({URL}). HotCPU funguje i bez něj a nainstaluje ho jen tehdy, když to zvolíte v nabídce v oznamovací oblasti. PawnIO mohou používat jen programy spuštěné jako správce, proto HotCPU nabídne restart jako správce, aby mohl číst teplotu procesoru.",
+p1=f"Volitelná závislost: na procesorech AMD Ryzen a některých Intel je ke čtení teploty procesoru potřeba bezplatný ovladač PawnIO od třetí strany ({URL}). HotCPU funguje i bez něj a nainstaluje ho jen tehdy, když to zvolíte. PawnIO mohou používat jen programy spuštěné jako správce, proto HotCPU nabídne restart jako správce, aby mohl číst teplotu procesoru.",
 p2="HotCPU je lehká aplikace v oznamovací oblasti, která v reálném čase ukazuje teploty vašeho hardwaru. Ikona mění barvu podle teploty: zelená znamená chladno, žlutá teplo a červená horko.",
 head="Funkce:",
 b=["Teploty procesoru, grafické karty, základní desky a úložišť",

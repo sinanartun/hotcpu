@@ -230,13 +230,6 @@
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Ryzen / Intel सेंसर चालू करने के लिए PawnIO इंस्टॉल करें (ट्रे आइकन पर राइट-क्लिक करें → PawnIO इंस्टॉल करें...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO इंस्टॉल है और चल रहा है।
-
-PawnIO हार्डवेयर पहुँच को व्यवस्थापक प्रक्रियाओं तक सीमित करता है, इसलिए CPU तापमान पढ़ने के लिए HotCPU को व्यवस्थापक के रूप में पुनः आरंभ करना होगा।
-
-क्या HotCPU को अभी व्यवस्थापक के रूप में पुनः आरंभ करें?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>विजेट</value>
   </data>
@@ -544,41 +537,13 @@ Task Manager → Startup apps खोलकर HotCPU चालू करें, 
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU शुरू नहीं हो सका। विवरण लॉग में लिखा गया है: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>PawnIO ड्राइवर जवाब नहीं दे रहा</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>लगता है PawnIO इंस्टॉल है, लेकिन HotCPU अब भी CPU तापमान नहीं पढ़ पा रहा है।
-
-HotCPU को अभी पुनः आरंभ करने के लिए "Yes", PawnIO फिर से इंस्टॉल करने के लिए "No", या बंद करने के लिए "Cancel" चुनें।</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>इस PC पर PawnIO ड्राइवर की प्रविष्टि मिली, लेकिन ड्राइवर सेवा नहीं चल रही है (रुकी हुई या अधूरा इंस्टॉल)।</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>PawnIO ड्राइवर इंस्टॉल करें</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU आधिकारिक PawnIO ड्राइवर (PawnIO_setup.exe, ~3 MB) को github.com/namazso/PawnIO.Setup से डाउनलोड करके बैकग्राउंड में इंस्टॉल करेगा।
-
-चलाने से पहले HotCPU फ़ाइल का SHA-256 और डिजिटल हस्ताक्षर जाँचता है। Windows ड्राइवर इंस्टॉल करने की अनुमति एक बार माँगेगा; कोई विज़ार्ड विंडो नहीं है।
-
-PawnIO का डाउनलोड पेज खोलकर खुद इंस्टॉल करने के लिए "No" चुनें।
-
-जारी रखें?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO इंस्टॉल हो गया, लेकिन ड्राइवर को पूरी तरह सक्रिय करने के लिए Windows को पुनः आरंभ करना होगा।
 
 Windows पुनः आरंभ होने के बाद CPU तापमान अपने आप दिखेगा।</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO इंस्टॉल है और CPU तापमान अब पढ़ा जा रहा है।</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO इंस्टॉल है, लेकिन ड्राइवर को सक्रिय करने के लिए HotCPU को पुनः आरंभ करना होगा।
-
-HotCPU को अभी पुनः आरंभ करें?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>डाउनलोड किया गया PawnIO इंस्टॉलर जाँच में विफल रहा और हटा दिया गया।</value>
@@ -597,9 +562,6 @@ HotCPU को अभी पुनः आरंभ करें?</value>
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>कोई एग्ज़िट कोड नहीं मिला</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>आप इसे आधिकारिक पेज से खुद इंस्टॉल कर सकते हैं।</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>आप फिर से कोशिश कर सकते हैं या इसे आधिकारिक पेज से खुद इंस्टॉल कर सकते हैं।</value>
@@ -915,6 +877,66 @@ HotCPU स्कोर, अधिकतम तापमान और CPU पा�
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>HotCPU सेटिंग्स</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>CPU तापमान सेट अप करें</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>CPU तापमान पढ़ने के लिए HotCPU को मुफ़्त PawnIO ड्राइवर चाहिए। PawnIO किसी दूसरे डेवलपर का है। इसके बिना HotCPU, CPU के लिए "--" दिखाता है और बाकी सब काम करता रहता है।</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU, PawnIO को github.com/namazso/PawnIO.Setup से डाउनलोड करता है, जाँचता है कि फ़ाइल असली है और उसे इंस्टॉल करता है।</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows आपकी मंज़ूरी माँगता है और HotCPU व्यवस्थापक के रूप में फिर से खुलता है। PawnIO का उपयोग केवल व्यवस्थापक कर सकते हैं, इसलिए बाद में HotCPU खोलने पर भी Windows पूछेगा।</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>इंस्टॉल करें</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>अभी नहीं</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO ड्राइवर इंस्टॉल है, लेकिन उसका उपयोग केवल व्यवस्थापक कर सकते हैं। CPU तापमान देखने के लिए HotCPU को व्यवस्थापक के रूप में फिर से खोलें।</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>व्यवस्थापक के रूप में फिर से खोलें</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>आपका Windows खाता व्यवस्थापक नहीं है। अगर आप किसी व्यवस्थापक का पासवर्ड डालते हैं, तो HotCPU उसी खाते से चलेगा और उसी की सेटिंग्स का उपयोग करेगा।</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Windows में आपकी मंज़ूरी का इंतज़ार है...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>CPU तापमान पढ़ा जा रहा है...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU तापमान: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>सेटअप पूरा हो गया।</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>आपने Windows में मंज़ूरी नहीं दी, इसलिए कुछ नहीं बदला।</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU को व्यवस्थापक के रूप में फिर से नहीं खोला जा सका।</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO ड्राइवर इंस्टॉल है, लेकिन HotCPU अब भी CPU तापमान नहीं पढ़ पा रहा है।</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>फिर से कोशिश करें</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>PawnIO डाउनलोड पेज खोलें</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>CPU तापमान सेट अप करने के लिए क्लिक करें</value>
   </data>
 </root>
 

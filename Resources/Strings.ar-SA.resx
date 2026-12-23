@@ -230,13 +230,6 @@
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>ثبّت PawnIO لتفعيل مستشعرات Ryzen / Intel (انقر بزر الماوس الأيمن على أيقونة علبة النظام ← تثبيت PawnIO...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>تم تثبيت PawnIO وهو يعمل.
-
-لأن PawnIO يقصر الوصول إلى العتاد على عمليات المسؤول، يجب إعادة تشغيل HotCPU كمسؤول لقراءة حرارة المعالج.
-
-هل تريد إعادة تشغيل HotCPU كمسؤول الآن؟</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>الأدوات</value>
   </data>
@@ -544,41 +537,13 @@
   <data name="App_StartFailed" xml:space="preserve">
     <value>تعذّر تشغيل HotCPU. كُتبت التفاصيل في السجل: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>برنامج تشغيل PawnIO لا يستجيب</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>يبدو أن PawnIO مثبّت، لكن HotCPU ما زال لا يستطيع قراءة حرارة المعالج.
-
-اختر "نعم" لإعادة تشغيل HotCPU الآن، أو "لا" لإعادة تثبيت PawnIO، أو "إلغاء الأمر" للإغلاق.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>عُثر على إدخال لبرنامج تشغيل PawnIO على هذا الكمبيوتر، لكن خدمته لا تعمل (متوقفة أو لم يكتمل التثبيت).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>تثبيت برنامج تشغيل PawnIO</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>سينزّل HotCPU برنامج تشغيل PawnIO الرسمي (PawnIO_setup.exe، نحو 3 ميغابايت) من github.com/namazso/PawnIO.Setup ويثبّته في الخلفية.
-
-يتحقق HotCPU من بصمة SHA-256 والتوقيع الرقمي للملف قبل تشغيله. سيطلب منك Windows الموافقة على التثبيت مرة واحدة، ولا توجد نوافذ معالج تثبيت.
-
-اختر "لا" لفتح صفحة تنزيل PawnIO وتثبيته بنفسك.
-
-هل تريد المتابعة؟</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>تم تثبيت PawnIO، لكن يلزم إعادة تشغيل Windows لإكمال تفعيل برنامج التشغيل.
 
 ستظهر حرارة المعالج تلقائيًا بعد إعادة تشغيل Windows.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>تم تثبيت PawnIO وأصبحت قراءة حرارة المعالج تعمل الآن.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>تم تثبيت PawnIO، لكن يلزم إعادة تشغيل HotCPU لتفعيل برنامج التشغيل.
-
-هل تريد إعادة تشغيل HotCPU الآن؟</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>لم يجتز مثبّت PawnIO الذي تم تنزيله التحقق وتم حذفه.</value>
@@ -597,9 +562,6 @@
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>لم يُبلَّغ عن رمز خروج</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>يمكنك تثبيته يدويًا من الصفحة الرسمية.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>يمكنك إعادة المحاولة أو تثبيته يدويًا من الصفحة الرسمية.</value>
@@ -1077,6 +1039,66 @@
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>إعدادات HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>إعداد حرارة المعالج</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>يحتاج HotCPU إلى برنامج التشغيل المجاني PawnIO لقراءة حرارة المعالج. ‏PawnIO من مطوّر آخر. من دونه يعرض HotCPU ‏"--" للمعالج، ويستمر كل شيء آخر في العمل.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>ينزّل HotCPU برنامج PawnIO من github.com/namazso/PawnIO.Setup ويتحقق من أن الملف أصلي ثم يثبّته.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>يطلب Windows موافقتك ثم يُعاد فتح HotCPU كمسؤول. لا يمكن استخدام PawnIO إلا للمسؤولين، لذلك سيسألك Windows أيضًا عند فتح HotCPU لاحقًا.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>تثبيت</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>ليس الآن</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>برنامج تشغيل PawnIO مثبّت، لكن لا يمكن استخدامه إلا للمسؤولين. أعد فتح HotCPU كمسؤول لرؤية حرارة المعالج.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>إعادة الفتح كمسؤول</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>حسابك في Windows ليس حساب مسؤول. إذا أدخلت كلمة مرور أحد المسؤولين فسيعمل HotCPU بذلك الحساب ويستخدم إعداداته.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>في انتظار موافقتك في Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>جارٍ قراءة حرارة المعالج...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>حرارة المعالج: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>اكتمل الإعداد.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>لم تمنح موافقتك في Windows، لذلك لم يتغير شيء.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>تعذّرت إعادة فتح HotCPU كمسؤول.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>برنامج تشغيل PawnIO مثبّت، لكن HotCPU ما زال لا يستطيع قراءة حرارة المعالج.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>فتح صفحة تنزيل PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>انقر لإعداد حرارة المعالج</value>
   </data>
 </root>
 

@@ -230,13 +230,6 @@
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>安裝 PawnIO 以啟用 Ryzen / Intel 感測器（在系統匣圖示上按右鍵 → 安裝 PawnIO 驅動程式...）</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO 已安裝並正在執行。
-
-由於 PawnIO 僅允許系統管理員處理程序存取硬體，HotCPU 需要以系統管理員身分重新啟動，才能讀取您的 CPU 溫度。
-
-要立即以系統管理員身分重新啟動 HotCPU 嗎？</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>小工具</value>
   </data>
@@ -544,41 +537,13 @@
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU 啟動失敗。詳細資料已寫入記錄檔：{0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>PawnIO 驅動程式沒有回應</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO 似乎已安裝，但 HotCPU 仍無法讀取 CPU 溫度。
-
-選擇「是」立即重新啟動 HotCPU，選擇「否」重新安裝 PawnIO，選擇「取消」關閉。</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>在此電腦上找到 PawnIO 驅動程式項目，但驅動程式服務未執行（已停止或安裝不完整）。</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>安裝 PawnIO 驅動程式</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU 將從 github.com/namazso/PawnIO.Setup 下載官方 PawnIO 驅動程式（PawnIO_setup.exe，約 3 MB）並在背景安裝。
-
-執行前，HotCPU 會檢查下載檔案的 SHA-256 與數位簽章。Windows 會要求您核准一次驅動程式安裝，不需逐步點選安裝精靈。
-
-選擇「否」可開啟 PawnIO 下載頁面自行安裝。
-
-要繼續嗎？</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO 已安裝，但需要重新啟動 Windows 才能完成驅動程式啟用。
 
 重新啟動 Windows 後，CPU 溫度會自動顯示。</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO 已安裝，現在可以讀取 CPU 溫度。</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO 已安裝，但 HotCPU 需要重新啟動才能啟用驅動程式。
-
-現在重新啟動 HotCPU 嗎？</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>下載的 PawnIO 安裝程式未通過驗證，已被捨棄。</value>
@@ -597,9 +562,6 @@
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>未回報結束代碼</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>您可以從官方網頁手動安裝。</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>您可以再試一次，或從官方網頁手動安裝。</value>
@@ -1077,5 +1039,65 @@ HotCPU 會自動記錄分數、最高溫度和 CPU 功耗。</value>
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>HotCPU 設定</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>設定 CPU 溫度</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU 需要免費的 PawnIO 驅動程式才能讀取 CPU 溫度。PawnIO 由其他開發者提供。沒有它時，HotCPU 會將 CPU 顯示為「--」，其他功能照常運作。</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU 會從 github.com/namazso/PawnIO.Setup 下載 PawnIO，確認檔案真實無誤後進行安裝。</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows 會要求您核准，然後 HotCPU 以系統管理員身分重新開啟。只有系統管理員才能使用 PawnIO，因此日後開啟 HotCPU 時 Windows 也會詢問。</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>安裝</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>以後再說</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO 驅動程式已安裝，但只有系統管理員才能使用。請以系統管理員身分重新開啟 HotCPU，以查看 CPU 溫度。</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>以系統管理員身分重新開啟</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>您的 Windows 帳戶不是系統管理員。如果輸入系統管理員的密碼，HotCPU 會以該帳戶執行並使用該帳戶的設定。</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>正在等候您在 Windows 中核准...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>正在讀取 CPU 溫度...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU 溫度：{0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>設定已完成。</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>您沒有在 Windows 中核准，因此未做任何變更。</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>無法以系統管理員身分重新開啟 HotCPU。</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO 驅動程式已安裝，但 HotCPU 仍無法讀取 CPU 溫度。</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>再試一次</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>開啟 PawnIO 下載頁面</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>按一下以設定 CPU 溫度</value>
   </data>
 </root>

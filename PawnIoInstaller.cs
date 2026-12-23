@@ -3,8 +3,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 using System.Runtime.InteropServices;
+using System.Security.AccessControl;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
+using System.Security.Principal;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
@@ -55,6 +57,9 @@ namespace HotCPU
         // suppresses all UI. (Do NOT pass "-unrestricted": that installs the
         // developer edition which disables module signature checks and still
         // restricts \\.\PawnIO to Administrators/SYSTEM.)
+        /// <summary>Installed, but the driver only starts after a restart of Windows.</summary>
+        internal const int RebootRequired = 3010;
+
         private const string InstallArg = "-install";
         private const string SilentArg = "-silent";
 
@@ -68,7 +73,7 @@ namespace HotCPU
             IProgress<double>? progress = null,
             CancellationToken cancellationToken = default)
         {
-            string tempPath = Path.Combine(Path.GetTempPath(), $"HotCPU_PawnIO_setup_{Guid.NewGuid():N}.exe");
+            string? folder = null;
             // Held open (deny-write) from verification until the installer has
             // exited, so nothing can swap the file between the checks and the
             // elevated launch.
@@ -76,6 +81,12 @@ namespace HotCPU
 
             try
             {
+                bool isAdmin = CpuDriverHelper.IsRunningAsAdministrator();
+                folder = CreateDownloadFolder(
+                    isAdmin ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "Temp") : Path.GetTempPath(),
+                    administratorsOnly: isAdmin);
+                string tempPath = Path.Combine(folder, "PawnIO_setup.exe");
+
                 using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = true });
                 // GitHub API requires a User-Agent.
                 http.DefaultRequestHeaders.UserAgent.ParseAdd("HotCPU/1.0 (+https://github.com/)");
@@ -110,8 +121,9 @@ namespace HotCPU
                         await fileStream.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
 
                         if (contentLength is > 0)
-                            progress?.Report((double)totalRead / contentLength.Value);
+                            progress?.Report(Math.Min(0.99, (double)totalRead / contentLength.Value));
                     }
+                    progress?.Report(1.0);
                 }
 
                 // 3. Lock the file against writes, then verify it. Everything
@@ -141,9 +153,10 @@ namespace HotCPU
 
                 DebugLog.Info("PawnIO", $"Installer signature OK; signer = {signer}");
 
-                // 4. Launch the installer. UseShellExecute=true is what
-                // surfaces the UAC elevation prompt; the installer itself
-                // asks for admin rights via its manifest.
+                cancellationToken.ThrowIfCancellationRequested();
+
+                // 4. Launch the installer. HotCPU normally runs as Administrator
+                // here, so Windows does not ask again; otherwise "runas" makes it ask.
                 var psi = new ProcessStartInfo
                 {
                     FileName = tempPath,
@@ -176,13 +189,12 @@ namespace HotCPU
                 // PawnIO.Setup 2.2.0 returns DOS error codes (0 = success,
                 // ERROR_SUCCESS_REBOOT_REQUIRED = 3010 means success-pending-reboot).
                 // Anything else means the installer rejected the request.
-                const int ErrorSuccessRebootRequired = 3010;
                 int exit = proc.ExitCode;
                 DebugLog.Info("PawnIO", $"Installer exited with code {exit} (0x{exit:X}); state={CpuDriverHelper.GetPawnIoDriverState()}");
-                if (exit != 0 && exit != ErrorSuccessRebootRequired)
+                if (exit != 0 && exit != RebootRequired)
                     return new PawnIoInstallResult(PawnIoInstallOutcome.InstallerFailed, ExitCode: exit);
 
-                if (exit == ErrorSuccessRebootRequired)
+                if (exit == RebootRequired)
                     return new PawnIoInstallResult(PawnIoInstallOutcome.Installed, ExitCode: exit);
 
                 // Re-check driver registration. If the installer succeeded
@@ -208,11 +220,34 @@ namespace HotCPU
                 // leave the file for the OS to clean up from %TEMP%.
                 try
                 {
-                    if (File.Exists(tempPath))
-                        File.Delete(tempPath);
+                    if (folder != null) Directory.Delete(folder, recursive: true);
                 }
                 catch { /* ignore */ }
             }
+        }
+
+        /// <summary>
+        /// A new, empty folder for the installer. When HotCPU runs as Administrator, other programs
+        /// must not be able to put files next to it: Windows would load a DLL from there into the
+        /// installer, with Administrator rights.
+        /// </summary>
+        internal static string CreateDownloadFolder(string parent, bool administratorsOnly)
+        {
+            var folder = new DirectoryInfo(Path.Combine(parent, $"HotCPU_PawnIO_{Guid.NewGuid():N}"));
+            if (!administratorsOnly)
+            {
+                folder.Create();
+                return folder.FullName;
+            }
+
+            var security = new DirectorySecurity();
+            security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
+            foreach (var account in new[] { WellKnownSidType.BuiltinAdministratorsSid, WellKnownSidType.LocalSystemSid })
+                security.AddAccessRule(new FileSystemAccessRule(
+                    new SecurityIdentifier(account, null), FileSystemRights.FullControl,
+                    InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+            folder.Create(security);
+            return folder.FullName;
         }
 
         private static async Task<(string? url, string? sha256, long size)> ResolveLatestAssetAsync(HttpClient http, CancellationToken ct)

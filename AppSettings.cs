@@ -163,6 +163,9 @@ namespace HotCPU
         /// </summary>
         public bool AutoElevateAtStartup { get; set; } = true;
 
+        /// <summary>The setup window for the CPU temperature opened by itself once; it does not do that again.</summary>
+        public bool DriverSetupOffered { get; set; } = false;
+
         public System.Drawing.Color GetCoolColorValue() => System.Drawing.Color.FromArgb(CoolColor);
         public System.Drawing.Color GetWarmColorValue() => System.Drawing.Color.FromArgb(WarmColor);
         public System.Drawing.Color GetHotColorValue() => System.Drawing.Color.FromArgb(HotColor);

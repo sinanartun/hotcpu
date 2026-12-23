@@ -230,13 +230,6 @@ Sistem tepsisini kontrol edin.</value>
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Ryzen / Intel sensörleri için PawnIO'yu yükleyin (tepsi simgesine sağ tıklayın → PawnIO sürücüsünü yükle...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO yüklendi ve çalışıyor.
-
-PawnIO donanım erişimini yönetici işlemleriyle sınırladığı için, CPU sıcaklığını okuyabilmek adına HotCPU'nun yönetici olarak yeniden başlatılması gerekiyor.
-
-HotCPU şimdi yönetici olarak yeniden başlatılsın mı?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>Widget'lar</value>
   </data>
@@ -544,41 +537,13 @@ Bunu etkinleştirmek için BT yöneticinize başvurun.</value>
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU başlatılamadı. Ayrıntılar şu günlük dosyasına yazıldı: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>PawnIO sürücüsü yanıt vermiyor</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO yüklü görünüyor, ancak HotCPU CPU sıcaklığını hâlâ okuyamıyor.
-
-HotCPU'yu şimdi yeniden başlatmak için Evet'i, PawnIO'yu yeniden yüklemek için Hayır'ı, kapatmak için İptal'i seçin.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>Bu bilgisayarda bir PawnIO sürücü kaydı bulundu, ancak sürücü hizmeti çalışmıyor (durdurulmuş veya kurulumu yarım kalmış).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>PawnIO sürücüsünü yükle</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU, resmi PawnIO sürücüsünü (PawnIO_setup.exe, ~3 MB) github.com/namazso/PawnIO.Setup adresinden indirip sessizce yükleyecek.
-
-HotCPU, çalıştırmadan önce indirilen dosyanın SHA-256 özetini ve dijital imzasını denetler. Windows, sürücü kurulumunu onaylamanızı bir kez ister; tıklanacak kurulum penceresi yoktur.
-
-PawnIO indirme sayfasını açıp kendiniz yüklemek için Hayır'ı seçin.
-
-Devam edilsin mi?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO yüklendi, ancak sürücünün etkinleşmesi için Windows'un yeniden başlatılması gerekiyor.
 
 Windows'u yeniden başlattıktan sonra CPU sıcaklıkları otomatik olarak görünecek.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO yüklendi ve CPU sıcaklığı artık okunuyor.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO yüklendi, ancak sürücüyü etkinleştirmek için HotCPU'nun yeniden başlatılması gerekiyor.
-
-HotCPU şimdi yeniden başlatılsın mı?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>İndirilen PawnIO yükleyicisi doğrulanamadı ve silindi.</value>
@@ -597,9 +562,6 @@ HotCPU şimdi yeniden başlatılsın mı?</value>
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>Çıkış kodu bildirilmedi</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>Resmi sayfadan elle yükleyebilirsiniz.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>Yeniden deneyebilir veya resmi sayfadan elle yükleyebilirsiniz.</value>
@@ -1077,6 +1039,66 @@ HotCPU skorunuzu, en yüksek sıcaklığı ve CPU gücünü otomatik kaydeder.</
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>HotCPU ayarları</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>CPU sıcaklığı kurulumu</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU'nun CPU sıcaklığınızı okuyabilmesi için ücretsiz PawnIO sürücüsü gerekir. PawnIO başka bir geliştiriciye aittir. O olmadan HotCPU, CPU için "--" gösterir; diğer her şey çalışmaya devam eder.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU, PawnIO'yu github.com/namazso/PawnIO.Setup adresinden indirir, dosyanın gerçek olduğunu denetler ve yükler.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows onayınızı ister ve HotCPU yönetici olarak yeniden açılır. PawnIO'yu yalnızca yöneticiler kullanabildiği için Windows, HotCPU'yu sonraki açışlarınızda da onay ister.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Yükle</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Şimdi değil</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO sürücüsü yüklü, ancak onu yalnızca yöneticiler kullanabilir. CPU sıcaklığınızı görmek için HotCPU'yu yönetici olarak yeniden açın.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Yönetici olarak yeniden aç</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Windows hesabınız yönetici değil. Bir yöneticinin parolasını girerseniz HotCPU o hesapla çalışır ve o hesabın ayarlarını kullanır.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Windows'ta onayınız bekleniyor...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>CPU sıcaklığı okunuyor...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU sıcaklığı: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Kurulum tamamlandı.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Windows'ta onay vermediniz, bu yüzden hiçbir şey değişmedi.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU yönetici olarak yeniden açılamadı.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO sürücüsü yüklü, ancak HotCPU CPU sıcaklığınızı hâlâ okuyamıyor.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Tekrar dene</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Kapat</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>PawnIO indirme sayfasını aç</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>CPU sıcaklığı kurulumu için tıklayın</value>
   </data>
 </root>
 

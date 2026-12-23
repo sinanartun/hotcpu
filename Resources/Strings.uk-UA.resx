@@ -230,13 +230,6 @@
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Установіть PawnIO, щоб увімкнути датчики Ryzen / Intel (правою кнопкою на значку → Установити драйвер PawnIO...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO встановлено, він працює.
-
-Оскільки PawnIO надає доступ до обладнання лише процесам адміністратора, HotCPU потрібно перезапустити від імені адміністратора, щоб зчитувати температуру процесора.
-
-Перезапустити HotCPU від імені адміністратора зараз?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>Віджети</value>
   </data>
@@ -544,41 +537,13 @@
   <data name="App_StartFailed" xml:space="preserve">
     <value>Не вдалося запустити HotCPU. Подробиці записано в журнал: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>Драйвер PawnIO не відповідає</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO, схоже, встановлено, але HotCPU досі не може прочитати температуру ЦП.
-
-Натисніть «Так», щоб перезапустити HotCPU, «Ні», щоб перевстановити PawnIO, або «Скасувати», щоб закрити вікно.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>На цьому комп'ютері знайдено запис драйвера PawnIO, але його служба не працює (зупинена або встановлення не завершено).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>Встановлення драйвера PawnIO</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU завантажить офіційний драйвер PawnIO (PawnIO_setup.exe, ~3 МБ) з github.com/namazso/PawnIO.Setup і встановить його у фоновому режимі.
-
-Перед запуском HotCPU перевіряє SHA-256 і цифровий підпис файлу. Windows один раз попросить підтвердити встановлення драйвера; вікон майстра не буде.
-
-Натисніть «Ні», щоб відкрити сторінку завантаження PawnIO і встановити його самостійно.
-
-Продовжити?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO встановлено, але для завершення активації драйвера потрібно перезавантажити Windows.
 
 Температура ЦП з'явиться автоматично після перезавантаження.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO встановлено, температура ЦП тепер зчитується.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO встановлено, але для активації драйвера потрібно перезапустити HotCPU.
-
-Перезапустити HotCPU зараз?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>Завантажений інсталятор PawnIO не пройшов перевірку й був видалений.</value>
@@ -597,9 +562,6 @@
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>Код завершення не отримано</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>Ви можете встановити його вручну з офіційної сторінки.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>Ви можете спробувати ще раз або встановити його вручну з офіційної сторінки.</value>
@@ -1077,5 +1039,65 @@ HotCPU сам збереже результат, максимальну темп
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>Налаштування HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Налаштування температури ЦП</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>Щоб зчитувати температуру ЦП, HotCPU потрібен безкоштовний драйвер PawnIO. Його випускає інший розробник. Без нього HotCPU показує для ЦП «--», а все інше працює далі.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU завантажить PawnIO з github.com/namazso/PawnIO.Setup, перевірить справжність файлу та встановить його.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows попросить вашого дозволу, і HotCPU відкриється знову від імені адміністратора. PawnIO доступний лише адміністраторам, тому Windows запитуватиме й під час наступних запусків HotCPU.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Встановити</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Не зараз</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Драйвер PawnIO встановлено, але користуватися ним можуть лише адміністратори. Щоб бачити температуру ЦП, відкрийте HotCPU знову від імені адміністратора.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Відкрити від імені адміністратора</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Ваш обліковий запис Windows не має прав адміністратора. Якщо ввести пароль адміністратора, HotCPU працюватиме під його обліковим записом і з його налаштуваннями.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Очікування вашого дозволу у Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Зчитування температури ЦП...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Температура ЦП: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Налаштування завершено.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Ви не дали дозволу у Windows, тому нічого не змінилося.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>Не вдалося відкрити HotCPU від імені адміністратора.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Драйвер PawnIO встановлено, але HotCPU досі не може зчитати температуру ЦП.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Спробувати ще раз</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Закрити</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Відкрити сторінку завантаження PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Натисніть, щоб налаштувати температуру ЦП</value>
   </data>
 </root>

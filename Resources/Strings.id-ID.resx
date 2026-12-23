@@ -230,13 +230,6 @@ Periksa baki sistem Anda.</value>
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Instal PawnIO untuk mengaktifkan sensor Ryzen / Intel (klik kanan ikon baki → Instal driver PawnIO...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO sudah terinstal dan berjalan.
-
-Karena PawnIO membatasi akses perangkat keras hanya untuk proses Administrator, HotCPU perlu dimulai ulang sebagai Administrator untuk membaca suhu CPU Anda.
-
-Mulai ulang HotCPU sebagai Administrator sekarang?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>Widget</value>
   </data>
@@ -544,41 +537,13 @@ Hubungi administrator TI untuk mengaktifkannya.</value>
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU gagal dimulai. Rinciannya ditulis ke log: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>Driver PawnIO tidak merespons</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO tampaknya sudah terinstal, tetapi HotCPU masih tidak dapat membaca suhu CPU.
-
-Pilih Ya untuk memulai ulang HotCPU sekarang, Tidak untuk menginstal ulang PawnIO, atau Batal untuk menutup.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>Entri driver PawnIO ditemukan di PC ini, tetapi layanannya tidak berjalan (berhenti atau instalasi tidak lengkap).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>Instal driver PawnIO</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU akan mengunduh driver PawnIO resmi (PawnIO_setup.exe, ~3 MB) dari github.com/namazso/PawnIO.Setup dan menginstalnya di latar belakang.
-
-HotCPU memeriksa SHA-256 dan tanda tangan digital unduhan sebelum menjalankannya. Windows akan meminta persetujuan Anda satu kali; tidak ada jendela panduan instalasi.
-
-Pilih Tidak untuk membuka halaman unduhan PawnIO dan menginstalnya sendiri.
-
-Lanjutkan?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO telah terinstal, tetapi Windows perlu dimulai ulang untuk mengaktifkan driver.
 
 Suhu CPU akan muncul otomatis setelah Windows dimulai ulang.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO sudah terinstal dan suhu CPU kini terbaca.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO sudah terinstal, tetapi HotCPU perlu dimulai ulang untuk mengaktifkan driver.
-
-Mulai ulang HotCPU sekarang?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>Penginstal PawnIO yang diunduh gagal diverifikasi dan telah dihapus.</value>
@@ -597,9 +562,6 @@ Mulai ulang HotCPU sekarang?</value>
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>Tidak ada kode keluar yang dilaporkan</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>Anda dapat menginstalnya secara manual dari halaman resmi.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>Anda dapat mencoba lagi atau menginstalnya secara manual dari halaman resmi.</value>
@@ -1077,5 +1039,65 @@ HotCPU mencatat skor, suhu puncak, dan daya CPU secara otomatis.</value>
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>Pengaturan HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Siapkan suhu CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU memerlukan driver PawnIO gratis untuk membaca suhu CPU Anda. PawnIO dibuat oleh pengembang lain. Tanpa driver ini, HotCPU menampilkan "--" untuk CPU, dan yang lainnya tetap berfungsi.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU mengunduh PawnIO dari github.com/namazso/PawnIO.Setup, memeriksa keaslian filenya, lalu menginstalnya.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows meminta persetujuan Anda dan HotCPU dibuka kembali sebagai administrator. Hanya administrator yang dapat memakai PawnIO, jadi Windows juga akan bertanya saat Anda membuka HotCPU nanti.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Instal</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Jangan sekarang</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Driver PawnIO sudah terinstal, tetapi hanya administrator yang dapat memakainya. Buka kembali HotCPU sebagai administrator untuk melihat suhu CPU Anda.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Buka kembali sebagai administrator</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Akun Windows Anda bukan administrator. Jika Anda memasukkan kata sandi administrator, HotCPU berjalan dengan akun itu dan memakai pengaturannya.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Menunggu persetujuan Anda di Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Membaca suhu CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Suhu CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Penyiapan selesai.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Anda tidak memberikan persetujuan di Windows, jadi tidak ada yang berubah.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU tidak dapat dibuka kembali sebagai administrator.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Driver PawnIO sudah terinstal, tetapi HotCPU masih belum dapat membaca suhu CPU Anda.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Buka halaman unduhan PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Klik untuk menyiapkan suhu CPU</value>
   </data>
 </root>

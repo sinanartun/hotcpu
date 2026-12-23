@@ -26,7 +26,7 @@ namespace HotCPU.LayoutCheck
             var faults = new List<string>();
             var settings = new AppSettings { Language = language, ThemeMode = "Dark", BenchmarkDisplayName = "Gaming-PC" };
             using var scaling = Helpers.ScalingScope.MainMonitor();
-            using var form = new SettingsForm(settings, () => { }, new List<HardwareTemps>())
+            using var form = new SettingsForm(settings, () => { }, new List<HardwareTemps>(), openDriverSetup: () => { })
             {
                 StartPosition = FormStartPosition.Manual,
                 Location = new Point(-20000, 0),
@@ -61,7 +61,51 @@ namespace HotCPU.LayoutCheck
                 if (shots.Length > 0) Save(dialog, Path.Combine(shots, $"{language}_{scale}_{name}.png"));
                 CheckChildren(dialog, name, faults);
             }
+            CheckDriverSetup(language, scale, shots, settings, faults);
             return faults;
+        }
+
+        /// <summary>Every step of the CPU temperature setup, with the longest texts it can have.</summary>
+        private static void CheckDriverSetup(string language, int scale, string shots, AppSettings settings, List<string> faults)
+        {
+            var setup = new DriverSetup(new NoDriverHost());
+            void Set(string property, object? value) => typeof(DriverSetup).GetProperty(property)!.SetValue(setup, value);
+            Set("DriverState", PawnIoDriverState.NotRunning);
+            Set("DownloadProgress", 0.4);
+            Set("InstallProblem", new PawnIoInstallResult(PawnIoInstallOutcome.InstallerFailed, 5, Localization.LocalizationService.GetString("PawnIO_NotDetected")));
+
+            using var form = new DriverSetupForm(setup, Helpers.ThemeHelper.GetTheme(settings), () => 52, isAdministrator: false, needsOtherAccount: true)
+            {
+                StartPosition = FormStartPosition.Manual,
+                Location = new Point(-20000, 0),
+                ShowInTaskbar = false,
+            };
+            form.Show();
+            foreach (var step in Enum.GetValues<DriverSetupStep>())
+            {
+                Set("RelaunchProblem", step is DriverSetupStep.Offer or DriverSetupStep.NeedsAdministrator ? RelaunchResult.Refused : null);
+                typeof(DriverSetup).GetMethod("Go", Private)!.Invoke(setup, new object[] { step });
+                Application.DoEvents();
+                if (shots.Length > 0)
+                {
+                    // The picture comes from the screen composition, which is a little behind.
+                    for (int i = 0; i < 20; i++, Thread.Sleep(15)) Application.DoEvents();
+                    Save(form, Path.Combine(shots, $"{language}_{scale}_Setup{step}.png"));
+                }
+                CheckChildren(form, "Setup" + step, faults);
+            }
+        }
+
+        private sealed class NoDriverHost : IDriverSetupHost
+        {
+            public PawnIoDriverState DriverState => PawnIoDriverState.NotInstalled;
+            public bool IsAdministrator => false;
+            public bool SensorsUntouched => false;
+            public float? CpuTemperature => null;
+            public Task<RelaunchResult> RelaunchForSetupAsync(bool reinstall) => Task.FromResult(RelaunchResult.Refused);
+            public Task<PawnIoInstallResult> InstallAsync(IProgress<double> progress, CancellationToken cancellation) =>
+                Task.FromResult(new PawnIoInstallResult(PawnIoInstallOutcome.UserCancelled));
+            public Task<float?> ReadCpuTemperatureAsync() => Task.FromResult<float?>(null);
         }
 
         private static void CheckChildren(Control parent, string path, List<string> faults)

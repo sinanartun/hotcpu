@@ -56,13 +56,17 @@ HotCPU allows you to customize temperature thresholds and refresh intervals. The
 
 Reading Ryzen (and some Intel) CPU temperatures needs the free
 [PawnIO](https://github.com/namazso/PawnIO.Setup) kernel driver. When it is missing, HotCPU
-offers to download and install it for you. Before running the installer, HotCPU checks its
-SHA-256 against the GitHub release and verifies its digital signature.
+opens a setup window once and offers to install it. You can open the window again from the tray
+menu, from Settings > Temperature, or by clicking the CPU widget while it shows `--`.
+
+Nothing is downloaded until you choose **Install**. HotCPU then reopens as Administrator, which
+needs one approval in Windows, downloads the installer, checks its SHA-256 against the GitHub
+release and its digital signature, installs the driver and shows the CPU temperature.
 
 HotCPU installs PawnIO in its default (restricted) mode, where only Administrator processes
 can use the driver. When PawnIO is restricted and HotCPU runs without admin rights, HotCPU
 asks once at startup to restart as Administrator. It never asks at Windows sign-in, and if you
-decline it stops asking; you can still use **Restart as Administrator** from the tray menu.
+decline it stops asking; you can still use **Restart as Administrator** from the tray menu or the setup window.
 
 ## 🧩 Technologies Used
 

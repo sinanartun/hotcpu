@@ -156,6 +156,7 @@ namespace HotCPU
         private string _modelName = LocalizationService.GetString("Widget_Loading");
         private float[] _usageHistory = Array.Empty<float>();
 
+        private bool _pressed;
         private bool _dragging;
         private bool _menuHovered;
         private bool _fullscreenSuspended;
@@ -360,7 +361,15 @@ namespace HotCPU
             RestorePosition();
         }
 
-        protected override string HoverText => _modelName;
+        /// <summary>The CPU widget without a temperature was clicked.</summary>
+        public event Action? DriverSetupRequested;
+
+        private bool NeedsDriverSetup => _kind == DesktopWidgetKind.Cpu
+            && _reading?.CpuStatus is CpuSensorStatus.DriverMissing or CpuSensorStatus.ElevationRequired;
+
+        protected override string HoverText => NeedsDriverSetup
+            ? _modelName + "\n" + Localization.LocalizationService.GetString("Setup_WidgetHint")
+            : _modelName;
 
         public void SyncOptionsFromSettings()
         {
@@ -584,11 +593,12 @@ namespace HotCPU
                 return;
             }
 
+            _pressed = true;
+            _dragStartCursor = Cursor.Position;
+            _dragStartForm = Location;
             if (!_settings.WidgetLocked)
             {
                 _dragging = true;
-                _dragStartCursor = Cursor.Position;
-                _dragStartForm = Location;
                 Cursor = Cursors.SizeAll;
             }
         }
@@ -610,11 +620,17 @@ namespace HotCPU
                 _menuHovered = overMenu;
                 Invalidate();
             }
-            Cursor = overMenu ? Cursors.Hand : Cursors.Default;
+            Cursor = overMenu || NeedsDriverSetup ? Cursors.Hand : Cursors.Default;
         }
 
         private void OnWidgetMouseUp(object? sender, MouseEventArgs e)
         {
+            bool clicked = _pressed && e.Button == MouseButtons.Left && Location == _dragStartForm
+                && Math.Abs(Cursor.Position.X - _dragStartCursor.X) <= SystemInformation.DragSize.Width
+                && Math.Abs(Cursor.Position.Y - _dragStartCursor.Y) <= SystemInformation.DragSize.Height;
+            if (e.Button == MouseButtons.Left) _pressed = false;
+            if (clicked && NeedsDriverSetup) DriverSetupRequested?.Invoke();
+
             if (!_dragging) return;
             _dragging = false;
             Cursor = GetMenuButtonHitRect().Contains(e.Location) ? Cursors.Hand : Cursors.Default;

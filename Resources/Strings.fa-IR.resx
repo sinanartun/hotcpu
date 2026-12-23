@@ -230,13 +230,6 @@
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>برای فعال شدن حسگرهای Ryzen / Intel، PawnIO را نصب کنید (راست‌کلیک روی نماد سینی ← نصب درایور PawnIO...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO نصب شده و در حال اجراست.
-
-چون PawnIO دسترسی به سخت‌افزار را به پردازش‌های مدیر محدود می‌کند، HotCPU برای خواندن دمای CPU باید با دسترسی مدیر دوباره راه‌اندازی شود.
-
-HotCPU اکنون با دسترسی مدیر دوباره راه‌اندازی شود؟</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>ابزارک‌ها</value>
   </data>
@@ -544,41 +537,13 @@ Task Manager ← Startup apps را باز کنید و HotCPU را فعال کن�
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU اجرا نشد. جزئیات در گزارش نوشته شد: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>درایور PawnIO پاسخ نمی‌دهد</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>به نظر می‌رسد PawnIO نصب است، اما HotCPU هنوز نمی‌تواند دمای CPU را بخواند.
-
-برای اجرای دوباره HotCPU «Yes»، برای نصب دوباره PawnIO «No» و برای بستن «Cancel» را انتخاب کنید.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>یک ورودی درایور PawnIO در این رایانه پیدا شد، اما سرویس آن در حال اجرا نیست (متوقف شده یا نصب کامل نشده است).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>نصب درایور PawnIO</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU درایور رسمی PawnIO (PawnIO_setup.exe، حدود 3 مگابایت) را از github.com/namazso/PawnIO.Setup دریافت و در پس‌زمینه نصب می‌کند.
-
-HotCPU پیش از اجرا، SHA-256 و امضای دیجیتال فایل را بررسی می‌کند. Windows یک بار برای نصب درایور از شما اجازه می‌گیرد و پنجره راهنمای نصب وجود ندارد.
-
-برای باز کردن صفحه دریافت PawnIO و نصب آن توسط خودتان، «No» را انتخاب کنید.
-
-ادامه می‌دهید؟</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO نصب شد، اما برای کامل شدن فعال‌سازی درایور باید Windows دوباره راه‌اندازی شود.
 
 پس از راه‌اندازی دوباره، دمای CPU خودکار نمایش داده می‌شود.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO نصب شده و دمای CPU اکنون خوانده می‌شود.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO نصب شده است، اما برای فعال شدن درایور باید HotCPU دوباره اجرا شود.
-
-HotCPU اکنون دوباره اجرا شود؟</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>نصب‌کننده دریافت‌شده PawnIO تأیید نشد و کنار گذاشته شد.</value>
@@ -597,9 +562,6 @@ HotCPU اکنون دوباره اجرا شود؟</value>
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>کد خروجی گزارش نشد</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>می‌توانید آن را دستی از صفحه رسمی نصب کنید.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>می‌توانید دوباره تلاش کنید یا آن را دستی از صفحه رسمی نصب کنید.</value>
@@ -1077,5 +1039,65 @@ HotCPU امتیاز، بیشینه دما و توان CPU را خودکار ثب
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>تنظیمات HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>راه‌اندازی دمای CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU برای خواندن دمای CPU به درایور رایگان PawnIO نیاز دارد. PawnIO ساخته توسعه‌دهنده دیگری است. بدون آن، HotCPU برای CPU «--» نشان می‌دهد و بقیه چیزها همچنان کار می‌کنند.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU درایور PawnIO را از github.com/namazso/PawnIO.Setup دانلود می‌کند، اصل بودن فایل را بررسی می‌کند و آن را نصب می‌کند.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows از شما تأیید می‌خواهد و HotCPU با دسترسی مدیر دوباره باز می‌شود. فقط مدیران می‌توانند از PawnIO استفاده کنند، بنابراین Windows هنگام باز کردن HotCPU در آینده هم می‌پرسد.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>نصب</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>اکنون نه</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>درایور PawnIO نصب شده است، اما فقط مدیران می‌توانند از آن استفاده کنند. برای دیدن دمای CPU، ‏HotCPU را با دسترسی مدیر دوباره باز کنید.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>باز کردن دوباره با دسترسی مدیر</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>حساب Windows شما مدیر نیست. اگر گذرواژه یک مدیر را وارد کنید، HotCPU با آن حساب اجرا می‌شود و از تنظیمات آن استفاده می‌کند.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>در انتظار تأیید شما در Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>در حال خواندن دمای CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>دمای CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>راه‌اندازی تمام شد.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>شما در Windows تأیید نکردید، بنابراین چیزی تغییر نکرد.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU با دسترسی مدیر دوباره باز نشد.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>درایور PawnIO نصب شده است، اما HotCPU هنوز نمی‌تواند دمای CPU را بخواند.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>تلاش دوباره</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>بستن</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>باز کردن صفحه دانلود PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>برای راه‌اندازی دمای CPU کلیک کنید</value>
   </data>
 </root>

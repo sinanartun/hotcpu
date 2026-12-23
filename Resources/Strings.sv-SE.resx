@@ -230,13 +230,6 @@ Titta i meddelandefältet.</value>
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Installera PawnIO för att aktivera Ryzen-/Intel-sensorer (högerklicka på ikonen → Installera PawnIO-drivrutinen...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO är installerat och körs.
-
-Eftersom PawnIO begränsar maskinvaruåtkomsten till administratörsprocesser måste HotCPU startas om som administratör för att kunna läsa av CPU-temperaturen.
-
-Vill du starta om HotCPU som administratör nu?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>Widgetar</value>
   </data>
@@ -544,41 +537,13 @@ Kontakta IT-administratören för att tillåta detta.</value>
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU kunde inte starta. Detaljerna finns i loggen: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>PawnIO-drivrutinen svarar inte</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO verkar vara installerat, men HotCPU kan fortfarande inte läsa CPU-temperaturen.
-
-Välj Ja för att starta om HotCPU nu, Nej för att installera om PawnIO eller Avbryt för att stänga.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>En post för PawnIO-drivrutinen hittades på datorn, men tjänsten körs inte (stoppad eller ofullständig installation).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>Installera PawnIO-drivrutinen</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU laddar ned den officiella PawnIO-drivrutinen (PawnIO_setup.exe, ~3 MB) från github.com/namazso/PawnIO.Setup och installerar den i bakgrunden.
-
-HotCPU kontrollerar nedladdningens SHA-256 och digitala signatur innan den körs. Windows ber dig en gång att godkänna installationen; det finns inga guidefönster att klicka igenom.
-
-Välj Nej för att öppna PawnIO:s nedladdningssida och installera den själv.
-
-Fortsätta?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO har installerats, men Windows måste startas om för att drivrutinen ska aktiveras.
 
 CPU-temperaturerna visas automatiskt när du har startat om Windows.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO är installerat och CPU-temperaturen läses nu.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO är installerat, men HotCPU måste startas om för att aktivera drivrutinen.
-
-Starta om HotCPU nu?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>Det nedladdade PawnIO-installationsprogrammet klarade inte kontrollen och togs bort.</value>
@@ -597,9 +562,6 @@ Starta om HotCPU nu?</value>
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>Ingen slutkod rapporterades</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>Du kan installera det manuellt från den officiella sidan.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>Du kan försöka igen eller installera det manuellt från den officiella sidan.</value>
@@ -1077,5 +1039,65 @@ HotCPU sparar poäng, högsta temperatur och CPU-effekt automatiskt.</value>
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>HotCPU-inställningar</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Konfigurera CPU-temperatur</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU behöver den kostnadsfria PawnIO-drivrutinen för att läsa CPU-temperaturen. PawnIO kommer från en annan utvecklare. Utan den visar HotCPU "--" för CPU:n, och allt annat fortsätter att fungera.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU hämtar PawnIO från github.com/namazso/PawnIO.Setup, kontrollerar att filen är äkta och installerar den.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows ber om ditt godkännande och HotCPU öppnas igen som administratör. Bara administratörer kan använda PawnIO, så Windows frågar även när du öppnar HotCPU senare.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Installera</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Inte nu</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO-drivrutinen är installerad, men bara administratörer kan använda den. Öppna HotCPU igen som administratör för att se CPU-temperaturen.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Öppna igen som administratör</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Ditt Windows-konto är inte administratör. Om du anger en administratörs lösenord körs HotCPU under det kontot och använder dess inställningar.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Väntar på ditt godkännande i Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Läser CPU-temperaturen...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU-temperatur: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Konfigurationen är klar.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Du gav inte ditt godkännande i Windows, så inget har ändrats.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>Det gick inte att öppna HotCPU igen som administratör.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO-drivrutinen är installerad, men HotCPU kan fortfarande inte läsa CPU-temperaturen.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Försök igen</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Stäng</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Öppna hämtningssidan för PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Klicka för att konfigurera CPU-temperaturen</value>
   </data>
 </root>

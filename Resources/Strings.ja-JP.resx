@@ -230,13 +230,6 @@
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Ryzen / Intel のセンサーを有効にするには PawnIO をインストールしてください (トレイアイコンを右クリック → PawnIO をインストール...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO はインストールされ、実行中です。
-
-PawnIO はハードウェアへのアクセスを管理者プロセスに制限しているため、CPU 温度を読み取るには HotCPU を管理者として再起動する必要があります。
-
-今すぐ HotCPU を管理者として再起動しますか?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>ウィジェット</value>
   </data>
@@ -544,41 +537,13 @@ PawnIO はハードウェアへのアクセスを管理者プロセスに制限�
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU を起動できませんでした。詳細はログに記録されました: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>PawnIO ドライバーが応答しません</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO はインストールされているようですが、HotCPU はまだ CPU 温度を読み取れません。
-
-今すぐ HotCPU を再起動するには「はい」、PawnIO を再インストールするには「いいえ」、閉じるには「キャンセル」を選択してください。</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>この PC に PawnIO ドライバーの登録が見つかりましたが、ドライバーサービスが動作していません (停止中またはインストール未完了)。</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>PawnIO ドライバーのインストール</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU は公式の PawnIO ドライバー (PawnIO_setup.exe、約 3 MB) を github.com/namazso/PawnIO.Setup からダウンロードし、バックグラウンドでインストールします。
-
-実行前に、ダウンロードしたファイルの SHA-256 とデジタル署名を確認します。Windows がドライバーのインストール許可を一度だけ求めます。ウィザードの操作はありません。
-
-「いいえ」を選ぶと PawnIO のダウンロードページが開き、自分でインストールできます。
-
-続行しますか?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO はインストールされましたが、ドライバーを有効にするには Windows の再起動が必要です。
 
 Windows を再起動すると、CPU 温度が自動的に表示されます。</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO がインストールされ、CPU 温度を読み取れるようになりました。</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO はインストールされましたが、ドライバーを有効にするには HotCPU の再起動が必要です。
-
-今すぐ HotCPU を再起動しますか?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>ダウンロードした PawnIO インストーラーは検証に失敗したため、破棄されました。</value>
@@ -597,9 +562,6 @@ Windows を再起動すると、CPU 温度が自動的に表示されます。</
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>終了コードは報告されませんでした</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>公式ページから手動でインストールできます。</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>もう一度試すか、公式ページから手動でインストールできます。</value>
@@ -1077,6 +1039,66 @@ Windows を再起動すると、CPU 温度が自動的に表示されます。</
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>HotCPU の設定</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>CPU 温度の設定</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>CPU 温度を読み取るには、無料の PawnIO ドライバーが必要です。PawnIO は別の開発者によるものです。ない場合、CPU は「--」と表示されますが、ほかの機能はすべて使えます。</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU は github.com/namazso/PawnIO.Setup から PawnIO をダウンロードし、ファイルが本物であることを確認してインストールします。</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows が許可を求め、HotCPU が管理者として開き直します。PawnIO を使えるのは管理者だけなので、今後 HotCPU を開くときにも Windows が確認します。</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>インストール</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>今はしない</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO ドライバーはインストール済みですが、使えるのは管理者だけです。CPU 温度を表示するには、HotCPU を管理者として開き直してください。</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>管理者として開き直す</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>お使いの Windows アカウントは管理者ではありません。管理者のパスワードを入力すると、HotCPU はそのアカウントで動作し、そのアカウントの設定を使います。</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Windows での許可を待っています...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>CPU 温度を読み取っています...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU 温度: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>設定が完了しました。</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Windows で許可されなかったため、何も変更されていません。</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU を管理者として開き直せませんでした。</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO ドライバーはインストールされていますが、HotCPU はまだ CPU 温度を読み取れません。</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>PawnIO のダウンロードページを開く</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>クリックして CPU 温度を設定</value>
   </data>
 </root>
 

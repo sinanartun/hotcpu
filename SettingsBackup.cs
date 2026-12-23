@@ -32,6 +32,7 @@ namespace HotCPU
             nameof(AppSettings.DiskWidgetDiskId), nameof(AppSettings.Monitors),
             // Startup also needs a change in Windows, which a file must not make.
             nameof(AppSettings.StartWithWindows), nameof(AppSettings.AutoElevateAtStartup),
+            nameof(AppSettings.DriverSetupOffered),
             // A file from someone else must not redirect the benchmark results.
             nameof(AppSettings.BenchmarkUploadUrl),
         };

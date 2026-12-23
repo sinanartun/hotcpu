@@ -230,13 +230,6 @@ Angalia trei ya mfumo wako.</value>
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Sakinisha PawnIO ili kuwezesha vihisi vya Ryzen / Intel (bofya kulia aikoni ya trei → Sakinisha kiendeshi cha PawnIO...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO imesakinishwa na inaendeshwa.
-
-Kwa kuwa PawnIO huruhusu michakato ya Msimamizi pekee kufikia maunzi, HotCPU inahitaji kuwashwa upya kama Msimamizi ili kusoma halijoto ya CPU yako.
-
-Washa HotCPU upya kama Msimamizi sasa?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>Wijeti</value>
   </data>
@@ -544,41 +537,13 @@ Wasiliana na msimamizi wako wa TEHAMA ili kuruhusu.</value>
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU imeshindwa kuanza. Maelezo yameandikwa kwenye kumbukumbu: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>Kiendeshi cha PawnIO hakijibu</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO inaonekana imesakinishwa, lakini HotCPU bado haiwezi kusoma halijoto ya CPU.
-
-Chagua Ndiyo ili kuanzisha upya HotCPU sasa, Hapana ili kusakinisha PawnIO upya, au Ghairi ili kufunga.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>Ingizo la kiendeshi cha PawnIO limepatikana kwenye kompyuta hii, lakini huduma yake haifanyi kazi (imesimamishwa au usakinishaji haukukamilika).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>Sakinisha kiendeshi cha PawnIO</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU itapakua kiendeshi rasmi cha PawnIO (PawnIO_setup.exe, ~3 MB) kutoka github.com/namazso/PawnIO.Setup na kukisakinisha kimyakimya.
-
-HotCPU hukagua SHA-256 na sahihi ya kidijitali ya faili kabla ya kuiendesha. Windows itakuomba mara moja uidhinishe usakinishaji; hakuna madirisha ya kubofya.
-
-Chagua Hapana ili kufungua ukurasa wa kupakua PawnIO na kuisakinisha mwenyewe.
-
-Ungependa kuendelea?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO imesakinishwa, lakini Windows inahitaji kuwashwa upya ili kukamilisha kuwezesha kiendeshi.
 
 Halijoto ya CPU itaonekana yenyewe baada ya kuwasha Windows upya.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO imesakinishwa na halijoto ya CPU sasa inasomwa.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO imesakinishwa, lakini HotCPU inahitaji kuanzishwa upya ili kuwezesha kiendeshi.
-
-Uanzishe HotCPU upya sasa?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>Kisakinishi cha PawnIO kilichopakuliwa hakikupita ukaguzi na kimefutwa.</value>
@@ -597,9 +562,6 @@ Uanzishe HotCPU upya sasa?</value>
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>Hakuna msimbo wa kutoka ulioripotiwa</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>Unaweza kukisakinisha mwenyewe kutoka ukurasa rasmi.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>Unaweza kujaribu tena au kukisakinisha mwenyewe kutoka ukurasa rasmi.</value>
@@ -1077,5 +1039,65 @@ HotCPU itarekodi alama, halijoto ya juu zaidi na nguvu ya CPU yenyewe.</value>
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>Mipangilio ya HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Weka halijoto ya CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU inahitaji kiendeshi cha bure cha PawnIO ili kusoma halijoto ya CPU yako. PawnIO imetengenezwa na msanidi mwingine. Bila hicho, HotCPU inaonyesha "--" kwa CPU, na vingine vyote vinaendelea kufanya kazi.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU inapakua PawnIO kutoka github.com/namazso/PawnIO.Setup, inahakikisha faili ni halisi na kuisakinisha.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows inaomba idhini yako na HotCPU inafunguka tena kama msimamizi. Wasimamizi pekee wanaweza kutumia PawnIO, kwa hiyo Windows itauliza pia utakapofungua HotCPU baadaye.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Sakinisha</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Si sasa</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Kiendeshi cha PawnIO kimesakinishwa, lakini wasimamizi pekee wanaweza kukitumia. Fungua tena HotCPU kama msimamizi ili kuona halijoto ya CPU yako.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Fungua tena kama msimamizi</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Akaunti yako ya Windows si ya msimamizi. Ukiweka nenosiri la msimamizi, HotCPU itaendeshwa kwa akaunti hiyo na kutumia mipangilio yake.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Inasubiri idhini yako katika Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Inasoma halijoto ya CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Halijoto ya CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Uwekaji umekamilika.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Hukutoa idhini katika Windows, kwa hiyo hakuna kilichobadilika.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU haikuweza kufunguliwa tena kama msimamizi.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Kiendeshi cha PawnIO kimesakinishwa, lakini HotCPU bado haiwezi kusoma halijoto ya CPU yako.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Jaribu tena</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Funga</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Fungua ukurasa wa kupakua PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Bofya ili kuweka halijoto ya CPU</value>
   </data>
 </root>

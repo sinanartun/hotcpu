@@ -230,13 +230,6 @@ Podívejte se do oznamovací oblasti.</value>
   <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
     <value>Nainstalujte PawnIO pro zapnutí senzorů Ryzen / Intel (pravé tlačítko na ikoně → Nainstalovat ovladač PawnIO...)</value>
   </data>
-  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
-    <value>PawnIO je nainstalován a běží.
-
-Protože PawnIO povoluje přístup k hardwaru jen procesům správce, musí se HotCPU restartovat jako správce, aby mohl číst teplotu procesoru.
-
-Restartovat HotCPU jako správce nyní?</value>
-  </data>
   <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
     <value>Widgety</value>
   </data>
@@ -544,41 +537,13 @@ Obraťte se na správce IT, aby to povolil.</value>
   <data name="App_StartFailed" xml:space="preserve">
     <value>HotCPU se nepodařilo spustit. Podrobnosti jsou v protokolu: {0}</value>
   </data>
-  <data name="PawnIO_NotResponding_Title" xml:space="preserve">
-    <value>Ovladač PawnIO neodpovídá</value>
-  </data>
-  <data name="PawnIO_NotResponding_Text" xml:space="preserve">
-    <value>PawnIO je zřejmě nainstalovaný, ale HotCPU stále nemůže číst teplotu CPU.
-
-Zvolte Ano pro okamžité restartování HotCPU, Ne pro přeinstalaci PawnIO nebo Zrušit pro zavření.</value>
-  </data>
   <data name="PawnIO_NotRunning" xml:space="preserve">
     <value>V tomto počítači byl nalezen záznam ovladače PawnIO, ale jeho služba neběží (zastavená nebo neúplná instalace).</value>
-  </data>
-  <data name="PawnIO_Install_Title" xml:space="preserve">
-    <value>Nainstalovat ovladač PawnIO</value>
-  </data>
-  <data name="PawnIO_Install_Text" xml:space="preserve">
-    <value>HotCPU stáhne oficiální ovladač PawnIO (PawnIO_setup.exe, ~3 MB) z github.com/namazso/PawnIO.Setup a tiše ho nainstaluje.
-
-Před spuštěním HotCPU ověří SHA-256 a digitální podpis staženého souboru. Windows vás jednou požádá o schválení instalace ovladače; žádná okna průvodce se nezobrazí.
-
-Zvolte Ne, chcete-li otevřít stránku ke stažení PawnIO a nainstalovat ho sami.
-
-Pokračovat?</value>
   </data>
   <data name="PawnIO_Reboot" xml:space="preserve">
     <value>PawnIO byl nainstalován, ale k dokončení aktivace ovladače je nutné restartovat Windows.
 
 Teploty CPU se po restartu Windows zobrazí automaticky.</value>
-  </data>
-  <data name="PawnIO_Active" xml:space="preserve">
-    <value>PawnIO je nainstalovaný a teplota CPU se už čte.</value>
-  </data>
-  <data name="PawnIO_NeedRestart" xml:space="preserve">
-    <value>PawnIO je nainstalovaný, ale HotCPU se musí restartovat, aby se ovladač aktivoval.
-
-Restartovat HotCPU nyní?</value>
   </data>
   <data name="PawnIO_VerifyFailed" xml:space="preserve">
     <value>Stažený instalátor PawnIO neprošel ověřením a byl smazán.</value>
@@ -597,9 +562,6 @@ Restartovat HotCPU nyní?</value>
   </data>
   <data name="PawnIO_NoExitCode" xml:space="preserve">
     <value>Návratový kód nebyl ohlášen</value>
-  </data>
-  <data name="PawnIO_InstallManually" xml:space="preserve">
-    <value>Můžete ho nainstalovat ručně z oficiální stránky.</value>
   </data>
   <data name="PawnIO_Retry" xml:space="preserve">
     <value>Můžete to zkusit znovu nebo ho nainstalovat ručně z oficiální stránky.</value>
@@ -1077,5 +1039,65 @@ HotCPU automaticky uloží skóre, nejvyšší teplotu a výkon CPU.</value>
   </data>
   <data name="SettingsForm_Backup_Filter" xml:space="preserve">
     <value>Nastavení HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Nastavit teplotu CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU potřebuje ke čtení teploty CPU bezplatný ovladač PawnIO. PawnIO pochází od jiného vývojáře. Bez něj HotCPU u CPU zobrazuje „--“ a vše ostatní funguje dál.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU stáhne PawnIO z github.com/namazso/PawnIO.Setup, ověří, že je soubor pravý, a nainstaluje ho.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows vás požádá o souhlas a HotCPU se znovu otevře jako správce. PawnIO mohou používat jen správci, takže se Windows zeptá i při pozdějším otevření HotCPU.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Nainstalovat</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Teď ne</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Ovladač PawnIO je nainstalovaný, ale mohou ho používat jen správci. Chcete-li vidět teplotu CPU, otevřete HotCPU znovu jako správce.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Znovu otevřít jako správce</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Váš účet Windows není účtem správce. Pokud zadáte heslo správce, HotCPU poběží pod jeho účtem a použije jeho nastavení.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Čeká se na váš souhlas ve Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Čtení teploty CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Teplota CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Nastavení je dokončeno.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Ve Windows jste nedali souhlas, takže se nic nezměnilo.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU se nepodařilo znovu otevřít jako správce.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Ovladač PawnIO je nainstalovaný, ale HotCPU stále nemůže přečíst teplotu CPU.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Zkusit znovu</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Otevřít stránku pro stažení PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Kliknutím nastavíte teplotu CPU</value>
   </data>
 </root>
