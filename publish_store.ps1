@@ -27,6 +27,8 @@ function Invoke-ExternalCommand {
     }
 }
 
+. "$PSScriptRoot\build_benchmark.ps1"
+
 Write-Host "Using MSBuild: $msbuild" -ForegroundColor DarkGray
 Write-Host "Cleaning Store package project..." -ForegroundColor Cyan
 Invoke-ExternalCommand -FilePath $msbuild -Arguments @(

@@ -1,5 +1,7 @@
 $ErrorActionPreference = "Stop"
 
+. "$PSScriptRoot\build_benchmark.ps1"
+
 Write-Host "Cleaning..." -ForegroundColor Cyan
 dotnet clean
 
