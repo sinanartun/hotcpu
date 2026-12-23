@@ -157,22 +157,22 @@
     <value>{0} ({1}°C)</value>
   </data>
   <data name="SettingsForm_General_Theme" xml:space="preserve">
-    <value>Theme:</value>
+    <value>Тема:</value>
   </data>
   <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
-    <value>Match Windows theme</value>
+    <value>Как в Windows</value>
   </data>
   <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
-    <value>Light</value>
+    <value>Светлая</value>
   </data>
   <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
-    <value>Dark</value>
+    <value>Тёмная</value>
   </data>
   <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
-    <value>Text color (Light):</value>
+    <value>Цвет текста (светлая):</value>
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
-    <value>Text color (Dark):</value>
+    <value>Цвет текста (тёмная):</value>
   </data>
   <data name="Tray_Menu_RetrySensors" xml:space="preserve">
     <value>Датчики пропущены после повторных сбоев. Повторить</value>

@@ -157,22 +157,22 @@
     <value>{0} ({1}°C)</value>
   </data>
   <data name="SettingsForm_General_Theme" xml:space="preserve">
-    <value>Theme:</value>
+    <value>テーマ:</value>
   </data>
   <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
-    <value>Match Windows theme</value>
+    <value>Windows に合わせる</value>
   </data>
   <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
-    <value>Light</value>
+    <value>ライト</value>
   </data>
   <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
-    <value>Dark</value>
+    <value>ダーク</value>
   </data>
   <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
-    <value>Text color (Light):</value>
+    <value>文字色 (ライト):</value>
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
-    <value>Text color (Dark):</value>
+    <value>文字色 (ダーク):</value>
   </data>
   <data name="Tray_Menu_RetrySensors" xml:space="preserve">
     <value>クラッシュが続いたためセンサーを省略中。再試行</value>

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>HotCPU அமைப்புகள்</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>பொது</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>நிறங்கள்</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>உணரிகள்</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>ட்ரே ஐகான்</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>பதிவு</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>பெஞ்ச்மார்க்</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>சேமி</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>ரத்துசெய்</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>அனைத்தையும் தேர்ந்தெடு</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>புதுப்பிப்பு:</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0.5 வினாடி</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 வினாடி</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 வினாடிகள்</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 வினாடிகள்</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>இளஞ்சூடு வரம்பு (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>சூடு வரம்பு (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>அபாய வரம்பு (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>எழுத்துரு அளவு:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>தீம்:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Windows தீம்</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>வெளிர்</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>அடர்</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>உரை நிறம் (வெளிர்):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>உரை நிறம் (அடர்):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>சிறியது (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>நடுத்தரம் (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>பெரியது (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Windows உடன் தொடங்கு</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>ட்ரே ஐகானில் வெப்பநிலையைக் காட்டு</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>மொழி:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Windows மொழி</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>பயன்பாட்டை மறுதொடக்கம் செய்த பிறகு மொழி மாற்றம் நடைமுறைக்கு வரும்.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>HotCPU-ஐ இப்போது மறுதொடக்கம் செய்யவா?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>சாய்வு நிறங்களைப் பயன்படுத்து</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>குளிர் நிறம்:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>இளஞ்சூடு நிறம்:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>சூடு நிறம்:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>அபாய நிறம்:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>உதவிக்குறிப்பில் காட்ட வேண்டிய உணரிகளைத் தேர்ந்தெடுக்கவும்:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>சிஸ்டம் ட்ரேயில் காட்ட வேண்டிய உணரிகளைத் தேர்ந்தெடுக்கவும்:</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>பதிவை இயக்கு</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>பதிவுப் பாதை:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV கோப்புகள்|*.csv|JSON கோப்புகள்|*.json|எளிய உரை|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>இடைவெளி (வி.):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>வடிவம்:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>புள்ளிவிவரங்கள்</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>சரா.</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>கீழ்</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>மேல்</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>பதிவு செய்ய வேண்டிய உணரிகளைத் தேர்ந்தெடுக்கவும்:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>மீண்டும் மீண்டும் செயலிழந்ததால் சில உணரிகள் தவிர்க்கப்பட்டன. மீண்டும் முயல்க</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>சில உணரிகள் அணைக்கப்பட்டன</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>ஒரு இயக்கி தொடர்ந்து செயலிழந்ததால், HotCPU அந்த வன்பொருளைப் படிப்பதை நிறுத்தியது. மீண்டும் முயல, HotCPU ஐகானை வலது கிளிக் செய்யவும்.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>PawnIO இயக்கியை நிறுவு (CPU வெப்பநிலைக்கு)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>PawnIO இயக்கி பதிவிறக்கப்படுகிறது...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>PawnIO இயக்கி நிறுவப்படுகிறது...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU பெஞ்ச்மார்க்...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>அமைப்புகள்...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>வெளியேறு</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU உணரி கிடைக்கவில்லை</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU உங்கள் CPU வெப்பநிலையைப் படிக்க முடியவில்லை. Ryzen/Intel அளவீடுகளை இயக்க இலவச PawnIO இயக்கியை நிறுவவும்.
+நிறுவ, ட்ரே ஐகானை வலது கிளிக் செய்யவும்.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU ஏற்கனவே இயங்குகிறது.
+உங்கள் சிஸ்டம் ட்ரேயைப் பார்க்கவும்.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>நிர்வாகியாக மறுதொடக்கம் செய் (CPU வெப்பநிலைக்கு)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  நிர்வாகி உரிமைகள் தேவை</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO நிர்வாகிகளுக்கு மட்டுமே அணுகலை வழங்குகிறது (ட்ரே ஐகானை வலது கிளிக் → நிர்வாகியாக மறுதொடக்கம் செய்)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU வெப்பநிலை கிடைக்கவில்லை</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Ryzen / Intel உணரிகளை இயக்க PawnIO-ஐ நிறுவவும் (ட்ரே ஐகானை வலது கிளிக் → PawnIO இயக்கியை நிறுவு...)</value>
+  </data>
+  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
+    <value>PawnIO நிறுவப்பட்டு இயங்குகிறது.
+
+PawnIO வன்பொருள் அணுகலை நிர்வாகி செயல்முறைகளுக்கு மட்டுமே வழங்குவதால், CPU வெப்பநிலையைப் படிக்க HotCPU நிர்வாகியாக மறுதொடக்கம் செய்யப்பட வேண்டும்.
+
+HotCPU-ஐ இப்போது நிர்வாகியாக மறுதொடக்கம் செய்யவா?</value>
+  </data>
+</root>

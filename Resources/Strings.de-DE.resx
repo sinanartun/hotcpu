@@ -157,22 +157,22 @@
     <value>{0} ({1}°C)</value>
   </data>
   <data name="SettingsForm_General_Theme" xml:space="preserve">
-    <value>Theme:</value>
+    <value>Design:</value>
   </data>
   <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
-    <value>Match Windows theme</value>
+    <value>Wie Windows-Design</value>
   </data>
   <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
-    <value>Light</value>
+    <value>Hell</value>
   </data>
   <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
-    <value>Dark</value>
+    <value>Dunkel</value>
   </data>
   <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
-    <value>Text color (Light):</value>
+    <value>Textfarbe (Hell):</value>
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
-    <value>Text color (Dark):</value>
+    <value>Textfarbe (Dunkel):</value>
   </data>
   <data name="Tray_Menu_RetrySensors" xml:space="preserve">
     <value>Sensoren nach wiederholten Abstürzen übersprungen. Erneut versuchen</value>

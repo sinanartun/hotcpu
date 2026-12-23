@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>HotCPU సెట్టింగ్‌లు</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>సాధారణం</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>రంగులు</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>సెన్సార్లు</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>ట్రే చిహ్నం</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>లాగింగ్</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>బెంచ్‌మార్క్</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>సేవ్ చేయి</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>రద్దు చేయి</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>అన్నీ ఎంచుకోండి</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>రిఫ్రెష్ విరామం:</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0.5 సెకన్లు</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 సెకను</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 సెకన్లు</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 సెకన్లు</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>వెచ్చని పరిమితి (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>వేడి పరిమితి (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>ప్రమాదకర పరిమితి (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>ఫాంట్ పరిమాణం:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>థీమ్:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Windows థీమ్</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>లేత</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>ముదురు</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>వచన రంగు (లేత):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>వచన రంగు (ముదురు):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>చిన్నది (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>మధ్యస్థం (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>పెద్దది (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Windowsతో ప్రారంభించు</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>ట్రే చిహ్నంపై ఉష్ణోగ్రతను చూపు</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>భాష:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Windows భాషను అనుసరించు</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>అప్లికేషన్‌ను పునఃప్రారంభించిన తర్వాత భాష మార్పు అమలులోకి వస్తుంది.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>HotCPUని ఇప్పుడే పునఃప్రారంభించాలనుకుంటున్నారా?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>గ్రేడియంట్ రంగులను ఉపయోగించు</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>చల్లని రంగు:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>వెచ్చని రంగు:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>వేడి రంగు:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>ప్రమాదకర రంగు:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>టూల్‌టిప్‌లో చూపాల్సిన సెన్సార్లను ఎంచుకోండి:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>సిస్టమ్ ట్రేలో చూపాల్సిన సెన్సార్లను ఎంచుకోండి:</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>లాగింగ్‌ను ప్రారంభించు</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>లాగ్ మార్గం:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV ఫైల్‌లు|*.csv|JSON ఫైల్‌లు|*.json|సాదా వచనం|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>విరామం (సెకన్లు):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>ఫార్మాట్:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>గణాంకాలు</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>సగటు</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>కనిష్ఠ</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>గరిష్ఠ</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>లాగ్ చేయాల్సిన సెన్సార్లను ఎంచుకోండి:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>పదేపదే క్రాష్ అయినందున కొన్ని సెన్సార్లు దాటవేయబడ్డాయి. మళ్లీ ప్రయత్నించండి</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>కొన్ని సెన్సార్లు ఆఫ్ చేయబడ్డాయి</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>ఒక డ్రైవర్ పదేపదే క్రాష్ అవుతున్నందున, HotCPU ఆ హార్డ్‌వేర్‌ను చదవడం ఆపివేసింది. మళ్లీ ప్రయత్నించడానికి, HotCPU చిహ్నంపై కుడి-క్లిక్ చేయండి.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>PawnIO డ్రైవర్‌ను ఇన్‌స్టాల్ చేయండి (CPU ఉష్ణోగ్రత కోసం)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>PawnIO డ్రైవర్ డౌన్‌లోడ్ అవుతోంది...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>PawnIO డ్రైవర్ ఇన్‌స్టాల్ అవుతోంది...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU బెంచ్‌మార్క్...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>సెట్టింగ్‌లు...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>నిష్క్రమించు</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU సెన్సార్ అందుబాటులో లేదు</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU మీ CPU ఉష్ణోగ్రతను చదవలేకపోయింది. Ryzen/Intel రీడింగ్‌ల కోసం ఉచిత PawnIO డ్రైవర్‌ను ఇన్‌స్టాల్ చేయండి.
+ఇన్‌స్టాల్ చేయడానికి ట్రే చిహ్నంపై కుడి-క్లిక్ చేయండి.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU ఇప్పటికే నడుస్తోంది.
+మీ సిస్టమ్ ట్రేను చూడండి.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>నిర్వాహకుడిగా పునఃప్రారంభించండి (CPU ఉష్ణోగ్రత కోసం)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  నిర్వాహక హక్కులు అవసరం</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO నిర్వాహకులకు మాత్రమే యాక్సెస్ ఇస్తుంది (ట్రే చిహ్నంపై కుడి-క్లిక్ → నిర్వాహకుడిగా పునఃప్రారంభించండి)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU ఉష్ణోగ్రత అందుబాటులో లేదు</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Ryzen / Intel సెన్సార్ల కోసం PawnIOని ఇన్‌స్టాల్ చేయండి (ట్రే చిహ్నంపై కుడి-క్లిక్ → PawnIO డ్రైవర్‌ను ఇన్‌స్టాల్ చేయండి...)</value>
+  </data>
+  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
+    <value>PawnIO ఇన్‌స్టాల్ అయి నడుస్తోంది.
+
+PawnIO హార్డ్‌వేర్ యాక్సెస్‌ను నిర్వాహక ప్రాసెస్‌లకు మాత్రమే ఇస్తుంది కాబట్టి, CPU ఉష్ణోగ్రతను చదవడానికి HotCPUని నిర్వాహకుడిగా పునఃప్రారంభించాలి.
+
+HotCPUని ఇప్పుడే నిర్వాహకుడిగా పునఃప్రారంభించాలా?</value>
+  </data>
+</root>

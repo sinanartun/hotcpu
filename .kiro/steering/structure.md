@@ -25,7 +25,7 @@ HotCPU/
 │
 ├── Resources/
 │   ├── Strings.resx            # Default (English) strings
-│   └── Strings.{locale}.resx  # Translated strings (12 languages)
+│   └── Strings.{locale}.resx  # Translated strings (29 languages, including English)
 │
 ├── Images/                     # App icons, store logos, screenshots
 ├── Properties/                 # Publish profiles

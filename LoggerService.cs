@@ -95,7 +95,7 @@ namespace HotCPU
             // Preserve insertion order for stable CSV schema.
             var logEntry = new Dictionary<string, object>(StringComparer.Ordinal)
             {
-                { "Timestamp", timestamp.ToString("yyyy-MM-dd HH:mm:ss") }
+                { "Timestamp", timestamp.ToString("yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture) }
             };
 
             // Individual sensors, in the configured order — key by Name+Unit but
@@ -209,7 +209,7 @@ namespace HotCPU
 
                         if (existingHeader != currentHeader)
                         {
-                            string ts = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+                            string ts = DateTime.Now.ToString("yyyyMMdd_HHmmss", System.Globalization.CultureInfo.InvariantCulture);
                             string backupPath = $"{settings.LogPath}.{ts}.bak";
                             try
                             {

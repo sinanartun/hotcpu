@@ -160,22 +160,22 @@
     <value>{0} ({1}°C)</value>
   </data>
   <data name="SettingsForm_General_Theme" xml:space="preserve">
-    <value>Theme:</value>
+    <value>Tema:</value>
   </data>
   <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
-    <value>Match Windows theme</value>
+    <value>Windows temasını kullan</value>
   </data>
   <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
-    <value>Light</value>
+    <value>Açık</value>
   </data>
   <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
-    <value>Dark</value>
+    <value>Koyu</value>
   </data>
   <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
-    <value>Text color (Light):</value>
+    <value>Metin rengi (Açık):</value>
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
-    <value>Text color (Dark):</value>
+    <value>Metin rengi (Koyu):</value>
   </data>
   <data name="Tray_Menu_RetrySensors" xml:space="preserve">
     <value>Tekrarlanan çökmeler nedeniyle atlanan sensörler var. Yeniden dene</value>

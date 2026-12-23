@@ -157,22 +157,22 @@
     <value>{0} ({1}°C)</value>
   </data>
   <data name="SettingsForm_General_Theme" xml:space="preserve">
-    <value>Theme:</value>
+    <value>السمة:</value>
   </data>
   <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
-    <value>Match Windows theme</value>
+    <value>مطابقة سمة Windows</value>
   </data>
   <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
-    <value>Light</value>
+    <value>فاتح</value>
   </data>
   <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
-    <value>Dark</value>
+    <value>داكن</value>
   </data>
   <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
-    <value>Text color (Light):</value>
+    <value>لون النص (فاتح):</value>
   </data>
   <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
-    <value>Text color (Dark):</value>
+    <value>لون النص (داكن):</value>
   </data>
   <data name="Tray_Menu_RetrySensors" xml:space="preserve">
     <value>تم تخطي مستشعرات بعد أعطال متكررة. إعادة المحاولة</value>

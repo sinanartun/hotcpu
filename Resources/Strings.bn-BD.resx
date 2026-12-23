@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>HotCPU সেটিংস</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>সাধারণ</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>রং</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>সেন্সর</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>ট্রে আইকন</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>লগিং</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>বেঞ্চমার্ক</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>সংরক্ষণ</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>বাতিল</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>সব নির্বাচন করুন</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>রিফ্রেশের ব্যবধান:</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>০.৫ সেকেন্ড</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>১ সেকেন্ড</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>২ সেকেন্ড</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>৫ সেকেন্ড</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>উষ্ণ সীমা (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>গরম সীমা (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>সংকটজনক সীমা (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>ফন্টের আকার:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>থিম:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Windows থিম অনুযায়ী</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>হালকা</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>গাঢ়</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>লেখার রং (হালকা):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>লেখার রং (গাঢ়):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>ছোট (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>মাঝারি (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>বড় (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Windows-এর সঙ্গে চালু করুন</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>ট্রে আইকনে তাপমাত্রা দেখান</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>ভাষা:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Windows-এর ভাষা অনুযায়ী</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>অ্যাপ্লিকেশন পুনরায় চালু করার পর ভাষার পরিবর্তন কার্যকর হবে।</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>আপনি কি এখনই HotCPU পুনরায় চালু করতে চান?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>গ্রেডিয়েন্ট রং ব্যবহার করুন</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>শীতল রং:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>উষ্ণ রং:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>গরম রং:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>সংকটজনক রং:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>টুলটিপে দেখানোর জন্য সেন্সর নির্বাচন করুন:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>সিস্টেম ট্রেতে দেখানোর জন্য সেন্সর নির্বাচন করুন:</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>লগিং চালু করুন</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>লগের পাথ:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV ফাইল|*.csv|JSON ফাইল|*.json|সাধারণ টেক্সট|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>ব্যবধান (সেকেন্ড):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>ফরম্যাট:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>পরিসংখ্যান</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>গড়</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>কম</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>বেশি</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>লগ করার জন্য সেন্সর নির্বাচন করুন:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>বারবার ক্র্যাশের কারণে কিছু সেন্সর বাদ দেওয়া হয়েছে। আবার চেষ্টা করুন</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>কিছু সেন্সর বন্ধ করা হয়েছে</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>একটি ড্রাইভার বারবার ক্র্যাশ করছিল, তাই HotCPU ওই হার্ডওয়্যার পড়া বন্ধ করেছে। আবার চেষ্টা করতে HotCPU আইকনে ডান-ক্লিক করুন।</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>PawnIO ড্রাইভার ইনস্টল করুন (CPU তাপমাত্রার জন্য)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>PawnIO ড্রাইভার ডাউনলোড হচ্ছে...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>PawnIO ড্রাইভার ইনস্টল হচ্ছে...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU বেঞ্চমার্ক...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>সেটিংস...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>প্রস্থান</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU সেন্সর পাওয়া যাচ্ছে না</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU আপনার CPU-এর তাপমাত্রা পড়তে পারেনি। Ryzen/Intel রিডিং চালু করতে বিনামূল্যের PawnIO ড্রাইভার ইনস্টল করুন।
+ইনস্টল করতে ট্রে আইকনে ডান-ক্লিক করুন।</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU ইতিমধ্যেই চলছে।
+আপনার সিস্টেম ট্রে দেখুন।</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>অ্যাডমিনিস্ট্রেটর হিসেবে পুনরায় চালু করুন (CPU তাপমাত্রার জন্য)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  অ্যাডমিনিস্ট্রেটর অধিকার প্রয়োজন</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO শুধু অ্যাডমিনিস্ট্রেটরদের অ্যাক্সেস দেয় (ট্রে আইকনে ডান-ক্লিক → অ্যাডমিনিস্ট্রেটর হিসেবে পুনরায় চালু করুন)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU তাপমাত্রা পাওয়া যাচ্ছে না</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Ryzen / Intel সেন্সর চালু করতে PawnIO ইনস্টল করুন (ট্রে আইকনে ডান-ক্লিক → PawnIO ড্রাইভার ইনস্টল করুন...)</value>
+  </data>
+  <data name="Tray_Dialog_RestartAsAdminAfterInstall" xml:space="preserve">
+    <value>PawnIO ইনস্টল হয়েছে এবং চলছে।
+
+PawnIO শুধু অ্যাডমিনিস্ট্রেটর প্রসেসকে হার্ডওয়্যার অ্যাক্সেস দেয়, তাই CPU-এর তাপমাত্রা পড়তে HotCPU-কে অ্যাডমিনিস্ট্রেটর হিসেবে পুনরায় চালু করতে হবে।
+
+এখনই HotCPU অ্যাডমিনিস্ট্রেটর হিসেবে পুনরায় চালু করবেন?</value>
+  </data>
+</root>

@@ -2392,36 +2392,7 @@ namespace HotCPU
                 new LanguageOption(S("SettingsForm_General_LanguageAuto"), null)
             };
 
-            string[] popularCultures =
-            {
-                "en-US", // English
-                "zh-CN", // Chinese (Simplified)
-                "es-ES", // Spanish
-                "hi-IN", // Hindi
-                "ar-SA", // Arabic
-                "bn-BD", // Bengali
-                "pt-BR", // Portuguese
-                "ru-RU", // Russian
-                "ja-JP", // Japanese
-                "pa-IN", // Punjabi
-                "de-DE", // German
-                "fr-FR", // French
-                "ur-PK", // Urdu
-                "id-ID", // Indonesian
-                "vi-VN", // Vietnamese
-                "ko-KR", // Korean
-                "it-IT", // Italian
-                "tr-TR", // Turkish
-                "ta-IN", // Tamil
-                "te-IN", // Telugu
-                "mr-IN", // Marathi
-                "fa-IR", // Persian
-                "sw-KE", // Swahili
-                "nl-NL", // Dutch
-                "pl-PL"  // Polish
-            };
-
-            foreach (var code in popularCultures)
+            foreach (var code in LocalizationService.SupportedCultures)
             {
                 try
                 {
