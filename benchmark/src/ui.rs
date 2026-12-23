@@ -1,56 +1,38 @@
-//! Modern Dark Studio `egui` theme, cards, and race-track visuals for HotCPU Benchmark.
+//! `egui` styling, cards, and race-track visuals for HotCPU Benchmark.
 
 use crate::result::{self, BenchmarkResult};
+use crate::theme::theme;
 use eframe::egui::{self, Color32, Margin, RichText, Rounding, Stroke, Vec2};
 use std::time::{Duration, Instant};
-
-// Palette: Obsidian Dark Studio with HotCPU Amber & Ember accents
-pub const BG_CANVAS: Color32 = Color32::from_rgb(12, 15, 22);
-pub const BG_PANEL: Color32 = Color32::from_rgb(17, 21, 30);
-pub const BG_CARD: Color32 = Color32::from_rgb(23, 29, 41);
-pub const BG_CARD_ALT: Color32 = Color32::from_rgb(28, 35, 50);
-pub const BORDER_SUBTLE: Color32 = Color32::from_rgb(44, 54, 74);
-pub const TEXT_PRIMARY: Color32 = Color32::from_rgb(241, 245, 249);
-pub const TEXT_MUTED: Color32 = Color32::from_rgb(148, 163, 184);
-pub const ACCENT_AMBER: Color32 = Color32::from_rgb(255, 184, 77);
-pub const ACCENT_EMBER: Color32 = Color32::from_rgb(255, 107, 74);
-pub const ACCENT_CYAN: Color32 = Color32::from_rgb(56, 189, 248);
-pub const ACCENT_GREEN: Color32 = Color32::from_rgb(74, 222, 128);
 
 /// Padding between the results sidebar's edges and its cards.
 pub const SIDE_MARGIN: f32 = 16.0;
 
-/// Applies the custom HotCPU Dark Studio theme to `egui`.
+/// Applies the active HotCPU theme to `egui`.
 pub fn configure_theme(ctx: &egui::Context) {
-    let mut visuals = egui::Visuals::dark();
-    visuals.window_fill = BG_CANVAS;
-    visuals.panel_fill = BG_CANVAS;
-    visuals.extreme_bg_color = Color32::from_rgb(10, 13, 19);
-    visuals.faint_bg_color = BG_PANEL;
-    visuals.override_text_color = Some(TEXT_PRIMARY);
-    visuals.selection.bg_fill = Color32::from_rgba_unmultiplied(255, 184, 77, 60);
-    visuals.selection.stroke = Stroke::new(1.0_f32, ACCENT_AMBER);
+    let t = theme();
+    let mut visuals = if t.dark { egui::Visuals::dark() } else { egui::Visuals::light() };
+    visuals.window_fill = t.background;
+    visuals.panel_fill = t.background;
+    visuals.extreme_bg_color = t.track;
+    visuals.faint_bg_color = t.panel;
+    visuals.override_text_color = Some(t.text);
+    visuals.selection.bg_fill = lerp_color(t.track, t.accent, 0.3);
+    visuals.selection.stroke = Stroke::new(1.0_f32, t.accent);
 
-    visuals.widgets.noninteractive.bg_fill = BG_CARD;
-    visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, BORDER_SUBTLE);
-    visuals.widgets.noninteractive.rounding = Rounding::same(4.0);
-    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, TEXT_PRIMARY);
-
-    visuals.widgets.inactive.bg_fill = BG_CARD_ALT;
-    visuals.widgets.inactive.weak_bg_fill = BG_CARD_ALT;
-    visuals.widgets.inactive.bg_stroke = Stroke::new(1.0_f32, BORDER_SUBTLE);
-    visuals.widgets.inactive.rounding = Rounding::same(4.0);
-    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, TEXT_PRIMARY);
-
-    visuals.widgets.hovered.bg_fill = Color32::from_rgb(38, 48, 68);
-    visuals.widgets.hovered.weak_bg_fill = Color32::from_rgb(38, 48, 68);
-    visuals.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, ACCENT_AMBER);
-    visuals.widgets.hovered.rounding = Rounding::same(4.0);
-    visuals.widgets.hovered.fg_stroke = Stroke::new(1.0_f32, Color32::WHITE);
-
-    visuals.widgets.active.bg_fill = Color32::from_rgb(48, 58, 82);
-    visuals.widgets.active.bg_stroke = Stroke::new(1.5_f32, ACCENT_AMBER);
-    visuals.widgets.active.rounding = Rounding::same(4.0);
+    let states = [
+        (&mut visuals.widgets.noninteractive, 0.0, t.border),
+        (&mut visuals.widgets.inactive, 0.05, t.border),
+        (&mut visuals.widgets.hovered, 0.12, t.accent),
+        (&mut visuals.widgets.active, 0.2, t.accent),
+    ];
+    for (widget, lift, border) in states {
+        widget.bg_fill = lerp_color(t.card, t.text, lift);
+        widget.weak_bg_fill = widget.bg_fill;
+        widget.bg_stroke = Stroke::new(1.0_f32, border);
+        widget.rounding = Rounding::same(4.0);
+        widget.fg_stroke = Stroke::new(1.0_f32, t.text);
+    }
 
     let mut style = (*ctx.style()).clone();
     style.visuals = visuals;
@@ -62,21 +44,37 @@ pub fn configure_theme(ctx: &egui::Context) {
     style.text_styles.insert(egui::TextStyle::Monospace, egui::FontId::monospace(14.5));
     style.text_styles.insert(egui::TextStyle::Heading, egui::FontId::proportional(22.0));
     ctx.set_style(style);
+
+    // Same font as the HotCPU windows; the built-in fonts stay as fallback.
+    if let Some(data) = segoe_ui() {
+        let mut fonts = egui::FontDefinitions::default();
+        fonts.font_data.insert("segoe".into(), egui::FontData::from_static(data));
+        fonts.families.entry(egui::FontFamily::Proportional).or_default().insert(0, "segoe".into());
+        ctx.set_fonts(fonts);
+    }
+}
+
+fn segoe_ui() -> Option<&'static [u8]> {
+    static DATA: std::sync::OnceLock<Option<Vec<u8>>> = std::sync::OnceLock::new();
+    DATA.get_or_init(|| {
+        let windows = std::env::var_os("SystemRoot")?;
+        std::fs::read(std::path::Path::new(&windows).join("Fonts").join("segoeui.ttf")).ok()
+    })
+    .as_deref()
 }
 
 pub fn card_frame() -> egui::Frame {
     egui::Frame::none()
-        .fill(BG_CARD)
-        .stroke(Stroke::new(1.0_f32, BORDER_SUBTLE))
+        .fill(theme().card)
+        .stroke(Stroke::new(1.0_f32, theme().border))
         .rounding(Rounding::same(6.0))
         .inner_margin(Margin::same(16.0))
 }
 
 pub fn draw_pill(ui: &mut egui::Ui, text: &str, color: Color32) {
-    // Deep, dark-tinted opaque fill + crisp near-white text => >11:1 WCAG contrast
-    let fill = lerp_color(BG_PANEL, color, 0.14);
-    let border = lerp_color(BG_PANEL, color, 0.55);
-    let text_col = Color32::from_rgb(245, 248, 255);
+    let fill = lerp_color(theme().panel, color, 0.14);
+    let border = lerp_color(theme().panel, color, 0.55);
+    let text_col = theme().text;
     egui::Frame::none()
         .fill(fill)
         .stroke(Stroke::new(1.0_f32, border))
@@ -89,9 +87,9 @@ pub fn draw_pill(ui: &mut egui::Ui, text: &str, color: Color32) {
 
 /// High-contrast status badge with a crisp painted indicator dot (avoids missing Unicode glyphs).
 pub fn draw_status_pill(ui: &mut egui::Ui, text: &str, color: Color32) {
-    let fill = lerp_color(BG_PANEL, color, 0.14);
-    let border = lerp_color(BG_PANEL, color, 0.55);
-    let text_col = Color32::from_rgb(245, 248, 255);
+    let fill = lerp_color(theme().panel, color, 0.14);
+    let border = lerp_color(theme().panel, color, 0.55);
+    let text_col = theme().text;
     egui::Frame::none()
         .fill(fill)
         .stroke(Stroke::new(1.0_f32, border))
@@ -115,10 +113,10 @@ pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
                 RichText::new("APOLLO POWER")
                     .small()
                     .strong()
-                    .color(ACCENT_AMBER),
+                    .color(theme().accent),
             );
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                draw_pill(ui, res.power_tier(), ACCENT_CYAN);
+                draw_pill(ui, res.power_tier(), theme().info);
             });
         });
 
@@ -128,7 +126,7 @@ pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
                 RichText::new(res.score_display())
                     .strong()
                     .size(48.0)
-                    .color(ACCENT_AMBER),
+                    .color(theme().accent),
             );
             ui.add_space(6.0);
             ui.vertical(|ui| {
@@ -137,7 +135,7 @@ pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
                     RichText::new("Apollo Moon Computers")
                         .strong()
                         .size(16.0)
-                        .color(TEXT_PRIMARY),
+                        .color(theme().text),
                 );
             });
         });
@@ -146,7 +144,7 @@ pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
         ui.label(
             RichText::new(res.power_summary())
                 .size(14.0)
-                .color(TEXT_MUTED),
+                .color(theme().muted),
         );
 
         ui.add_space(12.0);
@@ -161,7 +159,7 @@ pub fn draw_result_card(ui: &mut egui::Ui, res: &BenchmarkResult) {
             RichText::new("RUN DETAILS")
                 .small()
                 .strong()
-                .color(TEXT_MUTED),
+                .color(theme().muted),
         );
         ui.add_space(6.0);
         detail_row(ui, "CPU", &res.cpu_name);
@@ -193,7 +191,7 @@ pub fn draw_running_card(ui: &mut egui::Ui, start_time: Option<Instant>, rays: u
                 RichText::new("3D Ray-Trace (Multi-Core)")
                     .strong()
                     .size(15.0)
-                    .color(ACCENT_AMBER),
+                    .color(theme().accent),
             );
         });
         ui.add_space(8.0);
@@ -203,9 +201,9 @@ pub fn draw_running_card(ui: &mut egui::Ui, start_time: Option<Instant>, rays: u
         let frac = elapsed / total;
 
         ui.horizontal(|ui| {
-            ui.label(RichText::new("Progress").small().color(TEXT_MUTED));
+            ui.label(RichText::new("Progress").small().color(theme().muted));
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                ui.label(RichText::new(format!("{:.0}%", frac * 100.0)).small().strong().color(TEXT_PRIMARY));
+                ui.label(RichText::new(format!("{:.0}%", frac * 100.0)).small().strong().color(theme().text));
             });
         });
         draw_gradient_bar(ui, frac, 8.0);
@@ -222,14 +220,14 @@ pub fn draw_idle_card(ui: &mut egui::Ui, cpu_name: &str, logical_threads: usize)
             RichText::new("APOLLO POWER")
                 .small()
                 .strong()
-                .color(ACCENT_AMBER),
+                .color(theme().accent),
         );
         ui.add_space(4.0);
         ui.label(
             RichText::new("Ready to Benchmark")
                 .strong()
                 .size(16.0)
-                .color(TEXT_PRIMARY),
+                .color(theme().text),
         );
         ui.add_space(6.0);
         ui.label(
@@ -238,7 +236,7 @@ pub fn draw_idle_card(ui: &mut egui::Ui, cpu_name: &str, logical_threads: usize)
                 result::BENCHMARK_DURATION_SECS
             ))
             .size(12.5)
-            .color(TEXT_MUTED),
+            .color(theme().muted),
         );
 
         ui.add_space(10.0);
@@ -247,10 +245,10 @@ pub fn draw_idle_card(ui: &mut egui::Ui, cpu_name: &str, logical_threads: usize)
         detail_row(ui, "Duration", &format!("{} seconds", result::BENCHMARK_DURATION_SECS));
 
         ui.add_space(10.0);
-        ui.label(RichText::new("Reference Scale").small().strong().color(TEXT_PRIMARY));
-        ui.label(RichText::new("•  1k   = 1,000 Apollo Moon Computers").small().color(TEXT_MUTED));
-        ui.label(RichText::new("•  25k  = Modern desktop CPU").small().color(TEXT_MUTED));
-        ui.label(RichText::new("•  150k+ = Extreme multi-core workstation").small().color(TEXT_MUTED));
+        ui.label(RichText::new("Reference Scale").small().strong().color(theme().text));
+        ui.label(RichText::new("•  1k   = 1,000 Apollo Moon Computers").small().color(theme().muted));
+        ui.label(RichText::new("•  25k  = Modern desktop CPU").small().color(theme().muted));
+        ui.label(RichText::new("•  150k+ = Extreme multi-core workstation").small().color(theme().muted));
     });
 }
 
@@ -266,9 +264,9 @@ pub fn draw_race_track(
 
     ui.horizontal(|ui| {
         if let Some(rate) = live_rate_ms {
-            draw_pill(ui, &format!("⚡ {:.1}M rays/s", rate), ACCENT_AMBER);
+            draw_pill(ui, &format!("⚡ {:.1}M rays/s", rate), theme().accent);
         } else {
-            draw_pill(ui, "Multi-Threaded Ray Trace", ACCENT_CYAN);
+            draw_pill(ui, "Multi-Threaded Ray Trace", theme().info);
         }
 
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -283,7 +281,7 @@ pub fn draw_race_track(
                 .monospace()
                 .strong()
                 .size(15.0)
-                .color(if elapsed.is_some() { ACCENT_AMBER } else { TEXT_MUTED }),
+                .color(if elapsed.is_some() { theme().accent } else { theme().muted }),
             );
         });
     });
@@ -300,8 +298,8 @@ pub fn draw_race_track(
     );
 
     // Track background
-    painter.rect_filled(track_rect, 3.0, Color32::from_rgb(26, 33, 48));
-    painter.rect_stroke(track_rect, 3.0, Stroke::new(1.0_f32, BORDER_SUBTLE));
+    painter.rect_filled(track_rect, 3.0, theme().track);
+    painter.rect_stroke(track_rect, 3.0, Stroke::new(1.0_f32, theme().border));
 
     // Filled glowing progress bar (segmented gradient)
     let fill_w = track_rect.width() * clamped;
@@ -310,7 +308,7 @@ pub fn draw_race_track(
         let seg_w = fill_w / steps as f32;
         for i in 0..steps {
             let t = i as f32 / (steps - 1).max(1) as f32;
-            let col = lerp_color(ACCENT_EMBER, ACCENT_AMBER, t);
+            let col = lerp_color(theme().hot, theme().accent, t);
             let seg = egui::Rect::from_min_max(
                 egui::pos2(track_rect.left() + i as f32 * seg_w, track_rect.top()),
                 egui::pos2((track_rect.left() + (i + 1) as f32 * seg_w + 0.5).min(track_rect.left() + fill_w), track_rect.bottom()),
@@ -327,7 +325,7 @@ pub fn draw_race_track(
             egui::pos2(finish_x, track_rect.top() - 4.0),
             egui::pos2(finish_x, track_rect.bottom() + 4.0),
         ],
-        Stroke::new(3.0_f32, if clamped >= 0.999 { ACCENT_GREEN } else { TEXT_PRIMARY }),
+        Stroke::new(3.0_f32, if clamped >= 0.999 { theme().good } else { theme().text }),
     );
 
     // Racer icon
@@ -346,7 +344,7 @@ pub fn draw_race_track(
             Color32::WHITE,
         );
     } else {
-        painter.circle_filled(egui::pos2(current_x, track_rect.center().y), 6.0, ACCENT_AMBER);
+        painter.circle_filled(egui::pos2(current_x, track_rect.center().y), 6.0, theme().accent);
     }
 }
 
@@ -354,21 +352,21 @@ fn draw_gradient_bar(ui: &mut egui::Ui, frac: f32, height: f32) {
     let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), height), egui::Sense::hover());
     let painter = ui.painter();
     let r = 3.0_f32;
-    painter.rect_filled(rect, r, Color32::from_rgb(16, 20, 30));
+    painter.rect_filled(rect, r, theme().track);
     let fill_w = (rect.width() * frac.clamp(0.0, 1.0)).max(if frac > 0.01 { height } else { 0.0 });
     if fill_w > 1.0 {
         let fill = egui::Rect::from_min_size(rect.min, Vec2::new(fill_w, height));
-        painter.rect_filled(fill, r, lerp_color(ACCENT_EMBER, ACCENT_AMBER, frac));
+        painter.rect_filled(fill, r, lerp_color(theme().hot, theme().accent, frac));
     }
 }
 
 fn detail_row(ui: &mut egui::Ui, label: &str, value: &str) {
     ui.horizontal(|ui| {
-        ui.label(RichText::new(label).size(13.5).color(TEXT_MUTED));
+        ui.label(RichText::new(label).size(13.5).color(theme().muted));
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             // Long values (CPU names) are cut with "…" and shown in full on hover.
             ui.add(
-                egui::Label::new(RichText::new(value).size(13.5).strong().color(TEXT_PRIMARY))
+                egui::Label::new(RichText::new(value).size(13.5).strong().color(theme().text))
                     .truncate(true),
             );
         });
@@ -378,18 +376,18 @@ fn detail_row(ui: &mut egui::Ui, label: &str, value: &str) {
 fn draw_power_bars(ui: &mut egui::Ui, score: f64) {
     let max_visual = score.max(1.0);
 
-    ui.label(RichText::new("Comparison vs 1,000 Apollo Computers").small().color(TEXT_MUTED));
+    ui.label(RichText::new("Comparison vs 1,000 Apollo Computers").small().color(theme().muted));
     ui.add_space(4.0);
 
     let rows = [
-        ("Apollo", "1k".to_owned(), 1.0, TEXT_MUTED, TEXT_MUTED, ACCENT_GREEN),
+        ("Apollo", "1k".to_owned(), 1.0, theme().muted, theme().muted, theme().good),
         (
             "You",
             format!("{}k", result::format_score_number(score)),
             score,
-            TEXT_PRIMARY,
-            ACCENT_AMBER,
-            ACCENT_AMBER,
+            theme().text,
+            theme().accent,
+            theme().accent,
         ),
     ];
 
@@ -397,7 +395,7 @@ fn draw_power_bars(ui: &mut egui::Ui, score: f64) {
     let font = egui::TextStyle::Small.resolve(ui.style());
     let text_w = |text: &str| {
         ui.painter()
-            .layout_no_wrap(text.to_owned(), font.clone(), TEXT_PRIMARY)
+            .layout_no_wrap(text.to_owned(), font.clone(), theme().text)
             .size()
             .x
     };
@@ -420,7 +418,7 @@ fn draw_power_bars(ui: &mut egui::Ui, score: f64) {
         let fill = Vec2::new((bar_w * frac).max(5.0), bar_h);
         let painter = ui.painter();
         painter.text(row.left_center(), egui::Align2::LEFT_CENTER, label, font.clone(), label_col);
-        painter.rect_filled(bar, 2.0, Color32::from_rgb(16, 20, 30));
+        painter.rect_filled(bar, 2.0, theme().track);
         painter.rect_filled(egui::Rect::from_min_size(bar.min, fill), 2.0, bar_col);
         painter.text(
             egui::pos2(bar.right() + gap, row.center().y),
@@ -491,10 +489,10 @@ impl ConfettiSystem {
         use rand::Rng;
         let mut rng = rand::rng();
         let palette = [
-            ACCENT_AMBER,
-            ACCENT_EMBER,
-            ACCENT_CYAN,
-            ACCENT_GREEN,
+            theme().accent,
+            theme().hot,
+            theme().info,
+            theme().good,
             Color32::from_rgb(244, 114, 182), // party pink
             Color32::from_rgb(167, 139, 250), // violet
             Color32::from_rgb(253, 224, 71),  // bright gold
@@ -633,8 +631,8 @@ pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> 
         .anchor(egui::Align2::CENTER_CENTER, egui::vec2(0.0, (1.0 - ease) * 24.0))
         .show(ctx, |ui| {
             egui::Frame::none()
-                .fill(Color32::from_rgb(16, 21, 32))
-                .stroke(Stroke::new(2.0_f32, ACCENT_AMBER))
+                .fill(theme().card)
+                .stroke(Stroke::new(2.0_f32, theme().accent))
                 .rounding(Rounding::same(8.0))
                 .shadow(egui::epaint::Shadow {
                     extrusion: 24.0,
@@ -655,7 +653,7 @@ pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> 
                         };
                         ui.horizontal(|ui| {
                             ui.add_space(130.0);
-                            draw_pill(ui, badge, ACCENT_GREEN);
+                            draw_pill(ui, badge, theme().good);
                         });
 
                         ui.add_space(12.0);
@@ -663,7 +661,7 @@ pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> 
                             RichText::new(format!("RANK #{}", info.rank))
                                 .strong()
                                 .size(50.0)
-                                .color(ACCENT_AMBER),
+                                .color(theme().accent),
                         );
 
                         ui.add_space(6.0);
@@ -674,14 +672,14 @@ pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> 
                             ))
                             .size(16.0)
                             .strong()
-                            .color(TEXT_PRIMARY),
+                            .color(theme().text),
                         );
 
                         ui.add_space(6.0);
                         ui.label(
                             RichText::new("Your benchmark is now live on hotcpu.github.rocks/leaderboard")
                                 .size(13.5)
-                                .color(TEXT_MUTED),
+                                .color(theme().muted),
                         );
 
                         ui.add_space(18.0);
@@ -693,9 +691,9 @@ pub fn draw_celebration_overlay(ctx: &egui::Context, info: &CelebrationInfo) -> 
                                         RichText::new("View Leaderboard")
                                             .size(15.0)
                                             .strong()
-                                            .color(Color32::from_rgb(18, 20, 26)),
+                                            .color(theme().on_accent()),
                                     )
-                                    .fill(ACCENT_AMBER)
+                                    .fill(theme().accent)
                                     .stroke(Stroke::NONE)
                                     .rounding(Rounding::same(4.0))
                                     .min_size(Vec2::new(175.0, 38.0)),

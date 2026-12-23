@@ -64,6 +64,18 @@ namespace HotCPU.Tests
         }
 
         [Fact]
+        public void BuildArgList_PassesTheSelectedThemePalette()
+        {
+            var args = BenchmarkManager.BuildArgList(new AppSettings { ThemeMode = "Light" });
+            string palette = args[args.IndexOf("--theme") + 1];
+            Assert.StartsWith("dark=0,background=F3F3F3,", palette);
+            Assert.Contains(",accent=CD5C00,", palette);
+
+            string nord = BenchmarkManager.BuildThemeArg(HotCPU.Helpers.ThemeHelper.NordTheme);
+            Assert.StartsWith("dark=1,background=2E3440,", nord);
+        }
+
+        [Fact]
         public void TryLoadLastResult_ParsesRustCamelCaseJson()
         {
             string tempFile = Path.Combine(Path.GetTempPath(), $"hotcpu-bench-test-{Guid.NewGuid():N}.json");

@@ -1,4 +1,5 @@
 using System;
+using HotCPU.Helpers;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -238,6 +239,7 @@ namespace HotCPU
                 "--output", output,
                 "--upload-url", uploadUrl,
                 "--machine-id", machineId,
+                "--theme", BuildThemeArg(ThemeHelper.GetTheme(settings)),
             };
 
             string displayName = (settings.BenchmarkDisplayName ?? string.Empty).Trim();
@@ -248,6 +250,16 @@ namespace HotCPU
             }
 
             return parts;
+        }
+
+        /// <summary>The palette of the selected theme, so the benchmark window matches HotCPU.</summary>
+        internal static string BuildThemeArg(AppTheme t)
+        {
+            static string Hex(System.Drawing.Color c) => $"{c.R:X2}{c.G:X2}{c.B:X2}";
+            return $"dark={(t.IsDark ? 1 : 0)},background={Hex(t.Background)},header={Hex(t.Header)}," +
+                   $"panel={Hex(t.NavBackground)},card={Hex(t.Surface)},track={Hex(t.ChartBackground)}," +
+                   $"border={Hex(t.Border)},text={Hex(t.Text)},muted={Hex(t.DimText)},accent={Hex(t.Accent)}," +
+                   $"hot={Hex(t.TempChart)},info={Hex(t.ClockChart)},good={Hex(t.LoadChart)},warning={Hex(t.WarningText)}";
         }
 
         private static string Quote(string value)

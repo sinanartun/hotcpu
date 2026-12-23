@@ -5,6 +5,7 @@ mod config;
 mod renderer;
 mod result;
 mod scene;
+mod theme;
 mod ui;
 mod upload;
 
@@ -20,6 +21,9 @@ use upload::{upload_result, UploadOutcome};
 
 fn main() -> eframe::Result<()> {
     let cfg = Config::from_args();
+    if let Some(spec) = &cfg.theme {
+        theme::set(theme::Theme::parse(spec));
+    }
 
     if cfg.headless {
         return run_headless(cfg);

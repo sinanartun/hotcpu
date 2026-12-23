@@ -14,6 +14,8 @@ pub struct Config {
     pub machine_id: Option<String>,
     pub output_path: PathBuf,
     pub app_version: String,
+    /// Color palette, see [`crate::theme::Theme::parse`].
+    pub theme: Option<String>,
 }
 
 pub const DEFAULT_UPLOAD_URL: &str = "https://hotcpu.github.rocks/api/benchmarks";
@@ -30,6 +32,7 @@ impl Default for Config {
             machine_id: None,
             output_path: crate::result::default_results_path(),
             app_version: env!("CARGO_PKG_VERSION").to_string(),
+            theme: None,
         }
     }
 }
@@ -86,6 +89,7 @@ impl Config {
                         cfg.app_version = v;
                     }
                 }
+                "--theme" => cfg.theme = args.next(),
                 "--help" | "-h" => {
                     print_help();
                     std::process::exit(0);
@@ -134,6 +138,7 @@ OPTIONS:
   --display-name <NAME>   Optional public name on the leaderboard
   --output <PATH>         Where to write benchmark-last-result.json
   --app-version <VER>     HotCPU app version string embedded in the payload
+  --theme <PALETTE>       Window colors, e.g. dark=1,background=202020,accent=FFA500
   -h, --help              Show this help
 
 ENV:

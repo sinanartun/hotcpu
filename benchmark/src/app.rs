@@ -6,6 +6,7 @@ use crate::config::Config;
 use crate::renderer::{render, RenderMessage};
 use crate::result::{self, BenchmarkResult};
 use crate::scene::Scene;
+use crate::theme::theme;
 use crate::ui;
 use crate::upload::{upload_result, UploadOutcome};
 use eframe::egui::{self, Color32, Margin, RichText, Rounding, Stroke};
@@ -82,7 +83,7 @@ impl HotCpuApp {
             racer_texture: None,
             displayed_image: egui::ColorImage::new(
                 [result::IMAGE_WIDTH as usize, result::IMAGE_HEIGHT as usize],
-                ui::BG_CANVAS,
+                theme().background,
             ),
             start_time: None,
             started_at_utc: None,
@@ -121,7 +122,7 @@ impl HotCpuApp {
 
         self.displayed_image = egui::ColorImage::new(
             [result::IMAGE_WIDTH as usize, result::IMAGE_HEIGHT as usize],
-            Color32::from_rgb(10, 13, 20),
+            theme().track,
         );
         self.update_render_texture(ctx);
 
@@ -383,8 +384,8 @@ impl HotCpuApp {
         egui::TopBottomPanel::top("header")
             .frame(
                 egui::Frame::none()
-                    .fill(ui::BG_PANEL)
-                    .stroke(Stroke::new(1.0_f32, ui::BORDER_SUBTLE))
+                    .fill(theme().header)
+                    .stroke(Stroke::new(1.0_f32, theme().border))
                     .inner_margin(Margin::symmetric(16.0, 10.0)),
             )
             .show(ctx, |ui| {
@@ -396,22 +397,22 @@ impl HotCpuApp {
                         RichText::new("HotCPU Benchmark")
                             .strong()
                             .size(21.0)
-                            .color(ui::TEXT_PRIMARY),
+                            .color(theme().text),
                     );
                     ui.add_space(6.0);
                     ui::draw_pill(
                         ui,
                         &format!("{} · {}T", self.cpu_hint, self.logical_threads),
-                        ui::ACCENT_CYAN,
+                        theme().info,
                     );
 
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         let (status_label, status_col) = if self.is_running {
-                            ("RACING", ui::ACCENT_AMBER)
+                            ("RACING", theme().accent)
                         } else if self.last_result.is_some() {
-                            ("COMPLETE", ui::ACCENT_GREEN)
+                            ("COMPLETE", theme().good)
                         } else {
-                            ("READY", ui::TEXT_MUTED)
+                            ("READY", theme().muted)
                         };
                         ui::draw_status_pill(ui, status_label, status_col);
                     });
@@ -424,8 +425,8 @@ impl HotCpuApp {
         egui::SidePanel::right("results")
             .frame(
                 egui::Frame::none()
-                    .fill(ui::BG_PANEL)
-                    .stroke(Stroke::new(1.0_f32, ui::BORDER_SUBTLE)),
+                    .fill(theme().panel)
+                    .stroke(Stroke::new(1.0_f32, theme().border)),
             )
             .resizable(false)
             .exact_width(side_w)
@@ -446,20 +447,20 @@ impl HotCpuApp {
                             RichText::new("USERNAME")
                                 .small()
                                 .strong()
-                                .color(ui::TEXT_MUTED),
+                                .color(theme().muted),
                         );
                         ui.add(
                             egui::TextEdit::singleline(&mut self.display_name_edit)
                                 .desired_width(ui.available_width())
                                 .margin(egui::vec2(10.0, 7.0))
                                 .char_limit(MAX_NAME_CHARS)
-                                .hint_text(RichText::new("Enter your username").color(ui::TEXT_MUTED)),
+                                .hint_text(RichText::new("Enter your username").color(theme().muted)),
                         );
                         if !has_name {
                             ui.label(
                                 RichText::new("A username is required to upload your result.")
                                     .small()
-                                    .color(ui::ACCENT_AMBER),
+                                    .color(theme().warning),
                             );
                         }
 
@@ -495,7 +496,7 @@ impl HotCpuApp {
                     ui.label(
                         RichText::new(&self.status_message)
                             .small()
-                            .color(ui::TEXT_MUTED),
+                            .color(theme().muted),
                     );
                 });
                 });
@@ -503,7 +504,7 @@ impl HotCpuApp {
 
         // --- Main Showcase Stage ---
         egui::CentralPanel::default()
-            .frame(egui::Frame::none().fill(ui::BG_CANVAS).inner_margin(Margin::same(16.0)))
+            .frame(egui::Frame::none().fill(theme().background).inner_margin(Margin::same(16.0)))
             .show(ctx, |ui| {
                 let progress = if let Some(start) = self.start_time {
                     if self.is_running {
@@ -563,13 +564,13 @@ impl HotCpuApp {
 
                 ui.vertical_centered(|ui| {
                     egui::Frame::none()
-                        .fill(Color32::from_rgb(10, 13, 20))
+                        .fill(theme().track)
                         .stroke(Stroke::new(
                             1.5_f32,
                             if self.is_running {
-                                ui::ACCENT_AMBER
+                                theme().accent
                             } else {
-                                ui::BORDER_SUBTLE
+                                theme().border
                             },
                         ))
                         .rounding(Rounding::same(6.0))
@@ -588,13 +589,13 @@ impl HotCpuApp {
                                     egui::vec2(w, h),
                                     egui::Sense::hover(),
                                 );
-                                ui.painter().rect_filled(rect, 4.0, Color32::from_rgb(14, 18, 28));
+                                ui.painter().rect_filled(rect, 4.0, theme().track);
                                 ui.painter().text(
                                     rect.center() - egui::vec2(0.0, 12.0),
                                     egui::Align2::CENTER_CENTER,
                                     "3D Ray-Trace Showcase",
                                     egui::FontId::proportional(20.0),
-                                    ui::TEXT_PRIMARY,
+                                    theme().text,
                                 );
                                 ui.painter().text(
                                     rect.center() + egui::vec2(0.0, 14.0),
@@ -604,7 +605,7 @@ impl HotCpuApp {
                                         result::BENCHMARK_DURATION_SECS
                                     ),
                                     egui::FontId::proportional(13.0),
-                                    ui::TEXT_MUTED,
+                                    theme().muted,
                                 );
                             }
                         });
@@ -622,9 +623,9 @@ impl HotCpuApp {
                             RichText::new(label)
                                 .size(17.0)
                                 .strong()
-                                .color(Color32::from_rgb(18, 20, 26)),
+                                .color(theme().on_accent()),
                         )
-                        .fill(ui::ACCENT_AMBER)
+                        .fill(theme().accent)
                         .stroke(Stroke::NONE)
                         .rounding(Rounding::same(5.0))
                         .min_size(egui::vec2(220.0, 44.0));

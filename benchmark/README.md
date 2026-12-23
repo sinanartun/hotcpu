@@ -81,5 +81,6 @@ Leave the upload URL empty in HotCPU Settings until the site is ready; users can
 | `--display-name <NAME>` | Optional name |
 | `--output <PATH>` | Results file path |
 | `--app-version <VER>` | Embedded HotCPU version |
+| `--theme <PALETTE>` | Window colors; HotCPU passes its selected theme |
 
 Env alternatives: `HOTCPU_BENCHMARK_UPLOAD_URL`, `HOTCPU_BENCHMARK_DISPLAY_NAME`, `HOTCPU_BENCHMARK_OUTPUT`, `HOTCPU_APP_VERSION`.
