@@ -137,3 +137,14 @@ Thumbs.db
 
 # Rust build output
 benchmark/target/
+
+# Video files (keep locally, do not upload to repo)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.flv
+*.wmv
+*.m4v
+

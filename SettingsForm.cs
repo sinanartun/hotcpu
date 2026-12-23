@@ -64,6 +64,44 @@ namespace HotCPU
         private Panel _monitorListPanel = null!;
         private readonly List<MonitorRow> _monitorRows = new();
         private sealed record MonitorRow(Helpers.ConnectedMonitor Monitor, CheckBox Enabled, NumericUpDown Watts);
+        private sealed record CurrencyOption(string Symbol, string Label)
+        {
+            public override string ToString() => Label;
+        }
+        private static readonly CurrencyOption[] CurrencyOptions =
+        {
+            new("$",   "$  USD"),
+            new("€",   "€  EUR"),
+            new("₺",   "₺  TRY"),
+            new("£",   "£  GBP"),
+            new("¥",   "¥  JPY / CNY"),
+            new("₹",   "₹  INR"),
+            new("₩",   "₩  KRW"),
+            new("CHF", "CHF  Swiss"),
+            new("C$",  "C$  CAD"),
+            new("A$",  "A$  AUD"),
+            new("R$",  "R$  BRL"),
+            new("zł",  "zł  PLN"),
+            new("kr",  "kr  SEK/NOK/DKK"),
+            new("Kč",  "Kč  CZK"),
+            new("Ft",  "Ft  HUF"),
+            new("₽",   "₽  RUB"),
+            new("₴",   "₴  UAH"),
+            new("₪",   "₪  ILS"),
+            new("฿",   "฿  THB"),
+            new("₱",   "₱  PHP"),
+            new("₫",   "₫  VND"),
+            new("Rp",  "Rp  IDR"),
+            new("RM",  "RM  MYR"),
+            new("MX$", "MX$  MXN"),
+            new("S$",  "S$  SGD"),
+            new("HK$", "HK$  HKD"),
+            new("NT$", "NT$  TWD"),
+            new("NZ$", "NZ$  NZD"),
+            new("R",   "R  ZAR"),
+            new("AED", "AED  UAE"),
+            new("SAR", "SAR  Saudi"),
+        };
         private static readonly (string Label, int Percent)[] PsuEfficiencyPresets =
         {
             ("80+ Bronze (85%)",   85),
@@ -1748,20 +1786,23 @@ namespace HotCPU
             _txtElectricityRate = new TextBox
             {
                 Location = new Point(x + 80, y + 1),
-                Width = 64,
+                Width = 60,
                 Text = "0.15",
             };
             page.Controls.Add(_txtElectricityRate);
 
-            AddLabel(page, "Currency:", x + 156, y + 4);
-            _cmbCurrency = CreateComboBox(page, x + 220, y, 58);
-            _cmbCurrency.Items.AddRange(new object[] { "$", "€", "₺", "£" });
+            AddLabel(page, "Currency:", x + 150, y + 4);
+            _cmbCurrency = CreateComboBox(page, x + 212, y, 96);
+            _cmbCurrency.DropDownWidth = 148;
+            _cmbCurrency.MaxDropDownItems = 12;
+            foreach (var cur in CurrencyOptions)
+                _cmbCurrency.Items.Add(cur);
 
-            AddLabel(page, "Overhead (W):", x + 292, y + 4);
+            AddLabel(page, "Overhead (W):", x + 320, y + 4);
             _numSystemOverhead = new NumericUpDown
             {
-                Location = new Point(x + 392, y + 1),
-                Width = 68,
+                Location = new Point(x + 416, y + 1),
+                Width = 66,
                 Minimum = 0,
                 Maximum = 300,
                 Increment = 5,
@@ -1995,7 +2036,9 @@ namespace HotCPU
                 _settings.ElectricityRatePerKwh = Math.Clamp(parsedRate, 0.0001, 1000.0);
             }
 
-            if (_cmbCurrency.SelectedItem is string sym && !string.IsNullOrWhiteSpace(sym))
+            if (_cmbCurrency.SelectedItem is CurrencyOption curOpt && !string.IsNullOrWhiteSpace(curOpt.Symbol))
+                _settings.CurrencySymbol = curOpt.Symbol.Trim();
+            else if (_cmbCurrency.SelectedItem is string sym && !string.IsNullOrWhiteSpace(sym))
                 _settings.CurrencySymbol = sym.Trim();
 
             int psuIdx = _cmbPsuEfficiency.SelectedIndex;
@@ -2452,7 +2495,8 @@ namespace HotCPU
             _chkShowRamWidget.Checked = _settings.ShowRamWidget;
             _chkShowNetworkWidget.Checked = _settings.ShowNetworkWidget;
             _txtElectricityRate.Text = _settings.ElectricityRatePerKwh.ToString("0.####", CultureInfo.InvariantCulture);
-            int curIdx = _cmbCurrency.Items.IndexOf(_settings.CurrencySymbol);
+            int curIdx = Array.FindIndex(CurrencyOptions,
+                c => string.Equals(c.Symbol, _settings.CurrencySymbol, StringComparison.OrdinalIgnoreCase));
             _cmbCurrency.SelectedIndex = curIdx >= 0 ? curIdx : 0;
             _numSystemOverhead.Value = Math.Clamp(_settings.BaseSystemOverheadWatts, (int)_numSystemOverhead.Minimum, (int)_numSystemOverhead.Maximum);
             SelectClosestPsuEfficiencyPreset(_settings.PsuEfficiencyPercent);

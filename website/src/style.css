@@ -762,6 +762,19 @@ nav {
   gap: 1.25rem;
 }
 
+#gear { scroll-margin-top: 4rem; }
+#gear .feature-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+#gear article { display: flex; flex-direction: column; }
+#gear article p { flex: 1; }
+#affiliate-disclosure, #gear article a { margin-top: 1rem; }
+#gear article a {
+  color: var(--text-color);
+  text-decoration: underline;
+  text-decoration-color: var(--primary-color);
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+
 /* Download */
 .download {
   padding: 4.5rem 1.5rem;
@@ -829,6 +842,7 @@ footer {
 
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.4rem;
 }
 
@@ -886,6 +900,10 @@ footer {
 
 /* Responsive */
 @media (max-width: 960px) {
+  .nav-links a:not(.nav-pill, [href="#gear"], [href="#download"]) {
+    display: none;
+  }
+
   .hero,
   .benchmark-layout {
     grid-template-columns: 1fr;

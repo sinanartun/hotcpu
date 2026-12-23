@@ -1,4 +1,23 @@
 import './style.css';
+import { amazonProductUrl } from './amazon.js';
+
+// OneLink handles marketplace matching after the visitor clicks a US link.
+const products = {
+  cooler: ['CPU cooler', import.meta.env.VITE_AMAZON_COOLER_ASIN],
+  fan: ['Case fan', import.meta.env.VITE_AMAZON_FAN_ASIN],
+  meter: ['Energy meter', import.meta.env.VITE_AMAZON_METER_ASIN],
+};
+for (const card of document.querySelectorAll('[data-gear]')) {
+  const [label, asin] = products[card.dataset.gear];
+  const url = amazonProductUrl(import.meta.env.VITE_AMAZON_US_TAG, asin);
+  if (!url) continue;
+  const link = document.createElement('a');
+  link.href = url;
+  link.rel = 'sponsored nofollow';
+  link.textContent = `${label} on Amazon (paid link)`;
+  document.getElementById('affiliate-disclosure').hidden = false;
+  card.append(link);
+}
 
 // ── Theme Toggle (Dark / Light) ──────────────────────────────────────────────
 const themeBtn = document.getElementById('theme-toggle');

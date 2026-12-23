@@ -21,6 +21,12 @@ Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına g
 
 ---
 
+## Fragman müziği (ekip notu)
+
+Türkçe ve İngilizce fragmanlar için [müzik lisansı ve kaynak bilgisi](trailer/licenses/README.md) aynı klasörde arşivlendi. “Pitbull” için atıf isteğe bağlıdır. Parçayı içermeyen sürümlerin mağaza açıklamasına bu adı eklemeyin.
+
+---
+
 ## Store açıklaması (English – Description)
 
 > Optional dependency: on AMD Ryzen and some Intel CPUs, reading the CPU temperature requires the free, third-party PawnIO driver (https://github.com/namazso/PawnIO.Setup). HotCPU works without it, and only installs it if you choose to from the tray menu.
