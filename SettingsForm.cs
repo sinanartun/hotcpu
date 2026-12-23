@@ -3265,7 +3265,7 @@ namespace HotCPU
                 set { _maximum = value; Invalidate(); }
             }
 
-            /// <summary>The mouse moves the value in steps of this size.</summary>
+            /// <summary>The mouse and the arrow keys move the value in steps of this size.</summary>
             public int Step { get; set; } = 1;
 
             public int Value
@@ -3289,11 +3289,34 @@ namespace HotCPU
                     ControlStyles.UserPaint |
                     ControlStyles.OptimizedDoubleBuffer |
                     ControlStyles.SupportsTransparentBackColor |
+                    ControlStyles.Selectable |
                     ControlStyles.ResizeRedraw,
                     true);
                 BackColor = Color.Transparent;
                 Cursor = Cursors.Hand;
             }
+
+            protected override bool IsInputKey(Keys keyData) =>
+                keyData is Keys.Left or Keys.Right or Keys.Up or Keys.Down || base.IsInputKey(keyData);
+
+            protected override void OnKeyDown(KeyEventArgs e)
+            {
+                base.OnKeyDown(e);
+                int? target = e.KeyData switch
+                {
+                    Keys.Right or Keys.Up => _value + Step,
+                    Keys.Left or Keys.Down => _value - Step,
+                    Keys.Home => _minimum,
+                    Keys.End => _maximum,
+                    _ => null,
+                };
+                if (target is not int value) return;
+                Value = value;
+                e.Handled = true;
+            }
+
+            protected override void OnGotFocus(EventArgs e) { base.OnGotFocus(e); Invalidate(); }
+            protected override void OnLostFocus(EventArgs e) { base.OnLostFocus(e); Invalidate(); }
 
             private void UpdateFromMouseX(int x)
             {
@@ -3308,6 +3331,7 @@ namespace HotCPU
                 base.OnMouseDown(e);
                 if (e.Button == MouseButtons.Left)
                 {
+                    Focus();
                     _dragging = true;
                     UpdateFromMouseX(e.X);
                 }
@@ -3369,9 +3393,15 @@ namespace HotCPU
                     g.FillPath(fillBrush, fillPath);
 
                 // Thumb with subtle hover/drag expansion
-                float r = (_dragging || _hovered) ? 8f : 7f;
+                float r = (_dragging || _hovered || Focused) ? 8f : 7f;
                 using (var outerBrush = new SolidBrush(theme.Accent))
                     g.FillEllipse(outerBrush, thumbX - r, cy - r, r * 2, r * 2);
+
+                if (Focused)
+                {
+                    using var focusPen = new Pen(theme.Text, 1.5f);
+                    g.DrawEllipse(focusPen, thumbX - r, cy - r, r * 2, r * 2);
+                }
 
                 float innerR = r * 0.48f;
                 using (var innerBrush = new SolidBrush(theme.IsDark ? Color.White : theme.Surface))

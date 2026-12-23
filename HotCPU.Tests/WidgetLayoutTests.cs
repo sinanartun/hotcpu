@@ -64,20 +64,17 @@ namespace HotCPU.Tests
             }
         }
 
-        [Theory]
-        [InlineData(75)]
-        [InlineData(125)]
-        [InlineData(150)]
-        [InlineData(200)]
-        public void EveryStyle_AtEveryScale_NoOverlap(int percent)
+        [Fact]
+        public void EveryStyle_AtEveryScale_NoOverlap()
         {
-            float scale = percent / 100f;
+            for (int percent = AppSettings.MinWidgetScale; percent <= AppSettings.MaxWidgetScale; percent++)
             foreach (var style in Enum.GetValues<DesktopWidgetStyle>())
             {
+                float scale = percent / 100f;
                 List<WidgetLayoutItem> Scaled(Func<WidgetSlot, Point?> saved) => Items(style, saved)
                     .Select(i => i with { BaseSize = WidgetLayout.Scale(i.BaseSize, scale), WidgetScale = scale }).ToList();
-                AssertTidy(WidgetLayout.Arrange(Scaled(s => MinimalColumn[s]), TwoMonitors), TwoMonitors, style.ToString());
-                AssertTidy(WidgetLayout.Arrange(Scaled(_ => null), TwoMonitors), TwoMonitors, "default " + style);
+                AssertTidy(WidgetLayout.Arrange(Scaled(s => MinimalColumn[s]), TwoMonitors), TwoMonitors, $"{style} {percent}%");
+                AssertTidy(WidgetLayout.Arrange(Scaled(_ => null), TwoMonitors), TwoMonitors, $"default {style} {percent}%");
             }
         }
 
