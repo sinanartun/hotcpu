@@ -18,6 +18,10 @@ namespace HotCPU
 
         // Settings properties
         public int RefreshIntervalMs { get; set; } = 1000;
+        /// <summary>Range of the threshold inputs in Settings (°C).</summary>
+        public const int MinThreshold = 30;
+        public const int MaxThreshold = 99;
+
         public int WarmThreshold { get; set; } = 55;
         public int HotThreshold { get; set; } = 65;
         public int CriticalThreshold { get; set; } = 78;
@@ -272,10 +276,22 @@ namespace HotCPU
             BaseSystemOverheadWatts = Math.Clamp(BaseSystemOverheadWatts, 0, 300);
             Monitors = SanitizeMonitors(Monitors);
 
-            // Thresholds must be strictly Warm < Hot < Critical, otherwise
-            // TemperatureReading.Level skips levels and tray colors flicker.
-            if (WarmThreshold >= HotThreshold) HotThreshold = WarmThreshold + 1;
-            if (HotThreshold >= CriticalThreshold) CriticalThreshold = HotThreshold + 1;
+            (WarmThreshold, HotThreshold, CriticalThreshold) =
+                ClampThresholds(WarmThreshold, HotThreshold, CriticalThreshold, MinThreshold);
+        }
+
+        /// <summary>
+        /// Keeps the thresholds strictly Warm &lt; Hot &lt; Critical (otherwise
+        /// TemperatureReading.Level skips levels and tray colors flicker) and
+        /// inside the range the Settings window can show. Each one leaves room
+        /// for those above it.
+        /// </summary>
+        internal static (int Warm, int Hot, int Critical) ClampThresholds(int warm, int hot, int critical, int min)
+        {
+            warm = Math.Clamp(warm, min, MaxThreshold - 2);
+            hot = Math.Clamp(hot, warm + 1, MaxThreshold - 1);
+            critical = Math.Clamp(critical, hot + 1, MaxThreshold);
+            return (warm, hot, critical);
         }
 
         private static List<MonitorPowerEntry> SanitizeMonitors(List<MonitorPowerEntry>? monitors)

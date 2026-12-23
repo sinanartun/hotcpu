@@ -1408,13 +1408,13 @@ namespace HotCPU
             // AddLabel(page, S("SettingsForm_General_HotThreshold"), col3, y);
             
             // Numeric Input Row
-            _warmThresholdNum = CreateNumericUpDown(page, col2, y, 30, 99);
+            _warmThresholdNum = CreateNumericUpDown(page, col2, y, AppSettings.MinThreshold, AppSettings.MaxThreshold);
             _warmThresholdNum.Width = 80;
             
-            _hotThresholdNum = CreateNumericUpDown(page, col3, y, 30, 99);
+            _hotThresholdNum = CreateNumericUpDown(page, col3, y, AppSettings.MinThreshold, AppSettings.MaxThreshold);
             _hotThresholdNum.Width = 80;
 
-            _criticalThresholdNum = CreateNumericUpDown(page, col4, y, 30, 99);
+            _criticalThresholdNum = CreateNumericUpDown(page, col4, y, AppSettings.MinThreshold, AppSettings.MaxThreshold);
             _criticalThresholdNum.Width = 80;
             
             // Labels for inputs
@@ -2534,7 +2534,7 @@ namespace HotCPU
             // Logging
             _chkEnableLogging.Checked = _settings.LogEnabled;
             _txtLogPath.Text = _settings.LogPath;
-            _numLogInterval.Value = Math.Max(1, _settings.LogIntervalSeconds);
+            _numLogInterval.Value = Math.Clamp(_settings.LogIntervalSeconds, (int)_numLogInterval.Minimum, (int)_numLogInterval.Maximum);
             _cmbLogFormat.SelectedItem = _settings.LogFormat;
             
             _chkLogAvg.Checked = _settings.LogAverage;
@@ -2990,7 +2990,7 @@ namespace HotCPU
             public Color CriticalColor { get; set; } = Color.Red;
 
             private int _min = 0;
-            private int _max = 99; // 0 to 99 C
+            private int _max = AppSettings.MaxThreshold;
             private int _thumbSize = 12;
             private int _dragIndex = -1; // 0=Warm, 1=Hot, 2=Critical
 
@@ -3002,9 +3002,7 @@ namespace HotCPU
 
             public void SetThresholds(int warm, int hot, int critical)
             {
-                WarmThreshold = Math.Clamp(warm, _min, _max);
-                HotThreshold = Math.Clamp(hot, WarmThreshold + 1, _max);
-                CriticalThreshold = Math.Clamp(critical, HotThreshold + 1, _max);
+                (WarmThreshold, HotThreshold, CriticalThreshold) = AppSettings.ClampThresholds(warm, hot, critical, _min);
                 Invalidate();
                 ThresholdsChanged?.Invoke(this, EventArgs.Empty);
             }

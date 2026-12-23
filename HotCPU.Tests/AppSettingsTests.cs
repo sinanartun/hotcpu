@@ -52,6 +52,28 @@ namespace HotCPU.Tests
 
         // === Sanitize() tests: these protect against corrupt/hand-edited settings files. ===
 
+        [Theory]
+        [InlineData(98, 80, 90)]
+        [InlineData(99, 99, 99)]
+        [InlineData(55, 99, 90)]
+        [InlineData(200, 300, 400)]
+        [InlineData(-5, 0, 10)]
+        public void Sanitize_KeepsThresholdsInsideTheSettingsInputs(int warm, int hot, int critical)
+        {
+            var settings = new AppSettings { WarmThreshold = warm, HotThreshold = hot, CriticalThreshold = critical };
+            settings.Sanitize();
+
+            Assert.True(settings.WarmThreshold >= AppSettings.MinThreshold);
+            Assert.True(settings.WarmThreshold < settings.HotThreshold);
+            Assert.True(settings.HotThreshold < settings.CriticalThreshold);
+            Assert.True(settings.CriticalThreshold <= AppSettings.MaxThreshold);
+
+            // The slider in Settings used to throw for the same values.
+            using var slider = new SettingsForm.GradientThresholdSlider();
+            slider.SetThresholds(warm, hot, critical);
+            Assert.True(slider.CriticalThreshold <= AppSettings.MaxThreshold);
+        }
+
         [Fact]
         public void Sanitize_RepairsThresholdOrdering()
         {
