@@ -26,18 +26,17 @@ namespace HotCPU.Tests
             Assert.Equal("", BenchmarkHardware.DescribeMemory(Array.Empty<MemoryModule>()));
         }
 
-        [Fact]
-        public void Disks_LeaveOutRemovableOnesSerialsAndNamesGivenByTheUser()
+        [Theory]
+        [InlineData("NVMe Samsung SSD 990 PRO 2TB", "S6Z1NJ0", 17, 2_000_398_934_016, "Samsung SSD 990 PRO 2TB (2 TB)")]
+        [InlineData("ATA WDC WD40-WCC4E1234567", "WCC4E1234567", 11, 4_000_787_030_016, "WDC WD40- (4 TB)")]
+        [InlineData("AMD-RAID Array 1", "", DiskModel.BusRaid, 3_999_667_322_880, "AMD-RAID Array 1 (4 TB)")]
+        [InlineData("Intel Family Photos", "", DiskModel.BusRaid, 1_000_204_886_016, "Intel RAID (1 TB)")]
+        [InlineData("SanDisk Ultra", "123456", 7, 64_000_000_000, "")]
+        public void Disk_IsTheWindowsDiskWithoutSerialOrNameGivenByTheUser(string name, string serial, int bus, long bytes, string expected)
         {
-            string text = BenchmarkHardware.DescribeDisks(new[]
-            {
-                new DiskModel("ATA WDC WD40-WCC4E1234567", "WCC4E1234567", 11, 4_000_787_030_016, false),
-                new DiskModel("SanDisk Ultra", "123456", 7, 64_000_000_000, false),
-                new DiskModel("Msft Virtual Disk", "", 15, 64_000_000_000, false),
-                new DiskModel("Intel Family Photos", "", DiskModel.BusRaid, 1_000_204_886_016, false),
-                new DiskModel("NVMe Samsung SSD 990 PRO 2TB", "S6Z1NJ0", 17, 2_000_398_934_016, true),
-            });
-            Assert.Equal("Samsung SSD 990 PRO 2TB (2 TB), WDC WD40- (4 TB), Intel RAID (1 TB)", text);
+            var other = new DiskModel("KINGSTON SA2000M81000G", "", 17, 1_000_204_886_016, false);
+            Assert.Equal(expected, BenchmarkHardware.DescribeDisk(new[] { other, new DiskModel(name, serial, bus, bytes, true) }));
+            Assert.Equal("", BenchmarkHardware.DescribeDisk(new[] { other }));
         }
 
         [Fact]

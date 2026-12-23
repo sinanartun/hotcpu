@@ -711,7 +711,7 @@ mod tests {
         app.hardware = Hardware::parse(&serde_json::json!({
             "motherboard": "ASUS ROG STRIX X670E-E GAMING WIFI",
             "memory": "96 GB DDR5-5600 · 2 × 48 GB G Skill Intl F5-6000J2836F48G",
-            "disks": "Samsung SSD 990 PRO with Heatsink 2TB (2 TB), 2 × ST9320310AS (320 GB)",
+            "disks": "Samsung SSD 990 PRO with Heatsink 2TB (2 TB)",
             "gpu": "NVIDIA GeForce RTX 5080, AMD Radeon(TM) Graphics",
             "monitors": "AOC CU34G2XP 3440×1440 180 Hz, Philips 276E8V 3840×2160 60 Hz",
             "mouse": "Logitech G203 LIGHTSYNC Gaming Mouse",

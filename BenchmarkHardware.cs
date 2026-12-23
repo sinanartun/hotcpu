@@ -22,13 +22,12 @@ namespace HotCPU
     internal sealed record BenchmarkHardware(
         [property: JsonPropertyName("motherboard")] string Motherboard,
         [property: JsonPropertyName("memory")] string Memory,
-        [property: JsonPropertyName("disks")] string Disks,
+        [property: JsonPropertyName("disks")] string Disk,
         [property: JsonPropertyName("gpu")] string Gpu,
         [property: JsonPropertyName("monitors")] string Monitors,
         [property: JsonPropertyName("mouse")] string Mouse,
         [property: JsonPropertyName("keyboard")] string Keyboard)
     {
-        private const int MaxDisks = 4;
         private const int MaxMonitors = 4;
         private const int MaxInputDevices = 2;
         private const int MaxNameLength = 80;
@@ -62,7 +61,7 @@ namespace HotCPU
         [JsonIgnore]
         public IEnumerable<(string LabelKey, string Value)> Rows => new[]
         {
-            ("Bench_Motherboard", Motherboard), ("Widget_Memory", Memory), ("Widget_DiskShort", Disks), ("Bench_Graphics", Gpu),
+            ("Bench_Motherboard", Motherboard), ("Widget_Memory", Memory), ("Widget_DiskShort", Disk), ("Bench_Graphics", Gpu),
             ("Bench_Monitor", Monitors), ("Bench_Mouse", Mouse), ("Bench_Keyboard", Keyboard),
         }.Where(r => r.Item2.Length > 0);
 
@@ -79,7 +78,7 @@ namespace HotCPU
                     .Select(b => DescribeMotherboard(b[0], b[1])).FirstOrDefault(), "motherboard"),
                 Try(() => DescribeMemory(Query("Win32_PhysicalMemory", "Capacity", "SMBIOSMemoryType", "ConfiguredClockSpeed", "Speed", "Manufacturer", "PartNumber")
                     .Select(m => new MemoryModule(Number(m[0]), (int)Number(m[1]), (int)(Number(m[2]) > 0 ? Number(m[2]) : Number(m[3])), m[4], m[5]))), "memory"),
-                Try(() => DescribeDisks(DiskMonitor.ReadModels()), "disks"),
+                Try(() => DescribeDisk(DiskMonitor.ReadModels()), "disk"),
                 Try(() => DescribeGpus(Query("Win32_VideoController", "Name", "PNPDeviceID").Select(v => (v[0], v[1]))), "graphics card"),
                 Try(() => DescribeMonitors(MonitorInfoProvider.ReadModels()), "monitor"),
                 DescribeInput(InputDeviceReader.Models(input, keyboards: false)),
@@ -134,14 +133,13 @@ namespace HotCPU
             static string Maker(string value) => Regex.IsMatch(value.Trim(), "^(0x)?[0-9A-Fa-f]{4,}$") ? "" : Clean(value);
         }
 
-        /// <summary>Windows disk first. Disks that can be unplugged are left out.</summary>
-        internal static string DescribeDisks(IEnumerable<DiskModel> disks) => string.Join(", ", Count(disks
-            .Where(d => d.IsInternal)
-            .OrderByDescending(d => d.IsSystem)
-            .Take(MaxDisks)
-            .Select(d => (Name: DiskName(d), d.Bytes))
-            .Where(d => d.Name.Length > 0)
-            .Select(d => d.Bytes > 0 ? $"{d.Name} ({DiskSize(d.Bytes)})" : d.Name)));
+        /// <summary>Only the disk Windows is installed on, for example "Samsung SSD 990 PRO 2TB (2 TB)".</summary>
+        internal static string DescribeDisk(IEnumerable<DiskModel> disks)
+        {
+            if (disks.FirstOrDefault(d => d.IsSystem && d.IsInternal) is not { } disk) return "";
+            string name = DiskName(disk);
+            return name.Length > 0 && disk.Bytes > 0 ? $"{name} ({DiskSize(disk.Bytes)})" : name;
+        }
 
         private static string DiskName(DiskModel disk)
         {

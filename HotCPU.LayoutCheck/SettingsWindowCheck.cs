@@ -17,7 +17,7 @@ namespace HotCPU.LayoutCheck
 
         private static readonly BenchmarkHardware Hardware = new(
             "ASUS ROG STRIX X670E-E GAMING WIFI", "96 GB DDR5-5600 · 2 × 48 GB G Skill Intl F5-6000J2836F48G",
-            "Samsung SSD 990 PRO with Heatsink 2TB (2 TB), KINGSTON SFYR2S2T0 (2 TB), 2 × ST9320310AS (320 GB)",
+            "Samsung SSD 990 PRO with Heatsink 2TB (2 TB)",
             "NVIDIA GeForce RTX 5080, AMD Radeon(TM) Graphics", "AOC CU34G2XP 3440×1440 180 Hz, Philips 276E8V 3840×2160 60 Hz",
             "Logitech G102 LIGHTSYNC Gaming Mouse", "Corsair K70 RGB MK.2 Mechanical Gaming Keyboard");
 
