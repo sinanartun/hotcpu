@@ -69,7 +69,7 @@ code {
 }
 
 .container {
-  max-width: 1180px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
@@ -88,7 +88,7 @@ header {
 }
 
 nav {
-  max-width: 1180px;
+  max-width: calc(1440px - 3rem);
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -106,8 +106,8 @@ nav {
 }
 
 .logo img {
-  height: 32px;
-  width: 32px;
+  height: 38px;
+  width: 38px;
 }
 
 .nav-links {
@@ -162,7 +162,7 @@ nav {
 
 /* Hero */
 .hero {
-  max-width: 1180px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 7.5rem 1.5rem 4.5rem;
   display: grid;
@@ -730,7 +730,7 @@ nav {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 260px;
+  max-width: 360px;
 }
 
 .lb-score {
@@ -818,7 +818,7 @@ footer {
 }
 
 .footer-inner {
-  max-width: 1180px;
+  max-width: 1440px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;

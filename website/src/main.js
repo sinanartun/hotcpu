@@ -2,15 +2,11 @@ import './style.css';
 
 // ── Theme Toggle (Dark / Light) ──────────────────────────────────────────────
 const themeBtn = document.getElementById('theme-toggle');
-const logoImg = document.getElementById('app-logo');
 const html = document.documentElement;
 
 const setTheme = (theme) => {
   html.setAttribute('data-theme', theme);
   localStorage.setItem('theme', theme);
-  if (logoImg) {
-    logoImg.src = theme === 'light' ? '/LogoLight256.png' : '/LogoDark256.png';
-  }
 };
 
 const savedTheme = localStorage.getItem('theme');
