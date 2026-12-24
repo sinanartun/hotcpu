@@ -21,6 +21,15 @@ const HARDWARE_COLUMNS = HARDWARE_FIELDS.map(([, column]) => column);
 
 const LIST_COLUMNS = `display_name, score, best_score, score_unit, baseline_device, cpu_name, physical_cores, logical_processors, total_memory_mb, duration_secs, samples, peak_temp_c, peak_power_w, app_version, run_count, updated_at, ${HARDWARE_COLUMNS.join(", ")}`;
 
+// How the benchmark makes a score, see benchmark/src/result.rs and renderer.rs: it traces whole rows of
+// 800 pixels with 10 samples each for 30 seconds, and the score is the samples divided by the baseline.
+const BASELINE_SAMPLES = 5062500;
+const SAMPLES_PER_ROW = 8000;
+const MIN_DURATION_SECS = 29.9;
+// Far above any real processor: the fastest one so far makes about 12 per core.
+const MAX_SCORE_PER_CORE = 40;
+const IMPLAUSIBLE_ERROR = "This score does not match the benchmark run, so it was not published. Run the benchmark again and publish the new score.";
+
 const MAX_BODY_BYTES = 16384;
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -46,6 +55,14 @@ function sanitizeMachineId(val) {
   const clean = sanitizeText(val, 128).toLowerCase();
   return /^[a-z0-9_-]{8,128}$/.test(clean) ? clean : "";
 }
+// Turns away made-up scores that contradict their own run. It cannot stop someone who fakes a whole run.
+function isPlausibleRun({ score, samples, durationSecs, physicalCores, logicalProcessors }) {
+  const cores = Math.max(1, physicalCores || logicalProcessors);
+  return Number.isInteger(samples) && samples > 0 && samples % SAMPLES_PER_ROW === 0
+    && Math.abs(score - samples / BASELINE_SAMPLES) <= 0.006 // HotCPU 1.0.12 rounds to two decimals
+    && durationSecs >= MIN_DURATION_SECS
+    && score <= cores * MAX_SCORE_PER_CORE;
+}
 async function computeRank(db, table, bestScore) {
   const row = await db.prepare(`SELECT COUNT(*) AS higher FROM ${table} WHERE best_score > ?`).bind(bestScore).first();
   return Number(row?.higher ?? 0) + 1;
@@ -64,14 +81,17 @@ async function handleListBenchmarks(db, url) {
   const q = sanitizeText(url.searchParams.get("q") || "", 80);
   const searched = ["display_name", "cpu_name", ...HARDWARE_COLUMNS];
   const where = q ? `WHERE ${searched.map((column) => `${column} LIKE ?`).join(" OR ")}` : "";
-  const res = await db.prepare(`SELECT ${LIST_COLUMNS} FROM ${RANKED_TABLE} ${where} ORDER BY best_score DESC, updated_at DESC LIMIT ?`)
+  const res = await db.prepare(`SELECT ${LIST_COLUMNS}, (SELECT COUNT(*) FROM ${RANKED_TABLE} AS other WHERE other.best_score > ${RANKED_TABLE}.best_score) + 1 AS rank FROM ${RANKED_TABLE} ${where} ORDER BY best_score DESC, updated_at DESC LIMIT ?`)
     .bind(...(q ? searched.map(() => "%" + q + "%") : []), limit).all();
   const rows = res.results || [];
   const statsRow = await db.prepare(`SELECT COUNT(*) AS total_machines, COALESCE(SUM(run_count), 0) AS total_runs, COALESCE(MAX(best_score), 0) AS top_score, COALESCE(AVG(best_score), 0) AS avg_score FROM ${RANKED_TABLE}`).first();
-  const items = rows.map((r, idx) => ({ rank: idx + 1, displayName: r.display_name, score: r.score, bestScore: r.best_score, scoreUnit: "kApollo", baselineDevice: "Apollo Moon Computer", cpuName: r.cpu_name, physicalCores: r.physical_cores, logicalProcessors: r.logical_processors, totalMemoryMb: r.total_memory_mb, durationSecs: r.duration_secs, samples: r.samples, peakTempC: r.peak_temp_c, peakPowerW: r.peak_power_w, appVersion: r.app_version, runCount: r.run_count, updatedAt: r.updated_at, hardware: Object.fromEntries(HARDWARE_FIELDS.map(([field, column]) => [field, r[column]])) }));
+  const items = rows.map((r) => ({ rank: r.rank, displayName: r.display_name, score: r.score, bestScore: r.best_score, scoreUnit: "kApollo", baselineDevice: "Apollo Moon Computer", cpuName: r.cpu_name, physicalCores: r.physical_cores, logicalProcessors: r.logical_processors, totalMemoryMb: r.total_memory_mb, durationSecs: r.duration_secs, samples: r.samples, peakTempC: r.peak_temp_c, peakPowerW: r.peak_power_w, appVersion: r.app_version, runCount: r.run_count, updatedAt: r.updated_at, hardware: Object.fromEntries(HARDWARE_FIELDS.map(([field, column]) => [field, r[column]])) }));
   return jsonResponse({ ok: true, stats: { totalMachines: Number(statsRow?.total_machines ?? 0), totalRuns: Number(statsRow?.total_runs ?? 0), topScore: Number(statsRow?.top_score ?? 0), avgScore: Number(statsRow?.avg_score ?? 0) }, items });
 }
-async function handleSubmitBenchmark(request, db) {
+async function handleSubmitBenchmark(request, env) {
+  const db = env.DB;
+  const { success } = await env.SUBMIT_LIMITER.limit({ key: request.headers.get("cf-connecting-ip") || "unknown" });
+  if (!success) return jsonResponse({ ok: false, error: "Too many scores in a short time. Wait a minute and publish again." }, 429);
   const contentLength = Number(request.headers.get("content-length") || 0);
   if (contentLength > MAX_BODY_BYTES) return jsonResponse({ ok: false, error: "Payload too large" }, 413);
   const rawText = await request.text();
@@ -96,6 +116,10 @@ async function handleSubmitBenchmark(request, db) {
   const totalMemoryMb = Math.max(0, Math.min(16777216, Math.trunc(Number(body.totalMemoryMb) || 0)));
   const durationSecs = Number.isFinite(Number(body.durationSecs)) ? Math.max(1, Math.min(120, Number(body.durationSecs))) : 20.0;
   const samples = Math.max(0, Math.trunc(Number(body.samples) || 0));
+  if (!isPlausibleRun({ score, samples: Number(body.samples), durationSecs: Number(body.durationSecs), physicalCores, logicalProcessors })) {
+    console.log(JSON.stringify({ event: "benchmark_rejected", cpuName, score, samples, durationSecs: body.durationSecs, physicalCores, logicalProcessors }));
+    return jsonResponse({ ok: false, error: IMPLAUSIBLE_ERROR }, 422);
+  }
   const peakTempRaw = body.peakTempC != null ? Number(body.peakTempC) : null;
   const peakTempC = peakTempRaw != null && Number.isFinite(peakTempRaw) && peakTempRaw > 0 && peakTempRaw < 150 ? Math.round(peakTempRaw * 10) / 10 : null;
   const peakPowerRaw = body.peakPowerW != null ? Number(body.peakPowerW) : null;
@@ -130,7 +154,7 @@ export default {
         return new Response(LEADERBOARD_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=60" } });
       }
       if (path === "/api/benchmarks" && request.method === "GET") return await handleListBenchmarks(env.DB, url);
-      if (path === "/api/benchmarks" && request.method === "POST") return await handleSubmitBenchmark(request, env.DB);
+      if (path === "/api/benchmarks" && request.method === "POST") return await handleSubmitBenchmark(request, env);
       if (path.startsWith("/api/machines/") && request.method === "GET") return await handleGetMachine(env.DB, decodeURIComponent(path.slice("/api/machines/".length)));
       return jsonResponse({ ok: false, error: "Not found" }, 404);
     } catch (err) {
