@@ -1,0 +1,143 @@
+{
+  "source": "https://github.com/buildcores/buildcores-open-db",
+  "credit": "Data from BuildCores OpenDB, licensed under CC BY-NC-SA 4.0. This file is shared under the same license.",
+  "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "release": "7c64cf78d30f4cab6535e747699120f8a1728ed7",
+  "changes": "Only parts on the HotCPU leaderboard and some of their fields, with fields renamed, joined and reformatted.",
+  "parts": {
+    "cpu": {
+      "amd ryzen 9 9950x3d": {
+        "title": "AMD Ryzen 9 9950X3D 16-Core Processor",
+        "specs": [
+          ["Architecture", "Zen 5"],
+          ["Clock", "4.3 GHz, up to 5.7 GHz"],
+          ["Cache", "16 MB L2 + 128 MB L3"],
+          ["Power", "170 W TDP"],
+          ["Socket", "AM5"],
+          ["Process", "TSMC 4nm FinFET"],
+          ["Memory", "DDR5, 2 channels"],
+          ["Graphics", "AMD Radeon Graphics"]
+        ]
+      },
+      "intel xeon e5-2697 v3": {
+        "title": "Intel Xeon CPU E5-2697 v3 @ 2.60GHz",
+        "specs": [
+          ["Architecture", "Haswell"],
+          ["Clock", "2.6 GHz, up to 3.6 GHz"],
+          ["Cache", "3.5 MB L2 + 35 MB L3"],
+          ["Power", "145 W TDP"],
+          ["Socket", "LGA 2011-3"],
+          ["Process", "22 nm"],
+          ["Memory", "DDR4, 4 channels"]
+        ]
+      },
+      "intel core i9-9900k": {
+        "title": "Intel Core i9-9900K CPU @ 3.60GHz",
+        "specs": [
+          ["Clock", "3.6 GHz, up to 5.0 GHz"],
+          ["Cache", "2 MB L2 + 16 MB L3"],
+          ["Power", "95 W TDP"],
+          ["Socket", "LGA 1151"],
+          ["Process", "14 nm"],
+          ["Memory", "DDR4, 2 channels"],
+          ["Graphics", "Intel UHD Graphics 630"]
+        ]
+      }
+    },
+    "motherboard": {
+      "asrock x870e taichi": {
+        "title": "ASRock X870E Taichi",
+        "specs": [
+          ["Socket", "AM5, X870E chipset"],
+          ["Memory", "4 × DDR5, up to 256 GB"],
+          ["Network", "5 Gb/s LAN, Wi-Fi 7"],
+          ["Audio", "Realtek ALC4082"],
+          ["Size", "E-ATX"]
+        ]
+      }
+    },
+    "memory": {
+      "f5-6000j2836f48g": {
+        "title": "F5-6000J2836F48G",
+        "specs": [
+          ["Rated speed", "DDR5-6000"],
+          ["Timings", "CL28-36-36-96"],
+          ["Profile", "EXPO"],
+          ["Type", "DIMM, 288-pin"]
+        ]
+      }
+    },
+    "disks": {
+      "kingston sfyr2s2t0": {
+        "title": "KINGSTON SFYR2S2T0",
+        "specs": [
+          ["Interface", "PCIe 5.0 x4, NVMe"],
+          ["DRAM cache", "2048 MB"],
+          ["Size", "M.2 2280"]
+        ]
+      },
+      "kingston snv3s2000g": {
+        "title": "KINGSTON SNV3S2000G",
+        "specs": [
+          ["Interface", "PCIe 4.0 x4, NVMe"],
+          ["Size", "M.2 2280"]
+        ]
+      }
+    },
+    "gpu": {
+      "nvidia geforce rtx 5080": {
+        "title": "NVIDIA GeForce RTX 5080",
+        "specs": [
+          ["Memory", "16 GB GDDR7, 256-bit"],
+          ["CUDA cores", "10,752"]
+        ]
+      },
+      "nvidia quadro p620": {
+        "title": "NVIDIA Quadro P620",
+        "specs": [
+          ["Memory", "2 GB GDDR5, 128-bit"],
+          ["CUDA cores", "512"]
+        ]
+      }
+    },
+    "monitors": {
+      "aoc cu34g2xp": {
+        "title": "AOC CU34G2XP",
+        "specs": [
+          ["Size", "34″, 21:9"],
+          ["Panel", "VA"],
+          ["Resolution", "3440 × 1440"],
+          ["Refresh rate", "180 Hz"],
+          ["Response", "1 ms"],
+          ["Brightness", "400 cd/m²"],
+          ["Adaptive sync", "FreeSync"],
+          ["Ports", "2 × HDMI 2.0, 2 × DisplayPort 1.4"]
+        ]
+      },
+      "philips 276e8v": {
+        "title": "Philips 276E8V",
+        "specs": [
+          ["Size", "27″, 16:9"],
+          ["Panel", "IPS"],
+          ["Resolution", "3840 × 2160"],
+          ["Refresh rate", "60 Hz"],
+          ["Response", "5 ms"],
+          ["Brightness", "350 cd/m²"],
+          ["Ports", "2 × HDMI, 1 × DisplayPort"]
+        ]
+      }
+    },
+    "mouse": {
+      "logitech g203 lightsync gaming mouse": {
+        "title": "Logitech G203 LIGHTSYNC Gaming Mouse",
+        "specs": [
+          ["Sensor", "8,000 DPI"],
+          ["Buttons", "6"],
+          ["Connection", "Wired USB-A"],
+          ["Polling rate", "1000 Hz"],
+          ["Weight", "85 g"]
+        ]
+      }
+    }
+  }
+}

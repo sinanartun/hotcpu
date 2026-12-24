@@ -1,0 +1,261 @@
+{
+  "cpu": {
+    "amd ryzen 9 9950x3d": {
+      "title": "AMD Ryzen 9 9950X3D",
+      "specs": [
+        ["Architecture", "Zen 5"],
+        ["Clock", "4.3 GHz, up to 5.7 GHz"],
+        ["Cache", "16 MB L2 + 128 MB L3"],
+        ["Power", "170 W TDP"],
+        ["Socket", "AM5"],
+        ["Released", "March 2025"]
+      ],
+      "source": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html"
+    },
+    "amd ryzen 9 8945hs": {
+      "title": "AMD Ryzen 9 8945HS",
+      "specs": [
+        ["Architecture", "Zen 4"],
+        ["Clock", "4.0 GHz, up to 5.2 GHz"],
+        ["Cache", "8 MB L2 + 16 MB L3"],
+        ["Power", "45 W TDP (35–54 W)"],
+        ["Graphics", "Radeon 780M, 12 cores"]
+      ],
+      "source": "https://www.amd.com/en/products/processors/laptop/ryzen/8000-series/amd-ryzen-9-8945hs.html"
+    },
+    "amd ryzen 3 5300u": {
+      "title": "AMD Ryzen 3 5300U",
+      "specs": [
+        ["Process", "TSMC 7 nm"],
+        ["Clock", "2.6 GHz, up to 3.8 GHz"],
+        ["Cache", "2 MB L2 + 4 MB L3"],
+        ["Power", "15 W TDP"],
+        ["Graphics", "Radeon, 6 cores"],
+        ["Released", "January 2021"]
+      ],
+      "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-3-5300u.html"
+    },
+    "intel core i9-13900hx": {
+      "title": "Intel Core i9-13900HX",
+      "specs": [
+        ["Cores", "8 performance + 16 efficient"],
+        ["Clock", "Up to 5.4 GHz"],
+        ["Cache", "36 MB"],
+        ["Power", "55 W base, 157 W turbo"],
+        ["Process", "Intel 7"],
+        ["Released", "Q1 2023"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/232171/intel-core-i913900hx-processor-36m-cache-up-to-5-40-ghz/specifications.html"
+    },
+    "intel xeon e5-2697 v3": {
+      "title": "Intel Xeon E5-2697 v3",
+      "specs": [
+        ["Clock", "2.6 GHz, up to 3.6 GHz"],
+        ["Cache", "35 MB"],
+        ["Power", "145 W TDP"],
+        ["Process", "22 nm"],
+        ["Socket", "FCLGA2011"],
+        ["Released", "Q3 2014"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/81059/intel-xeon-processor-e52697-v3-35m-cache-2-60-ghz/specifications.html"
+    },
+    "intel core i9-9900k": {
+      "title": "Intel Core i9-9900K",
+      "specs": [
+        ["Clock", "3.6 GHz, up to 5.0 GHz"],
+        ["Cache", "16 MB"],
+        ["Power", "95 W TDP"],
+        ["Process", "14 nm"],
+        ["Socket", "FCLGA1151"],
+        ["Released", "Q4 2018"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz/specifications.html"
+    },
+    "intel core i7-10850h": {
+      "title": "Intel Core i7-10850H",
+      "specs": [
+        ["Clock", "2.7 GHz, up to 5.1 GHz"],
+        ["Cache", "12 MB"],
+        ["Power", "45 W TDP"],
+        ["Process", "14 nm"],
+        ["Released", "Q2 2020"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/201897/intel-core-i710850h-processor-12m-cache-up-to-5-10-ghz/specifications.html"
+    }
+  },
+  "motherboard": {
+    "asrock x870e taichi": {
+      "title": "ASRock X870E Taichi",
+      "specs": [
+        ["Socket", "AM5, X870E chipset"],
+        ["Memory", "4 × DDR5, up to 256 GB"],
+        ["M.2", "1 × PCIe 5.0, 3 × PCIe 4.0"],
+        ["Network", "5 Gb LAN, Wi-Fi 7"],
+        ["USB4", "2 × Type-C, 40 Gb/s"],
+        ["Size", "E-ATX"]
+      ],
+      "source": "https://www.asrock.com/mb/AMD/X870E%20Taichi/index.asp"
+    }
+  },
+  "memory": {
+    "f5-6000j2836f48g": {
+      "title": "G.Skill F5-6000J2836F48G",
+      "specs": [
+        ["Rated speed", "DDR5-6000"],
+        ["Timings", "CL28-36-36-96"],
+        ["Voltage", "1.35 V"],
+        ["Kit", "2 × 48 GB"]
+      ],
+      "source": "https://www.kitguru.net/components/memory/simon-crisp/g-skill-trident-z5-neo-rgb-ddr5-6000mt-s-cl28-96gb-review/all/1/www.esgamingpc.com"
+    },
+    "ad5s560032g-b": {
+      "title": "ADATA AD5S560032G-B",
+      "specs": [
+        ["Rated speed", "DDR5-5600"],
+        ["Timings", "CL46-45-45"],
+        ["Voltage", "1.1 V"],
+        ["Type", "SO-DIMM, 262-pin"]
+      ],
+      "source": "https://www.jarcomputers.com/images/custom/docs/datasheet_ddr5_5600_so_dimm_v2-1701828884.pdf"
+    },
+    "m471a5244cb0-cwe": {
+      "title": "Samsung M471A5244CB0-CWE",
+      "specs": [
+        ["Rated speed", "DDR4-3200"],
+        ["Latency", "CL22"],
+        ["Voltage", "1.2 V"],
+        ["Ranks", "1 (1Rx16)"],
+        ["Type", "SO-DIMM, 260-pin"]
+      ],
+      "source": "https://www.tpstech.in/products/samsung-4gb-ddr4-3200mhz-laptop-ram"
+    },
+    "m471a2k43db1-cwe": {
+      "title": "Samsung M471A2K43DB1-CWE",
+      "specs": [
+        ["Rated speed", "DDR4-3200"],
+        ["Latency", "CL22"],
+        ["Voltage", "1.2 V"],
+        ["Ranks", "2 (2Rx8)"],
+        ["Type", "SO-DIMM, 260-pin"]
+      ],
+      "source": "https://www.itcreations.com/product/137325"
+    }
+  },
+  "disks": {
+    "kingston sfyr2s2t0": {
+      "title": "Kingston FURY Renegade G5 2 TB",
+      "specs": [
+        ["Interface", "PCIe 5.0 x4, NVMe"],
+        ["Read", "Up to 14,700 MB/s"],
+        ["Write", "Up to 14,000 MB/s"],
+        ["Flash", "3D TLC"],
+        ["Endurance", "2,000 TBW"],
+        ["Size", "M.2 2280"]
+      ],
+      "source": "https://www.kingston.com/en/ssd/gaming/kingston-fury-renegade-g5-nvme-m2-ssd"
+    },
+    "kingston snv3s2000g": {
+      "title": "Kingston NV3 2 TB",
+      "specs": [
+        ["Interface", "PCIe 4.0 x4, NVMe"],
+        ["Read", "Up to 6,000 MB/s"],
+        ["Write", "Up to 5,000 MB/s"],
+        ["Flash", "3D NAND"],
+        ["Endurance", "640 TBW"],
+        ["Size", "M.2 2280"]
+      ],
+      "source": "https://www.kingston.com/datasheets/SNV3S_en.pdf"
+    },
+    "samsung mzal8512hdlu-00bl2": {
+      "title": "Samsung PM9C1a 512 GB",
+      "specs": [
+        ["Interface", "PCIe 4.0 x4, NVMe"],
+        ["Read", "Up to 6,000 MB/s (series)"],
+        ["Write", "Up to 5,600 MB/s (series)"],
+        ["Flash", "7th-generation V-NAND"],
+        ["Size", "M.2 2242"]
+      ],
+      "source": "https://semiconductor.samsung.com/ssd/pc-ssd/pm9c1a/"
+    },
+    "kbg5aznt512g la kioxia": {
+      "title": "KIOXIA BG5 512 GB",
+      "specs": [
+        ["Interface", "PCIe 4.0 x4, NVMe"],
+        ["Read", "Up to 3,400 MB/s"],
+        ["Write", "Up to 2,700 MB/s"],
+        ["Flash", "BiCS FLASH TLC"],
+        ["Endurance", "300 TBW"]
+      ],
+      "source": "https://business.kioxia.com/en-ca/ssd/client-ssd/bg5.html"
+    }
+  },
+  "gpu": {
+    "nvidia geforce rtx 5080": {
+      "title": "NVIDIA GeForce RTX 5080",
+      "specs": [
+        ["Memory", "16 GB GDDR7, 256-bit"],
+        ["CUDA cores", "10,752"],
+        ["Boost clock", "2.62 GHz"],
+        ["Power", "360 W"],
+        ["Architecture", "Blackwell"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/"
+    },
+    "amd radeon 780m graphics": {
+      "title": "AMD Radeon 780M",
+      "specs": [
+        ["Type", "Built into the processor"],
+        ["Graphics cores", "12"],
+        ["Clock", "Up to 2.8 GHz"],
+        ["Memory", "Shared system memory"]
+      ],
+      "source": "https://www.amd.com/en/products/processors/laptop/ryzen/8000-series/amd-ryzen-9-8945hs.html"
+    },
+    "nvidia quadro p620": {
+      "title": "NVIDIA Quadro P620",
+      "specs": [
+        ["Memory", "GDDR5, 128-bit"],
+        ["CUDA cores", "512"],
+        ["Architecture", "Pascal"]
+      ],
+      "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p620-data-sheet-a4-nv-704415-r1.pdf"
+    }
+  },
+  "monitors": {
+    "aoc cu34g2xp": {
+      "title": "AOC CU34G2XP",
+      "specs": [
+        ["Size", "34″, 21:9, curved 1500R"],
+        ["Panel", "VA"],
+        ["Resolution", "3440 × 1440"],
+        ["Refresh rate", "180 Hz"],
+        ["Contrast", "4000:1"],
+        ["HDR", "DisplayHDR 400"]
+      ],
+      "source": "https://www.aoc.com/au/gaming/monitors/cu34g2xp"
+    },
+    "philips 276e8v": {
+      "title": "Philips 276E8V",
+      "specs": [
+        ["Size", "27″"],
+        ["Panel", "IPS"],
+        ["Resolution", "3840 × 2160 (4K)"],
+        ["Refresh rate", "60 Hz"],
+        ["Response", "5 ms (GtG)"],
+        ["Brightness", "350 cd/m²"]
+      ],
+      "source": "https://www.download.p4c.philips.com/files/2/276e8vjsb_69/276e8vjsb_69_pss_aenhk.pdf"
+    }
+  },
+  "mouse": {
+    "logitech g203 lightsync gaming mouse": {
+      "title": "Logitech G203 LIGHTSYNC",
+      "specs": [
+        ["Sensor", "200–8,000 DPI"],
+        ["Buttons", "6"],
+        ["Connection", "Wired"]
+      ],
+      "source": "https://secure.logitech.com/en-my/shop/p/g203-lightsync-rgb-gaming-mouse"
+    }
+  }
+}
