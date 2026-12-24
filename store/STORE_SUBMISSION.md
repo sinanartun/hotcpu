@@ -1,12 +1,12 @@
-# HotCPU 1.13 (paket 1.13.0.0) – Microsoft Store gönderimi
+# HotCPU 1.14 (paket 1.14.0.0) – Microsoft Store gönderimi
 
-Yükleme dosyası: `HotCPU.Package\AppPackages\hotcpuPublish_1.13.0.0_x64_bundle.msixupload` (yaklaşık 85 MB)
+Yükleme dosyası: `HotCPU.Package\AppPackages\hotcpuPublish_1.14.0.0_x64_bundle.msixupload` (yaklaşık 85 MB)
 Yeniden derlemek için: `.\publish_store.ps1` (önce Rust benchmark'ını da derler; Rust kurulu olmalıdır)
 Sürüm adı kısa yazılır (1.13, düzeltme için 1.13.1). Paket ise dört sayı ister ve Store son sayının 0 olmasını şart koşar, bu yüzden paket sürümü 1.13.0.0 olur. Uygulama, web sitesi ve sıralama tablosu 1.13 gösterir.
 Derlemeden önce sürümü `HotCPU.csproj`, `HotCPU.Package\Package.appxmanifest`, `benchmark\Cargo.toml` ve `benchmark\Cargo.lock` içinde yükseltin.
 
 Paket kimliği, Partner Center'da zaten ayrılmış olan uygulamayla eşleşiyor:
-`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.13.0.0`.
+`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.14.0.0`.
 Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına gerek yoktur.
 
 ---
@@ -15,7 +15,7 @@ Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına g
 
 1. https://partner.microsoft.com/dashboard/apps-and-games/overview adresine girin ve **hotcpu** uygulamasını açın.
 2. **Start update** (Güncellemeyi başlat) ile yeni bir gönderim açın.
-3. **Packages** bölümüne `hotcpuPublish_1.13.0.0_x64_bundle.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
+3. **Packages** bölümüne `hotcpuPublish_1.14.0.0_x64_bundle.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
 4. **Store listings** > English (ve Türkçe varsa) bölümünde aşağıdaki **Açıklama** ve **What's new** metinlerini yapıştırın.
 5. **Properties** bölümünde **Privacy policy URL** alanının dolu olduğunu kontrol edin (aşağıya bakın; Win32 uygulamalarında zorunludur).
 6. **Submission options** > **Notes for certification** alanına aşağıdaki sertifikasyon notunu yapıştırın.
@@ -69,31 +69,13 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 
 ## What's new in this version (English)
 
-- New "Set up CPU temperature" window: installs the PawnIO driver with one approval and shows the result in the same window
-- Separate CPU and GPU limits, an optional temperature alert and a Fahrenheit option
-- New disk widget with temperature, fill level and speed
-- Widget size setting; widgets no longer cover each other, can let clicks through, and a shortcut hides or shows them all
-- Hover over a tray icon or widget to see which device a value comes from
-- Save your settings to a file and load them on another PC
-- Benchmark scores are shown in full as a number of Apollo computers, and you can add your hardware models to a published score
-- Network speeds in Mbps; refresh interval and font size are set with sliders
-- Fixed missing and overlapping text in Settings on scaled displays
-- New pepper icon and animated start screen; HotCPU checks the Microsoft Store once a day for updates (can be turned off)
+- When a benchmark finishes, Upload Result is now the main button; you no longer have to type a username first, the upload window asks for it
 
 ## Bu sürümde yenilikler (Türkçe)
 
-- Yeni "CPU sıcaklığını ayarla" penceresi: PawnIO sürücüsünü tek bir onayla kurar ve sonucu aynı pencerede gösterir
-- CPU ve GPU için ayrı sınırlar, isteğe bağlı sıcaklık uyarısı ve Fahrenheit seçeneği
-- Sıcaklık, doluluk ve hız gösteren yeni disk widget'ı
-- Widget boyutu ayarı; widget'lar artık birbirinin üstüne binmiyor, tıklamaları geçirebiliyor ve bir kısayol hepsini gizleyip gösteriyor
-- Tepsi simgesinin veya widget'ın üzerine gelince değerin hangi cihazdan geldiğini görürsünüz
-- Ayarlarınızı bir dosyaya kaydedip başka bir bilgisayarda yükleyebilirsiniz
-- Benchmark puanları Apollo bilgisayarı sayısı olarak tam gösteriliyor ve yayınladığınız puana donanım modellerinizi ekleyebilirsiniz
-- Ağ hızları Mbps olarak; yenileme aralığı ve yazı boyutu kaydırıcılarla ayarlanıyor
-- Düzeltildi: ölçeklenmiş ekranlarda Ayarlar'daki eksik ve üst üste binen yazılar
-- Yeni biber simgesi ve hareketli açılış ekranı; HotCPU günde bir kez Microsoft Store'da güncelleme arar (kapatılabilir)
+- Benchmark bitince ana düğme artık "Sonucu yükle"; önce kullanıcı adı yazmanız gerekmiyor, yükleme penceresi soruyor
 
-Diğer 27 dildeki metin `store/listings/store-listings.json` içinde (kaynağı `store/listings/source/rn113.py`).
+Diğer 27 dildeki metin `store/listings/store-listings.json` içinde (kaynağı `store/listings/source/rn114.py`; 1.13 listesi `rn113.py` içinde).
 
 ---
 

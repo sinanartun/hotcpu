@@ -1,0 +1,35 @@
+# "What's new" for 1.14, one list per listing language. Replaces the 1.13 list (rn113.py).
+EN = [
+"When a benchmark finishes, Upload Result is now the main button; you no longer have to type a username first, the upload window asks for it",
+]
+
+RN = {
+"de": ["Nach einem Benchmark ist „Ergebnis hochladen“ jetzt die Hauptschaltfläche; Sie müssen vorher keinen Benutzernamen mehr eingeben, das Upload-Fenster fragt danach"],
+"fr": ["À la fin d'un benchmark, « Envoyer le résultat » est désormais le bouton principal ; plus besoin de saisir un nom d'utilisateur avant, la fenêtre d'envoi le demande"],
+"es": ["Al terminar un benchmark, «Subir resultado» es ahora el botón principal; ya no hace falta escribir antes un nombre de usuario, la ventana de subida lo pide"],
+"it": ["Al termine di un benchmark, «Invia risultato» è ora il pulsante principale; non serve più inserire prima un nome utente, lo chiede la finestra di caricamento"],
+"pt-br": ["Ao terminar um benchmark, \"Enviar resultado\" agora é o botão principal; não é mais preciso digitar um nome de usuário antes, a janela de envio pede"],
+"nl": ["Na een benchmark is ‘Resultaat uploaden’ nu de hoofdknop; u hoeft niet eerst een gebruikersnaam in te vullen, het uploadvenster vraagt erom"],
+"sv": ["När ett benchmark är klart är ”Ladda upp resultat” nu huvudknappen; du behöver inte längre skriva ett användarnamn först, uppladdningsfönstret frågar efter det"],
+"pl": ["Po zakończeniu benchmarku główny przycisk to teraz „Wyślij wynik”; nie trzeba już najpierw wpisywać nazwy użytkownika, okno przesyłania o nią poprosi"],
+"cs": ["Po dokončení benchmarku je hlavním tlačítkem „Nahrát výsledek“; uživatelské jméno už nemusíte zadávat předem, okno nahrávání se na něj zeptá"],
+"tr": ["Benchmark bitince ana düğme artık \"Sonucu yükle\"; önce kullanıcı adı yazmanız gerekmiyor, yükleme penceresi soruyor"],
+"ru": ["После бенчмарка главной кнопкой стала «Отправить результат»; имя пользователя больше не нужно вводить заранее — окно загрузки спросит его"],
+"uk": ["Після бенчмарку головною кнопкою стала «Надіслати результат»; ім'я користувача більше не треба вводити заздалегідь — вікно завантаження запитає його"],
+"id": ["Setelah benchmark selesai, \"Unggah hasil\" kini menjadi tombol utama; Anda tidak perlu lagi mengetik nama pengguna lebih dulu, jendela unggah akan memintanya"],
+"vi": ["Khi benchmark kết thúc, \"Tải kết quả lên\" giờ là nút chính; bạn không cần nhập tên người dùng trước nữa, cửa sổ tải lên sẽ hỏi"],
+"sw": ["Benchmark ikimalizika, \"Pakia matokeo\" sasa ndicho kitufe kikuu; huhitaji tena kuandika jina la mtumiaji kwanza, dirisha la kupakia litaliuliza"],
+"ja": ["ベンチマーク終了後は「結果をアップロード」がメインボタンになりました。先にユーザー名を入力する必要はなく、アップロード画面で入力を求められます"],
+"ko": ["벤치마크가 끝나면 이제 '결과 업로드'가 기본 버튼입니다. 사용자 이름을 미리 입력할 필요 없이 업로드 창에서 묻습니다"],
+"zh-hans": ["基准测试结束后，“上传结果”现在是主按钮；无需先输入用户名，上传窗口会询问"],
+"zh-hant": ["基準測試結束後，「上傳結果」現在是主要按鈕；不必先輸入使用者名稱，上傳視窗會詢問"],
+"ar": ["عند انتهاء اختبار الأداء، أصبح «رفع النتيجة» هو الزر الرئيسي؛ لم تعد بحاجة إلى كتابة اسم المستخدم أولًا، إذ تطلبه نافذة الرفع"],
+"fa": ["پس از پایان بنچمارک، «بارگذاری نتیجه» اکنون دکمهٔ اصلی است؛ دیگر لازم نیست اول نام کاربری را بنویسید، پنجرهٔ بارگذاری آن را می‌پرسد"],
+"ur": ["بینچ مارک ختم ہونے پر اب «نتیجہ اپ لوڈ کریں» مرکزی بٹن ہے؛ پہلے صارف نام لکھنے کی ضرورت نہیں، اپ لوڈ ونڈو خود پوچھتی ہے"],
+"hi": ["बेंचमार्क खत्म होने पर अब «Upload Result» मुख्य बटन है; पहले उपयोगकर्ता नाम लिखना ज़रूरी नहीं, अपलोड विंडो उसे पूछती है"],
+"bn": ["বেঞ্চমার্ক শেষ হলে এখন «Upload Result» প্রধান বোতাম; আগে ব্যবহারকারীর নাম লিখতে হয় না, আপলোড উইন্ডো তা জিজ্ঞেস করে"],
+"mr": ["बेंचमार्क संपल्यावर आता «Upload Result» हे मुख्य बटण आहे; आधी वापरकर्तानाव लिहिण्याची गरज नाही, अपलोड विंडो ते विचारते"],
+"pa": ["ਬੈਂਚਮਾਰਕ ਖ਼ਤਮ ਹੋਣ 'ਤੇ ਹੁਣ «Upload Result» ਮੁੱਖ ਬਟਨ ਹੈ; ਪਹਿਲਾਂ ਵਰਤੋਂਕਾਰ ਨਾਂ ਲਿਖਣ ਦੀ ਲੋੜ ਨਹੀਂ, ਅੱਪਲੋਡ ਵਿੰਡੋ ਪੁੱਛਦੀ ਹੈ"],
+"ta": ["பெஞ்ச்மார்க் முடிந்ததும் இப்போது «Upload Result» முதன்மைப் பொத்தானாக உள்ளது; முன்பே பயனர்பெயரை உள்ளிட வேண்டியதில்லை, பதிவேற்றச் சாளரம் அதைக் கேட்கும்"],
+"te": ["బెంచ్‌మార్క్ ముగిశాక ఇప్పుడు «Upload Result» ప్రధాన బటన్; ముందుగా వినియోగదారు పేరు టైప్ చేయనవసరం లేదు, అప్‌లోడ్ విండో దాన్ని అడుగుతుంది"],
+}
