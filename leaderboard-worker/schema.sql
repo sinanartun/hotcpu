@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS benchmarks_raytrace_v5 (
   run_count INTEGER NOT NULL,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
+  -- Best score on the day (UTC) of updated_at.
+  day_best_score REAL NOT NULL DEFAULT 0,
   -- Hardware details, blank when not published (see migrations/0001_hardware_details.sql).
   motherboard TEXT NOT NULL DEFAULT '',
   memory_modules TEXT NOT NULL DEFAULT '',

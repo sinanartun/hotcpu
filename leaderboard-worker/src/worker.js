@@ -30,6 +30,8 @@ const MIN_DURATION_SECS = 29.9;
 const MAX_SCORE_PER_CORE = 40;
 const IMPLAUSIBLE_ERROR = "This score does not match the benchmark run, so it was not published. Run the benchmark again and publish the new score.";
 
+const TODAY_LIMIT = 10;
+
 const MAX_BODY_BYTES = 16384;
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -75,6 +77,13 @@ async function handleGetMachine(db, rawId) {
   const rank = await computeRank(db, RANKED_TABLE, row.best_score);
   return jsonResponse({ ok: true, registered: true, displayName: row.display_name, lastScore: row.score, bestScore: row.best_score, cpuName: row.cpu_name, runCount: row.run_count, rank, updatedAt: row.updated_at });
 }
+// The best scores of the current day. A day starts at midnight UTC, so it is the same for every visitor.
+async function listToday(db) {
+  const day = new Date().toISOString().slice(0, 10);
+  const res = await db.prepare(`SELECT display_name, cpu_name, day_best_score, updated_at FROM ${RANKED_TABLE} WHERE updated_at >= ? AND day_best_score > 0 ORDER BY day_best_score DESC, updated_at LIMIT ${TODAY_LIMIT}`).bind(day).all();
+  const rows = res.results || [];
+  return { startsAt: `${day}T00:00:00.000Z`, items: rows.map((r) => ({ rank: rows.findIndex((other) => other.day_best_score === r.day_best_score) + 1, displayName: r.display_name, cpuName: r.cpu_name, score: r.day_best_score, updatedAt: r.updated_at })) };
+}
 async function handleListBenchmarks(db, url) {
   const limitParam = Number(url.searchParams.get("limit") || 100);
   const limit = Number.isFinite(limitParam) ? Math.min(Math.max(Math.trunc(limitParam), 1), 250) : 100;
@@ -86,7 +95,7 @@ async function handleListBenchmarks(db, url) {
   const rows = res.results || [];
   const statsRow = await db.prepare(`SELECT COUNT(*) AS total_machines, COALESCE(SUM(run_count), 0) AS total_runs, COALESCE(MAX(best_score), 0) AS top_score, COALESCE(AVG(best_score), 0) AS avg_score FROM ${RANKED_TABLE}`).first();
   const items = rows.map((r) => ({ rank: r.rank, displayName: r.display_name, score: r.score, bestScore: r.best_score, scoreUnit: "kApollo", baselineDevice: "Apollo Moon Computer", cpuName: r.cpu_name, physicalCores: r.physical_cores, logicalProcessors: r.logical_processors, totalMemoryMb: r.total_memory_mb, durationSecs: r.duration_secs, samples: r.samples, peakTempC: r.peak_temp_c, peakPowerW: r.peak_power_w, appVersion: r.app_version, runCount: r.run_count, updatedAt: r.updated_at, hardware: Object.fromEntries(HARDWARE_FIELDS.map(([field, column]) => [field, r[column]])) }));
-  return jsonResponse({ ok: true, stats: { totalMachines: Number(statsRow?.total_machines ?? 0), totalRuns: Number(statsRow?.total_runs ?? 0), topScore: Number(statsRow?.top_score ?? 0), avgScore: Number(statsRow?.avg_score ?? 0) }, items });
+  return jsonResponse({ ok: true, stats: { totalMachines: Number(statsRow?.total_machines ?? 0), totalRuns: Number(statsRow?.total_runs ?? 0), topScore: Number(statsRow?.top_score ?? 0), avgScore: Number(statsRow?.avg_score ?? 0) }, today: await listToday(db), items });
 }
 async function handleSubmitBenchmark(request, env) {
   const db = env.DB;
@@ -131,7 +140,7 @@ async function handleSubmitBenchmark(request, env) {
   const existing = await db.prepare(`SELECT display_name, best_score, run_count FROM ${table} WHERE machine_id = ?`).bind(machineId).first();
   if (!existing) {
     if (!incomingName) return jsonResponse({ ok: false, needsDisplayName: true, error: "Display name is required for first-time submission." }, 428);
-    await db.prepare(`INSERT INTO ${table} (machine_id, display_name, score, best_score, score_unit, baseline_device, cpu_name, cpu_vendor, physical_cores, logical_processors, total_memory_mb, duration_secs, samples, peak_temp_c, peak_power_w, app_version, benchmark_kind, run_count, created_at, updated_at, ${HARDWARE_COLUMNS.join(", ")}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?${", ?".repeat(HARDWARE_COLUMNS.length)})`).bind(machineId, incomingName, score, score, scoreUnit, baselineDevice, cpuName, cpuVendor, physicalCores, logicalProcessors, totalMemoryMb, durationSecs, samples, peakTempC, peakPowerW, appVersion, benchmarkKind, now, now, ...hardware).run();
+    await db.prepare(`INSERT INTO ${table} (machine_id, display_name, score, best_score, day_best_score, score_unit, baseline_device, cpu_name, cpu_vendor, physical_cores, logical_processors, total_memory_mb, duration_secs, samples, peak_temp_c, peak_power_w, app_version, benchmark_kind, run_count, created_at, updated_at, ${HARDWARE_COLUMNS.join(", ")}) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?${", ?".repeat(HARDWARE_COLUMNS.length)})`).bind(machineId, incomingName, score, score, score, scoreUnit, baselineDevice, cpuName, cpuVendor, physicalCores, logicalProcessors, totalMemoryMb, durationSecs, samples, peakTempC, peakPowerW, appVersion, benchmarkKind, now, now, ...hardware).run();
     const rank = await computeRank(db, table, score);
     console.log(JSON.stringify({ event: "benchmark_created", cpuName, score, rank }));
     return jsonResponse({ ok: true, updated: false, displayName: incomingName, score, bestScore: score, runCount: 1, rank, leaderboardUrl: "https://hotcpu.github.rocks/leaderboard" }, 201);
@@ -139,7 +148,8 @@ async function handleSubmitBenchmark(request, env) {
   const finalName = incomingName || existing.display_name;
   const newBest = Math.max(Number(existing.best_score || 0), score);
   const newRunCount = Number(existing.run_count || 1) + 1;
-  await db.prepare(`UPDATE ${table} SET display_name = ?, score = ?, best_score = ?, score_unit = ?, baseline_device = ?, cpu_name = ?, cpu_vendor = ?, physical_cores = ?, logical_processors = ?, total_memory_mb = ?, duration_secs = ?, samples = ?, peak_temp_c = COALESCE(?, peak_temp_c), peak_power_w = COALESCE(?, peak_power_w), app_version = ?, benchmark_kind = ?, run_count = ?, updated_at = ?${HARDWARE_COLUMNS.map((column) => `, ${column} = ?`).join("")} WHERE machine_id = ?`).bind(finalName, score, newBest, scoreUnit, baselineDevice, cpuName, cpuVendor, physicalCores, logicalProcessors, totalMemoryMb, durationSecs, samples, peakTempC, peakPowerW, appVersion, benchmarkKind, newRunCount, now, ...hardware, machineId).run();
+  // updated_at still holds the time of the previous score here.
+  await db.prepare(`UPDATE ${table} SET display_name = ?, score = ?, best_score = ?, day_best_score = CASE WHEN updated_at >= ? THEN MAX(day_best_score, ?) ELSE ? END, score_unit = ?, baseline_device = ?, cpu_name = ?, cpu_vendor = ?, physical_cores = ?, logical_processors = ?, total_memory_mb = ?, duration_secs = ?, samples = ?, peak_temp_c = COALESCE(?, peak_temp_c), peak_power_w = COALESCE(?, peak_power_w), app_version = ?, benchmark_kind = ?, run_count = ?, updated_at = ?${HARDWARE_COLUMNS.map((column) => `, ${column} = ?`).join("")} WHERE machine_id = ?`).bind(finalName, score, newBest, now.slice(0, 10), score, score, scoreUnit, baselineDevice, cpuName, cpuVendor, physicalCores, logicalProcessors, totalMemoryMb, durationSecs, samples, peakTempC, peakPowerW, appVersion, benchmarkKind, newRunCount, now, ...hardware, machineId).run();
   const rank = await computeRank(db, table, newBest);
   console.log(JSON.stringify({ event: "benchmark_updated", cpuName, score, bestScore: newBest, rank }));
   return jsonResponse({ ok: true, updated: true, displayName: finalName, score, bestScore: newBest, runCount: newRunCount, rank, leaderboardUrl: "https://hotcpu.github.rocks/leaderboard" });
