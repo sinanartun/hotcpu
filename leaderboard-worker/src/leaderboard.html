@@ -71,7 +71,7 @@ function openCard(name,at){
   closeCard();
   if(!name.isConnected)return;
   const [field,key]=name.dataset.spec.split(/:(.*)/s),spec=SPECS[field][key];
-  const buy=name.href?"<a class=buy href=\""+esc(name.href)+"\" target=_blank rel=\"sponsored nofollow noopener\">Search on Amazon (paid link)</a>":"";
+  const buy=name.href?"<a class=buy href=\""+esc(name.href)+"\" target=_blank rel=\"sponsored nofollow noopener\">Search on Amazon</a>":"";
   card.innerHTML="<strong>"+esc(spec.title)+"</strong><dl>"+spec.specs.map(([label,value])=>"<dt>"+esc(label)+"</dt><dd>"+esc(value)+"</dd>").join("")+"</dl><div class=spec-links><span>Source: "+[spec.source,spec.opendb].filter(Boolean).map(sourceLink).join(", ")+"</span>"+buy+"</div>";
   name.after(card);cardFor=name;name.setAttribute("aria-describedby",card.id);
   placeCard(at);
