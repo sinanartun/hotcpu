@@ -97,7 +97,7 @@ static class Shot
         form.Show();
         form.Size = new Size(1000, 720);
         Pump(1500);
-        foreach (var p in new[] { "General", "Colors", "Tray", "Widgets", "Logging", "Benchmark" })
+        foreach (var p in new[] { "General", "Temperature", "Tray", "Widgets", "Logging", "Benchmark" })
         {
             Call(form, "ShowPanel", Field<Panel>(form, "_panel" + p));
             Pump(800);

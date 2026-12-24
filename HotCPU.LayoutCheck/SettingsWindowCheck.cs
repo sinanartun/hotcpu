@@ -13,7 +13,7 @@ namespace HotCPU.LayoutCheck
     internal static class SettingsWindowCheck
     {
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
-        private static readonly string[] Pages = { "General", "Temperature", "Colors", "Tray", "Widgets", "Logging", "Benchmark" };
+        private static readonly string[] Pages = { "General", "Temperature", "Tray", "Widgets", "Logging", "Benchmark" };
 
         private static readonly BenchmarkHardware Hardware = new(
             "ASUS ROG STRIX X670E-E GAMING WIFI", "96 GB DDR5-5600 · 2 × 48 GB G Skill Intl F5-6000J2836F48G",

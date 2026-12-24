@@ -34,7 +34,6 @@ namespace HotCPU
         // Content Panels
         private Panel _contentPanel = null!;
         private Panel _panelGeneral = null!;
-        private Panel _panelColors = null!;
         private Panel _panelTray = null!;
         private Panel _panelLogging = null!;
         private Panel _panelBenchmark = null!;
@@ -42,7 +41,6 @@ namespace HotCPU
         
         // Nav Buttons
         private Button _btnGeneral = null!;
-        private Button _btnColors = null!;
         private Button _btnTray = null!;
         private Button _btnWidgets = null!;
         private Button _btnLogging = null!;
@@ -472,9 +470,6 @@ namespace HotCPU
             _panelGeneral = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
             BuildGeneralPanel(_panelGeneral);
 
-            _panelColors = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
-            BuildColorsPanel(_panelColors);
-
             _panelTemperature = new BufferedPanel { Dock = DockStyle.Fill, BackColor = Color.Transparent };
             BuildTemperaturePanel(_panelTemperature);
 
@@ -493,7 +488,6 @@ namespace HotCPU
             // Replace clunky Win32 white-bordered inputs (TextBox, NumericUpDown,
             // CheckedListBox) with sleek Fluent themed borders across all tabs.
             WrapModernInputs(_panelGeneral);
-            WrapModernInputs(_panelColors);
             WrapModernInputs(_panelTemperature);
             WrapModernInputs(_panelTray);
             WrapModernInputs(_panelWidgets);
@@ -502,7 +496,6 @@ namespace HotCPU
 
             _btnGeneral   = CreateNavButton("SettingsForm_Tab_General",   "⚙",  navPanel, _panelGeneral);
             _btnTemperature = CreateNavButton("SettingsForm_Tab_Temperature", "🌡", navPanel, _panelTemperature);
-            _btnColors    = CreateNavButton("SettingsForm_Tab_Colors",    "🎨", navPanel, _panelColors);
             _btnTray      = CreateNavButton("SettingsForm_Tab_Tray",      "🖥", navPanel, _panelTray);
             _btnWidgets   = CreateNavButton("SettingsForm_Tab_Widgets",   "🧩", navPanel, _panelWidgets);
             _btnLogging   = CreateNavButton("SettingsForm_Tab_Logging",   "📝", navPanel, _panelLogging);
@@ -563,7 +556,7 @@ namespace HotCPU
 
             CancelButton = _cancelButton;
 
-            foreach (var panel in new[] { _panelGeneral, _panelTemperature, _panelColors, _panelTray, _panelLogging, _panelBenchmark })
+            foreach (var panel in new[] { _panelGeneral, _panelTemperature, _panelTray, _panelLogging, _panelBenchmark })
                 panel.AutoScroll = true;
 
             ResumeLayout(false);
@@ -711,7 +704,6 @@ namespace HotCPU
             ResetNavButtons();
             if (_currentPage == _panelGeneral) HighlightButton(_btnGeneral);
             else if (_currentPage == _panelTemperature) HighlightButton(_btnTemperature);
-            else if (_currentPage == _panelColors) HighlightButton(_btnColors);
             else if (_currentPage == _panelTray) HighlightButton(_btnTray);
             else if (_currentPage == _panelWidgets) HighlightButton(_btnWidgets);
             else if (_currentPage == _panelLogging) HighlightButton(_btnLogging);
@@ -1007,7 +999,7 @@ namespace HotCPU
             return AtFullSize(box.GetPreferredSize(Size.Empty).Width);
         }
 
-        private Panel[] Pages => new[] { _panelGeneral, _panelTemperature, _panelColors, _panelTray, _panelWidgets, _panelLogging, _panelBenchmark };
+        private Panel[] Pages => new[] { _panelGeneral, _panelTemperature, _panelTray, _panelWidgets, _panelLogging, _panelBenchmark };
         private Panel? _currentPage;
 
         private void ShowPanel(Panel panel)
@@ -1023,7 +1015,6 @@ namespace HotCPU
             ResetNavButtons();
             if (panel == _panelGeneral) HighlightButton(_btnGeneral);
             else if (panel == _panelTemperature) HighlightButton(_btnTemperature);
-            else if (panel == _panelColors) HighlightButton(_btnColors);
             else if (panel == _panelTray) HighlightButton(_btnTray);
             else if (panel == _panelWidgets) HighlightButton(_btnWidgets);
             else if (panel == _panelLogging) HighlightButton(_btnLogging);
@@ -1039,7 +1030,7 @@ namespace HotCPU
             var theme = Helpers.ThemeHelper.GetTheme(_settings);
             _activeNavButton = null;
 
-            foreach (var btn in new[] { _btnGeneral, _btnTemperature, _btnColors, _btnTray, _btnWidgets, _btnLogging, _btnBenchmark })
+            foreach (var btn in new[] { _btnGeneral, _btnTemperature, _btnTray, _btnWidgets, _btnLogging, _btnBenchmark })
             {
                 btn.BackColor = theme.NavBackground;
                 btn.ForeColor = theme.DimText;
@@ -1361,11 +1352,29 @@ namespace HotCPU
             _benchmarkDashboard?.RefreshStatus();
         }
 
-        private void BuildColorsPanel(Panel page)
+        /// <summary>The colors of the temperature levels, below the limits that they belong to.</summary>
+        private int AddLevelColors(Panel page, int x, int y)
         {
-            int y = 20;
-            int x = 20;
+            page.Controls.Add(new Label { Text = S("SettingsForm_Tab_Colors"), Font = BoldUiFont, Location = new Point(x, y), AutoSize = true });
+            y += 26;
 
+            Button AddColor(string key, int column)
+            {
+                int left = x + column * 140;
+                AddLabel(page, S(key), left, y);
+                var button = CreateColorButton(page, left, y + 20, Color.White);
+                // The limit sliders show the same colors.
+                button.BackColorChanged += (_, _) => UpdateLimitColors();
+                return button;
+            }
+
+            _coolColorBtn = AddColor("SettingsForm_Colors_Cool", 0);
+            _warmColorBtn = AddColor("SettingsForm_Colors_Warm", 1);
+            _hotColorBtn = AddColor("SettingsForm_Colors_Hot", 2);
+            _criticalColorBtn = AddColor("SettingsForm_Colors_Critical", 3);
+            y += 58;
+
+            // Without gradients the tray icon's dot still uses the colors, so they stay enabled.
             _useGradientCheck = new CheckBox
             {
                 Text = S("SettingsForm_Colors_UseGradients"),
@@ -1373,44 +1382,8 @@ namespace HotCPU
                 AutoSize = true,
                 UseVisualStyleBackColor = true
             };
-            _useGradientCheck.CheckedChanged += (s, e) => UpdateColorButtonsEnabled();
             page.Controls.Add(_useGradientCheck);
-            y += 40;
-
-            const int colWidth = 120;
-            int col1 = x;
-            int col2 = x + colWidth + 20;
-            int col3 = x + (colWidth + 20) * 2;
-            int col4 = x + (colWidth + 20) * 3;
-            y += 20;
-
-            // === Color Pickers Row ===
-            
-            // Cool Color
-            AddLabel(page, S("SettingsForm_Colors_Cool"), col1, y - 20);
-            _coolColorBtn = CreateColorButton(page, col1, y, Color.White);
-            _coolColorBtn.Width = 100;
-
-            // Warm Color
-            AddLabel(page, S("SettingsForm_Colors_Warm"), col2, y - 20);
-            _warmColorBtn = CreateColorButton(page, col2, y, Color.Orange);
-            _warmColorBtn.Width = 100;
-
-            // Hot Color
-            AddLabel(page, S("SettingsForm_Colors_Hot"), col3, y - 20);
-            _hotColorBtn = CreateColorButton(page, col3, y, Color.OrangeRed);
-            _hotColorBtn.Width = 100;
-            
-            // Critical Color
-            AddLabel(page, S("SettingsForm_Colors_Critical"), col4, y - 20);
-            _criticalColorBtn = CreateColorButton(page, col4, y, Color.Red);
-            _criticalColorBtn.Width = 100;
-
-            y += 50;
-
-            // The limit sliders on the Temperature page show the same colors.
-            foreach (var button in new[] { _coolColorBtn, _warmColorBtn, _hotColorBtn, _criticalColorBtn })
-                button.BackColorChanged += (_, _) => UpdateLimitColors();
+            return y + 38;
         }
 
         private void UpdateLimitColors()
@@ -1461,6 +1434,8 @@ namespace HotCPU
             _gpuLimits = new LimitEditor(page, S("SettingsForm_Temp_GpuLimits"), BoldUiFont, x, y);
             y += LimitEditor.Height + 18;
 
+            y = AddLevelColors(page, x, y);
+
             page.Controls.Add(new Label { Text = S("SettingsForm_Temp_Alert"), Font = BoldUiFont, Location = new Point(x, y), AutoSize = true });
             y += 26;
 
@@ -1494,6 +1469,7 @@ namespace HotCPU
             };
             _alertTestButton.Click += (_, _) => _showTestAlert?.Invoke(_alertSoundCheck.Checked);
             page.Controls.Add(_alertTestButton);
+            page.Controls.Add(new Label { Location = new Point(x, y + 30), Size = new Size(1, 14) }); // Space at the end when scrolling.
         }
 
         private void UpdateAlertInputsEnabled()
@@ -2507,15 +2483,6 @@ namespace HotCPU
             return btn;
         }
 
-        private void UpdateColorButtonsEnabled()
-        {
-            var enabled = _useGradientCheck.Checked;
-            _coolColorBtn.Enabled = enabled;
-            _warmColorBtn.Enabled = enabled;
-            _hotColorBtn.Enabled = enabled;
-            _criticalColorBtn.Enabled = enabled;
-        }
-
         private void OnLanguageChanged(object? sender, EventArgs e)
         {
             // Only show warning once per session, and only if actually changed from initial
@@ -2811,7 +2778,6 @@ namespace HotCPU
             _warmColorBtn.BackColor = _settings.GetWarmColorValue();
             _hotColorBtn.BackColor = _settings.GetHotColorValue();
             _criticalColorBtn.BackColor = _settings.GetCriticalColorValue();
-            UpdateColorButtonsEnabled();
 
             // Tray Sensors
             _traySensorsCheckList.Items.Clear();
