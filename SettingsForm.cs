@@ -3341,6 +3341,12 @@ namespace HotCPU
                     blend.Colors = new[] { CoolColor, WarmColor, HotColor, CriticalColor, CriticalColor };
                     blend.Positions = new[] { 0.0f, posWarm, posHot, posCrit, 1.0f };
 
+                    if (LocalizationService.IsRightToLeft)
+                    {
+                        Array.Reverse(blend.Colors);
+                        blend.Positions = blend.Positions.Reverse().Select(p => 1 - p).ToArray();
+                    }
+
                     brush.InterpolationColors = blend;
                     g.FillPath(brush, path);
                 }
@@ -3353,8 +3359,7 @@ namespace HotCPU
 
             private void DrawThumb(Graphics g, Rectangle trackRect, double value, Color color)
             {
-                float normalized = Normalize(value);
-                int x = (int)(trackRect.X + (trackRect.Width * normalized));
+                int x = ThumbX(value, trackRect);
                 int y = trackRect.Y + (trackRect.Height / 2);
                 
                 var thumbRect = new Rectangle(x - _thumbSize / 2, y - _thumbSize / 2, _thumbSize, _thumbSize);
@@ -3377,14 +3382,20 @@ namespace HotCPU
                 return Math.Clamp((float)(val - _min) / (_max - _min), 0f, 1f);
             }
 
+            /// <summary>Right to left, the lowest limit is on the right, like the number boxes below.</summary>
+            private int ThumbX(double value, Rectangle trackRect) =>
+                (int)(trackRect.X + trackRect.Width * InReadingDirection(Normalize(value)));
+
+            /// <summary>Turns a share of the range into a share of the track's width, and back.</summary>
+            private static float InReadingDirection(float share) => LocalizationService.IsRightToLeft ? 1 - share : share;
+
             private int CheckThumbHit(int mouseX, Rectangle trackRect)
             {
                 // Find closest thumb
                 double[] vals = { _limits.Warm, _limits.Hot, _limits.Critical };
                 for (int i = 0; i < 3; i++)
                 {
-                    float norm = Normalize(vals[i]);
-                    int x = (int)(trackRect.X + (trackRect.Width * norm));
+                    int x = ThumbX(vals[i], trackRect);
                     if (Math.Abs(mouseX - x) < _thumbSize) return i;
                 }
                 return -1;
@@ -3409,7 +3420,7 @@ namespace HotCPU
                     int trackY = (Height - trackHeight) / 2;
                     Rectangle trackRect = new Rectangle(_thumbSize / 2, trackY, Width - _thumbSize, trackHeight);
 
-                    float norm = (float)(e.X - trackRect.X) / trackRect.Width;
+                    float norm = InReadingDirection((float)(e.X - trackRect.X) / trackRect.Width);
                     int val = (int)(_min + (norm * (_max - _min)));
                     val = Math.Clamp(val, _min, _max);
 

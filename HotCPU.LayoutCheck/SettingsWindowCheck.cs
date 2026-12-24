@@ -46,6 +46,7 @@ namespace HotCPU.LayoutCheck
                 if (shots.Length > 0) Save(form, Path.Combine(shots, $"{language}_{scale}_{page}.png"));
                 CheckChildren(panel, page, faults);
                 CheckScalingMode(panel, page, faults);
+                if (page == "Temperature") CheckLimitSliders(form, panel, faults);
                 if (page == "Benchmark") CheckPaintedText(panel.Controls[0], faults);
             }
             form.Close();
@@ -151,6 +152,44 @@ namespace HotCPU.LayoutCheck
                 }
                 CheckText(child, name, faults);
                 CheckChildren(child, $"{path}", faults);
+            }
+        }
+
+        /// <summary>The limits on a slider must run the same way as the number boxes below it, also when dragged.</summary>
+        private static void CheckLimitSliders(Form form, Panel page, List<string> faults)
+        {
+            foreach (string field in new[] { "_cpuLimits", "_gpuLimits" })
+            {
+                object editor = form.GetType().GetField(field, Private)!.GetValue(form)!;
+                var slider = (SettingsForm.GradientThresholdSlider)editor.GetType().GetField("_slider", Private)!.GetValue(editor)!;
+                var boxes = (NumericUpDown[])editor.GetType().GetField("_boxes", Private)!.GetValue(editor)!;
+                int Left(Control control) => page.PointToClient(control.PointToScreen(Point.Empty)).X;
+                bool rightToLeft = Left(boxes[0]) > Left(boxes[2]);
+
+                using (var bitmap = new Bitmap(slider.Width, slider.Height))
+                {
+                    slider.DrawToBitmap(bitmap, slider.ClientRectangle);
+                    int edge = slider.Height / 2;
+                    var cool = bitmap.GetPixel(rightToLeft ? slider.Width - edge : edge, slider.Height / 2);
+                    var critical = bitmap.GetPixel(rightToLeft ? edge : slider.Width - edge, slider.Height / 2);
+                    if (cool.B < 128 || critical.R < 128 || critical.B > 127)
+                        faults.Add($"Temperature > {field}: the slider's colors run against its number boxes, {cool} and {critical}");
+                }
+
+                // Drags the lowest limit to the end of the slider where the lowest number box is.
+                int middle = slider.Height / 2, thumb = -1;
+                var hit = typeof(SettingsForm.GradientThresholdSlider).GetMethod("CheckThumbHit", Private)!;
+                int inset = slider.LogicalToDeviceUnits(12) / 2;
+                var track = new Rectangle(inset, 0, slider.Width - 2 * inset, slider.Height);
+                for (int x = 0; x < slider.Width && thumb < 0; x++)
+                    if ((int)hit.Invoke(slider, new object[] { x, track })! == 0) thumb = x;
+                void Mouse(string method, int x) => typeof(SettingsForm.GradientThresholdSlider).GetMethod(method, Private)!
+                    .Invoke(slider, new object[] { new MouseEventArgs(MouseButtons.Left, 1, x, middle, 0) });
+                Mouse("OnMouseDown", thumb);
+                Mouse("OnMouseMove", rightToLeft ? slider.Width : 0);
+                Mouse("OnMouseUp", rightToLeft ? slider.Width : 0);
+                if (slider.Limits.Warm != AppSettings.MinThreshold)
+                    faults.Add($"Temperature > {field}: dragging the lowest limit to its end gives {slider.Limits.Warm}");
             }
         }
 
