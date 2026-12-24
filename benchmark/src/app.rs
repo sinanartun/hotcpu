@@ -16,9 +16,6 @@ use std::sync::mpsc::{channel, Receiver, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
 
-/// The leaderboard keeps at most this many characters of a name.
-const MAX_NAME_CHARS: usize = 40;
-
 pub fn optional_name(name: &str) -> Option<String> {
     let t = name.trim();
     if t.is_empty() {
@@ -52,6 +49,8 @@ pub struct HotCpuApp {
     share_hardware: bool,
     /// Shows what an upload publishes and asks to go ahead.
     confirming_upload: bool,
+    /// The name the last result was sent with; empty while it still waits to be uploaded.
+    uploaded_as: Option<String>,
     confetti: ui::ConfettiSystem,
     celebration: Option<ui::CelebrationInfo>,
 }
@@ -103,6 +102,7 @@ impl HotCpuApp {
             hardware: None,
             share_hardware,
             confirming_upload: false,
+            uploaded_as: None,
             confetti: ui::ConfettiSystem::new(),
             celebration: None,
         }
@@ -121,6 +121,7 @@ impl HotCpuApp {
         self.celebration = None;
         self.final_duration = None;
         self.last_result = None;
+        self.uploaded_as = None;
         self.start_time = Some(Instant::now());
         self.started_at_utc = Some(result::utc_now_rfc3339());
         self.pixels_processed = 0;
@@ -233,18 +234,22 @@ impl HotCpuApp {
     }
 
     fn confirm_upload(&mut self, ctx: &egui::Context) {
-        let name = optional_name(&self.display_name_edit);
-        let (Some(mut res), Some(name)) = (self.last_result.clone(), name) else {
+        let Some(mut res) = self.last_result.clone() else {
             self.confirming_upload = false;
             return;
         };
-        match ui::draw_upload_confirmation(ctx, &name, self.hardware.as_ref(), &mut self.share_hardware) {
+        match ui::draw_upload_confirmation(
+            ctx,
+            &mut self.display_name_edit,
+            self.hardware.as_ref(),
+            &mut self.share_hardware,
+        ) {
             Some(true) => {
                 self.confirming_upload = false;
                 if self.hardware.is_some() {
                     hardware::save_choice(&self.cfg.output_path, self.share_hardware);
                 }
-                res.display_name = Some(name);
+                res.display_name = optional_name(&self.display_name_edit);
                 let hardware = self.hardware.clone().filter(|_| self.share_hardware);
                 self.start_upload(ctx, res, hardware);
             }
@@ -261,6 +266,7 @@ impl HotCpuApp {
         let thermals = self.cfg.thermals_path.clone();
         let (tx, rx) = channel();
         self.upload_rx = Some(rx);
+        self.uploaded_as = res.display_name.clone();
         self.status_message = t("BenchWin_UploadingResult").into();
         let ctx_clone = ctx.clone();
 
@@ -324,9 +330,11 @@ impl HotCpuApp {
                     }
                 }
                 UploadOutcome::Skipped { reason } => {
+                    self.uploaded_as = None;
                     self.status_message = reason;
                 }
                 UploadOutcome::Failed { message } => {
+                    self.uploaded_as = None;
                     self.status_message = message;
                 }
             }
@@ -477,59 +485,13 @@ impl HotCpuApp {
                         ui::draw_result_card(ui, &res);
 
                         ui.add_space(12.0);
-                        let has_name = optional_name(&self.display_name_edit).is_some();
                         ui.label(
                             RichText::new(vis(&upper("BenchWin_Username")))
                                 .small()
                                 .strong()
                                 .color(theme().muted),
                         );
-                        let rtl = i18n::is_rtl();
-                        let hint = vis(t("BenchWin_NameHint"));
-                        let mut edit = egui::TextEdit::singleline(&mut self.display_name_edit)
-                            .desired_width(ui.available_width())
-                            .margin(egui::vec2(10.0, 7.0))
-                            .char_limit(MAX_NAME_CHARS);
-                        edit = if rtl {
-                            edit.horizontal_align(egui::Align::Max)
-                        } else {
-                            edit.hint_text(RichText::new(&hint).color(theme().muted))
-                        };
-                        let field = ui.add(edit).rect;
-                        // egui always starts its hint on the left.
-                        if rtl && self.display_name_edit.is_empty() {
-                            ui.painter().text(
-                                field.right_center() - egui::vec2(10.0, 0.0),
-                                egui::Align2::RIGHT_CENTER,
-                                hint,
-                                egui::TextStyle::Body.resolve(ui.style()),
-                                theme().muted,
-                            );
-                        }
-                        if !has_name {
-                            ui.label(
-                                RichText::new(i18n::wrapped(ui, t("BenchWin_NameRequired"), ui::SMALL))
-                                    .small()
-                                    .color(theme().warning),
-                            );
-                        }
-
-                        let upload_label = if self.is_upload_busy() {
-                            t("BenchWin_Uploading")
-                        } else if self.cfg.upload_url.trim().is_empty() {
-                            t("BenchWin_NotConfigured")
-                        } else {
-                            t("BenchWin_UploadResult")
-                        };
-                        let size = egui::vec2(ui.available_width(), 38.0);
-                        let clicked = ui
-                            .add_enabled_ui(has_name && !self.is_upload_busy(), |ui| {
-                                ui.add_sized(size, egui::Button::new(vis(upload_label))).clicked()
-                            })
-                            .inner;
-                        if clicked {
-                            self.confirming_upload = true;
-                        }
+                        ui::name_field(ui, &mut self.display_name_edit);
                     } else if self.is_running {
                         ui::draw_running_card(
                             ui,
@@ -661,27 +623,23 @@ impl HotCpuApp {
 
                 if !self.is_running {
                     ui.add_space(12.0);
-                    ui.vertical_centered(|ui| {
-                        let label = if self.last_result.is_some() {
-                            upper("BenchWin_RunAgain")
-                        } else {
-                            upper("BenchWin_StartRace")
-                        };
-                        let btn = egui::Button::new(
-                            RichText::new(vis(&label))
-                                .size(17.0)
-                                .strong()
-                                .color(theme().on_accent()),
-                        )
-                        .fill(theme().accent)
-                        .stroke(Stroke::NONE)
-                        .rounding(Rounding::same(5.0))
-                        .min_size(egui::vec2(220.0, 44.0));
-
-                        if ui.add(btn).clicked() {
-                            self.start_race(ctx);
-                        }
+                    let busy = self.is_upload_busy();
+                    // Offered until this result is sent, and again under another name.
+                    let offer_upload = self.last_result.is_some()
+                        && (busy || self.uploaded_as.is_none() || self.uploaded_as != optional_name(&self.display_name_edit));
+                    let run = upper(if self.last_result.is_some() { "BenchWin_RunAgain" } else { "BenchWin_StartRace" });
+                    let upload = upper(if busy {
+                        "BenchWin_Uploading"
+                    } else if self.cfg.upload_url.trim().is_empty() {
+                        "BenchWin_NotConfigured"
+                    } else {
+                        "BenchWin_UploadResult"
                     });
+                    match ui::draw_stage_buttons(ui, &run, offer_upload.then_some(upload.as_str()), !busy) {
+                        Some(ui::StageButton::Run) => self.start_race(ctx),
+                        Some(ui::StageButton::Upload) => self.confirming_upload = true,
+                        None => {}
+                    }
                 }
             });
 
@@ -826,13 +784,88 @@ mod tests {
         app
     }
 
+    const UPLOAD: &str = "UPLOAD (NOT CONFIGURED)";
+
+    fn shows(app: &mut HotCpuApp, ctx: &egui::Context, text: &str) -> bool {
+        frame(app, ctx, vec![]).iter().any(|(t, _)| t == text)
+    }
+
     #[test]
     fn upload_requires_a_username() {
-        for (name, asks) in [("", false), ("   ", false), ("synan", true)] {
+        for name in ["", "   "] {
             let mut app = app_ready_to_upload(name);
-            click(&mut app, &egui::Context::default(), "Upload (not configured)");
-            assert_eq!(app.confirming_upload, asks, "{name:?}");
-            assert!(app.upload_rx.is_none(), "must ask first");
+            let ctx = egui::Context::default();
+            click(&mut app, &ctx, UPLOAD);
+            assert!(app.confirming_upload, "the button works without a name");
+            click(&mut app, &ctx, "Publish");
+            assert!(app.confirming_upload && app.upload_rx.is_none(), "{name:?} is not a name");
+
+            app.display_name_edit.clear();
+            frame(&mut app, &ctx, vec![egui::Event::Text("synan".into())]);
+            assert_eq!(app.display_name_edit, "synan", "the name field has the focus");
+            click(&mut app, &ctx, "Publish");
+            assert_eq!(app.uploaded_as.as_deref(), Some("synan"));
+        }
+    }
+
+    #[test]
+    fn upload_is_offered_until_the_result_is_sent() {
+        let mut app = app_ready_to_upload("synan");
+        let ctx = egui::Context::default();
+        assert!(shows(&mut app, &ctx, UPLOAD) && shows(&mut app, &ctx, "RUN AGAIN"));
+
+        app.uploaded_as = Some("synan".into());
+        assert!(!shows(&mut app, &ctx, UPLOAD) && shows(&mut app, &ctx, "RUN AGAIN"));
+        app.display_name_edit = "other".into();
+        assert!(shows(&mut app, &ctx, UPLOAD));
+
+        // A failed upload can be tried again.
+        app.display_name_edit = "synan".into();
+        let (tx, rx) = channel();
+        app.upload_rx = Some(rx);
+        assert!(shows(&mut app, &ctx, "UPLOADING…"));
+        tx.send(UploadOutcome::Failed { message: "offline".into() }).unwrap();
+        assert!(shows(&mut app, &ctx, UPLOAD));
+
+        app.last_result = None;
+        assert!(!shows(&mut app, &ctx, UPLOAD) && shows(&mut app, &ctx, "START RACE"));
+    }
+
+    #[test]
+    fn stage_buttons_fit_in_every_language() {
+        for (lang, _) in i18n::LANGUAGES {
+            i18n::set_for_test(lang);
+            for busy in [false, true] {
+                let mut app = finished_app("CPU", 1.0);
+                let (_tx, rx) = channel();
+                app.upload_rx = busy.then_some(rx);
+                let ctx = egui::Context::default();
+                // The smallest window; see main.rs.
+                let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(940.0, 660.0));
+                let mut shapes = Vec::new();
+                for _ in 0..3 {
+                    let input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+                    shapes = ctx.run(input, |ctx| app.draw(ctx)).shapes;
+                }
+                let find = |key: &str| {
+                    let text = vis(&upper(key));
+                    shapes
+                        .iter()
+                        .find(|s| matches!(&s.shape, egui::Shape::Text(t) if t.galley.text() == text))
+                        .unwrap_or_else(|| panic!("{lang}: no {text}"))
+                        .shape
+                        .visual_bounding_rect()
+                };
+                let upload = find(if busy { "BenchWin_Uploading" } else { "BenchWin_UploadResult" });
+                let run = find("BenchWin_RunAgain");
+                let side = (940.0_f32 * 0.36).clamp(350.0, 440.0);
+                let (left, right) = if i18n::is_rtl() { (side, 940.0) } else { (0.0, 940.0 - side) };
+                let (first, second) = if i18n::is_rtl() { (run, upload) } else { (upload, run) };
+                // 16 px around the stage and 16 px inside each button.
+                assert!(first.left() >= left + 31.0 && second.right() <= right - 31.0, "{lang}: {first:?} {second:?}");
+                assert!(first.right() + 40.0 <= second.left(), "{lang}: {first:?} {second:?}");
+                assert!(upload.bottom() <= 660.0 - 16.0, "{lang}: {upload:?}");
+            }
         }
     }
 
@@ -840,7 +873,7 @@ mod tests {
     fn upload_starts_only_after_the_details_were_shown() {
         let mut app = app_ready_to_upload("synan");
         let ctx = egui::Context::default();
-        click(&mut app, &ctx, "Upload (not configured)");
+        click(&mut app, &ctx, UPLOAD);
         for _ in 0..3 {
             frame(&mut app, &ctx, vec![]);
         }
@@ -852,7 +885,7 @@ mod tests {
         click(&mut app, &ctx, "Cancel");
         assert!(!app.confirming_upload && app.upload_rx.is_none());
 
-        click(&mut app, &ctx, "Upload (not configured)");
+        click(&mut app, &ctx, UPLOAD);
         let before = app.share_hardware;
         click(&mut app, &ctx, t("Bench_ShareHardware"));
         assert_ne!(app.share_hardware, before);
@@ -866,7 +899,7 @@ mod tests {
     fn upload_details_fit_in_every_language() {
         for (lang, _) in i18n::LANGUAGES {
             i18n::set_for_test(lang);
-            let mut app = app_ready_to_upload("synan");
+            let mut app = app_ready_to_upload("");
             app.confirming_upload = true;
             let ctx = egui::Context::default();
             // The smallest window; see main.rs.
