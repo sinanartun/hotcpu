@@ -13,6 +13,9 @@ pub const SIDE_MARGIN: f32 = 16.0;
 /// Size of `RichText::small()`.
 pub const SMALL: f32 = 13.0;
 
+/// The leaderboard keeps at most this many characters of a name.
+const MAX_NAME_CHARS: usize = 40;
+
 /// Applies the active HotCPU theme to `egui`.
 pub fn configure_theme(ctx: &egui::Context) {
     let t = theme();
@@ -393,17 +396,85 @@ fn detail_row(ui: &mut egui::Ui, label: &str, value: &str) {
     });
 }
 
-/// Shows everything an upload publishes, on top of the window, with a box to leave the
-/// hardware details out. Returns `Some(true)` to publish and `Some(false)` to go back.
+/// The username, as a text field over the full width.
+pub fn name_field(ui: &mut egui::Ui, name: &mut String) -> egui::Response {
+    let rtl = i18n::is_rtl();
+    let hint = vis(t("BenchWin_NameHint"));
+    let mut edit = egui::TextEdit::singleline(name)
+        .desired_width(ui.available_width())
+        .margin(egui::vec2(10.0, 7.0))
+        .char_limit(MAX_NAME_CHARS);
+    edit = if rtl {
+        edit.horizontal_align(egui::Align::Max)
+    } else {
+        edit.hint_text(RichText::new(&hint).color(theme().muted))
+    };
+    let field = ui.add(edit);
+    // egui always starts its hint on the left.
+    if rtl && name.is_empty() {
+        ui.painter().text(
+            field.rect.right_center() - egui::vec2(10.0, 0.0),
+            egui::Align2::RIGHT_CENTER,
+            hint,
+            egui::TextStyle::Body.resolve(ui.style()),
+            theme().muted,
+        );
+    }
+    field
+}
+
+pub enum StageButton {
+    Run,
+    Upload,
+}
+
+/// The large buttons under the picture. A result that can be uploaded has the upload as the
+/// main button and the next run beside it.
+pub fn draw_stage_buttons(ui: &mut egui::Ui, run: &str, upload: Option<&str>, enabled: bool) -> Option<StageButton> {
+    const GAP: f32 = 12.0;
+    let button = |ui: &mut egui::Ui, text: &str, main: bool, width: f32| {
+        let color = if main { theme().on_accent() } else { theme().text };
+        let mut button = egui::Button::new(RichText::new(vis(text)).size(17.0).strong().color(color))
+            .rounding(Rounding::same(5.0))
+            .min_size(Vec2::new(width, 44.0));
+        if main {
+            button = button.fill(theme().accent).stroke(Stroke::NONE);
+        }
+        ui.add_enabled(enabled, button).clicked()
+    };
+    let width = |ui: &egui::Ui, text: &str| (text_width(ui, &vis(text), 17.0) + 32.0).max(220.0);
+
+    let run_w = width(ui, run);
+    let upload_w = upload.map(|text| width(ui, text));
+    let total = run_w + upload_w.map_or(0.0, |w| w + GAP);
+    let mut clicked = None;
+    i18n::row(ui, |ui| {
+        ui.spacing_mut().item_spacing.x = 0.0;
+        ui.add_space(((ui.available_width() - total) * 0.5).max(0.0));
+        if let (Some(text), Some(w)) = (upload, upload_w) {
+            if button(ui, text, true, w) {
+                clicked = Some(StageButton::Upload);
+            }
+            ui.add_space(GAP);
+        }
+        if button(ui, run, upload.is_none(), run_w) {
+            clicked = Some(StageButton::Run);
+        }
+    });
+    clicked
+}
+
+/// Shows everything an upload publishes, on top of the window, with the name to publish it
+/// under and a box to leave the hardware details out. Returns `Some(true)` to publish and `Some(false)` to go back.
 pub fn draw_upload_confirmation(
     ctx: &egui::Context,
-    name: &str,
+    name: &mut String,
     hardware: Option<&Hardware>,
     share: &mut bool,
 ) -> Option<bool> {
     // Darkens the window and keeps clicks away from it.
     egui::Area::new(egui::Id::new("upload_backdrop"))
-        .order(egui::Order::Foreground)
+        .order(egui::Order::Middle)
         .fixed_pos(egui::Pos2::ZERO)
         .show(ctx, |ui| {
             let screen = ctx.screen_rect();
@@ -413,7 +484,8 @@ pub fn draw_upload_confirmation(
 
     let mut answer = None;
     egui::Area::new(egui::Id::new("upload_confirmation"))
-        .order(egui::Order::Tooltip)
+        // A text field in a `Tooltip` area cannot be typed in.
+        .order(egui::Order::Foreground)
         .anchor(egui::Align2::CENTER_CENTER, Vec2::ZERO)
         .show(ctx, |ui| {
             card_frame().inner_margin(Margin::symmetric(24.0, 20.0)).show(ui, |ui| {
@@ -426,7 +498,14 @@ pub fn draw_upload_confirmation(
                     ui.add_space(4.0);
                     // The marks keep values like "96 GB" in that order in right-to-left languages.
                     let pair = |label: &str, value: &str| format!("{}: {}{value}{}", t(label), i18n::LRM, i18n::LRM);
-                    line(ui, &pair("BenchWin_Username", name), 14.0, theme().text);
+                    line(ui, t("BenchWin_Username"), 14.0, theme().text);
+                    let field = name_field(ui, name);
+                    let has_name = !name.trim().is_empty();
+                    if !has_name {
+                        // Ready to type, whatever was clicked before.
+                        field.request_focus();
+                        line(ui, t("BenchWin_NameRequired"), SMALL, theme().warning);
+                    }
                     line(ui, t("Bench_AlwaysSent"), SMALL, theme().muted);
 
                     if let Some(hardware) = hardware {
@@ -454,7 +533,7 @@ pub fn draw_upload_confirmation(
                         .fill(theme().accent)
                         .stroke(Stroke::NONE)
                         .min_size(Vec2::new(150.0, 38.0));
-                        if ui.add(publish).clicked() {
+                        if ui.add_enabled(has_name, publish).clicked() {
                             answer = Some(true);
                         }
                         let cancel = egui::Button::new(RichText::new(vis(t("Common_Cancel"))).size(15.0)).min_size(Vec2::new(110.0, 38.0));
