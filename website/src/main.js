@@ -68,8 +68,8 @@ setInterval(() => {
   const cpuTemp = 60 + Math.round(cpuLoad * 0.18);
   const gpuLoad = 24 + Math.round(Math.cos(tick * 0.5) * 10 + 10);
   const gpuTemp = 50 + Math.round(gpuLoad * 0.14);
-  const down = (9.4 + Math.abs(Math.sin(tick * 0.6)) * 11.2).toFixed(1);
-  const up = (1.1 + Math.abs(Math.cos(tick * 0.8)) * 2.1).toFixed(2);
+  const down = Math.round(75 + Math.abs(Math.sin(tick * 0.6)) * 90);
+  const up = (9 + Math.abs(Math.cos(tick * 0.8)) * 17).toFixed(1);
   const wall = 215 + Math.round((cpuLoad + gpuLoad) * 0.75);
 
   if (simCpuTemp) simCpuTemp.textContent = String(cpuTemp);
@@ -80,9 +80,9 @@ setInterval(() => {
   if (simGpuLoad) simGpuLoad.textContent = `${gpuLoad}%`;
   if (simGpuBar) simGpuBar.style.width = `${gpuLoad}%`;
 
-  if (simNetDown) simNetDown.textContent = `↓ ${down} MB/s`;
-  if (simNetUp) simNetUp.textContent = `↑ ${up} MB/s`;
-  if (simNetBar) simNetBar.style.width = `${Math.min(95, Math.round(parseFloat(down) * 4))}%`;
+  if (simNetDown) simNetDown.textContent = `↓ ${down} Mbps`;
+  if (simNetUp) simNetUp.textContent = `↑ ${up} Mbps`;
+  if (simNetBar) simNetBar.style.width = `${Math.min(95, Math.round(down / 2))}%`;
 
   if (simCostWall) simCostWall.textContent = `${wall} W`;
 }, 1800);
