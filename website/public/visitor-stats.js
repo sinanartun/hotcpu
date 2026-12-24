@@ -1,9 +1,8 @@
 // Google Analytics for the website and the leaderboard page. Nothing is loaded from Google and no
 // cookie is set until the visitor accepts. The leaderboard Worker loads this file from the website.
 (() => {
-  const MEASUREMENT_ID = '';
+  const MEASUREMENT_ID = 'G-TG31EJJ5L9';
   const CHOICE_KEY = 'stats-consent';
-  if (!MEASUREMENT_ID) return;
 
   // Storage can be blocked by the browser; the visitor is then asked again on the next page.
   const readChoice = () => {
