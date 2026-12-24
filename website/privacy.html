@@ -65,10 +65,11 @@
                     <h2>Information We Collect</h2>
                     <p>
                         Temperature readings, sensor data and application settings stay on your computer.
-                        HotCPU has no analytics, tracking or advertising.
+                        The HotCPU app has no analytics, tracking or advertising. This website uses Google Analytics only
+                        if you allow it, as described under <strong>Website Analytics</strong> below.
                     </p>
                     <p>
-                        We receive data from HotCPU only when you publish a benchmark score to the public leaderboard.
+                        We receive data from the app only when you publish a benchmark score to the public leaderboard.
                         What is sent is listed under <strong>Optional Leaderboard</strong> below.
                     </p>
                 </div>
@@ -151,6 +152,35 @@
                     </p>
                 </div>
 
+                <div class="privacy-section" id="website-analytics">
+                    <h2>Website Analytics</h2>
+                    <p>
+                        This website, including the leaderboard page, asks whether it may use Google Analytics to count
+                        visits. Nothing is loaded from Google and no Analytics cookie is set unless you click
+                        <strong>Accept</strong>. The HotCPU app does not use Google Analytics.
+                    </p>
+                    <p>If you accept, Google receives:</p>
+                    <ul>
+                        <li>The pages you open, the page you came from, and actions such as scrolling and clicks on
+                            links that leave this website</li>
+                        <li>Your browser, operating system, device type, screen size and language</li>
+                        <li>Your IP address, which Google Analytics uses to estimate your approximate location</li>
+                        <li>A random ID stored in cookies whose names start with <code>_ga</code>, which tells returning
+                            visitors from new ones. They expire 13 months after your last visit</li>
+                    </ul>
+                    <p>
+                        We use this only to see how the website is used. Google's advertising features are turned off.
+                        Google may process the data outside your country, including in the United States. See
+                        <a href="https://policies.google.com/technologies/partner-sites" target="_blank"
+                            rel="noopener">how Google uses this data</a>.
+                    </p>
+                    <p>
+                        Your answer is remembered in your browser. You can change it at any time with
+                        <strong>Cookie settings</strong> at the bottom of the page. If you decline after accepting, the
+                        Analytics cookies are deleted.
+                    </p>
+                </div>
+
                 <div class="privacy-section">
                     <h2>Third-Party Services</h2>
                     <p>
@@ -174,8 +204,8 @@
                 <div class="privacy-section">
                     <h2>Data Sharing</h2>
                     <p>
-                        We do not sell or trade your information. Apart from the public leaderboard and the hosting
-                        described above, we do not pass it on to anyone.
+                        We do not sell or trade your information. Apart from the public leaderboard, the hosting and,
+                        if you allow it, Google Analytics, all described above, we do not pass it on to anyone.
                     </p>
                 </div>
 
@@ -210,10 +240,11 @@
 
         <footer>
             <p>&copy; 2026 HotCPU Team. Licensed under MIT.</p>
-            <p><a href="/privacy.html">Privacy Policy</a></p>
+            <p><a href="/privacy.html">Privacy Policy</a> <a href="#" data-cookie-settings hidden>Cookie settings</a></p>
         </footer>
     </div>
     <script type="module" src="/src/main.js"></script>
+    <script defer src="/visitor-stats.js"></script>
 </body>
 
 </html>
