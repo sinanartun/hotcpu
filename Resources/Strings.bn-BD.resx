@@ -968,4 +968,22 @@ HotCPU স্কোর, সর্বোচ্চ তাপমাত্রা ও
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Store পৃষ্ঠা খুলুন</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU-তে একটি সমস্যা হয়েছে</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>HotCPU কি এখন থেকে এ ধরনের ত্রুটি স্বয়ংক্রিয়ভাবে ডেভেলপারের কাছে পাঠাতে পারে? প্রতিবেদনে ত্রুটির বার্তা, প্রোগ্রামের কোথায় তা ঘটেছে এবং HotCPU, Windows ও .NET-এর সংস্করণ থাকে। ফাইলের পথ ও আপনার ব্যবহারকারীর নাম আগে মুছে ফেলা হয়। আপনি যেকোনো সময় সেটিংসে এটি বদলাতে পারেন।</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>স্বয়ংক্রিয়ভাবে পাঠান</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>পাঠাবেন না</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>কী পাঠানো হয়?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>ত্রুটির প্রতিবেদন স্বয়ংক্রিয়ভাবে পাঠান</value>
+  </data>
 </root>

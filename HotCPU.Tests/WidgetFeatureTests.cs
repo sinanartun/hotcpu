@@ -180,7 +180,7 @@ namespace HotCPU.Tests
             ShowDiskWidget = true, WidgetHotkey = "Ctrl+Alt+H", ElectricityRatePerKwh = 0.31, Language = "tr-TR",
             TraySensorIds = { "/old/1" }, LogSensorIds = { "/old/2" }, LogPath = @"C:\Users\old\log.csv", LogEnabled = true,
             CpuWidgetX = 5000, CpuWidgetY = 1, DiskWidgetX = 9, DiskWidgetDiskId = "OLD|SERIAL", StartWithWindows = true,
-            BenchmarkUploadUrl = "https://example.com", Monitors = { new MonitorPowerEntry { Id = "OLDMON", Watts = 30 } },
+            BenchmarkUploadUrl = "https://example.com", SendErrorReports = true, ErrorReportsOffered = true, Monitors = { new MonitorPowerEntry { Id = "OLDMON", Watts = 30 } },
         };
 
         [Fact]
@@ -216,6 +216,7 @@ namespace HotCPU.Tests
             Assert.Empty(result.TraySensorIds);
             Assert.Equal("", result.BenchmarkUploadUrl);
             Assert.Empty(result.WidgetPositions);
+            Assert.False(result.SendErrorReports || result.ErrorReportsOffered);
         }
 
         [Fact]

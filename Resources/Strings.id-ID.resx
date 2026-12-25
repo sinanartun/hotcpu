@@ -1124,4 +1124,22 @@ HotCPU mencatat skor, suhu puncak, dan daya CPU secara otomatis.</value>
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Buka halaman Store</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU mengalami masalah</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Bolehkah HotCPU mulai sekarang mengirim kesalahan seperti ini secara otomatis kepada pengembangnya? Laporan berisi teks kesalahan, lokasi terjadinya di dalam program, serta versi HotCPU, Windows, dan .NET. Lokasi file dan nama pengguna Anda dihapus terlebih dahulu. Anda dapat mengubahnya kapan saja di Pengaturan.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Kirim otomatis</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Jangan kirim</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Apa yang dikirim?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Kirim laporan kesalahan secara otomatis</value>
+  </data>
 </root>

@@ -1124,6 +1124,24 @@ HotCPU speichert Punktzahl, Höchsttemperatur und CPU-Leistung automatisch.</val
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Store-Seite öffnen</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>In HotCPU ist ein Problem aufgetreten</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Darf HotCPU solche Fehler künftig automatisch an den Entwickler senden? Ein Bericht enthält den Fehlertext, die Stelle im Programm und die Versionen von HotCPU, Windows und .NET. Dateipfade und Ihr Benutzername werden vorher entfernt. Sie können dies jederzeit in den Einstellungen ändern.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Automatisch senden</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Nicht senden</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Was wird gesendet?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Fehlerberichte automatisch senden</value>
+  </data>
 </root>
 
 

@@ -32,6 +32,11 @@ const IMPLAUSIBLE_ERROR = "This score does not match the benchmark run, so it wa
 
 const TODAY_LIMIT = 10;
 
+// Error reports: only new kinds of errors need a row, so this is far more than HotCPU should ever cause.
+const MAX_ERROR_ROWS = 5000;
+// The privacy page promises this.
+const ERROR_RETENTION_DAYS = 180;
+
 const MAX_BODY_BYTES = 16384;
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -154,6 +159,46 @@ async function handleSubmitBenchmark(request, env) {
   console.log(JSON.stringify({ event: "benchmark_updated", cpuName, score, bestScore: newBest, rank }));
   return jsonResponse({ ok: true, updated: true, displayName: finalName, score, bestScore: newBest, runCount: newRunCount, rank, leaderboardUrl: "https://hotcpu.github.rocks/leaderboard" });
 }
+// Text with line breaks. Everything else that cannot be seen is taken out.
+function sanitizeLines(val, maxLen) {
+  if (typeof val !== "string") return "";
+  return val.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, "").trim().slice(0, maxLen);
+}
+// Errors from users who allowed it, see ErrorReporter.cs. The privacy page lists what is kept: nothing
+// about the sender, so do not add the IP address here or to the log.
+async function handleErrorReport(request, env) {
+  const { success } = await env.REPORT_LIMITER.limit({ key: request.headers.get("cf-connecting-ip") || "unknown" });
+  if (!success) return jsonResponse({ ok: false, error: "Too many reports" }, 429);
+  if (Number(request.headers.get("content-length") || 0) > MAX_BODY_BYTES) return jsonResponse({ ok: false, error: "Payload too large" }, 413);
+  const rawText = await request.text();
+  if (rawText.length > MAX_BODY_BYTES) return jsonResponse({ ok: false, error: "Payload too large" }, 413);
+  let body;
+  try { body = JSON.parse(rawText); } catch { return jsonResponse({ ok: false, error: "Invalid JSON payload" }, 400); }
+  const appVersion = sanitizeText(body?.appVersion, 32);
+  const area = sanitizeText(body?.area, 40);
+  const context = sanitizeText(body?.context, 300);
+  const errorType = sanitizeText(body?.errorType, 300);
+  const message = sanitizeLines(body?.message, 1500);
+  const stack = sanitizeLines(body?.stack, 6000);
+  if (!/^\d+(\.\d+){1,3}$/.test(appVersion) || !area || !/^[A-Za-z_]/.test(errorType)) return jsonResponse({ ok: false, error: "Invalid report" }, 400);
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode([appVersion, area, errorType, stack || context].join("\n")));
+  const id = [...new Uint8Array(digest)].slice(0, 16).map((x) => x.toString(16).padStart(2, "0")).join("");
+  const now = new Date();
+  const oldest = new Date(now.getTime() - ERROR_RETENTION_DAYS * 86400000).toISOString();
+  await env.DB.prepare("DELETE FROM error_reports WHERE last_seen < ?").bind(oldest).run();
+  const windowsVersion = sanitizeText(body.windowsVersion, 32);
+  const runtimeVersion = sanitizeText(body.runtimeVersion, 32);
+  const updated = await env.DB.prepare("UPDATE error_reports SET report_count = report_count + 1, last_seen = ?, context = ?, message = ?, windows_version = ?, runtime_version = ? WHERE id = ?")
+    .bind(now.toISOString(), context, message, windowsVersion, runtimeVersion, id).run();
+  if (!updated.meta.changes) {
+    const row = await env.DB.prepare("SELECT COUNT(*) AS total FROM error_reports").first();
+    if (Number(row?.total ?? 0) >= MAX_ERROR_ROWS) return jsonResponse({ ok: false, error: "No room for new reports" }, 503);
+    // Two first reports of the same error can arrive together.
+    await env.DB.prepare("INSERT INTO error_reports (id, app_version, area, context, error_type, message, stack, windows_version, runtime_version, report_count, first_seen, last_seen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?) ON CONFLICT(id) DO UPDATE SET report_count = report_count + 1, last_seen = excluded.last_seen")
+      .bind(id, appVersion, area, context, errorType, message, stack, windowsVersion, runtimeVersion, now.toISOString(), now.toISOString()).run();
+  }
+  return jsonResponse({ ok: true }, 201);
+}
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -165,6 +210,7 @@ export default {
       }
       if (path === "/api/benchmarks" && request.method === "GET") return await handleListBenchmarks(env.DB, url);
       if (path === "/api/benchmarks" && request.method === "POST") return await handleSubmitBenchmark(request, env);
+      if (path === "/api/errors" && request.method === "POST") return await handleErrorReport(request, env);
       if (path.startsWith("/api/machines/") && request.method === "GET") return await handleGetMachine(env.DB, decodeURIComponent(path.slice("/api/machines/".length)));
       return jsonResponse({ ok: false, error: "Not found" }, 404);
     } catch (err) {

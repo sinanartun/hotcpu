@@ -1124,4 +1124,22 @@ HotCPU legt je score, piektemperatuur en CPU-vermogen automatisch vast.</value>
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Store-pagina openen</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>Er is een probleem opgetreden in HotCPU</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Mag HotCPU dit soort fouten voortaan automatisch naar de ontwikkelaar sturen? Een rapport bevat de fouttekst, de plek in het programma en de versies van HotCPU, Windows en .NET. Bestandspaden en je gebruikersnaam worden eerst verwijderd. Je kunt dit altijd wijzigen in Instellingen.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Automatisch verzenden</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Niet verzenden</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Wat wordt er verzonden?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Foutrapporten automatisch verzenden</value>
+  </data>
 </root>

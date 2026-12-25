@@ -1124,4 +1124,22 @@ HotCPU اسکور، زیادہ سے زیادہ درجہ حرارت اور CPU پ
   <data name="Update_OpenStore" xml:space="preserve">
     <value>اسٹور کا صفحہ کھولیں</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU میں ایک مسئلہ پیش آیا</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>کیا HotCPU آئندہ ایسی خرابیاں خودکار طور پر اپنے ڈویلپر کو بھیج سکتا ہے؟ رپورٹ میں خرابی کا متن، پروگرام میں اس کی جگہ، اور HotCPU، Windows اور ‎.NET کے ورژن شامل ہوتے ہیں۔ فائلوں کے راستے اور آپ کا صارف نام پہلے ہٹا دیے جاتے ہیں۔ آپ اسے کسی بھی وقت ترتیبات میں بدل سکتے ہیں۔</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>خودکار طور پر بھیجیں</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>نہ بھیجیں</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>کیا بھیجا جاتا ہے؟</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>خرابی کی رپورٹیں خودکار طور پر بھیجیں</value>
+  </data>
 </root>

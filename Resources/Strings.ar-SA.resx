@@ -1124,6 +1124,24 @@
   <data name="Update_OpenStore" xml:space="preserve">
     <value>فتح صفحة المتجر</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>واجه HotCPU مشكلة</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>هل تسمح بأن يرسل HotCPU أخطاء كهذه تلقائيًا إلى المطوّر من الآن فصاعدًا؟ يحتوي التقرير على نص الخطأ وموضع حدوثه في البرنامج وإصدارات HotCPU وWindows و‎.NET. تُزال مسارات الملفات واسم المستخدم أولًا. يمكنك تغيير ذلك من الإعدادات في أي وقت.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>إرسال تلقائي</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>عدم الإرسال</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>ما الذي يُرسَل؟</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>إرسال تقارير الأخطاء تلقائيًا</value>
+  </data>
 </root>
 
 

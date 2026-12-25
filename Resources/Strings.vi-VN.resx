@@ -1124,4 +1124,22 @@ HotCPU sẽ tự ghi lại điểm, nhiệt độ cao nhất và công suất CP
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Mở trang Store</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU đã gặp sự cố</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Từ nay HotCPU có thể tự động gửi các lỗi như thế này cho nhà phát triển không? Báo cáo gồm nội dung lỗi, vị trí xảy ra trong chương trình và phiên bản của HotCPU, Windows và .NET. Đường dẫn tệp và tên người dùng của bạn được xóa trước khi gửi. Bạn có thể thay đổi điều này trong Cài đặt bất cứ lúc nào.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Tự động gửi</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Không gửi</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Những gì được gửi?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Tự động gửi báo cáo lỗi</value>
+  </data>
 </root>

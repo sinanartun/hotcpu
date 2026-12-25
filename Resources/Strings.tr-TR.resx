@@ -1124,6 +1124,24 @@ HotCPU skorunuzu, en yüksek sıcaklığı ve CPU gücünü otomatik kaydeder.</
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Mağaza sayfasını aç</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU bir sorunla karşılaştı</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>HotCPU bundan sonra bu tür hataları geliştiricisine otomatik olarak gönderebilir mi? Raporda hata metni, hatanın programın neresinde oluştuğu ve HotCPU, Windows ile .NET sürümleri bulunur. Dosya yolları ve kullanıcı adınız önceden silinir. Bunu istediğiniz zaman Ayarlar'dan değiştirebilirsiniz.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Otomatik gönder</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Gönderme</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Ne gönderilir?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Hata raporlarını otomatik gönder</value>
+  </data>
 </root>
 
 

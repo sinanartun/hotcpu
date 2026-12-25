@@ -207,6 +207,11 @@ namespace HotCPU
         /// <summary>The newer version that the user was told about; the window does not come again for it.</summary>
         public string? OfferedUpdate { get; set; }
 
+        /// <summary>The user allows HotCPU to send the errors it catches (see <see cref="ErrorReporter"/>).</summary>
+        public bool SendErrorReports { get; set; } = false;
+        /// <summary>The user was asked about it; the window does not come again.</summary>
+        public bool ErrorReportsOffered { get; set; } = false;
+
         private string WidgetStyleKey => DesktopWidgetForm.ParseStyle(WidgetStyle).ToString();
 
         /// <summary>

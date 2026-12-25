@@ -1124,4 +1124,22 @@ HotCPU sparar poäng, högsta temperatur och CPU-effekt automatiskt.</value>
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Öppna Store-sidan</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>Ett problem uppstod i HotCPU</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Får HotCPU i fortsättningen skicka sådana här fel automatiskt till utvecklaren? En rapport innehåller feltexten, var i programmet felet uppstod och versionerna av HotCPU, Windows och .NET. Filsökvägar och ditt användarnamn tas bort först. Du kan när som helst ändra detta i Inställningar.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Skicka automatiskt</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Skicka inte</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Vad skickas?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Skicka felrapporter automatiskt</value>
+  </data>
 </root>

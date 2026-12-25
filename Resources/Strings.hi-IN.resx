@@ -968,6 +968,24 @@ HotCPU स्कोर, अधिकतम तापमान और CPU पा�
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Store पेज खोलें</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU में एक समस्या आई</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>क्या HotCPU अब से ऐसी त्रुटियाँ अपने डेवलपर को अपने-आप भेज सकता है? रिपोर्ट में त्रुटि का पाठ, प्रोग्राम में उसकी जगह और HotCPU, Windows तथा .NET के संस्करण होते हैं। फ़ाइल पथ और आपका उपयोगकर्ता नाम पहले हटा दिए जाते हैं। आप इसे सेटिंग्स में कभी भी बदल सकते हैं।</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>अपने-आप भेजें</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>न भेजें</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>क्या भेजा जाता है?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>त्रुटि रिपोर्ट अपने-आप भेजें</value>
+  </data>
 </root>
 
 

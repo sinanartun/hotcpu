@@ -1124,4 +1124,22 @@ HotCPU automatycznie zapisze wynik, najwyższą temperaturę i moc CPU.</value>
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Otwórz stronę w Store</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>W HotCPU wystąpił problem</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Czy HotCPU może od teraz automatycznie wysyłać takie błędy do twórcy programu? Raport zawiera treść błędu, miejsce w programie oraz wersje HotCPU, Windows i .NET. Ścieżki plików i nazwa użytkownika są wcześniej usuwane. Możesz to w każdej chwili zmienić w Ustawieniach.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Wysyłaj automatycznie</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Nie wysyłaj</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Co jest wysyłane?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Automatycznie wysyłaj raporty o błędach</value>
+  </data>
 </root>

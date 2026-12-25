@@ -968,4 +968,22 @@ HotCPU स्कोअर, कमाल तापमान आणि CPU पॉ�
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Store पृष्ठ उघडा</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU मध्ये एक समस्या आली</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>HotCPU यापुढे अशा त्रुटी आपोआप त्याच्या डेव्हलपरला पाठवू शकतो का? अहवालात त्रुटीचा मजकूर, प्रोग्राममध्ये ती कुठे आली आणि HotCPU, Windows व .NET च्या आवृत्त्या असतात. फाइलचे मार्ग आणि तुमचे वापरकर्ता नाव आधी काढून टाकले जाते. तुम्ही हे सेटिंग्जमध्ये कधीही बदलू शकता.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>आपोआप पाठवा</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>पाठवू नका</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>काय पाठवले जाते?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>त्रुटी अहवाल आपोआप पाठवा</value>
+  </data>
 </root>

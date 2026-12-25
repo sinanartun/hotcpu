@@ -1124,4 +1124,22 @@ HotCPU itarekodi alama, halijoto ya juu zaidi na nguvu ya CPU yenyewe.</value>
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Fungua ukurasa wa Store</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU imepata tatizo</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Je, HotCPU inaweza kuanzia sasa kutuma hitilafu kama hii kiotomatiki kwa msanidi wake? Ripoti ina maandishi ya hitilafu, mahali ilipotokea ndani ya programu, na matoleo ya HotCPU, Windows na .NET. Njia za faili na jina lako la mtumiaji huondolewa kwanza. Unaweza kubadilisha hili wakati wowote kwenye Mipangilio.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Tuma kiotomatiki</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Usitume</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Nini hutumwa?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Tuma ripoti za hitilafu kiotomatiki</value>
+  </data>
 </root>

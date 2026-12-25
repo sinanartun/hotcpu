@@ -33,3 +33,21 @@ CREATE TABLE IF NOT EXISTS benchmarks_raytrace_v5 (
   keyboard TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS idx_benchmarks_raytrace_v5_best_score ON benchmarks_raytrace_v5(best_score DESC);
+
+-- Errors that HotCPU sends when the user allowed it. One row for each distinct error and version.
+CREATE TABLE IF NOT EXISTS error_reports (
+  id TEXT PRIMARY KEY,
+  app_version TEXT NOT NULL,
+  area TEXT NOT NULL,
+  context TEXT NOT NULL,
+  error_type TEXT NOT NULL,
+  message TEXT NOT NULL,
+  stack TEXT NOT NULL,
+  -- Of the latest report.
+  windows_version TEXT NOT NULL,
+  runtime_version TEXT NOT NULL,
+  report_count INTEGER NOT NULL,
+  first_seen TEXT NOT NULL,
+  last_seen TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_error_reports_last_seen ON error_reports(last_seen);

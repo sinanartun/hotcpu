@@ -48,7 +48,7 @@
         <main class="privacy-page">
             <section class="privacy-content">
                 <h1>Privacy Policy</h1>
-                <p class="last-updated">Last Updated: December 24, 2026</p>
+                <p class="last-updated">Last Updated: December 25, 2026</p>
 
                 <div class="privacy-section">
                     <h2>Overview</h2>
@@ -69,8 +69,9 @@
                         if you allow it, as described under <strong>Website Analytics</strong> below.
                     </p>
                     <p>
-                        We receive data from the app only when you publish a benchmark score to the public leaderboard.
-                        What is sent is listed under <strong>Optional Leaderboard</strong> below.
+                        We receive data from the app only when you publish a benchmark score to the public leaderboard,
+                        or, in versions after 1.14, if you allow it to send error reports. What is sent is listed under
+                        <strong>Optional Leaderboard</strong> and <strong>Optional Error Reports</strong> below.
                     </p>
                 </div>
 
@@ -152,6 +153,32 @@
                     </p>
                 </div>
 
+                <div class="privacy-section" id="error-reports">
+                    <h2>Optional Error Reports</h2>
+                    <p>
+                        This applies to HotCPU versions after 1.14. Error reports are off until you allow them. HotCPU
+                        asks once, after an error happened, and you can change your answer at any time in
+                        <strong>Settings &gt; General</strong>. If you allow them, HotCPU sends errors that it catches to
+                        <code>https://hotcpu.github.rocks</code> without asking again, including the ones that led to the
+                        question. A report contains:
+                    </p>
+                    <ul>
+                        <li>The type and text of the error, and what HotCPU was doing, for example saving settings</li>
+                        <li>The names of the program functions that were running (the stack trace)</li>
+                        <li>The versions of HotCPU, Windows and .NET</li>
+                    </ul>
+                    <p>
+                        Before sending, HotCPU removes file and folder paths, email addresses, your Windows user name and
+                        the name of your computer. A report contains no machine ID, sensor readings, settings or display
+                        name, so we cannot tell which reports come from the same person. An error text can come from
+                        Windows or a driver, so we cannot promise that it never contains anything else.
+                    </p>
+                    <p>
+                        The same error is sent at most once a day, and at most 10 reports a day. Reports are not public. We use them
+                        only to find and fix errors, and delete an error 180 days after its last report.
+                    </p>
+                </div>
+
                 <div class="privacy-section" id="website-analytics">
                     <h2>Website Analytics</h2>
                     <p>
@@ -185,7 +212,7 @@
                     <h2>Third-Party Services</h2>
                     <p>
                         This website and the leaderboard are hosted by Cloudflare, which processes your IP address to
-                        deliver them, as with any website, and to limit how many scores can be sent in a short time. If you choose to install the optional PawnIO driver, HotCPU
+                        deliver them, as with any website, and to limit how many scores and error reports can be sent in a short time. If you choose to install the optional PawnIO driver, HotCPU
                         downloads it from GitHub.
                     </p>
                     <p>

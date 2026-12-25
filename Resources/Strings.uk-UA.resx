@@ -1124,4 +1124,22 @@ HotCPU сам збереже результат, максимальну темп
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Відкрити сторінку в Store</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>У HotCPU сталася помилка</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Дозволити HotCPU надалі автоматично надсилати такі помилки розробнику? Звіт містить текст помилки, місце в програмі, де вона сталася, і версії HotCPU, Windows та .NET. Шляхи до файлів та ім'я користувача попередньо вилучаються. Це можна будь-коли змінити в налаштуваннях.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Надсилати автоматично</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Не надсилати</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Що надсилається?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Автоматично надсилати звіти про помилки</value>
+  </data>
 </root>

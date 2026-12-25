@@ -10,6 +10,9 @@ namespace HotCPU
     /// <c>%LOCALAPPDATA%\HotCPU\hotcpu-debug.log</c> so it survives app
     /// restarts and doesn't need admin to read.
     ///
+    /// Errors with an exception also go to <see cref="ErrorReporter"/>, which
+    /// sends them only when the user allowed it.
+    ///
     /// Thread-safe: a single mutex serializes writes across the app domain.
     /// Intentionally minimal - this is a throwaway diagnostic aid, not
     /// structured telemetry.
@@ -26,7 +29,10 @@ namespace HotCPU
         public static void Error(string category, string message, Exception? ex = null)
         {
             if (ex != null)
+            {
                 Write("ERROR", category, $"{message} :: {ex.GetType().Name}: {ex.Message}");
+                ErrorReporter.Current?.Add(category, message, ex);
+            }
             else
                 Write("ERROR", category, message);
         }

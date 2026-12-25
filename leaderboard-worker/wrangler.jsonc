@@ -18,7 +18,9 @@
   ],
   // Scores one IP address can send per minute. A benchmark run takes 30 seconds.
   "ratelimits": [
-    { "name": "SUBMIT_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }
+    { "name": "SUBMIT_LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
+    // Error reports. One PC sends at most 10 a day.
+    { "name": "REPORT_LIMITER", "namespace_id": "1002", "simple": { "limit": 10, "period": 60 } }
   ],
   // The website itself is served by Cloudflare Pages; only these paths belong to the Worker.
   // A custom domain here would take over the whole site.

@@ -968,4 +968,22 @@ HotCPU மதிப்பெண், உச்ச வெப்பநிலை, CP
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Store பக்கத்தைத் திற</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU இல் ஒரு சிக்கல் ஏற்பட்டது</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>இனி இதுபோன்ற பிழைகளை HotCPU தானாகவே அதன் உருவாக்குநருக்கு அனுப்பலாமா? அறிக்கையில் பிழையின் உரை, நிரலில் அது நிகழ்ந்த இடம், HotCPU, Windows மற்றும் .NET பதிப்புகள் இருக்கும். கோப்புப் பாதைகளும் உங்கள் பயனர் பெயரும் முதலில் நீக்கப்படும். இதை அமைப்புகளில் எப்போது வேண்டுமானாலும் மாற்றலாம்.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>தானாக அனுப்பு</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>அனுப்ப வேண்டாம்</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>என்ன அனுப்பப்படுகிறது?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>பிழை அறிக்கைகளைத் தானாக அனுப்பு</value>
+  </data>
 </root>

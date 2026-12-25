@@ -1124,4 +1124,22 @@ HotCPU automaticky uloží skóre, nejvyšší teplotu a výkon CPU.</value>
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Otevřít stránku ve Storu</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>V HotCPU došlo k problému</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Smí HotCPU odteď takové chyby automaticky odesílat vývojáři? Hlášení obsahuje text chyby, místo v programu a verze HotCPU, Windows a .NET. Cesty k souborům a vaše uživatelské jméno se předem odstraní. V Nastavení to můžete kdykoli změnit.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Odesílat automaticky</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Neodesílat</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Co se odesílá?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Automaticky odesílat hlášení o chybách</value>
+  </data>
 </root>

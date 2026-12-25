@@ -968,4 +968,22 @@ HotCPU స్కోరు, గరిష్ఠ ఉష్ణోగ్రత, CPU �
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Store పేజీని తెరువు</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU లో ఒక సమస్య ఏర్పడింది</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>ఇకపై ఇలాంటి లోపాలను HotCPU దాని డెవలపర్‌కు ఆటోమేటిక్‌గా పంపవచ్చా? నివేదికలో లోపం వచనం, ప్రోగ్రామ్‌లో అది జరిగిన చోటు, HotCPU, Windows మరియు .NET వెర్షన్‌లు ఉంటాయి. ఫైల్ మార్గాలు మరియు మీ వినియోగదారు పేరు ముందుగా తొలగించబడతాయి. మీరు దీన్ని సెట్టింగ్‌లలో ఎప్పుడైనా మార్చవచ్చు.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>ఆటోమేటిక్‌గా పంపు</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>పంపవద్దు</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>ఏమి పంపబడుతుంది?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>లోప నివేదికలను ఆటోమేటిక్‌గా పంపు</value>
+  </data>
 </root>

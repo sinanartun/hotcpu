@@ -968,4 +968,22 @@ HotCPU ਸਕੋਰ, ਵੱਧ ਤੋਂ ਵੱਧ ਤਾਪਮਾਨ ਅਤੇ 
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Store ਪੰਨਾ ਖੋਲ੍ਹੋ</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU ਵਿੱਚ ਇੱਕ ਸਮੱਸਿਆ ਆਈ</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>ਕੀ HotCPU ਹੁਣ ਤੋਂ ਅਜਿਹੀਆਂ ਗਲਤੀਆਂ ਆਪਣੇ ਡਿਵੈਲਪਰ ਨੂੰ ਆਪਣੇ-ਆਪ ਭੇਜ ਸਕਦਾ ਹੈ? ਰਿਪੋਰਟ ਵਿੱਚ ਗਲਤੀ ਦਾ ਪਾਠ, ਪ੍ਰੋਗਰਾਮ ਵਿੱਚ ਉਸਦੀ ਥਾਂ ਅਤੇ HotCPU, Windows ਤੇ .NET ਦੇ ਵਰਜਨ ਹੁੰਦੇ ਹਨ। ਫਾਈਲਾਂ ਦੇ ਪਾਥ ਅਤੇ ਤੁਹਾਡਾ ਵਰਤੋਂਕਾਰ ਨਾਮ ਪਹਿਲਾਂ ਹਟਾ ਦਿੱਤੇ ਜਾਂਦੇ ਹਨ। ਤੁਸੀਂ ਇਸਨੂੰ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਕਦੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹੋ।</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>ਆਪਣੇ-ਆਪ ਭੇਜੋ</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>ਨਾ ਭੇਜੋ</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>ਕੀ ਭੇਜਿਆ ਜਾਂਦਾ ਹੈ?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>ਗਲਤੀ ਰਿਪੋਰਟਾਂ ਆਪਣੇ-ਆਪ ਭੇਜੋ</value>
+  </data>
 </root>

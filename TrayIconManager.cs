@@ -47,6 +47,7 @@ namespace HotCPU
         private readonly System.Windows.Forms.Timer _updateTimer = new() { Interval = 60_000 };
         private readonly UpdateReminder _updates;
         private UpdateForm? _updateForm;
+        private ErrorReportForm? _errorReportForm;
 
         public TrayIconManager(TemperatureService temperatureService, LoggerService loggerService, AppSettings settings, Action exitAction, Func<Task> startSensors)
         {
@@ -97,6 +98,8 @@ namespace HotCPU
             {
                 try { await _updates.TickAsync(DateTime.UtcNow); }
                 catch (Exception ex) { DebugLog.Error("Update", "Showing the update failed", ex); }
+                try { AskAboutErrorReports(); }
+                catch (Exception ex) { DebugLog.Error("Report", "Asking about error reports failed", ex); }
             };
             _updateTimer.Start();
         }
@@ -114,6 +117,17 @@ namespace HotCPU
             using var scaling = Helpers.ScalingScope.MainMonitor();
             _updateForm = new UpdateForm(Helpers.ThemeHelper.GetTheme(_settings), StoreUpdates.OpenProductPage);
             _updateForm.Show();
+        }
+
+        /// <summary>Only after an error, and never over a game, a video or another window of HotCPU.</summary>
+        private void AskAboutErrorReports()
+        {
+            if (ErrorReporter.Current is not { NeedsPermission: true } reporter) return;
+            if (_disposed || _errorReportForm is { IsDisposed: false } || _updateForm is { IsDisposed: false } || _driverSetupForm != null
+                || _settingsWindow.Current != null || Helpers.FullscreenDetector.IsFullscreenAppActive()) return;
+            using var scaling = Helpers.ScalingScope.MainMonitor();
+            _errorReportForm = new ErrorReportForm(Helpers.ThemeHelper.GetTheme(_settings), reporter.Answer);
+            _errorReportForm.Show();
         }
 
         /// <summary>One kind of desktop widget: its setting, its window and its menu item.</summary>
@@ -1085,6 +1099,7 @@ namespace HotCPU
             _displayChangeTimer.Dispose();
             _updateTimer.Dispose();
             _updateForm?.Dispose();
+            _errorReportForm?.Dispose();
             
             // Dispose all icons - unsubscribe events first
             foreach (var icon in _notifyIcons.Values)

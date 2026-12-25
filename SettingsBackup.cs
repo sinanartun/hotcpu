@@ -35,6 +35,8 @@ namespace HotCPU
             nameof(AppSettings.StartWithWindows), nameof(AppSettings.AutoElevateAtStartup),
             nameof(AppSettings.DriverSetupOffered),
             nameof(AppSettings.LastUpdateCheckUtc), nameof(AppSettings.OfferedUpdate),
+            // A permission counts only on the PC where the user gave it.
+            nameof(AppSettings.SendErrorReports), nameof(AppSettings.ErrorReportsOffered),
             // A file from someone else must not redirect the benchmark results.
             nameof(AppSettings.BenchmarkUploadUrl),
         };

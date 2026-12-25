@@ -5,13 +5,47 @@ using HotCPU.Localization;
 namespace HotCPU
 {
     /// <summary>Tells that the Store has a newer version and leads to it.</summary>
-    internal sealed class UpdateForm : Form
+    internal sealed class UpdateForm : NoticeForm
+    {
+        public UpdateForm(AppTheme theme, Action openStore) : base(theme,
+            LocalizationService.GetString("Update_Title"), LocalizationService.Format("Update_Text", AppVersion.Display),
+            LocalizationService.GetString("Update_Button"), LocalizationService.GetString("Setup_NotNow"))
+        {
+            Accepted += openStore;
+            AcceptButton = AcceptChoice;
+        }
+    }
+
+    /// <summary>
+    /// Asks once whether errors may be sent from now on. Closing the window means no, and the
+    /// Enter key does not choose: permission has to be given on purpose.
+    /// </summary>
+    internal sealed class ErrorReportForm : NoticeForm
+    {
+        public ErrorReportForm(AppTheme theme, Action<bool> answer) : base(theme,
+            LocalizationService.GetString("ErrorReport_Title"), LocalizationService.GetString("ErrorReport_Text"),
+            LocalizationService.GetString("ErrorReport_Allow"), LocalizationService.GetString("ErrorReport_Decline"),
+            LocalizationService.GetString("ErrorReport_Details"), ErrorReportClient.OpenDetails)
+        {
+            bool allowed = false;
+            Accepted += () => allowed = true;
+            // Not when Windows shuts down or HotCPU ends: that is no answer.
+            FormClosed += (_, e) => { if (e.CloseReason is CloseReason.UserClosing or CloseReason.None) answer(allowed); };
+        }
+    }
+
+    /// <summary>A small window with a heading, a text and two buttons, in front of the other windows.</summary>
+    internal abstract class NoticeForm : Form
     {
         private const int TextWidth = 380;
         private readonly AppTheme _theme;
         private readonly Font _headingFont;
 
-        public UpdateForm(AppTheme theme, Action openStore)
+        protected event Action? Accepted;
+        protected Button AcceptChoice { get; }
+
+        protected NoticeForm(AppTheme theme, string headingText, string bodyText, string acceptText, string declineText,
+            string? linkText = null, Action? openLink = null)
         {
             _theme = theme;
             SuspendLayout();
@@ -39,17 +73,17 @@ namespace HotCPU
                 Margin = new Padding(0, 0, 0, Px(space)),
                 UseMnemonic = false,
             };
-            var heading = AddText(LocalizationService.GetString("Update_Title"), 10);
+            var heading = AddText(headingText, 10);
             heading.Font = _headingFont;
-            var text = AddText(LocalizationService.Format("Update_Text", AppVersion.Display), 10);
+            var text = AddText(bodyText, 10);
 
-            var update = CreateButton(LocalizationService.GetString("Update_Button"));
+            var update = AcceptChoice = CreateButton(acceptText);
             update.BackColor = theme.Accent;
             update.ForeColor = theme.Accent.GetBrightness() > 0.55f ? Color.FromArgb(20, 20, 20) : Color.White;
             update.FlatAppearance.BorderSize = 0;
-            update.Click += (_, _) => { openStore(); Close(); };
+            update.Click += (_, _) => { Accepted?.Invoke(); Close(); };
 
-            var later = CreateButton(LocalizationService.GetString("Setup_NotNow"));
+            var later = CreateButton(declineText);
             later.BackColor = theme.Surface;
             later.ForeColor = theme.Text;
             later.FlatAppearance.BorderColor = theme.Border;
@@ -78,12 +112,26 @@ namespace HotCPU
             layout.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, Px(TextWidth)));
             layout.Controls.Add(heading);
             layout.Controls.Add(text);
+            if (linkText != null)
+            {
+                var link = new LinkLabel
+                {
+                    Text = linkText,
+                    AutoSize = true,
+                    MaximumSize = new Size(Px(TextWidth), 0),
+                    LinkColor = theme.Accent,
+                    ActiveLinkColor = theme.Accent,
+                    Margin = new Padding(0, 0, 0, Px(10)),
+                    UseMnemonic = false,
+                };
+                link.LinkClicked += (_, _) => openLink?.Invoke();
+                layout.Controls.Add(link);
+            }
             layout.Controls.Add(buttons);
             Controls.Add(layout);
 
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            AcceptButton = update;
             CancelButton = later;
             ResumeLayout(true);
         }

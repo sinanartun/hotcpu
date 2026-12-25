@@ -1124,4 +1124,22 @@ HotCPU امتیاز، بیشینه دما و توان CPU را خودکار ثب
   <data name="Update_OpenStore" xml:space="preserve">
     <value>باز کردن صفحهٔ فروشگاه</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>مشکلی در HotCPU پیش آمد</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>آیا HotCPU اجازه دارد از این پس خطاهایی مانند این را به‌طور خودکار برای سازنده‌اش بفرستد؟ گزارش شامل متن خطا، محل رخ دادن آن در برنامه و نسخه‌های HotCPU، Windows و ‎.NET است. مسیر فایل‌ها و نام کاربری شما پیش از ارسال حذف می‌شود. هر زمان بخواهید می‌توانید این را در تنظیمات تغییر دهید.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>ارسال خودکار</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>ارسال نشود</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>چه چیزی ارسال می‌شود؟</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>ارسال خودکار گزارش خطاها</value>
+  </data>
 </root>

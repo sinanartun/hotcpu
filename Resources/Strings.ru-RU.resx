@@ -1124,6 +1124,24 @@ HotCPU сам сохранит результат, максимальную те
   <data name="Update_OpenStore" xml:space="preserve">
     <value>Открыть страницу в Store</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>В HotCPU возникла ошибка</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Разрешить HotCPU в дальнейшем автоматически отправлять такие ошибки разработчику? Отчёт содержит текст ошибки, место в программе, где она произошла, и версии HotCPU, Windows и .NET. Пути к файлам и имя пользователя предварительно удаляются. Это можно изменить в настройках в любое время.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Отправлять автоматически</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Не отправлять</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Что отправляется?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Автоматически отправлять отчёты об ошибках</value>
+  </data>
 </root>
 
 

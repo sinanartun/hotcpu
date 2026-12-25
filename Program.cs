@@ -66,13 +66,18 @@ namespace HotCPU
             AppSettings settings = AppSettings.Load();
             ApplyCulture(settings);
             TemperatureFormat.Apply(settings);
+            ErrorReporter.Start(settings);
 
             // Global Exception Handling — managed exceptions only. Native AVs
             // from LibreHardwareMonitor / NvAPI still tear down the process,
             // which is why those libraries are also hardened separately.
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
             HandleUiExceptions();
-            AppDomain.CurrentDomain.UnhandledException += (s, e) => HandleException(e.ExceptionObject as Exception, "AppDomain");
+            AppDomain.CurrentDomain.UnhandledException += (s, e) => 
+            {
+                HandleException(e.ExceptionObject as Exception, "AppDomain");
+                ErrorReporter.Current?.Flush(TimeSpan.FromSeconds(3)); // HotCPU ends after this.
+            };
             TaskScheduler.UnobservedTaskException += (s, e) =>
             {
                 HandleException(e.Exception, "Task");
@@ -119,6 +124,7 @@ namespace HotCPU
                         MessageBoxIcon.Error);
                 }
                 catch { /* ignore */ }
+                ErrorReporter.Current?.Flush(TimeSpan.FromSeconds(3));
             }
             finally
             {
@@ -316,7 +322,7 @@ namespace HotCPU
 
                 string message = $"[{DateTime.Now}] [{source}] Critical Error: {ex}\n\n";
                 File.AppendAllText(path, message);
-                DebugLog.Error("Fatal", $"{source}: {ex.Message}", ex);
+                DebugLog.Error("Fatal", source, ex);
             }
             catch 
             {

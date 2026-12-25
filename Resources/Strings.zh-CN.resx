@@ -1124,6 +1124,24 @@ HotCPU 会自动记录分数、最高温度和 CPU 功耗。</value>
   <data name="Update_OpenStore" xml:space="preserve">
     <value>打开商店页面</value>
   </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU 遇到了问题</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>今后是否允许 HotCPU 自动将此类错误发送给开发者？报告包含错误文本、错误在程序中发生的位置，以及 HotCPU、Windows 和 .NET 的版本。发送前会删除文件路径和您的用户名。您可以随时在设置中更改。</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>自动发送</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>不发送</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>会发送哪些内容？</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>自动发送错误报告</value>
+  </data>
 </root>
 
 

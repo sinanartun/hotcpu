@@ -169,6 +169,8 @@ namespace HotCPU
         private bool _origUseFahrenheit;
         private CheckBox _startWithWindowsCheck = null!;
         private CheckBox _checkForUpdatesCheck = null!;
+        private CheckBox _sendErrorReportsCheck = null!;
+        private LinkLabel _errorReportDetails = null!;
         private Button _checkNowButton = null!;
         private LinkLabel _updateStatus = null!;
         private CheckBox _showTrayTempCheck = null!;
@@ -1345,6 +1347,20 @@ namespace HotCPU
             _updateStatus.LinkClicked += (_, _) => StoreUpdates.OpenProductPage();
             page.Controls.Add(_updateStatus);
             y += 42;
+
+            _sendErrorReportsCheck = new CheckBox
+            {
+                Text = S("SettingsForm_General_SendErrorReports"),
+                Location = new Point(x, y),
+                AutoSize = true,
+                UseVisualStyleBackColor = true
+            };
+            page.Controls.Add(_sendErrorReportsCheck);
+            y += 25;
+            _errorReportDetails = new LinkLabel { Text = S("ErrorReport_Details"), Location = new Point(x + 16, y), AutoSize = true, UseMnemonic = false };
+            _errorReportDetails.LinkClicked += (_, _) => ErrorReportClient.OpenDetails();
+            page.Controls.Add(_errorReportDetails);
+            y += 32;
 
             page.Controls.Add(new Label { Text = S("SettingsForm_Backup_Title"), Font = BoldUiFont, Location = new Point(x, y), AutoSize = true });
             y += 24;
@@ -2710,6 +2726,7 @@ namespace HotCPU
                 _settings.Language = selectedLanguage.CultureCode;
             }
             _settings.CheckForUpdates = _checkForUpdatesCheck.Checked;
+            _settings.SendErrorReports = _sendErrorReportsCheck.Checked;
         }
 
         private void PopulateLanguageCombo()
@@ -2786,6 +2803,7 @@ namespace HotCPU
 
             _startWithWindowsCheck.Checked = _settings.StartWithWindows;
             _checkForUpdatesCheck.Checked = _settings.CheckForUpdates;
+            _sendErrorReportsCheck.Checked = _settings.SendErrorReports;
             _showTrayTempCheck.Checked = _settings.ShowTrayIconTemperature;
             _benchmarkDashboard.DisplayName = _settings.BenchmarkDisplayName ?? "";
 
@@ -3052,6 +3070,7 @@ namespace HotCPU
 
             _settings.StartWithWindows = _startWithWindowsCheck.Checked;
             _settings.CheckForUpdates = _checkForUpdatesCheck.Checked;
+            _settings.SendErrorReports = _sendErrorReportsCheck.Checked;
             _settings.ShowTrayIconTemperature = _showTrayTempCheck.Checked;
             _settings.BenchmarkDisplayName = _benchmarkDashboard.DisplayName;
             _settings.UseGradientColors = _useGradientCheck.Checked;

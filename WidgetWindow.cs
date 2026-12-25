@@ -85,7 +85,7 @@ namespace HotCPU
         private void OnPaintFailed(Exception ex)
         {
             // Animations paint 60 times a second: log the first failure only.
-            if (!_paintFailed) DebugLog.Error("Widget", $"Drawing {GetType().Name} failed; trying again\n{ex}");
+            if (!_paintFailed) DebugLog.Error("Widget", $"Drawing {GetType().Name} failed; trying again\n{ex}", ex);
             _paintFailed = true;
             try { _paintRetry.Start(); }
             catch (Exception) { } // No timer either; the next reading draws the widget.
