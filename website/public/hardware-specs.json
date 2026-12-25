@@ -149,8 +149,7 @@
         ["Timings", "CL46-45-45"],
         ["Voltage", "1.1 V"],
         ["Type", "SO-DIMM, 262-pin"]
-      ],
-      "source": "https://webapi3.adata.com/storage/downloadfile/datasheet_ddr5_5600_so_dimm_v2.pdf"
+      ]
     },
     "m471a5244cb0-cwe": {
       "title": "Samsung M471A5244CB0-CWE",
@@ -319,8 +318,7 @@
         ["Flash", "176-layer TLC"],
         ["Endurance", "600 TBW"],
         ["Size", "M.2 2280"]
-      ],
-      "source": "https://assets.micron.com/adobe/assets/urn:aaid:aem:b1ec169c-b345-4593-a2da-3a3b2a94eca0/original/as/micron-3400-ssd-product-brief.pdf"
+      ]
     }
   },
   "gpu": {
