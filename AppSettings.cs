@@ -245,10 +245,14 @@ namespace HotCPU
             return result;
         }
 
-        /// <summary>Forgets every position in every style.</summary>
+        /// <summary>
+        /// Puts the current style back to the default places. Positions in other
+        /// styles stay. The latest arrangement is no longer followed either:
+        /// it may be what made this style untidy.
+        /// </summary>
         internal void ResetWidgetSpots()
         {
-            WidgetPositions.Clear();
+            WidgetPositions.Remove(WidgetStyleKey);
             ArrangedWidgetStyle = null;
         }
 

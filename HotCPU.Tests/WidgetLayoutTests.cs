@@ -440,8 +440,19 @@ namespace HotCPU.Tests
             Assert.Equal(minimal, Use("Minimal"));
             Assert.Equal(bento, Use("Bento"));
 
+            // A reset puts only the current style back to the default places.
+            Use("Minimal");
             settings.ResetWidgetSpots();
             Assert.Equal(Ultrawide.Working.Right - 20, Use("Minimal")[0].Right);
+            Assert.Equal(bento, Use("Bento"));
+
+            // Also in a style that only followed the arrangement of another one.
+            Drag(cpu, 120, 60);
+            bento = Use("Bento");
+            Assert.True(Use("Gauge")[0].Right < 1000);
+            settings.ResetWidgetSpots();
+            Assert.Equal(Ultrawide.Working.Right - 20, Use("Gauge")[0].Right);
+            Assert.Equal(bento, Use("Bento"));
         }
 
         [Fact]
@@ -491,6 +502,7 @@ namespace HotCPU.Tests
             manager.Update(force: true);
             Assert.Equal(first, ram.Bounds);
         }
+
         [Fact]
         public void Settings_WidgetSpots_SurviveSavingAndRepair()
         {
