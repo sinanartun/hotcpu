@@ -1,16 +1,16 @@
 import json, importlib.util, sys
-import rn114
+import rn115
 T={}
 for m in ["tx1","tx2","tx3","tx4"]:
     spec=importlib.util.spec_from_file_location(m, m+".py"); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); T.update(mod.T)
 out={}
 for k,v in T.items():
-    assert len(v["b"])==8 and len(v["f"])==10 and len(rn114.RN[k])>=1, k
+    assert len(v["b"])==8 and len(v["f"])==10 and len(rn115.RN[k])==5, k
     parts=[v["p1"], v["p2"], v["head"]+"\n"+"\n".join("- "+x for x in v["b"])]
     if v.get("note"): parts.append(v["note"])
     parts.append(v["p3"])
     desc="\n\n".join(parts)
-    rn=list(rn114.RN[k])  # 1.14 "What's new"; rn113.py keeps the 1.13 list, tx1-tx4 the 1.0.12 list
+    rn=list(rn115.RN[k])  # 1.15 "What's new"; rn114.py and rn113.py keep older lists, tx1-tx4 the 1.0.12 list
     if v.get("rnote"): rn.append(v["rnote"])
     rel="\n".join("- "+x for x in rn)
     out[k]={"title":"hotcpu","description":desc,"releaseNotes":rel,"features":v["f"]}

@@ -1,12 +1,12 @@
-# HotCPU 1.14 (paket 1.14.0.0) – Microsoft Store gönderimi
+# HotCPU 1.15 (paket 1.15.0.0) – Microsoft Store gönderimi
 
-Yükleme dosyası: `HotCPU.Package\AppPackages\hotcpuPublish_1.14.0.0_x64_bundle.msixupload` (yaklaşık 85 MB)
+Yükleme dosyası: `HotCPU.Package\AppPackages\hotcpuPublish_1.15.0.0_x64_bundle.msixupload` (yaklaşık 67 MB)
 Yeniden derlemek için: `.\publish_store.ps1` (önce Rust benchmark'ını da derler; Rust kurulu olmalıdır)
 Sürüm adı kısa yazılır (1.13, düzeltme için 1.13.1). Paket ise dört sayı ister ve Store son sayının 0 olmasını şart koşar, bu yüzden paket sürümü 1.13.0.0 olur. Uygulama, web sitesi ve sıralama tablosu 1.13 gösterir.
 Derlemeden önce sürümü `HotCPU.csproj`, `HotCPU.Package\Package.appxmanifest`, `benchmark\Cargo.toml` ve `benchmark\Cargo.lock` içinde yükseltin.
 
 Paket kimliği, Partner Center'da zaten ayrılmış olan uygulamayla eşleşiyor:
-`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.14.0.0`.
+`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.15.0.0`.
 Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına gerek yoktur.
 
 ---
@@ -15,7 +15,7 @@ Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına g
 
 1. https://partner.microsoft.com/dashboard/apps-and-games/overview adresine girin ve **hotcpu** uygulamasını açın.
 2. **Start update** (Güncellemeyi başlat) ile yeni bir gönderim açın.
-3. **Packages** bölümüne `hotcpuPublish_1.14.0.0_x64_bundle.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
+3. **Packages** bölümüne `hotcpuPublish_1.15.0.0_x64_bundle.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
 4. **Store listings** > English (ve Türkçe varsa) bölümünde aşağıdaki **Açıklama** ve **What's new** metinlerini yapıştırın.
 5. **Properties** bölümünde **Privacy policy URL** alanının dolu olduğunu kontrol edin (aşağıya bakın; Win32 uygulamalarında zorunludur).
 6. **Submission options** > **Notes for certification** alanına aşağıdaki sertifikasyon notunu yapıştırın.
@@ -69,13 +69,21 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 
 ## What's new in this version (English)
 
-- When a benchmark finishes, Upload Result is now the main button; you no longer have to type a username first, the upload window asks for it
+- New "Check now" button in Settings > General asks the Microsoft Store for a new version right away
+- Desktop widgets line up evenly in every style, and each style remembers where you placed them
+- Optional error reports: after the first error HotCPU catches, it asks once whether it may send such errors. Off by default; file paths and your user name are removed first
+- The level colors are now on the Temperature page of Settings
+- Fixed: a widget no longer stays a red cross after a drawing error, Settings opens only once, and the limit sliders run right to left in Arabic, Persian and Urdu. HotCPU now runs on .NET 10
 
 ## Bu sürümde yenilikler (Türkçe)
 
-- Benchmark bitince ana düğme artık "Sonucu yükle"; önce kullanıcı adı yazmanız gerekmiyor, yükleme penceresi soruyor
+- Ayarlar > Genel'deki yeni "Şimdi denetle" düğmesi Microsoft Store'a hemen yeni sürüm olup olmadığını soruyor
+- Masaüstü widget'ları her stilde düzgün hizalanıyor ve her stil onları nereye koyduğunuzu hatırlıyor
+- İsteğe bağlı hata raporları: HotCPU yakaladığı ilk hatadan sonra bu tür hataları gönderip gönderemeyeceğini bir kez soruyor. Varsayılan olarak kapalı; dosya yolları ve kullanıcı adınız önce çıkarılıyor
+- Seviye renkleri artık Ayarlar'ın Sıcaklık sayfasında
+- Düzeltildi: bir çizim hatasından sonra widget artık kırmızı çarpı olarak kalmıyor, Ayarlar yalnızca bir kez açılıyor ve sınır kaydırıcıları Arapça, Farsça ve Urducada sağdan sola çalışıyor. HotCPU artık .NET 10 ile çalışıyor
 
-Diğer 27 dildeki metin `store/listings/store-listings.json` içinde (kaynağı `store/listings/source/rn114.py`; 1.13 listesi `rn113.py` içinde).
+Diğer 27 dildeki metin `store/listings/store-listings.json` içinde (kaynağı `store/listings/source/rn115.py`; eski listeler `rn114.py` ve `rn113.py` içinde).
 
 ---
 
@@ -89,7 +97,7 @@ How to test: on a PC without PawnIO, the setup window opens after the first star
 
 Background process: HotCPU starts a second, windowless copy of itself (HotCPU.exe --gpu-worker) that reads the graphics card sensors, so that a crash inside a graphics driver library does not close the app. It ends together with HotCPU.
 
-Network use: the benchmark sends a score to https://hotcpu.github.rocks only when the user clicks Publish or Upload Result. From 1.13 the user can add hardware details (motherboard, memory, the disk Windows is installed on, graphics card, monitor, mouse and keyboard model names) to the score. They are listed on screen before the upload and can be unticked; serial numbers are not sent. The privacy policy lists every field that is sent. From 1.13 the app also asks the Store once a day, through Windows.Services.Store, whether an update is available. If so, a small window offers to open the Store page of HotCPU, once per version. The check can be turned off in Settings > General. After 1.14, a Check now button there asks the Store when the user clicks it. After 1.14, HotCPU can also send errors it catches to https://hotcpu.github.rocks, only if the user allows it: it asks once after an error, the default is off, and Settings > General turns it on or off. File paths and the user name are removed first.
+Network use: the benchmark sends a score to https://hotcpu.github.rocks only when the user clicks Publish or Upload Result. From 1.13 the user can add hardware details (motherboard, memory, the disk Windows is installed on, graphics card, monitor, mouse and keyboard model names) to the score. They are listed on screen before the upload and can be unticked; serial numbers are not sent. The privacy policy lists every field that is sent. From 1.13 the app also asks the Store once a day, through Windows.Services.Store, whether an update is available. If so, a small window offers to open the Store page of HotCPU, once per version. The check can be turned off in Settings > General. From 1.15, a Check now button there asks the Store when the user clicks it. From 1.15, HotCPU can also send errors it catches to https://hotcpu.github.rocks, only if the user allows it: it asks once after an error, the default is off, and Settings > General turns it on or off. File paths and the user name are removed first.
 
 ---
 
@@ -97,7 +105,7 @@ Network use: the benchmark sends a score to https://hotcpu.github.rocks only whe
 
 Store politikası 10.5.1, Win32 (Desktop Bridge) uygulamaları için her zaman bir gizlilik politikası URL'si ister. Partner Center'da URL zaten doluysa ona dokunmayın. Yoksa `https://hotcpu.github.rocks/privacy.html` adresini girin (kaynağı: `website/privacy.html`). Gönderilen alanların tam listesi o sayfadadır.
 
-Partner Center'daki veri toplama sorularını da buna göre yanıtlayın: kullanıcı bir benchmark puanı yayınlarsa görünen ad, puan, işlemci ve bellek bilgisi, en yüksek sıcaklık ve güç, uygulama sürümü ve donanımdan türetilen bir SHA-256 kimliği gönderilir. 1.13 sürümünden itibaren kullanıcı isterse anakart, bellek, Windows'un kurulu olduğu disk, ekran kartı, monitör, fare ve klavye modelleri de gönderilir. Görünen ad, sonuç ve bu donanım bilgileri herkese açıktır. 1.14'ten sonraki sürümlerde kullanıcı izin verirse yakalanan hatalar da gönderilir (hata metni, işlev adları, HotCPU, Windows ve .NET sürümü); bunlar herkese açık değildir ve kullanıcıya ya da bilgisayara bağlanmaz.
+Partner Center'daki veri toplama sorularını da buna göre yanıtlayın: kullanıcı bir benchmark puanı yayınlarsa görünen ad, puan, işlemci ve bellek bilgisi, en yüksek sıcaklık ve güç, uygulama sürümü ve donanımdan türetilen bir SHA-256 kimliği gönderilir. 1.13 sürümünden itibaren kullanıcı isterse anakart, bellek, Windows'un kurulu olduğu disk, ekran kartı, monitör, fare ve klavye modelleri de gönderilir. Görünen ad, sonuç ve bu donanım bilgileri herkese açıktır. 1.15 sürümünden itibaren kullanıcı izin verirse yakalanan hatalar da gönderilir (hata metni, işlev adları, HotCPU, Windows ve .NET sürümü); bunlar herkese açık değildir ve kullanıcıya ya da bilgisayara bağlanmaz.
 
 ---
 
