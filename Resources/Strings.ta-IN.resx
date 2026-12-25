@@ -953,4 +953,19 @@ HotCPU மதிப்பெண், உச்ச வெப்பநிலை, CP
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>நாளுக்கு ஒருமுறை புதுப்பிப்புகளைச் சரிபார்</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>இப்போது சரிபார்</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>சரிபார்க்கிறது...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>இப்போது புதிய பதிப்பு இல்லை. உங்களிடம் பதிப்பு {0} உள்ளது.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store-ஐ அணுக முடியவில்லை.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Store பக்கத்தைத் திற</value>
+  </data>
 </root>

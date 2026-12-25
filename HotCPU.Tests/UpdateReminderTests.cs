@@ -93,6 +93,50 @@ namespace HotCPU.Tests
         }
 
         [Fact]
+        public async Task CheckNow_ShowsAVersionAgain_AlsoWhenTurnedOffOrFullscreen()
+        {
+            (_inStore, _settings.OfferedUpdate, _settings.CheckForUpdates, _fullscreen) = ("1.15.0.0", "1.15.0.0", false, true);
+            Assert.Equal(UpdateCheckResult.Found, await Create().CheckNowAsync(Start));
+            Assert.Equal((1, 1), (_checks, _shown));
+        }
+
+        [Fact]
+        public async Task CheckNow_CountsAsTheDailyCheck_AndItsVersionIsNotOfferedAgain()
+        {
+            _inStore = "1.15.0.0";
+            var reminder = Create();
+            await reminder.CheckNowAsync(Start);
+            await reminder.TickAsync(Start.AddHours(1));
+            Assert.Equal(1, _checks);
+            await reminder.TickAsync(Start.AddDays(1));
+            Assert.Equal((2, 1), (_checks, _shown));
+        }
+
+        [Fact]
+        public async Task CheckNow_TellsNoUpdateFromNoAnswer()
+        {
+            var reminder = Create();
+            Assert.Equal(UpdateCheckResult.None, await reminder.CheckNowAsync(Start));
+            _fails = true;
+            Assert.Equal(UpdateCheckResult.NoAnswer, await reminder.CheckNowAsync(Start));
+            _fails = false;
+            Assert.Equal(UpdateCheckResult.None, await reminder.CheckNowAsync(Start));
+            Assert.Equal((3, 0), (_checks, _shown));
+        }
+
+        [Fact]
+        public async Task CheckNow_DuringTheDailyCheck_AsksTheStoreOnce()
+        {
+            var answer = new TaskCompletionSource<string?>();
+            var reminder = new UpdateReminder(_settings, () => { _checks++; return answer.Task; }, () => false, () => _shown++);
+            var daily = reminder.TickAsync(Start);
+            var asked = reminder.CheckNowAsync(Start);
+            answer.SetResult(null);
+            await daily;
+            Assert.Equal((UpdateCheckResult.None, 1), (await asked, _checks));
+        }
+
+        [Fact]
         public void Describe_UsesTheInstalledVersion_WhenTheStoreDoesNotNameANewerOne()
         {
             Version installed = new(1, 13, 0, 0);

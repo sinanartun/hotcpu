@@ -1109,6 +1109,21 @@
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>التحقق من وجود تحديثات مرة واحدة يوميًا</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>التحقق الآن</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>جارٍ التحقق...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>لا يوجد إصدار جديد حاليًا. الإصدار المثبّت لديك هو {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>تعذّر الوصول إلى Microsoft Store.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>فتح صفحة المتجر</value>
+  </data>
 </root>
 
 

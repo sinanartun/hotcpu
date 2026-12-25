@@ -1109,4 +1109,19 @@ HotCPU sẽ tự ghi lại điểm, nhiệt độ cao nhất và công suất CP
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Kiểm tra bản cập nhật mỗi ngày một lần</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Kiểm tra ngay</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Đang kiểm tra...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Hiện không có phiên bản mới. Bạn đang dùng phiên bản {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Không thể kết nối với Microsoft Store.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Mở trang Store</value>
+  </data>
 </root>

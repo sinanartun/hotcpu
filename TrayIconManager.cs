@@ -45,6 +45,7 @@ namespace HotCPU
         private bool _skippedHardwareShown;
         private readonly TemperatureAlertMonitor _alertMonitor = new();
         private readonly System.Windows.Forms.Timer _updateTimer = new() { Interval = 60_000 };
+        private readonly UpdateReminder _updates;
         private UpdateForm? _updateForm;
 
         public TrayIconManager(TemperatureService temperatureService, LoggerService loggerService, AppSettings settings, Action exitAction, Func<Task> startSensors)
@@ -90,20 +91,27 @@ namespace HotCPU
             _hotkey.Pressed += ToggleWidgetsHidden;
             ApplyHotkey();
 
-            var updates = new UpdateReminder(_settings, StoreUpdates.FindAsync,
+            _updates = new UpdateReminder(_settings, StoreUpdates.FindAsync,
                 () => _disposed || _driverSetupForm != null || Helpers.FullscreenDetector.IsFullscreenAppActive(), ShowUpdate);
             _updateTimer.Tick += async (_, _) =>
             {
-                try { await updates.TickAsync(DateTime.UtcNow); }
+                try { await _updates.TickAsync(DateTime.UtcNow); }
                 catch (Exception ex) { DebugLog.Error("Update", "Showing the update failed", ex); }
             };
             _updateTimer.Start();
         }
 
+        private async Task<UpdateCheckResult> CheckForUpdatesNowAsync()
+        {
+            var result = await _updates.CheckNowAsync(DateTime.UtcNow);
+            if (result == UpdateCheckResult.Found) _updateForm?.Activate(); // The user is waiting for it.
+            return result;
+        }
+
         private void ShowUpdate()
         {
+            if (_disposed || _updateForm is { IsDisposed: false }) return;
             using var scaling = Helpers.ScalingScope.MainMonitor();
-            _updateForm?.Dispose();
             _updateForm = new UpdateForm(Helpers.ThemeHelper.GetTheme(_settings), StoreUpdates.OpenProductPage);
             _updateForm.Show();
         }
@@ -673,7 +681,7 @@ namespace HotCPU
             }
 
             return new SettingsForm(_settings, OnSettingsChanged, hardware, _temperatureService, ShowTestAlert, _hotkey.IsAvailable,
-                NeedsDriverSetup(_temperatureService.CurrentReading) ? ShowDriverSetup : null);
+                NeedsDriverSetup(_temperatureService.CurrentReading) ? ShowDriverSetup : null, CheckForUpdatesNowAsync);
         }
 
         private void OnSettingsChanged()

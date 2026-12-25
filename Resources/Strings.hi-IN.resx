@@ -953,6 +953,21 @@ HotCPU स्कोर, अधिकतम तापमान और CPU पा�
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>दिन में एक बार अपडेट की जाँच करें</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>अभी जाँचें</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>जाँच हो रही है...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>अभी कोई नया संस्करण नहीं है। आपके पास संस्करण {0} है।</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store से संपर्क नहीं हो सका।</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Store पेज खोलें</value>
+  </data>
 </root>
 
 

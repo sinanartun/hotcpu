@@ -953,4 +953,19 @@ HotCPU স্কোর, সর্বোচ্চ তাপমাত্রা ও
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>দিনে একবার আপডেট আছে কি না দেখুন</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>এখনই দেখুন</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>দেখা হচ্ছে...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>এখন কোনো নতুন সংস্করণ নেই। আপনার সংস্করণ {0}।</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store-এর সঙ্গে সংযোগ করা যায়নি।</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Store পৃষ্ঠা খুলুন</value>
+  </data>
 </root>

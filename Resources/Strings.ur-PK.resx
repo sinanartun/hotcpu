@@ -1109,4 +1109,19 @@ HotCPU اسکور، زیادہ سے زیادہ درجہ حرارت اور CPU پ
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>دن میں ایک بار اپ ڈیٹس چیک کریں</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>ابھی چیک کریں</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>چیک کیا جا رہا ہے...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>اس وقت کوئی نیا ورژن نہیں ہے۔ آپ کے پاس ورژن {0} ہے۔</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store تک رسائی نہیں ہو سکی۔</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>اسٹور کا صفحہ کھولیں</value>
+  </data>
 </root>

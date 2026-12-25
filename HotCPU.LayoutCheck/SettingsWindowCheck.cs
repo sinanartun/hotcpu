@@ -46,6 +46,7 @@ namespace HotCPU.LayoutCheck
                 if (shots.Length > 0) Save(form, Path.Combine(shots, $"{language}_{scale}_{page}.png"));
                 CheckChildren(panel, page, faults);
                 CheckScalingMode(panel, page, faults);
+                if (page == "General") CheckUpdateResults(form, panel, language, scale, shots, faults);
                 if (page == "Temperature") CheckLimitSliders(form, panel, faults);
                 if (page == "Benchmark") CheckPaintedText(panel.Controls[0], faults);
             }
@@ -66,6 +67,22 @@ namespace HotCPU.LayoutCheck
             CheckDriverSetup(language, scale, shots, settings, faults);
             CheckUpdate(language, scale, shots, settings, faults);
             return faults;
+        }
+
+        /// <summary>The texts beside the button that looks for a newer version.</summary>
+        private static void CheckUpdateResults(SettingsForm form, Panel panel, string language, int scale, string shots, List<string> faults)
+        {
+            foreach (var result in new[] { UpdateCheckResult.None, UpdateCheckResult.NoAnswer })
+            {
+                form.ShowUpdateResult(result);
+                if (shots.Length > 0)
+                {
+                    panel.ScrollControlIntoView(panel.Controls[^1]);
+                    for (int i = 0; i < 20; i++, Thread.Sleep(15)) Application.DoEvents();
+                    Save(form, Path.Combine(shots, $"{language}_{scale}_General{result}.png"));
+                }
+                CheckChildren(panel, $"General {result}", faults);
+            }
         }
 
         private static void CheckUpdate(string language, int scale, string shots, AppSettings settings, List<string> faults)

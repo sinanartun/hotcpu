@@ -89,7 +89,7 @@ How to test: on a PC without PawnIO, the setup window opens after the first star
 
 Background process: HotCPU starts a second, windowless copy of itself (HotCPU.exe --gpu-worker) that reads the graphics card sensors, so that a crash inside a graphics driver library does not close the app. It ends together with HotCPU.
 
-Network use: the benchmark sends a score to https://hotcpu.github.rocks only when the user clicks Publish or Upload Result. From 1.13 the user can add hardware details (motherboard, memory, the disk Windows is installed on, graphics card, monitor, mouse and keyboard model names) to the score. They are listed on screen before the upload and can be unticked; serial numbers are not sent. The privacy policy lists every field that is sent. From 1.13 the app also asks the Store once a day, through Windows.Services.Store, whether an update is available. If so, a small window offers to open the Store page of HotCPU, once per version. The check can be turned off in Settings > General.
+Network use: the benchmark sends a score to https://hotcpu.github.rocks only when the user clicks Publish or Upload Result. From 1.13 the user can add hardware details (motherboard, memory, the disk Windows is installed on, graphics card, monitor, mouse and keyboard model names) to the score. They are listed on screen before the upload and can be unticked; serial numbers are not sent. The privacy policy lists every field that is sent. From 1.13 the app also asks the Store once a day, through Windows.Services.Store, whether an update is available. If so, a small window offers to open the Store page of HotCPU, once per version. The check can be turned off in Settings > General. After 1.14, a Check now button there asks the Store when the user clicks it.
 
 ---
 

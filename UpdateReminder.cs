@@ -3,9 +3,12 @@ using Windows.Services.Store;
 
 namespace HotCPU
 {
+    internal enum UpdateCheckResult { Found, None, NoAnswer }
+
     /// <summary>
     /// Looks once a day whether the Microsoft Store has a newer HotCPU for this person, and shows
-    /// a window about it: once for each version, and not over a game or video.
+    /// a window about it: once for each version, and not over a game or video. The user can also
+    /// ask at any time, from Settings.
     /// </summary>
     internal sealed class UpdateReminder(AppSettings settings, Func<Task<string?>> findUpdate, Func<bool> isBusy, Action show)
     {
@@ -15,28 +18,25 @@ namespace HotCPU
 
         private DateTime _retryAt = DateTime.MinValue;
         private string? _waiting; // A version found while a full-screen app was running.
-        private bool _checking;
+        private Task<string?>? _running;
 
         /// <summary>Called every minute on the UI thread.</summary>
         public async Task TickAsync(DateTime utcNow)
         {
-            if (_checking) return;
+            if (_running != null) return;
             if (settings.CheckForUpdates && IsDue(utcNow))
             {
-                _checking = true;
                 try
                 {
-                    string? version = await findUpdate();
-                    settings.LastUpdateCheckUtc = utcNow;
+                    string? version = await AskStoreAsync(utcNow);
                     settings.Save();
                     _waiting = version == settings.OfferedUpdate ? null : version;
                 }
                 catch (Exception ex)
                 {
-                    DebugLog.Info("Update", $"The Store gave no answer (0x{ex.HResult:X8}): {ex.Message}");
+                    LogNoAnswer(ex);
                     _retryAt = utcNow + RetryInterval;
                 }
-                finally { _checking = false; }
             }
 
             // Also when it was turned off during the check.
@@ -47,6 +47,44 @@ namespace HotCPU
             _waiting = null;
             show();
         }
+
+        /// <summary>
+        /// The user asks. A newer version is shown even when the daily check is off, the user was
+        /// told about it before or a full-screen app is running.
+        /// </summary>
+        public async Task<UpdateCheckResult> CheckNowAsync(DateTime utcNow)
+        {
+            string? version;
+            try { version = await AskStoreAsync(utcNow); }
+            catch (Exception ex)
+            {
+                LogNoAnswer(ex);
+                return UpdateCheckResult.NoAnswer;
+            }
+
+            _waiting = null;
+            if (version == null) return UpdateCheckResult.None;
+            // Not saved here: the open Settings window may be trying out values that are not saved yet.
+            settings.OfferedUpdate = version;
+            show();
+            return UpdateCheckResult.Found;
+        }
+
+        /// <summary>Asks once when the daily check and the user want to know at the same time.</summary>
+        private async Task<string?> AskStoreAsync(DateTime utcNow)
+        {
+            var running = _running ??= findUpdate();
+            try
+            {
+                string? version = await running;
+                settings.LastUpdateCheckUtc = utcNow;
+                return version;
+            }
+            finally { if (_running == running) _running = null; }
+        }
+
+        private static void LogNoAnswer(Exception ex) =>
+            DebugLog.Info("Update", $"The Store gave no answer (0x{ex.HResult:X8}): {ex.Message}");
 
         private bool IsDue(DateTime utcNow)
         {

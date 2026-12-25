@@ -1109,4 +1109,19 @@ HotCPU mencatat skor, suhu puncak, dan daya CPU secara otomatis.</value>
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Periksa pembaruan sekali sehari</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Periksa sekarang</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Memeriksa...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Saat ini tidak ada versi baru. Versi Anda {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store tidak dapat dihubungi.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Buka halaman Store</value>
+  </data>
 </root>

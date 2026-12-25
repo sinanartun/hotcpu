@@ -1109,4 +1109,19 @@ HotCPU itarekodi alama, halijoto ya juu zaidi na nguvu ya CPU yenyewe.</value>
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Angalia masasisho mara moja kwa siku</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Angalia sasa</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Inaangalia...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Kwa sasa hakuna toleo jipya. Una toleo la {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store haikuweza kufikiwa.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Fungua ukurasa wa Store</value>
+  </data>
 </root>

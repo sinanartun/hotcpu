@@ -953,4 +953,19 @@ HotCPU స్కోరు, గరిష్ఠ ఉష్ణోగ్రత, CPU �
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>రోజుకు ఒకసారి అప్‌డేట్‌ల కోసం తనిఖీ చేయి</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>ఇప్పుడే తనిఖీ చేయి</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>తనిఖీ చేస్తోంది...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>ప్రస్తుతం కొత్త వెర్షన్ లేదు. మీ వద్ద ఉన్నది వెర్షన్ {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Storeను చేరుకోలేకపోయాం.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Store పేజీని తెరువు</value>
+  </data>
 </root>

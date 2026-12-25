@@ -1109,6 +1109,21 @@ HotCPU enregistre automatiquement le score, la température maximale et la puiss
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Rechercher les mises à jour une fois par jour</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Rechercher</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Recherche en cours...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Aucune nouvelle version pour le moment. Vous avez la version {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Le Microsoft Store est injoignable.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Ouvrir la page du Store</value>
+  </data>
 </root>
 
 

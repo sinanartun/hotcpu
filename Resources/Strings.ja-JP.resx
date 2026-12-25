@@ -1109,6 +1109,21 @@ Windows を再起動すると、CPU 温度が自動的に表示されます。</
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>1 日に 1 回更新を確認する</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>今すぐ確認</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>確認しています...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>現在、新しいバージョンはありません。お使いのバージョンは {0} です。</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store に接続できませんでした。</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>ストアのページを開く</value>
+  </data>
 </root>
 
 

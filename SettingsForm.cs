@@ -169,6 +169,8 @@ namespace HotCPU
         private bool _origUseFahrenheit;
         private CheckBox _startWithWindowsCheck = null!;
         private CheckBox _checkForUpdatesCheck = null!;
+        private Button _checkNowButton = null!;
+        private LinkLabel _updateStatus = null!;
         private CheckBox _showTrayTempCheck = null!;
         private BenchmarkDashboardControl _benchmarkDashboard = null!;
         private ThemedSlider _fontSizeTrack = null!;
@@ -199,10 +201,12 @@ namespace HotCPU
         private readonly TemperatureService? _tempService;
         /// <summary>Set only when there is no CPU temperature and the setup may help.</summary>
         private readonly Action? _openDriverSetup;
+        private readonly Func<Task<UpdateCheckResult>>? _checkForUpdatesNow;
         private System.Windows.Forms.Timer? _refreshTimer;
 
-        public SettingsForm(AppSettings settings, Action onSettingsChanged, List<HardwareTemps> availableHardware, TemperatureService? tempService = null, Action<bool>? showTestAlert = null, Func<HotkeyCombo, bool>? isHotkeyAvailable = null, Action? openDriverSetup = null)
+        public SettingsForm(AppSettings settings, Action onSettingsChanged, List<HardwareTemps> availableHardware, TemperatureService? tempService = null, Action<bool>? showTestAlert = null, Func<HotkeyCombo, bool>? isHotkeyAvailable = null, Action? openDriverSetup = null, Func<Task<UpdateCheckResult>>? checkForUpdatesNow = null)
         {
+            _checkForUpdatesNow = checkForUpdatesNow;
             _openDriverSetup = openDriverSetup;
             _isHotkeyAvailable = isHotkeyAvailable;
             _showTestAlert = showTestAlert;
@@ -1318,7 +1322,29 @@ namespace HotCPU
                 UseVisualStyleBackColor = true
             };
             page.Controls.Add(_checkForUpdatesCheck);
-            y += 34;
+            y += 27;
+
+            string checkNow = S("Update_CheckNow");
+            _checkNowButton = new Button
+            {
+                Text = checkNow,
+                Location = new Point(x, y),
+                Size = new Size(Math.Max(130, TextW(checkNow) + 20), 28),
+                Cursor = Cursors.Hand,
+            };
+            _checkNowButton.Click += async (_, _) => await CheckForUpdatesNowAsync();
+            page.Controls.Add(_checkNowButton);
+            _updateStatus = new LinkLabel
+            {
+                Location = new Point(_checkNowButton.Right + 10, y - 5),
+                Size = new Size(520 - _checkNowButton.Right - 10, 38), // Two lines.
+                TextAlign = ContentAlignment.MiddleLeft,
+                LinkArea = new LinkArea(0, 0),
+                UseMnemonic = false,
+            };
+            _updateStatus.LinkClicked += (_, _) => StoreUpdates.OpenProductPage();
+            page.Controls.Add(_updateStatus);
+            y += 42;
 
             page.Controls.Add(new Label { Text = S("SettingsForm_Backup_Title"), Font = BoldUiFont, Location = new Point(x, y), AutoSize = true });
             y += 24;
@@ -1339,6 +1365,36 @@ namespace HotCPU
             AddBackupButton(S("SettingsForm_Backup_Load"), saveBackup.Right + 10, LoadBackup);
             y += 28;
             page.Controls.Add(new Label { Location = new Point(x, y), Size = new Size(1, 14) }); // Space at the end when scrolling.
+        }
+
+        private async Task CheckForUpdatesNowAsync()
+        {
+            if (_checkForUpdatesNow == null) return;
+            _checkNowButton.Enabled = false;
+            ShowUpdateStatus(S("Update_Checking"));
+            var result = UpdateCheckResult.NoAnswer;
+            try { result = await _checkForUpdatesNow(); }
+            catch (Exception ex) { DebugLog.Error("Update", "The check from Settings failed", ex); }
+            if (IsDisposed) return;
+
+            _checkNowButton.Enabled = true;
+            ShowUpdateResult(result);
+        }
+
+        internal void ShowUpdateResult(UpdateCheckResult result)
+        {
+            if (result == UpdateCheckResult.NoAnswer)
+                ShowUpdateStatus(S("Update_NoAnswer"), S("Update_OpenStore"));
+            else // A newer version has a window of its own.
+                ShowUpdateStatus(result == UpdateCheckResult.None ? LocalizationService.Format("Update_None", AppVersion.Display) : "");
+        }
+
+        private void ShowUpdateStatus(string text, string link = "")
+        {
+            _updateStatus.LinkColor = _updateStatus.ActiveLinkColor = Helpers.ThemeHelper.GetTheme(_settings).Accent;
+            _updateStatus.LinkArea = new LinkArea(0, 0); // The old area must not reach beyond the new text.
+            _updateStatus.Text = link.Length > 0 ? $"{text} {link}" : text;
+            if (link.Length > 0) _updateStatus.LinkArea = new LinkArea(text.Length + 1, link.Length);
         }
 
         private void BuildBenchmarkPanel(Panel page)
