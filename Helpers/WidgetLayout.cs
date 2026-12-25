@@ -12,13 +12,11 @@ namespace HotCPU.Helpers
 
     /// <summary>
     /// A widget to place. <paramref name="Saved"/> is the spot the user dragged
-    /// it to, or null for the default spot. <paramref name="Pinned"/> widgets
-    /// keep exactly these bounds and the others go around them.
-    /// <paramref name="WidgetScale"/> is the size chosen in Settings; <paramref name="BaseSize"/>
-    /// already includes it.
+    /// it to, or null to line it up automatically. <paramref name="Pinned"/>
+    /// widgets keep exactly these bounds and the others go around them.
     /// </summary>
     internal sealed record WidgetLayoutItem(
-        WidgetSlot Slot, Size BaseSize, Point? Saved, Rectangle? Pinned = null, float WidgetScale = 1f);
+        WidgetSlot Slot, Size BaseSize, Point? Saved, Rectangle? Pinned = null);
 
     /// <summary>
     /// Works out where the desktop widgets go so that none covers another.
@@ -30,6 +28,18 @@ namespace HotCPU.Helpers
         internal const int Gap = 14;
         private const int Margin = 20;
 
+        /// <summary>Widgets no further apart than this are lined up together, at 96 DPI.</summary>
+        internal const int GroupDistance = 64;
+
+        // Without an arrangement by the user: from the top right corner of the
+        // primary monitor. Left to right.
+        private static readonly WidgetSlot[][] DefaultColumns =
+        {
+            new[] { WidgetSlot.Disk },
+            new[] { WidgetSlot.Cost, WidgetSlot.Ram, WidgetSlot.Network },
+            new[] { WidgetSlot.Cpu, WidgetSlot.Gpu },
+        };
+
         // Moving across the line the widgets stand in costs more than moving
         // along it, so a column stays a column and a row stays a row.
         private const double CrossAxisCost = 3;
@@ -38,32 +48,19 @@ namespace HotCPU.Helpers
             (int)Math.Round(baseSize.Width * scale),
             (int)Math.Round(baseSize.Height * scale));
 
-        internal static Point DefaultLocation(WidgetSlot slot, Rectangle area, Size size, float scale, float widgetScale = 1f)
-        {
-            int Px(int v) => (int)Math.Round(v * scale);
-            int margin = Px(Margin);
-            bool rightColumn = slot is WidgetSlot.Cpu or WidgetSlot.Gpu;
-            int x = rightColumn
-                ? area.Right - size.Width - margin
-                : Math.Max(area.Left + margin, area.Right - (size.Width + margin) * (slot == WidgetSlot.Disk ? 3 : 2));
-            int y = area.Top + margin + slot switch
-            {
-                WidgetSlot.Gpu => size.Height + Px(Gap),
-                WidgetSlot.Ram => (int)Math.Round(268 * widgetScale * scale) + Px(Gap),
-                WidgetSlot.Network => (int)Math.Round((268 + 236) * widgetScale * scale) + Px(Gap * 2),
-                _ => 0,
-            };
-            return Clamp(new Rectangle(new Point(x, y), size), area).Location;
-        }
-
         internal static Rectangle Clamp(Rectangle r, Rectangle area) => new(
             Math.Clamp(r.X, area.Left, Math.Max(area.Left, area.Right - r.Width)),
             Math.Clamp(r.Y, area.Top, Math.Max(area.Top, area.Bottom - r.Height)),
             r.Width, r.Height);
 
         /// <param name="areas">All monitors, the primary one first.</param>
+        /// <param name="arrangement">
+        /// The user's latest arrangement, possibly made in another style. Widgets
+        /// without a spot of their own keep its groups, columns and order.
+        /// </param>
         internal static Dictionary<WidgetSlot, Rectangle> Arrange(
-            IReadOnlyCollection<WidgetLayoutItem> items, IReadOnlyList<WidgetArea> areas)
+            IReadOnlyCollection<WidgetLayoutItem> items, IReadOnlyList<WidgetArea> areas,
+            IReadOnlyDictionary<WidgetSlot, Rectangle>? arrangement = null)
         {
             var result = new Dictionary<WidgetSlot, Rectangle>();
             if (areas.Count == 0) return result;
@@ -76,9 +73,12 @@ namespace HotCPU.Helpers
                 placed.Add(pinned);
             }
 
-            var homes = items.Where(i => i.Pinned is null).Select(i => GetHome(i, areas)).ToList();
+            var linedUp = items.Any(i => i.Pinned is null && i.Saved is null)
+                ? LineUp(items, areas, arrangement)
+                : new();
+            var homes = items.Where(i => i.Pinned is null).Select(i => GetHome(i, areas, linedUp)).ToList();
 
-            // Spots the user chose come before default ones. Within each group,
+            // Spots the user chose come before automatic ones. Within each group,
             // widgets that are in nobody's way keep their spot; the rest are
             // fitted around them from the top down.
             foreach (var group in homes.GroupBy(h => h.Item.Saved is null).OrderBy(g => g.Key))
@@ -98,14 +98,162 @@ namespace HotCPU.Helpers
 
         private sealed record Home(WidgetLayoutItem Item, WidgetArea Area, Rectangle Rect);
 
-        private static Home GetHome(WidgetLayoutItem item, IReadOnlyList<WidgetArea> areas)
+        private static Home GetHome(
+            WidgetLayoutItem item, IReadOnlyList<WidgetArea> areas, Dictionary<WidgetSlot, (WidgetArea Area, Rectangle Rect)> linedUp)
         {
-            var area = item.Saved is Point saved
-                ? areas.OrderBy(a => DistanceSquared(saved, a.Bounds)).First()
-                : areas[0];
-            var size = Scale(item.BaseSize, area.Scale);
-            var location = item.Saved ?? DefaultLocation(item.Slot, area.Working, size, area.Scale, item.WidgetScale);
-            return new Home(item, area, Clamp(new Rectangle(location, size), area.Working));
+            if (item.Saved is not Point saved)
+            {
+                var (home, rect) = linedUp[item.Slot];
+                return new Home(item, home, Clamp(rect, home.Working));
+            }
+            var area = NearestArea(saved, areas);
+            return new Home(item, area, Clamp(new Rectangle(saved, Scale(item.BaseSize, area.Scale)), area.Working));
+        }
+
+        private static WidgetArea NearestArea(Point point, IReadOnlyList<WidgetArea> areas) =>
+            areas.OrderBy(a => DistanceSquared(point, a.Bounds)).First();
+
+        /// <summary>
+        /// Widgets that stand together: their columns from left to right, and the
+        /// screen edges they keep to. <paramref name="Box"/> is the space they took up.
+        /// </summary>
+        private sealed record Group(
+            WidgetArea Area, Rectangle Box, bool FromRight, bool FromBottom, List<List<WidgetSlot>> Columns);
+
+        /// <summary>
+        /// Lines the widgets up in columns with equal gaps. Groups may still
+        /// cover each other when they grow; <see cref="FindSpot"/> sorts that out.
+        /// </summary>
+        private static Dictionary<WidgetSlot, (WidgetArea Area, Rectangle Rect)> LineUp(
+            IReadOnlyCollection<WidgetLayoutItem> items, IReadOnlyList<WidgetArea> areas,
+            IReadOnlyDictionary<WidgetSlot, Rectangle>? arrangement)
+        {
+            var sizes = items.ToDictionary(i => i.Slot, i => i.BaseSize);
+            var groups = FindGroups(arrangement, areas);
+            foreach (var group in groups)
+            {
+                foreach (var column in group.Columns) column.RemoveAll(s => !sizes.ContainsKey(s));
+                group.Columns.RemoveAll(c => c.Count == 0);
+            }
+            groups.RemoveAll(g => g.Columns.Count == 0);
+
+            if (groups.Count == 0)
+            {
+                var area = areas[0];
+                int margin = (int)Math.Round(Margin * area.Scale);
+                var corner = new Rectangle(area.Working.Right - margin, area.Working.Top + margin, 0, 0);
+                groups.Add(new Group(area, corner, FromRight: true, FromBottom: false, DefaultColumns
+                    .Select(c => c.Where(sizes.ContainsKey).ToList()).Where(c => c.Count > 0).ToList()));
+            }
+            else
+            {
+                // Widgets the arrangement does not have join the biggest group.
+                var biggest = groups.OrderByDescending(g => g.Columns.Sum(c => c.Count)).First();
+                foreach (var slot in sizes.Keys.Except(groups.SelectMany(g => g.Columns).SelectMany(c => c)).OrderBy(s => s).ToList())
+                {
+                    bool isRow = biggest.Columns.Count > 1 && biggest.Columns.All(c => c.Count == 1);
+                    if (isRow) biggest.Columns.Insert(biggest.FromRight ? 0 : biggest.Columns.Count, new() { slot });
+                    else biggest.Columns.OrderBy(c => c.Count).First().Add(slot);
+                }
+            }
+
+            var result = new Dictionary<WidgetSlot, (WidgetArea, Rectangle)>();
+            foreach (var group in groups)
+                foreach (var (slot, rect) in LineUp(group, sizes))
+                    result[slot] = (group.Area, rect);
+            return result;
+        }
+
+        private static List<Group> FindGroups(IReadOnlyDictionary<WidgetSlot, Rectangle>? arrangement, IReadOnlyList<WidgetArea> areas)
+        {
+            var groups = new List<Group>();
+            if (arrangement is null) return groups;
+
+            foreach (var onArea in arrangement.GroupBy(a => NearestArea(a.Value.Location, areas)))
+            {
+                var area = onArea.Key;
+                int reach = (int)Math.Round(GroupDistance * area.Scale);
+                var left = onArea.OrderBy(a => a.Key).ToList();
+                while (left.Count > 0)
+                {
+                    var members = new List<KeyValuePair<WidgetSlot, Rectangle>> { left[0] };
+                    left.RemoveAt(0);
+                    for (int i = 0; i < members.Count; i++)
+                    {
+                        var near = Rectangle.Inflate(members[i].Value, reach, reach);
+                        members.AddRange(left.Where(o => near.IntersectsWith(o.Value)));
+                        left.RemoveAll(o => near.IntersectsWith(o.Value));
+                    }
+
+                    var box = members.Select(m => m.Value).Aggregate(Rectangle.Union);
+                    var working = area.Working;
+                    int above = box.Top - working.Top, below = working.Bottom - box.Bottom;
+                    groups.Add(new Group(area, box,
+                        FromRight: working.Right - box.Right < box.Left - working.Left,
+                        // A column that nearly fills the screen still starts at the top.
+                        FromBottom: below < above && above > working.Height / 6,
+                        FindColumns(members)));
+                }
+            }
+            return groups;
+        }
+
+        private static List<List<WidgetSlot>> FindColumns(List<KeyValuePair<WidgetSlot, Rectangle>> members)
+        {
+            var columns = new List<List<KeyValuePair<WidgetSlot, Rectangle>>>();
+            foreach (var member in members.OrderBy(m => m.Value.Left + m.Value.Width / 2).ThenBy(m => m.Value.Top))
+            {
+                var rect = member.Value;
+                var column = columns.LastOrDefault();
+                var first = column?[0].Value ?? default;
+                int shared = Math.Min(first.Right, rect.Right) - Math.Max(first.Left, rect.Left);
+                if (column is null || shared * 2 < Math.Min(first.Width, rect.Width))
+                    columns.Add(column = new());
+                column.Add(member);
+            }
+            return columns.Select(c => c.OrderBy(m => m.Value.Top).Select(m => m.Key).ToList()).ToList();
+        }
+
+        private static Dictionary<WidgetSlot, Rectangle> LineUp(Group group, Dictionary<WidgetSlot, Size> baseSizes)
+        {
+            var (area, box, fromRight, fromBottom, columns) = group;
+            int gap = (int)Math.Round(Gap * area.Scale);
+            int maxHeight = area.Working.Height - 2 * (int)Math.Round(Margin * area.Scale);
+            var result = new Dictionary<WidgetSlot, Rectangle>();
+
+            // Outwards from the edge the group keeps to. A column that got too
+            // tall goes on in a new one next to it.
+            int x = fromRight ? box.Right : box.Left;
+            foreach (var column in fromRight ? columns.AsEnumerable().Reverse() : columns)
+            {
+                var rest = new Queue<(WidgetSlot Slot, Size Size)>(column.Select(s => (s, Scale(baseSizes[s], area.Scale))));
+                while (rest.Count > 0)
+                {
+                    var part = new List<(WidgetSlot Slot, Size Size)> { rest.Dequeue() };
+                    int height = part[0].Size.Height;
+                    while (rest.Count > 0 && height + gap + rest.Peek().Size.Height <= maxHeight)
+                    {
+                        height += gap + rest.Peek().Size.Height;
+                        part.Add(rest.Dequeue());
+                    }
+
+                    int width = part.Max(p => p.Size.Width);
+                    int y = fromBottom ? box.Bottom - height : box.Top;
+                    foreach (var (slot, size) in part)
+                    {
+                        result[slot] = new Rectangle(new Point(fromRight ? x - size.Width : x, y), size);
+                        y += size.Height + gap;
+                    }
+                    x += fromRight ? -(width + gap) : width + gap;
+                }
+            }
+
+            // Move the group as a whole when it would leave the screen.
+            var all = result.Values.Aggregate(Rectangle.Union);
+            var inside = Clamp(all, area.Working);
+            foreach (var slot in result.Keys.ToList())
+                result[slot] = result[slot] with { X = result[slot].X + inside.X - all.X, Y = result[slot].Y + inside.Y - all.Y };
+            return result;
         }
 
         private static Rectangle FindSpot(Home home, List<Home> homes, List<Rectangle> placed, IReadOnlyList<WidgetArea> areas)

@@ -1,10 +1,36 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using HotCPU.Helpers;
 
 namespace HotCPU
 {
+    /// <summary>A widget's place and size on screen, in pixels.</summary>
+    internal sealed class WidgetSpot
+    {
+        private const int Limit = 100_000; // Far beyond any monitor setup; keeps the arithmetic safe.
+
+        public int X { get; set; }
+        public int Y { get; set; }
+        public int Width { get; set; }
+        public int Height { get; set; }
+
+        [JsonIgnore]
+        public Rectangle Bounds => new(X, Y, Width, Height);
+
+        internal void Sanitize()
+        {
+            X = Math.Clamp(X, -Limit, Limit);
+            Y = Math.Clamp(Y, -Limit, Limit);
+            Width = Math.Clamp(Width, 0, Limit);
+            Height = Math.Clamp(Height, 0, Limit);
+        }
+    }
+
     /// <summary>
     /// Application settings with JSON persistence.
     /// </summary>
@@ -108,8 +134,8 @@ namespace HotCPU
 
         // Desktop Gadget / Widget Settings
         public bool ShowCpuWidget { get; set; } = false;
-        // Widget positions are null until the user drags a widget. Negative
-        // values are valid (monitors left of / above the primary display).
+        // The X and Y values are from versions that kept one position for all
+        // styles. Sanitize moves them to WidgetPositions; after that they are null.
         public int? CpuWidgetX { get; set; }
         public int? CpuWidgetY { get; set; }
         public bool ShowGpuWidget { get; set; } = false;
@@ -127,6 +153,14 @@ namespace HotCPU
         public bool ShowDiskWidget { get; set; } = false;
         public int? DiskWidgetX { get; set; }
         public int? DiskWidgetY { get; set; }
+        /// <summary>
+        /// Where the user put the widgets, by style and then by <see cref="Helpers.WidgetSlot"/>.
+        /// A widget without an entry for the current style is placed automatically.
+        /// Negative positions are valid (monitors left of / above the primary display).
+        /// </summary>
+        public Dictionary<string, Dictionary<string, WidgetSpot>> WidgetPositions { get; set; } = new();
+        /// <summary>The style in which the user last moved a widget; other styles follow its arrangement.</summary>
+        public string? ArrangedWidgetStyle { get; set; }
         /// <summary><see cref="DiskSnapshot.Id"/> of the disk to show; null for the Windows disk.</summary>
         public string? DiskWidgetDiskId { get; set; }
         public double ElectricityRatePerKwh { get; set; } = 0.15;
@@ -172,6 +206,59 @@ namespace HotCPU
         public DateTime? LastUpdateCheckUtc { get; set; }
         /// <summary>The newer version that the user was told about; the window does not come again for it.</summary>
         public string? OfferedUpdate { get; set; }
+
+        private string WidgetStyleKey => DesktopWidgetForm.ParseStyle(WidgetStyle).ToString();
+
+        /// <summary>
+        /// Where the user put this widget in the current style, or null. The size
+        /// is the one it had there, or empty when it came from an older version.
+        /// </summary>
+        internal Rectangle? GetWidgetSpot(WidgetSlot slot) =>
+            WidgetPositions.TryGetValue(WidgetStyleKey, out var spots) && spots.TryGetValue(slot.ToString(), out var spot)
+                ? spot.Bounds : null;
+
+        internal void SetWidgetSpot(WidgetSlot slot, Rectangle? bounds)
+        {
+            string style = WidgetStyleKey;
+            if (bounds is Rectangle r)
+            {
+                if (!WidgetPositions.TryGetValue(style, out var spots))
+                    WidgetPositions[style] = spots = new();
+                spots[slot.ToString()] = new WidgetSpot { X = r.X, Y = r.Y, Width = r.Width, Height = r.Height };
+                ArrangedWidgetStyle = style;
+            }
+            else if (WidgetPositions.TryGetValue(style, out var spots))
+            {
+                spots.Remove(slot.ToString());
+            }
+        }
+
+        /// <summary>The user's latest arrangement, in whichever style it was made. Empty when there is none.</summary>
+        internal IReadOnlyDictionary<WidgetSlot, Rectangle> GetArrangedSpots()
+        {
+            var result = new Dictionary<WidgetSlot, Rectangle>();
+            if (ArrangedWidgetStyle is string style && WidgetPositions.TryGetValue(style, out var spots))
+            {
+                foreach (var slot in Enum.GetValues<WidgetSlot>())
+                    if (spots.TryGetValue(slot.ToString(), out var spot)) result[slot] = spot.Bounds;
+            }
+            return result;
+        }
+
+        /// <summary>Forgets every position in every style.</summary>
+        internal void ResetWidgetSpots()
+        {
+            WidgetPositions.Clear();
+            ArrangedWidgetStyle = null;
+        }
+
+        private void MoveOldWidgetPosition(WidgetSlot slot, int? x, int? y)
+        {
+            // Nothing says in which style it was chosen. The current one keeps
+            // the widgets where they are when the app is updated.
+            if (x is int left && y is int top && GetWidgetSpot(slot) is null)
+                SetWidgetSpot(slot, new Rectangle(left, top, 0, 0));
+        }
 
         public System.Drawing.Color GetCoolColorValue() => System.Drawing.Color.FromArgb(CoolColor);
         public System.Drawing.Color GetWarmColorValue() => System.Drawing.Color.FromArgb(WarmColor);
@@ -321,6 +408,25 @@ namespace HotCPU
             if (CpuWidgetX == -1 && CpuWidgetY == -1) { CpuWidgetX = null; CpuWidgetY = null; }
             if (GpuWidgetX == -1 && GpuWidgetY == -1) { GpuWidgetX = null; GpuWidgetY = null; }
             if (CostWidgetX == -1 && CostWidgetY == -1) { CostWidgetX = null; CostWidgetY = null; }
+
+            WidgetPositions ??= new();
+            foreach (var (style, spots) in WidgetPositions.ToList())
+            {
+                if (spots is null) { WidgetPositions.Remove(style); continue; }
+                foreach (var (slot, spot) in spots.ToList())
+                {
+                    if (spot is null) spots.Remove(slot);
+                    else spot.Sanitize();
+                }
+            }
+            MoveOldWidgetPosition(WidgetSlot.Cpu, CpuWidgetX, CpuWidgetY);
+            MoveOldWidgetPosition(WidgetSlot.Gpu, GpuWidgetX, GpuWidgetY);
+            MoveOldWidgetPosition(WidgetSlot.Cost, CostWidgetX, CostWidgetY);
+            MoveOldWidgetPosition(WidgetSlot.Ram, RamWidgetX, RamWidgetY);
+            MoveOldWidgetPosition(WidgetSlot.Network, NetworkWidgetX, NetworkWidgetY);
+            MoveOldWidgetPosition(WidgetSlot.Disk, DiskWidgetX, DiskWidgetY);
+            CpuWidgetX = CpuWidgetY = GpuWidgetX = GpuWidgetY = CostWidgetX = CostWidgetY = null;
+            RamWidgetX = RamWidgetY = NetworkWidgetX = NetworkWidgetY = DiskWidgetX = DiskWidgetY = null;
 
             if (double.IsNaN(WidgetOpacity) || double.IsInfinity(WidgetOpacity))
                 WidgetOpacity = 0.94;

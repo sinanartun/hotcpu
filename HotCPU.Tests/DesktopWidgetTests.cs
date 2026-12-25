@@ -154,13 +154,10 @@ namespace HotCPU.Tests
                 CostWidgetX = 200, CostWidgetY = -900, // monitor above primary
             };
             s.Sanitize();
-            Assert.Null(s.CpuWidgetX);
-            Assert.Null(s.CpuWidgetY);
-            Assert.Equal(-1700, s.GpuWidgetX);
-            Assert.Equal(40, s.GpuWidgetY);
-            Assert.Equal(200, s.CostWidgetX);
-            Assert.Equal(-900, s.CostWidgetY);
-            Assert.Null(new AppSettings().CostWidgetX);
+            Assert.Null(s.GetWidgetSpot(WidgetSlot.Cpu));
+            Assert.Equal(new Point(-1700, 40), s.GetWidgetSpot(WidgetSlot.Gpu)?.Location);
+            Assert.Equal(new Point(200, -900), s.GetWidgetSpot(WidgetSlot.Cost)?.Location);
+            Assert.Null(new AppSettings().GetWidgetSpot(WidgetSlot.Cost));
         }
 
         [Theory]
