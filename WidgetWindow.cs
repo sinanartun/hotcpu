@@ -1,4 +1,5 @@
 using System;
+using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
@@ -38,6 +39,57 @@ namespace HotCPU
         // ShowAlways: the widgets are never the active window.
         private readonly ToolTip _hoverTip = new() { ShowAlways = true, InitialDelay = 500, AutoPopDelay = 12_000 };
         private bool _clickThrough;
+
+        // With a long refresh interval the next reading can be a minute away.
+        private readonly System.Windows.Forms.Timer _paintRetry = new() { Interval = 1000 };
+        private bool _paintFailed;
+
+        protected WidgetWindow()
+        {
+            _paintRetry.Tick += (_, _) =>
+            {
+                _paintRetry.Stop();
+                Invalidate();
+            };
+        }
+
+        /// <summary>Draws the widget. May throw: the widget is then drawn again a moment later.</summary>
+        protected abstract void PaintWidget(Graphics g);
+
+        /// <summary>
+        /// GDI+ can fail for a moment, for example when Windows runs out of memory. An exception
+        /// that leaves this method makes Windows Forms draw a red cross instead of the widget
+        /// until the app restarts, so none may.
+        /// </summary>
+        protected sealed override void OnPaint(PaintEventArgs e)
+        {
+            try
+            {
+                PaintWidget(e.Graphics);
+                if (!_paintFailed) return;
+                _paintFailed = false;
+                DebugLog.Info("Widget", $"{GetType().Name} is drawn again");
+            }
+            catch (Exception ex)
+            {
+                OnPaintFailed(ex);
+            }
+        }
+
+        protected sealed override void OnPaintBackground(PaintEventArgs e)
+        {
+            try { base.OnPaintBackground(e); }
+            catch (Exception ex) { OnPaintFailed(ex); }
+        }
+
+        private void OnPaintFailed(Exception ex)
+        {
+            // Animations paint 60 times a second: log the first failure only.
+            if (!_paintFailed) DebugLog.Error("Widget", $"Drawing {GetType().Name} failed; trying again\n{ex}");
+            _paintFailed = true;
+            try { _paintRetry.Start(); }
+            catch (Exception) { } // No timer either; the next reading draws the widget.
+        }
 
         /// <summary>The device behind the values. Asked for each time the mouse enters.</summary>
         protected abstract string HoverText { get; }
@@ -91,7 +143,11 @@ namespace HotCPU
 
         protected override void Dispose(bool disposing)
         {
-            if (disposing) _hoverTip.Dispose();
+            if (disposing)
+            {
+                _hoverTip.Dispose();
+                _paintRetry.Dispose();
+            }
             base.Dispose(disposing);
         }
 

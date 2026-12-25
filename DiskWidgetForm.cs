@@ -422,9 +422,8 @@ namespace HotCPU
 
         private static string Free(DiskSnapshot? disk) => disk is { TotalBytes: > 0 } ? StringHelper.FormatDiskSize(disk.FreeBytes) : "--";
 
-        protected override void OnPaint(PaintEventArgs e)
+        protected override void PaintWidget(Graphics g)
         {
-            var g = e.Graphics;
             g.ScaleTransform(WidgetScale, WidgetScale);
             var theme = ThemeHelper.GetTheme(_settings);
             float k = DpiScale;

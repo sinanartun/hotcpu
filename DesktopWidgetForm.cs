@@ -698,10 +698,7 @@ namespace HotCPU
             return new TemperatureReading(68f, "AMD Ryzen 9 9950X3D", _settings, new List<HardwareTemps> { hw }, CpuSensorStatus.Available);
         }
 
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            RenderToGraphics(e.Graphics, drawMenuButton: true);
-        }
+        protected override void PaintWidget(Graphics g) => RenderToGraphics(g, drawMenuButton: true);
 
         private void RenderToGraphics(Graphics g, bool drawMenuButton)
         {
@@ -992,7 +989,7 @@ namespace HotCPU
             {
                 g.FillPath(pb, pp);
                 g.DrawPath(ppen, pp);
-                var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+                using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
                 g.DrawString(clockStr, _fontSmall, textBrush, pillRect, sf);
             }
 
@@ -1178,7 +1175,7 @@ namespace HotCPU
 
             using var textBrush = new SolidBrush(theme.Text);
             using var dimBrush = new SolidBrush(theme.DimText);
-            var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+            using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
             g.DrawString(val, _fontHeader, textBrush, ringRect, sf);
 
             var ls = g.MeasureString(label, _fontSmall);
@@ -1390,7 +1387,7 @@ namespace HotCPU
                 : "-- GHz";
             string powerStr = metrics.PowerWatts.HasValue && metrics.PowerWatts.Value > 0 ? $"{metrics.PowerWatts.Value:F1} W" : "-- W";
             string footer = $"⚡ {clockStr}    ·    {powerStr}";
-            var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+            using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
             g.DrawString(footer, _fontLabel, textBrush, pill, sf);
         }
 
@@ -1610,7 +1607,7 @@ namespace HotCPU
                 : Color.White;
             using (var btBrush = new SolidBrush(badgeText))
             {
-                var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
+                using var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center };
                 g.DrawString(TemperatureFormat.Unit, _fontHeader, btBrush, badgeRect, sf);
             }
 
@@ -1904,7 +1901,7 @@ namespace HotCPU
                 g.FillEllipse(tempBrush, dotX, dotY, dotSize, dotSize);
 
                 var textRect = new RectangleF(dotX + dotSize + dotGap - 1 * k, pillRect.Y, tempSize.Width + 2 * k, pillH);
-                var sf = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center };
+                using var sf = new StringFormat { Alignment = StringAlignment.Near, LineAlignment = StringAlignment.Center };
                 g.DrawString(tempStr, _fontHeader, textBrush, textRect, sf);
             }
 

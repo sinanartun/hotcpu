@@ -97,7 +97,7 @@ namespace HotCPU
             // from LibreHardwareMonitor / NvAPI still tear down the process,
             // which is why those libraries are also hardened separately.
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-            Application.ThreadException += (s, e) => HandleException(e.Exception, "UI Thread");
+            HandleUiExceptions();
             AppDomain.CurrentDomain.UnhandledException += (s, e) => HandleException(e.ExceptionObject as Exception, "AppDomain");
             TaskScheduler.UnobservedTaskException += (s, e) =>
             {
@@ -129,6 +129,7 @@ namespace HotCPU
                 // Dispose the context on every exit path (menu Exit, Application.Exit
                 // from Settings' restart, session end) so tray icons and the
                 // LHM / NvAPI handles are always released.
+                HandleUiExceptions();
                 using var context = new TrayApplicationContext(settings, setup);
                 Application.Run(context);
             }
@@ -158,6 +159,14 @@ namespace HotCPU
                 catch { /* ignore */ }
             }
         }
+
+        /// <summary>
+        /// Logs exceptions of this thread's windows instead of showing the .NET error window.
+        /// Windows Forms forgets the handler when a message loop ends, so call this before each
+        /// <see cref="Application.Run(ApplicationContext)"/>.
+        /// </summary>
+        internal static void HandleUiExceptions(Action<Exception, string>? handle = null) =>
+            Application.ThreadException += (s, e) => (handle ?? HandleException)(e.Exception, "UI Thread");
 
         /// <summary>
         /// Without Administrator rights the arguments mean nothing: the approval in Windows is what

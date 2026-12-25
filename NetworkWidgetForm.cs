@@ -407,9 +407,8 @@ namespace HotCPU
             Dropped?.Invoke(this);
         }
 
-        protected override void OnPaint(PaintEventArgs e)
+        protected override void PaintWidget(Graphics g)
         {
-            var g = e.Graphics;
             g.ScaleTransform(WidgetScale, WidgetScale);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
