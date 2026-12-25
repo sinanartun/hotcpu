@@ -1,5 +1,5 @@
 import json, importlib.util, sys
-import rn115
+import rn115, er115
 T={}
 for m in ["tx1","tx2","tx3","tx4"]:
     spec=importlib.util.spec_from_file_location(m, m+".py"); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); T.update(mod.T)
@@ -8,7 +8,7 @@ for k,v in T.items():
     assert len(v["b"])==8 and len(v["f"])==10 and len(rn115.RN[k])==5, k
     parts=[v["p1"], v["p2"], v["head"]+"\n"+"\n".join("- "+x for x in v["b"])]
     if v.get("note"): parts.append(v["note"])
-    parts.append(v["p3"])
+    parts.append(v["p3"]+" "+er115.ER[k])  # error-report sentence from 1.15
     desc="\n\n".join(parts)
     rn=list(rn115.RN[k])  # 1.15 "What's new"; rn114.py and rn113.py keep older lists, tx1-tx4 the 1.0.12 list
     if v.get("rnote"): rn.append(v["rnote"])

@@ -50,6 +50,12 @@ Partner Center'daki İngilizce açıklamalarda (iki İngilizce liste) "The app o
 
 Diğer 28 dildeki cümle `store/listings/store-listings.json` içinde düzeltildi; Partner Center'a yeniden aktarılması gerekir.
 
+1.15 ile bu cümlenin arkasına şu eklendi (hata raporları) ve İngilizce açıklamadaki ".NET 8" ".NET 10" oldu:
+
+> If you allow it, HotCPU also sends errors it catches to its developer, with file paths and your user name taken out; this is off by default.
+
+Diğer 28 dildeki cümle `store/listings/source/er115.py` içinde; `build.py` onu gizlilik paragrafının sonuna ekler.
+
 ## Store açıklaması (Türkçe – Açıklama)
 
 > İsteğe bağlı bağımlılık: AMD Ryzen ve bazı Intel işlemcilerde CPU sıcaklığını okumak için ücretsiz, üçüncü taraf PawnIO sürücüsü gerekir (https://github.com/namazso/PawnIO.Setup). HotCPU onsuz da çalışır ve sürücüyü yalnızca siz seçerseniz kurar.
