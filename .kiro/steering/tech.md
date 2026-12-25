@@ -2,9 +2,9 @@
 
 ## Main Application
 - Language: C# 12
-- Framework: .NET 8.0 targeting `net8.0-windows10.0.19041.0`
+- Framework: .NET 10.0 targeting `net10.0-windows10.0.19041.0`
 - UI: Windows Forms (WinForms)
-- SDK version: 8.0.416 (with `rollForward: latestFeature`)
+- SDK version: 10.0.100 (with `rollForward: latestFeature`)
 - Nullable reference types: enabled
 - Implicit usings: enabled
 
@@ -51,13 +51,13 @@ dotnet test HotCPU.Tests
 ### Publish (standalone exe)
 ```
 .\publish.ps1
-# Output: bin\Release\net8.0-windows10.0.19041.0\win-x64\publish\HotCPU.exe
+# Output: bin\Release\net10.0-windows10.0.19041.0\win-x64\publish\HotCPU.exe
 ```
 
 ### Publish (MSIX for Store)
 ```
 .\publish_store.ps1
-# Output: bin\Release\net8.0-windows10.0.19041.0\win-x64\AppPackages\
+# Output: bin\Release\net10.0-windows10.0.19041.0\win-x64\AppPackages\
 ```
 
 ### Build Benchmark (Rust)

@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -25,7 +25,11 @@
     <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
     <ApplicationIcon>Images\AppIcon.ico</ApplicationIcon>
     <Platforms>AnyCPU;x64</Platforms>
-    <NoWarn>$(NoWarn);NU1605</NoWarn>
+    <!-- .NET 9 and later turn on CET shadow stacks, which end the process when a graphics driver
+         library is not ready for them. Keep the .NET 8 behavior. -->
+    <CETCompat>false</CETCompat>
+    <!-- WFO1000 is about the Visual Studio form designer, which HotCPU does not use. -->
+    <NoWarn>$(NoWarn);NU1605;WFO1000</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

@@ -3,7 +3,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Microsoft.Win32;
-// These are available because of net8.0-windows10.0.19041.0
+// These are available because of net10.0-windows10.0.19041.0
 using Windows.ApplicationModel;
 
 namespace HotCPU

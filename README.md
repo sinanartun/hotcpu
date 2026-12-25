@@ -4,7 +4,7 @@
   <img src="Images/AppIcon.png" alt="HotCPU and CPU Temperature Monitor" width="128" height="128" />
 </p>
 
-**HotCPU** is a lightweight, system-tray-based utility designed to monitor and display real-time temperature data for your computer's hardware. Built with .NET 8 and Windows Forms, it provides a non-intrusive way to keep track of your system's thermal performance.
+**HotCPU** is a lightweight, system-tray-based utility designed to monitor and display real-time temperature data for your computer's hardware. Built with .NET 10 and Windows Forms, it provides a non-intrusive way to keep track of your system's thermal performance.
 
 ## 🚀 Features
 
@@ -27,7 +27,7 @@
 ### Prerequisites
 
 *   Windows 10/11
-*   .NET 8 Runtime (if running the portable version)
+*   .NET 10 Runtime (if running the portable version)
 
 ### Installation
 
@@ -44,7 +44,7 @@
     ```
 
 3.  **Run:**
-    Locate the executable in `bin/Release/net8.0-windows10.0.19041.0/win-x64/` and run `hotcpu.exe`.
+    Locate the executable in `bin/Release/net10.0-windows10.0.19041.0/win-x64/` and run `hotcpu.exe`.
 
 > **Note:** Administrator privileges may be required to access certain hardware sensors.
 
@@ -71,7 +71,7 @@ decline it stops asking; you can still use **Restart as Administrator** from the
 ## 🧩 Technologies Used
 
 *   **Language**: C# 12
-*   **Framework**: .NET 8.0 (Windows Forms)
+*   **Framework**: .NET 10.0 (Windows Forms)
 *   **Hardware Access**:
     *   `LibreHardwareMonitorLib`
     *   PawnIO driver (optional, for AMD Ryzen / Intel CPU temperature)
