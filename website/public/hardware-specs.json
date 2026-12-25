@@ -81,6 +81,40 @@
         ["Released", "Q2 2020"]
       ],
       "source": "https://www.intel.com/content/www/us/en/products/sku/201897/intel-core-i710850h-processor-12m-cache-up-to-5-10-ghz/specifications.html"
+    },
+    "intel core ultra 9 275hx": {
+      "title": "Intel Core Ultra 9 275HX",
+      "specs": [
+        ["Cores", "8 performance + 16 efficient"],
+        ["Clock", "Up to 5.4 GHz"],
+        ["Cache", "36 MB"],
+        ["Power", "55 W base, 160 W turbo"],
+        ["Process", "TSMC N3B"],
+        ["Released", "Q1 2025"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/242293/intel-core-ultra-9-processor-275hx-36m-cache-up-to-5-40-ghz/specifications.html"
+    },
+    "amd ryzen 7 170": {
+      "title": "AMD Ryzen 7 170",
+      "specs": [
+        ["Architecture", "Zen 3+"],
+        ["Clock", "3.2 GHz, up to 4.75 GHz"],
+        ["Cache", "4 MB L2 + 16 MB L3"],
+        ["Power", "45 W TDP (35–54 W)"],
+        ["Graphics", "Radeon 680M, 12 cores"]
+      ],
+      "source": "https://www.amd.com/en/products/processors/laptop/ryzen/100-series/amd-ryzen-7-170.html"
+    },
+    "amd ryzen 7 7840hs": {
+      "title": "AMD Ryzen 7 7840HS",
+      "specs": [
+        ["Architecture", "Zen 4"],
+        ["Clock", "3.8 GHz, up to 5.1 GHz"],
+        ["Cache", "8 MB L2 + 16 MB L3"],
+        ["Power", "35–54 W TDP"],
+        ["Graphics", "Radeon 780M, 12 cores"]
+      ],
+      "source": "https://www.amd.com/en/products/processors/laptop/ryzen/7000-series/amd-ryzen-7-7840hs.html"
     }
   },
   "motherboard": {
@@ -139,6 +173,57 @@
         ["Type", "SO-DIMM, 260-pin"]
       ],
       "source": "https://www.itcreations.com/product/137325"
+    },
+    "hmcg88agbua081n": {
+      "title": "SK hynix HMCG88AGBUA081N",
+      "specs": [
+        ["Rated speed", "DDR5-5600"],
+        ["Latency", "CL46"],
+        ["Voltage", "1.1 V"],
+        ["Ranks", "2 (2Rx8)"],
+        ["Type", "DIMM, 288-pin"]
+      ],
+      "source": "https://www.itcreations.com/product/151989"
+    },
+    "hmcg88ahbva327n": {
+      "title": "SK hynix HMCG88AHBVA327N",
+      "specs": [
+        ["Rated speed", "DDR5-6400"],
+        ["Latency", "CL52"],
+        ["Type", "CSO-DIMM, 262-pin"]
+      ],
+      "source": "https://www.avadirect.com/16GB-HMCG78AHBVA315N-DDR5-6400MT-s-CL52-CSO-DIMM-Memory/Product/19387531"
+    },
+    "kf560c36-16": {
+      "title": "Kingston FURY KF560C36, 16 GB",
+      "specs": [
+        ["Rated speed", "DDR5-6000"],
+        ["Latency", "CL36"],
+        ["Voltage", "1.35 V"],
+        ["Type", "DIMM, 288-pin"]
+      ],
+      "source": "https://www.kingston.com/datasheets/KF560C36BBE-16.pdf"
+    },
+    "cp32g4dfra32a.m16ff": {
+      "title": "Crucial Pro CP32G4DFRA32A",
+      "specs": [
+        ["Rated speed", "DDR4-3200"],
+        ["Timings", "CL22-22-22"],
+        ["Voltage", "1.2 V"],
+        ["Type", "DIMM, 288-pin"]
+      ],
+      "source": "https://texas.gs.shi.com/product/46574619/Crucial-Pro-DDR4-module"
+    },
+    "m425r1gb4pb0-cwmod": {
+      "title": "Samsung M425R1GB4PB0-CWM",
+      "specs": [
+        ["Rated speed", "DDR5-5600"],
+        ["Latency", "CL46"],
+        ["Voltage", "1.1 V"],
+        ["Ranks", "1 (1Rx16)"],
+        ["Type", "SO-DIMM, 262-pin"]
+      ],
+      "source": "https://www.avadirect.com/8GB-M425R1GB4PB0-CWM-DDR5-5600MHz-CL46-SO-DIMM-Memory-OEM/Product/18431265"
     }
   },
   "disks": {
@@ -187,6 +272,61 @@
         ["Endurance", "300 TBW"]
       ],
       "source": "https://business.kioxia.com/en-ca/ssd/client-ssd/bg5.html"
+    },
+    "xg10d sed kioxia 2048gb": {
+      "title": "KIOXIA XG10d 2 TB",
+      "specs": [
+        ["Interface", "PCIe 4.0 x4, NVMe"],
+        ["Size", "M.2 2280"]
+      ],
+      "source": "https://www.ebay.com/itm/178010149638"
+    },
+    "sandisk pc sn5100s sdfqnsm-512g-1002": {
+      "title": "Sandisk PC SN5100S 512 GB",
+      "specs": [
+        ["Interface", "PCIe 4.0 x4, NVMe"],
+        ["Read", "Up to 6,600 MB/s"],
+        ["Write", "Up to 5,600 MB/s"],
+        ["Flash", "BiCS8 3D QLC"],
+        ["Endurance", "150 TBW"],
+        ["Size", "M.2 2280"]
+      ],
+      "source": "https://www.sandisk.com/de-de/products/ssd/internal-ssd/pc-sn5100s-nvme-ssd"
+    },
+    "wd pc sn8000s sdeqnrg-2t00-1002": {
+      "title": "WD PC SN8000S 2 TB",
+      "specs": [
+        ["Interface", "PCIe 4.0 x4, NVMe"],
+        ["Read", "Up to 7,300 MB/s"],
+        ["Write", "Up to 6,800 MB/s"],
+        ["Flash", "BiCS6 3D TLC"],
+        ["Endurance", "1,200 TBW"],
+        ["Size", "M.2 2280"]
+      ],
+      "source": "https://www.sandisk.com/en-gb/products/ssd/internal-ssd/pc-sn8000s-nvme-internal-ssd.sku=SDEQNRG-2T00"
+    },
+    "ct480e100ssd8": {
+      "title": "Crucial E100 480 GB",
+      "specs": [
+        ["Interface", "PCIe 4.0, NVMe"],
+        ["Read", "Up to 4,700 MB/s"],
+        ["Write", "Up to 2,500 MB/s"],
+        ["Endurance", "100 TBW"],
+        ["Size", "M.2 2280"]
+      ],
+      "source": "https://www.simms.co.uk/Images/campaign/crucial-evaluation-samples/crucial-e100-datasheet.pdf"
+    },
+    "micron_3400_mtfdkba1t0tfh": {
+      "title": "Micron 3400 1 TB",
+      "specs": [
+        ["Interface", "PCIe 4.0 x4, NVMe"],
+        ["Read", "Up to 6,600 MB/s"],
+        ["Write", "Up to 5,000 MB/s"],
+        ["Flash", "176-layer TLC"],
+        ["Endurance", "600 TBW"],
+        ["Size", "M.2 2280"]
+      ],
+      "source": "https://www.mouser.com/datasheet/2/671/Micron_Technology_micron_3400_ssd_product_brief-2499062.pdf"
     }
   },
   "gpu": {
@@ -219,6 +359,189 @@
         ["Architecture", "Pascal"]
       ],
       "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/productspage/quadro/quadro-desktop/quadro-pascal-p620-data-sheet-a4-nv-704415-r1.pdf"
+    },
+    "nvidia geforce rtx 5090 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 5090 Laptop GPU",
+      "specs": [
+        ["Memory", "24 GB GDDR7, 256-bit"],
+        ["CUDA cores", "10,496"],
+        ["Boost clock", "Up to 2.16 GHz"],
+        ["Power", "95–150 W"],
+        ["Architecture", "Blackwell"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 5080 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "specs": [
+        ["Memory", "16 GB GDDR7, 256-bit"],
+        ["CUDA cores", "7,680"],
+        ["Boost clock", "Up to 2.29 GHz"],
+        ["Power", "80–150 W"],
+        ["Architecture", "Blackwell"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 5070 ti laptop gpu": {
+      "title": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "specs": [
+        ["Memory", "12 GB GDDR7, 192-bit"],
+        ["CUDA cores", "5,888"],
+        ["Boost clock", "Up to 2.22 GHz"],
+        ["Power", "60–115 W"],
+        ["Architecture", "Blackwell"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 5070 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "specs": [
+        ["Memory", "8 or 12 GB GDDR7"],
+        ["CUDA cores", "4,608"],
+        ["Boost clock", "Up to 2.35 GHz"],
+        ["Power", "50–100 W"],
+        ["Architecture", "Blackwell"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 5060 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "specs": [
+        ["Memory", "8 GB GDDR7, 128-bit"],
+        ["CUDA cores", "3,328"],
+        ["Boost clock", "Up to 2.50 GHz"],
+        ["Power", "45–100 W"],
+        ["Architecture", "Blackwell"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 5050 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "specs": [
+        ["Memory", "8 GB GDDR7, 128-bit"],
+        ["CUDA cores", "2,560"],
+        ["Boost clock", "Up to 2.66 GHz"],
+        ["Power", "35–100 W"],
+        ["Architecture", "Blackwell"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 4090 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 4090 Laptop GPU",
+      "specs": [
+        ["Memory", "16 GB GDDR6, 256-bit"],
+        ["CUDA cores", "9,728"],
+        ["Boost clock", "Up to 2.04 GHz"],
+        ["Power", "80–150 W"],
+        ["Architecture", "Ada Lovelace"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 4080 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 4080 Laptop GPU",
+      "specs": [
+        ["Memory", "12 GB GDDR6, 192-bit"],
+        ["CUDA cores", "7,424"],
+        ["Boost clock", "Up to 2.28 GHz"],
+        ["Power", "60–150 W"],
+        ["Architecture", "Ada Lovelace"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 4070 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "specs": [
+        ["Memory", "8 GB GDDR6, 128-bit"],
+        ["CUDA cores", "4,608"],
+        ["Boost clock", "Up to 2.18 GHz"],
+        ["Power", "35–115 W"],
+        ["Architecture", "Ada Lovelace"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 4060 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "specs": [
+        ["Memory", "8 GB GDDR6, 128-bit"],
+        ["CUDA cores", "3,072"],
+        ["Boost clock", "Up to 2.37 GHz"],
+        ["Power", "35–115 W"],
+        ["Architecture", "Ada Lovelace"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 4050 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "specs": [
+        ["Memory", "6 GB GDDR6, 96-bit"],
+        ["CUDA cores", "2,560"],
+        ["Boost clock", "Up to 2.37 GHz"],
+        ["Power", "35–115 W"],
+        ["Architecture", "Ada Lovelace"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    },
+    "nvidia geforce rtx 3080 ti": {
+      "title": "NVIDIA GeForce RTX 3080 Ti",
+      "specs": [
+        ["Memory", "12 GB GDDR6X, 384-bit"],
+        ["CUDA cores", "10,240"],
+        ["Boost clock", "1.67 GHz"],
+        ["Power", "350 W"],
+        ["Architecture", "Ampere"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3080-3080ti/"
+    },
+    "nvidia geforce rtx 3060": {
+      "title": "NVIDIA GeForce RTX 3060",
+      "specs": [
+        ["Memory", "12 GB (192-bit) or 8 GB (128-bit) GDDR6"],
+        ["CUDA cores", "3,584"],
+        ["Boost clock", "1.78 GHz"],
+        ["Power", "170 W"],
+        ["Architecture", "Ampere"]
+      ],
+      "source": "https://www.nvidia.com/en-in/geforce/graphics-cards/30-series/rtx-3060-3060ti/"
+    },
+    "nvidia geforce rtx 4060 ti": {
+      "title": "NVIDIA GeForce RTX 4060 Ti",
+      "specs": [
+        ["Memory", "8 or 16 GB GDDR6, 128-bit"],
+        ["CUDA cores", "4,352"],
+        ["Boost clock", "2.54 GHz"],
+        ["Power", "160 W (8 GB), 165 W (16 GB)"],
+        ["Architecture", "Ada Lovelace"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4060-4060ti/"
+    },
+    "nvidia geforce rtx 5070": {
+      "title": "NVIDIA GeForce RTX 5070",
+      "specs": [
+        ["Memory", "12 GB GDDR7, 192-bit"],
+        ["CUDA cores", "6,144"],
+        ["Boost clock", "2.51 GHz"],
+        ["Power", "250 W"],
+        ["Architecture", "Blackwell"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/"
+    },
+    "nvidia geforce gt 730": {
+      "title": "NVIDIA GeForce GT 730",
+      "specs": [
+        ["Memory", "1 GB GDDR5, or 1–2 GB DDR3"],
+        ["CUDA cores", "384 or 96, depending on the version"]
+      ],
+      "source": "https://uk.pforce.nvidia.com/EN/GeForce_Desktop/Linecard/GeForce_700_Series_Linecard.pdf"
+    },
+    "amd radeon 780m": {
+      "title": "AMD Radeon 780M",
+      "specs": [
+        ["Type", "Built into the processor"],
+        ["Graphics cores", "12"],
+        ["Clock", "Up to 2.8 GHz"],
+        ["Memory", "Shared system memory"]
+      ],
+      "source": "https://www.amd.com/en/products/processors/laptop/ryzen/8000-series/amd-ryzen-9-8945hs.html"
     }
   },
   "monitors": {
@@ -245,6 +568,77 @@
         ["Brightness", "350 cd/m²"]
       ],
       "source": "https://www.download.p4c.philips.com/files/2/276e8vjsb_69/276e8vjsb_69_pss_aenhk.pdf"
+    },
+    "dell u2723qx": {
+      "title": "Dell UltraSharp U2723QX",
+      "specs": [
+        ["Size", "27″"],
+        ["Panel", "IPS Black"],
+        ["Resolution", "3840 × 2160 (4K)"],
+        ["Refresh rate", "60 Hz"],
+        ["Brightness", "400 cd/m²"],
+        ["Contrast", "2000:1"],
+        ["HDR", "DisplayHDR 400"]
+      ],
+      "source": "https://www.ithome.com/0/651/088.htm"
+    },
+    "samsung u32r59x": {
+      "title": "Samsung U32R59x (UR59C)",
+      "specs": [
+        ["Size", "31.5″, 16:9, curved 1500R"],
+        ["Panel", "VA"],
+        ["Resolution", "3840 × 2160 (4K)"],
+        ["Refresh rate", "60 Hz"],
+        ["Contrast", "2500:1"],
+        ["Brightness", "250 cd/m²"]
+      ],
+      "source": "https://www.samsung.com/uk/monitors/monitor-ur590"
+    },
+    "samsung ls22d300g": {
+      "title": "Samsung LS22D300G (S30GD)",
+      "specs": [
+        ["Size", "22″"],
+        ["Panel", "IPS"],
+        ["Resolution", "1920 × 1080"],
+        ["Refresh rate", "100 Hz"],
+        ["Response", "5 ms (GtG)"],
+        ["Brightness", "250 cd/m²"]
+      ],
+      "source": "https://www.samsung.com/uk/business/monitors/full-hd-1080p/essential-monitor-s3-s30gd-22-inch-fhd-ips-100hz-ls22d300gauxxu/"
+    },
+    "samsung ls24dg30x": {
+      "title": "Samsung Odyssey G3 G30D 24″",
+      "specs": [
+        ["Size", "24″"],
+        ["Panel", "VA"],
+        ["Resolution", "1920 × 1080"],
+        ["Refresh rate", "180 Hz"],
+        ["Response", "1 ms (MPRT)"],
+        ["Contrast", "3000:1"],
+        ["Brightness", "250 cd/m²"]
+      ],
+      "source": "https://content.abt.com/documents/164283/samsung-gaming-monitor-LS24DG302ENXZA-spec-sheet.PDF"
+    },
+    "iiyama pl2530h": {
+      "title": "iiyama G-Master 2530HSU",
+      "specs": [
+        ["Size", "24.5″"],
+        ["Panel", "TN"],
+        ["Resolution", "1920 × 1080"],
+        ["Refresh rate", "75 Hz"],
+        ["Response", "1 ms (GtG)"],
+        ["Brightness", "250 cd/m²"]
+      ],
+      "source": "https://hotfix.iiyama.com/pdf/Product/533/en.pdf"
+    },
+    "iiyama pl2570hs": {
+      "title": "iiyama G-Master 2570HSU",
+      "specs": [
+        ["Size", "24.5″"],
+        ["Panel", "IPS"],
+        ["Resolution", "1920 × 1080"]
+      ],
+      "source": "https://iiyama.com/pdf/Product/863/en.pdf"
     }
   },
   "mouse": {
@@ -256,6 +650,28 @@
         ["Connection", "Wired"]
       ],
       "source": "https://secure.logitech.com/en-my/shop/p/g203-lightsync-rgb-gaming-mouse"
+    },
+    "logitech g102 lightsync gaming mouse": {
+      "title": "Logitech G102 LIGHTSYNC",
+      "specs": [
+        ["Sensor", "200–8,000 DPI"],
+        ["Buttons", "6"],
+        ["Connection", "Wired"],
+        ["Polling rate", "1000 Hz"],
+        ["Weight", "85 g"]
+      ],
+      "source": "https://www.ifixit.com/Device/Logitech_G102_Lightsync"
+    },
+    "pixart msi dm07 opticalmouse": {
+      "title": "MSI Clutch DM07",
+      "specs": [
+        ["Sensor", "200–4,200 DPI"],
+        ["Buttons", "6"],
+        ["Connection", "Wired"],
+        ["Polling rate", "1000 Hz"],
+        ["Weight", "92 g"]
+      ],
+      "source": "https://www.msi.com/Gaming-Gear/CLUTCH-DM07/Specification"
     }
   }
 }
