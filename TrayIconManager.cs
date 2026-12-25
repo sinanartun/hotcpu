@@ -231,8 +231,7 @@ namespace HotCPU
             Helpers.ThemeHelper.ApplyMenuTheme(_contextMenu, _settings);
             UpdateTrayIcons();
             foreach (var entry in _widgets) entry.Window?.RefreshTheme();
-            if (_currentSettingsForm != null && !_currentSettingsForm.IsDisposed)
-                _currentSettingsForm.RefreshTheme();
+            _settingsWindow.Current?.RefreshTheme();
         }
 
         private void SetWidgetVisible(WidgetEntry entry, bool visible, bool persist = true)
@@ -445,7 +444,7 @@ namespace HotCPU
                 _settings.WidgetClickThrough = _clickThroughItem.Checked;
                 _settings.Save();
                 SyncAllWidgetOptions();
-                _currentSettingsForm?.ShowClickThrough(_settings.WidgetClickThrough);
+                _settingsWindow.Current?.ShowClickThrough(_settings.WidgetClickThrough);
             };
 
             widgetsMenu.DropDownItems.Add(new ToolStripSeparator());
@@ -657,28 +656,24 @@ namespace HotCPU
             && status == CpuSensorStatus.DriverMissing
             && (driver is PawnIoDriverState.NotInstalled or PawnIoDriverState.NotRunning);
 
-        private SettingsForm? _currentSettingsForm;
+        private readonly SingleWindow<SettingsForm> _settingsWindow = new();
 
         private void ShowSettings()
         {
-            if (_currentSettingsForm != null && !_currentSettingsForm.IsDisposed)
-            {
-                _currentSettingsForm.BringToFront();
-                _currentSettingsForm.Activate();
-                return;
-            }
+            using var scaling = Helpers.ScalingScope.MainMonitor();
+            _settingsWindow.Show(CreateSettingsForm);
+        }
 
+        private SettingsForm CreateSettingsForm()
+        {
             var hardware = new List<HardwareTemps>();
             if (_temperatureService.CurrentReading != null)
             {
                 hardware = _temperatureService.CurrentReading.AllTemps;
             }
- 
-            using var scaling = Helpers.ScalingScope.MainMonitor();
-            _currentSettingsForm = new SettingsForm(_settings, OnSettingsChanged, hardware, _temperatureService, ShowTestAlert, _hotkey.IsAvailable,
+
+            return new SettingsForm(_settings, OnSettingsChanged, hardware, _temperatureService, ShowTestAlert, _hotkey.IsAvailable,
                 NeedsDriverSetup(_temperatureService.CurrentReading) ? ShowDriverSetup : null);
-            _currentSettingsForm.FormClosed += (s, e) => _currentSettingsForm = null;
-            _currentSettingsForm.Show();
         }
 
         private void OnSettingsChanged()

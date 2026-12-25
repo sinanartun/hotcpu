@@ -50,36 +50,10 @@ namespace HotCPU
             // name can collide across sessions / elevation boundaries and throw
             // on some multi-user / Terminal Server machines.
             const string mutexName = @"Local\HotCPU_SingleInstance_Mutex";
-            bool createdNew;
-            try
-            {
-                _mutex = new Mutex(true, mutexName, out createdNew);
-            }
-            catch (Exception ex)
-            {
-                // Mutex creation failure must not prevent the app from starting.
-                HandleException(ex, "Mutex");
-                createdNew = true;
-                _mutex = null;
-            }
-
-            // After "Restart now" (language change) the old instance may still be
-            // shutting down and holding the mutex. Wait for it briefly instead of
-            // reporting "already running" and quitting.
-            if (!createdNew && _mutex != null && args != null && args.Contains(RestartedArg))
-            {
-                try
-                {
-                    createdNew = _mutex.WaitOne(TimeSpan.FromSeconds(15));
-                }
-                catch (AbandonedMutexException)
-                {
-                    // Previous instance exited without releasing: we own it now.
-                    createdNew = true;
-                }
-            }
-
-            if (!createdNew)
+            // After a restart by the app itself (language change, Administrator rights) the old
+            // instance may still be shutting down: wait for it instead of reporting "already running".
+            var wait = args != null && args.Contains(RestartedArg) ? TimeSpan.FromSeconds(15) : TimeSpan.Zero;
+            if (!SingleInstance.TryAcquire(mutexName, wait, out _mutex, ex => HandleException(ex, "Mutex")))
             {
                 RtlLayout.ShowMessage(
                     LocalizationService.GetString("App_AlreadyRunning"),
