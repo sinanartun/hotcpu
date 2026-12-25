@@ -331,7 +331,7 @@ namespace HotCPU
             catch { /* Pre-Windows 11 or unsupported DWM attribute */ }
         }
 
-        private static Color GetContrastTextColor(Color bg)
+        internal static Color GetContrastTextColor(Color bg)
         {
             double luminance = (0.299 * bg.R) + (0.587 * bg.G) + (0.114 * bg.B);
             return luminance > 155 ? Color.FromArgb(20, 20, 20) : Color.White;
@@ -747,6 +747,7 @@ namespace HotCPU
                 card.Invalidate();
 
             _hotkeyMessage.ForeColor = HotkeyMessageColor(_hotkeyMessage.Tag != null);
+            _errorReportDetails.LinkColor = _errorReportDetails.ActiveLinkColor = theme.Accent;
             RefreshWidgetPreview();
         }
 

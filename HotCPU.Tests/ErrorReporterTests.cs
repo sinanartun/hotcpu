@@ -3,6 +3,7 @@ using Xunit;
 
 namespace HotCPU.Tests
 {
+    [Collection("SettingsPath")]
     public class ErrorReporterTests : IDisposable
     {
         private readonly string _oldPath = AppSettings.SettingsPath;

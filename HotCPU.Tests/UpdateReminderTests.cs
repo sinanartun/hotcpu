@@ -2,6 +2,7 @@ using Xunit;
 
 namespace HotCPU.Tests
 {
+    [Collection("SettingsPath")]
     public class UpdateReminderTests : IDisposable
     {
         private static readonly DateTime Start = new(2026, 12, 24, 8, 0, 0, DateTimeKind.Utc);
