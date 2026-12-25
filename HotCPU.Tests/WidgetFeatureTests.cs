@@ -199,7 +199,8 @@ namespace HotCPU.Tests
             Assert.Equal(("Pillar", "Ctrl+Alt+H", 0.31, "tr-TR"), (result.WidgetStyle, result.WidgetHotkey, result.ElectricityRatePerKwh, result.Language));
 
             Assert.Equal(new[] { "/new/1" }, result.TraySensorIds);
-            Assert.Equal((@"D:\log.csv", 10, 20, "NEW"), (result.LogPath, result.CpuWidgetX, result.CpuWidgetY, result.DiskWidgetDiskId));
+            Assert.Equal((@"D:\log.csv", "NEW"), (result.LogPath, result.DiskWidgetDiskId));
+            Assert.Equal(new System.Drawing.Point(10, 20), result.GetArrangedSpots()[Helpers.WidgetSlot.Cpu].Location);
             Assert.False(result.StartWithWindows);
             Assert.False(result.LogEnabled);
             Assert.Equal("", result.BenchmarkUploadUrl);
@@ -214,7 +215,7 @@ namespace HotCPU.Tests
             Assert.Equal("Pillar", result.WidgetStyle);
             Assert.Empty(result.TraySensorIds);
             Assert.Equal("", result.BenchmarkUploadUrl);
-            Assert.Null(result.CpuWidgetX);
+            Assert.Empty(result.WidgetPositions);
         }
 
         [Fact]

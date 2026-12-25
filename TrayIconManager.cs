@@ -73,7 +73,7 @@ namespace HotCPU
             }
             UpdateTrayIcons();
 
-            _widgetLayout = new WidgetLayoutManager(_settings.Save, GetShownWidgets);
+            _widgetLayout = new WidgetLayoutManager(_settings.Save, GetShownWidgets, _settings.GetArrangedSpots);
             _displayChangeTimer.Tick += (_, _) =>
             {
                 _displayChangeTimer.Stop();

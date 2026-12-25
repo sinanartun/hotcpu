@@ -29,6 +29,7 @@ namespace HotCPU
             nameof(AppSettings.RamWidgetX), nameof(AppSettings.RamWidgetY),
             nameof(AppSettings.NetworkWidgetX), nameof(AppSettings.NetworkWidgetY),
             nameof(AppSettings.DiskWidgetX), nameof(AppSettings.DiskWidgetY),
+            nameof(AppSettings.WidgetPositions), nameof(AppSettings.ArrangedWidgetStyle),
             nameof(AppSettings.DiskWidgetDiskId), nameof(AppSettings.Monitors),
             // Startup also needs a change in Windows, which a file must not make.
             nameof(AppSettings.StartWithWindows), nameof(AppSettings.AutoElevateAtStartup),

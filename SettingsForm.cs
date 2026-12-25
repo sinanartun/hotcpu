@@ -1875,18 +1875,7 @@ namespace HotCPU
             };
             _btnResetWidgetPos.Click += (_, _) =>
             {
-                _settings.CpuWidgetX = null;
-                _settings.CpuWidgetY = null;
-                _settings.GpuWidgetX = null;
-                _settings.GpuWidgetY = null;
-                _settings.CostWidgetX = null;
-                _settings.CostWidgetY = null;
-                _settings.RamWidgetX = null;
-                _settings.RamWidgetY = null;
-                _settings.NetworkWidgetX = null;
-                _settings.NetworkWidgetY = null;
-                _settings.DiskWidgetX = null;
-                _settings.DiskWidgetY = null;
+                _settings.ResetWidgetSpots();
                 _settings.Save();
                 _onSettingsChanged();
             };

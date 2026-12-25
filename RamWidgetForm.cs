@@ -62,16 +62,16 @@ namespace HotCPU
         public bool IsFullscreenSuspended => _fullscreenSuspended;
         public bool IsDragging => _dragging;
 
-        /// <summary>The user dragged the widget to a new spot, now in <see cref="SavedLocation"/>.</summary>
+        /// <summary>The user dragged the widget to a new spot, now in <see cref="SavedBounds"/>.</summary>
         public event Action<IArrangeableWidget>? Dropped;
 
         public WidgetSlot Slot => WidgetSlot.Ram;
         public Size BaseSize => WidgetLayout.Scale(MetricWidgetStyleRenderer.GetBaseSize(
             DesktopWidgetForm.ParseStyle(_settings.WidgetStyle), new Size(BaseWidth, BaseHeight)), WidgetScale);
-        public Point? SavedLocation
+        public Rectangle? SavedBounds
         {
-            get => _settings.RamWidgetX is int x && _settings.RamWidgetY is int y ? new Point(x, y) : null;
-            set { _settings.RamWidgetX = value?.X; _settings.RamWidgetY = value?.Y; }
+            get => _settings.GetWidgetSpot(Slot);
+            set => _settings.SetWidgetSpot(Slot, value);
         }
 
         public void PlaceAt(Point location)
@@ -345,9 +345,9 @@ namespace HotCPU
         private void RestorePosition()
         {
             var area = Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1920, 1080);
-            Location = SavedLocation is Point saved
-                ? ClampToWorkingArea(saved)
-                : WidgetLayout.DefaultLocation(Slot, area, Size, DpiScale, WidgetScale);
+            Location = SavedBounds is Rectangle saved
+                ? ClampToWorkingArea(saved.Location)
+                : new Point(area.Right - Width, area.Top); // Until WidgetLayoutManager places it.
         }
 
         private Point ClampToWorkingArea(Point pt)
@@ -432,7 +432,7 @@ namespace HotCPU
             Cursor = GetMenuButtonHitRect().Contains(e.Location) ? Cursors.Hand : Cursors.Default;
             if (Location == _dragStartForm) return; // A click, not a drag.
             Location = ClampToWorkingArea(Location);
-            SavedLocation = Location;
+            SavedBounds = Bounds;
             _settings.Save();
             Dropped?.Invoke(this);
         }
