@@ -150,7 +150,7 @@
         ["Voltage", "1.1 V"],
         ["Type", "SO-DIMM, 262-pin"]
       ],
-      "source": "https://www.jarcomputers.com/images/custom/docs/datasheet_ddr5_5600_so_dimm_v2-1701828884.pdf"
+      "source": "https://webapi3.adata.com/storage/downloadfile/datasheet_ddr5_5600_so_dimm_v2.pdf"
     },
     "m471a5244cb0-cwe": {
       "title": "Samsung M471A5244CB0-CWE",
@@ -160,8 +160,7 @@
         ["Voltage", "1.2 V"],
         ["Ranks", "1 (1Rx16)"],
         ["Type", "SO-DIMM, 260-pin"]
-      ],
-      "source": "https://www.tpstech.in/products/samsung-4gb-ddr4-3200mhz-laptop-ram"
+      ]
     },
     "m471a2k43db1-cwe": {
       "title": "Samsung M471A2K43DB1-CWE",
@@ -171,8 +170,7 @@
         ["Voltage", "1.2 V"],
         ["Ranks", "2 (2Rx8)"],
         ["Type", "SO-DIMM, 260-pin"]
-      ],
-      "source": "https://www.itcreations.com/product/137325"
+      ]
     },
     "hmcg88agbua081n": {
       "title": "SK hynix HMCG88AGBUA081N",
@@ -182,8 +180,7 @@
         ["Voltage", "1.1 V"],
         ["Ranks", "2 (2Rx8)"],
         ["Type", "DIMM, 288-pin"]
-      ],
-      "source": "https://www.itcreations.com/product/151989"
+      ]
     },
     "hmcg88ahbva327n": {
       "title": "SK hynix HMCG88AHBVA327N",
@@ -191,8 +188,7 @@
         ["Rated speed", "DDR5-6400"],
         ["Latency", "CL52"],
         ["Type", "CSO-DIMM, 262-pin"]
-      ],
-      "source": "https://www.avadirect.com/16GB-HMCG78AHBVA315N-DDR5-6400MT-s-CL52-CSO-DIMM-Memory/Product/19387531"
+      ]
     },
     "kf560c36-16": {
       "title": "Kingston FURY KF560C36, 16 GB",
@@ -211,8 +207,7 @@
         ["Timings", "CL22-22-22"],
         ["Voltage", "1.2 V"],
         ["Type", "DIMM, 288-pin"]
-      ],
-      "source": "https://texas.gs.shi.com/product/46574619/Crucial-Pro-DDR4-module"
+      ]
     },
     "m425r1gb4pb0-cwmod": {
       "title": "Samsung M425R1GB4PB0-CWM",
@@ -222,8 +217,7 @@
         ["Voltage", "1.1 V"],
         ["Ranks", "1 (1Rx16)"],
         ["Type", "SO-DIMM, 262-pin"]
-      ],
-      "source": "https://www.avadirect.com/8GB-M425R1GB4PB0-CWM-DDR5-5600MHz-CL46-SO-DIMM-Memory-OEM/Product/18431265"
+      ]
     }
   },
   "disks": {
@@ -276,10 +270,11 @@
     "xg10d sed kioxia 2048gb": {
       "title": "KIOXIA XG10d 2 TB",
       "specs": [
-        ["Interface", "PCIe 4.0 x4, NVMe"],
+        ["Interface", "PCIe, NVMe"],
+        ["Encryption", "Self-encrypting, OPAL 2"],
         ["Size", "M.2 2280"]
       ],
-      "source": "https://www.ebay.com/itm/178010149638"
+      "source": "https://www.dell.com/support/home/en-mk/drivers/driversdetails?driverid=3001g"
     },
     "sandisk pc sn5100s sdfqnsm-512g-1002": {
       "title": "Sandisk PC SN5100S 512 GB",
@@ -313,8 +308,7 @@
         ["Write", "Up to 2,500 MB/s"],
         ["Endurance", "100 TBW"],
         ["Size", "M.2 2280"]
-      ],
-      "source": "https://www.simms.co.uk/Images/campaign/crucial-evaluation-samples/crucial-e100-datasheet.pdf"
+      ]
     },
     "micron_3400_mtfdkba1t0tfh": {
       "title": "Micron 3400 1 TB",
@@ -326,7 +320,7 @@
         ["Endurance", "600 TBW"],
         ["Size", "M.2 2280"]
       ],
-      "source": "https://www.mouser.com/datasheet/2/671/Micron_Technology_micron_3400_ssd_product_brief-2499062.pdf"
+      "source": "https://assets.micron.com/adobe/assets/urn:aaid:aem:b1ec169c-b345-4593-a2da-3a3b2a94eca0/original/as/micron-3400-ssd-product-brief.pdf"
     }
   },
   "gpu": {
@@ -617,7 +611,7 @@
         ["Contrast", "3000:1"],
         ["Brightness", "250 cd/m²"]
       ],
-      "source": "https://content.abt.com/documents/164283/samsung-gaming-monitor-LS24DG302ENXZA-spec-sheet.PDF"
+      "source": "https://www.samsung.com/au/monitors/gaming/odyssey-g3-g30d-24-inch-180hz-freesync-ls24dg302eexxy"
     },
     "iiyama pl2530h": {
       "title": "iiyama G-Master 2530HSU",
