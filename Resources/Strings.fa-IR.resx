@@ -1109,4 +1109,19 @@ HotCPU امتیاز، بیشینه دما و توان CPU را خودکار ثب
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>بررسی به‌روزرسانی‌ها یک بار در روز</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>بررسی کن</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>در حال بررسی...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>اکنون نسخهٔ جدیدی وجود ندارد. نسخهٔ شما {0} است.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>دسترسی به Microsoft Store ممکن نشد.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>باز کردن صفحهٔ فروشگاه</value>
+  </data>
 </root>

@@ -1109,6 +1109,21 @@ HotCPU speichert Punktzahl, Höchsttemperatur und CPU-Leistung automatisch.</val
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Einmal täglich nach Updates suchen</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Jetzt suchen</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Suche läuft...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Derzeit gibt es keine neue Version. Sie haben Version {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Der Microsoft Store war nicht erreichbar.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Store-Seite öffnen</value>
+  </data>
 </root>
 
 

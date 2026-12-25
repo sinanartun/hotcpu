@@ -1109,4 +1109,19 @@ HotCPU сам збереже результат, максимальну темп
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Перевіряти оновлення раз на день</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Перевірити зараз</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Перевірка...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Зараз нової версії немає. У вас версія {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Не вдалося зв'язатися з Microsoft Store.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Відкрити сторінку в Store</value>
+  </data>
 </root>

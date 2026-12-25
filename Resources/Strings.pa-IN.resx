@@ -953,4 +953,19 @@ HotCPU ਸਕੋਰ, ਵੱਧ ਤੋਂ ਵੱਧ ਤਾਪਮਾਨ ਅਤੇ 
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>ਦਿਨ ਵਿੱਚ ਇੱਕ ਵਾਰ ਅੱਪਡੇਟ ਦੀ ਜਾਂਚ ਕਰੋ</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>ਹੁਣੇ ਜਾਂਚੋ</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>ਇਸ ਵੇਲੇ ਕੋਈ ਨਵਾਂ ਸੰਸਕਰਣ ਨਹੀਂ ਹੈ। ਤੁਹਾਡੇ ਕੋਲ ਸੰਸਕਰਣ {0} ਹੈ।</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store ਨਾਲ ਸੰਪਰਕ ਨਹੀਂ ਹੋ ਸਕਿਆ।</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Store ਪੰਨਾ ਖੋਲ੍ਹੋ</value>
+  </data>
 </root>

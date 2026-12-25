@@ -1109,6 +1109,21 @@ HotCPU가 점수, 최고 온도, CPU 전력을 자동으로 기록합니다.</va
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>하루에 한 번 업데이트 확인</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>지금 확인</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>확인하는 중...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>지금은 새 버전이 없습니다. 현재 버전은 {0}입니다.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store에 연결할 수 없습니다.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>스토어 페이지 열기</value>
+  </data>
 </root>
 
 

@@ -1109,6 +1109,21 @@ HotCPU skorunuzu, en yüksek sıcaklığı ve CPU gücünü otomatik kaydeder.</
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Günde bir kez güncelleme olup olmadığını denetle</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Şimdi denetle</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Denetleniyor...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Şu an yeni sürüm yok. Sizdeki sürüm: {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store'a ulaşılamadı.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Mağaza sayfasını aç</value>
+  </data>
 </root>
 
 

@@ -1109,4 +1109,19 @@ HotCPU legt je score, piektemperatuur en CPU-vermogen automatisch vast.</value>
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Eén keer per dag naar updates zoeken</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Nu zoeken</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Bezig met zoeken...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Er is nu geen nieuwe versie. U hebt versie {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>De Microsoft Store is niet bereikbaar.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Store-pagina openen</value>
+  </data>
 </root>

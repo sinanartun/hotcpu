@@ -1109,6 +1109,21 @@ HotCPU will automatically record your score, peak temperature, and CPU power.</v
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Check for updates once a day</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Checking...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>There is no new version right now. You have version {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>The Microsoft Store could not be reached.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Open the Store page</value>
+  </data>
 </root>
 
 

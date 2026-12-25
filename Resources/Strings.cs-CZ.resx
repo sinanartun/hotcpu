@@ -1109,4 +1109,19 @@ HotCPU automaticky uloží skóre, nejvyšší teplotu a výkon CPU.</value>
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Jednou denně kontrolovat aktualizace</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Zkontrolovat</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Kontroluje se...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Momentálně není žádná nová verze. Máte verzi {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store není dostupný.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Otevřít stránku ve Storu</value>
+  </data>
 </root>

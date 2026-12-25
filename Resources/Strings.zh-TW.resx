@@ -1109,4 +1109,19 @@ HotCPU 會自動記錄分數、最高溫度和 CPU 功耗。</value>
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>每天檢查一次更新</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>立即檢查</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>正在檢查...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>目前沒有新版本。您目前的版本是 {0}。</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>無法連線到 Microsoft Store。</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>開啟商店頁面</value>
+  </data>
 </root>

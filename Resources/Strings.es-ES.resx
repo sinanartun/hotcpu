@@ -1109,6 +1109,21 @@ HotCPU guardará la puntuación, la temperatura máxima y la potencia de la CPU.
   <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
     <value>Buscar actualizaciones una vez al día</value>
   </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Buscar ahora</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Buscando...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Ahora mismo no hay ninguna versión nueva. Tiene la versión {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>No se pudo conectar con Microsoft Store.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Abrir la página de la Store</value>
+  </data>
 </root>
 
 
