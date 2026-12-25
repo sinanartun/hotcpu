@@ -71,6 +71,15 @@ namespace HotCPU
                 || !areas.SequenceEqual(_arrangedAreas)
                 || widgets.Any(w => _arranged.TryGetValue(w.Slot, out var last) && last != Describe(w));
 
+            Place(widgets, areas, all);
+            // Without the sizes, widgets that have no spot could not be lined up right.
+            if (AddMissingSizes(widgets) && widgets.Any(w => w.SavedBounds is null))
+                Place(widgets, areas, all);
+            Remember(widgets, areas);
+        }
+
+        private void Place(List<IArrangeableWidget> widgets, IReadOnlyList<WidgetArea> areas, bool all)
+        {
             var items = widgets.Select(w => new WidgetLayoutItem(
                 w.Slot, w.BaseSize, w.SavedBounds?.Location,
                 !all && w.SavedBounds is not null && _arranged.ContainsKey(w.Slot) ? w.Bounds : null)).ToList();
@@ -85,8 +94,6 @@ namespace HotCPU
                         widget.PlaceAt(spot.Location);
                 }
             }
-            AddMissingSizes(widgets);
-            Remember(widgets, areas);
         }
 
         /// <summary>
@@ -123,7 +130,7 @@ namespace HotCPU
         /// Older versions saved only the position. The size is needed to line up
         /// other styles, and only the widget knows it.
         /// </summary>
-        private void AddMissingSizes(List<IArrangeableWidget> widgets)
+        private bool AddMissingSizes(List<IArrangeableWidget> widgets)
         {
             bool added = false;
             foreach (var w in widgets)
@@ -133,6 +140,7 @@ namespace HotCPU
                 added = true;
             }
             if (added) _saveSettings();
+            return added;
         }
 
         private List<IArrangeableWidget> GetWidgets() =>

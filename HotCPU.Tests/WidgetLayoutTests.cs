@@ -477,6 +477,21 @@ namespace HotCPU.Tests
         }
 
         [Fact]
+        public void Manager_PositionsFromAnOlderVersion_NewWidgetIsLinedUpAtOnce()
+        {
+            var settings = new AppSettings { WidgetStyle = "Minimal", CpuWidgetX = 1000, CpuWidgetY = 100, CostWidgetX = 1000, CostWidgetY = 200 };
+            settings.Sanitize();
+            var ram = new SettingsWidget(settings, WidgetSlot.Ram);
+            var widgets = new[] { new SettingsWidget(settings, WidgetSlot.Cpu), new SettingsWidget(settings, WidgetSlot.Cost), ram };
+            var manager = new WidgetLayoutManager(() => { }, () => widgets, settings.GetArrangedSpots, () => TwoMonitors);
+            manager.Update();
+            var first = ram.Bounds;
+            Assert.Equal(1000, first.X);
+
+            manager.Update(force: true);
+            Assert.Equal(first, ram.Bounds);
+        }
+        [Fact]
         public void Settings_WidgetSpots_SurviveSavingAndRepair()
         {
             var settings = new AppSettings { WidgetStyle = "compact" };
