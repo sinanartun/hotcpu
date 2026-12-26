@@ -5,7 +5,7 @@ is the one that ships. PawnIO stays as the driver.
 
 | Folder | What it is | License |
 | --- | --- | --- |
-| `sensors` | The process that reads the hardware. Ported from LibreHardwareMonitor 0.9.6 | MPL-2.0; `modules/` has PawnIO's signed modules, LGPL-2.1 |
+| `sensors` | The process that reads the hardware. Ported from LibreHardwareMonitor 0.9.6 and, for the memory modules, RAMSPDToolkit 1.4.2 | MPL-2.0; `modules/` has PawnIO's signed modules, LGPL-2.1 |
 | `trial` | Stage 0 trials: drawing a widget, reading settings as an updated package | MIT |
 | `compare` | C# program that holds the Rust parts against today's app | MIT |
 
@@ -29,7 +29,8 @@ Windows' engine loads.
 
 ## Stage 2: processor, memory, network, battery
 
-The same comparison, with other parts. The processor needs PawnIO and Administrator:
+The same comparison, with other parts. The processor and the
+memory modules (part of `memory`) need PawnIO and Administrator:
 
 ```powershell
 & $compare sensors target\release\hotcpu-sensors.exe cpu memory network battery
@@ -37,7 +38,9 @@ The same comparison, with other parts. The processor needs PawnIO and Administra
 
 On purpose different from LibreHardwareMonitor 0.9.6: without PawnIO a processor has only its
 load, not a list of zeros; a connection without a speed has a utilization of 0, not "not a
-number"; a battery that was changed is found again.
+number"; a battery that was changed is found again;
+a memory module that stops answering loses its temperature instead of keeping the last one; the
+DDR4 tWTR times include their upper bits.
 
 ## Stage 0 trials
 

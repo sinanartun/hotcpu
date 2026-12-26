@@ -29,6 +29,7 @@ pub mod network;
 #[cfg(windows)]
 pub mod pawnio;
 pub mod sensors;
+pub mod spd;
 
 use serde::Serialize;
 

@@ -2,12 +2,17 @@
 // If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 // Ported from LibreHardwareMonitor 0.9.6 (Hardware/Memory).
 
-//! How much memory is in use, physical and with the page file.
+//! How much memory is in use, physical and with the page file, and the memory modules.
+//! The modules need the PawnIO driver and Administrator rights.
+
+mod dimm;
+mod smbus;
 
 use windows::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
 
 use crate::Hardware;
 use crate::sensors::{Key, Kind, SensorList};
+use dimm::Dimms;
 
 const ICON: &str = "📊";
 
@@ -39,6 +44,7 @@ impl Pool {
 pub struct Memory {
     page_file: Pool,
     physical: Pool,
+    dimms: Dimms,
 }
 
 impl Memory {
@@ -46,6 +52,7 @@ impl Memory {
         Self {
             page_file: Pool::new("Virtual Memory", "/vram", 2, 1),
             physical: Pool::new("Total Memory", "/ram", 0, 0),
+            dimms: Dimms::open(),
         }
     }
 
@@ -56,6 +63,9 @@ impl Memory {
             self.page_file.set(status.ullTotalPageFile, status.ullAvailPageFile);
             self.physical.set(status.ullTotalPhys, status.ullAvailPhys);
         }
-        [&self.page_file, &self.physical].map(|pool| pool.sensors.hardware(ICON, "Memory")).into()
+        let mut hardware =
+            Vec::from([&self.page_file, &self.physical].map(|pool| pool.sensors.hardware(ICON, "Memory")));
+        hardware.extend(self.dimms.read(ICON));
+        hardware
     }
 }

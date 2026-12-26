@@ -20,6 +20,10 @@ impl Lock {
         Self::named(w!(r"Global\Access_PCI"))
     }
 
+    pub fn smbus() -> Self {
+        Self::named(w!(r"Global\Access_SMBUS.HTP.Method"))
+    }
+
     fn named(name: PCWSTR) -> Self {
         // Everyone may use it, because another monitoring program may run without Administrator rights.
         let mut everyone = PSECURITY_DESCRIPTOR::default();
