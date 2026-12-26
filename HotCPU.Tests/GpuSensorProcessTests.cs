@@ -39,6 +39,23 @@ public class GpuSensorProcessTests
     }
 
     [Fact]
+    public void UsesTheRustWorkerOnlyWhenItIsThere()
+    {
+        string folder = Directory.CreateTempSubdirectory("HotCPU.Tests").FullName;
+        try
+        {
+            Assert.Equal(Program.GpuWorkerArg, GpuSensorProcess.StartInfoFor(folder).Arguments);
+
+            string worker = Path.Combine(folder, "sensors", "hotcpu-sensors.exe");
+            Directory.CreateDirectory(Path.GetDirectoryName(worker)!);
+            File.WriteAllBytes(worker, []);
+            var start = GpuSensorProcess.StartInfoFor(folder);
+            Assert.Equal((worker, "gpu"), (start.FileName, start.Arguments));
+        }
+        finally { Directory.Delete(folder, recursive: true); }
+    }
+
+    [Fact]
     public void ReturnsWhatTheWorkerSends()
     {
         using var gpu = Create(_ => Healthy);

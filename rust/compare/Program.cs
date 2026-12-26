@@ -5,6 +5,9 @@ namespace HotCPU.RustCompare;
 
 internal static class Program
 {
+    /// <summary>Makes this program today's graphics card process, exactly as HotCPU runs it.</summary>
+    internal const string GpuWorkerArg = "--gpu-worker";
+
     [STAThread]
     private static int Main(string[] args)
     {
@@ -16,6 +19,11 @@ internal static class Program
         {
             case ["sensors", var rustExe]:
                 return SensorComparison.Run(rustExe);
+            case ["gpu", var rustExe]:
+                return SensorComparison.RunGpu(rustExe);
+            case [GpuWorkerArg]:
+                GpuSensorWorker.Run();
+                return 0;
             case ["baseline", var file]:
                 return SensorComparison.WriteBaseline(file);
             case ["widgets", var file]:
@@ -25,7 +33,7 @@ internal static class Program
                 SaveTrialSettings();
                 return 0;
             default:
-                Console.Error.WriteLine("sensors <hotcpu-sensors.exe> | baseline <file.json> | widgets <file.png>");
+                Console.Error.WriteLine("sensors <hotcpu-sensors.exe> | gpu <hotcpu-sensors.exe> | baseline <file.json> | widgets <file.png>");
                 return 1;
         }
     }

@@ -10,9 +10,6 @@ internal static class SensorComparison
 {
     private const int Rounds = 15;
 
-    private sealed record RustHardware(string Name, string Icon, string Type, List<RustSensor> Sensors);
-    private sealed record RustSensor(string Name, float Value, string Type, string Unit, string Id);
-
     private sealed class Pair
     {
         public string Name = "";
@@ -21,14 +18,7 @@ internal static class SensorComparison
 
     public static int Run(string rustExe)
     {
-        using var rust = Process.Start(new ProcessStartInfo(rustExe)
-        {
-            UseShellExecute = false,
-            RedirectStandardInput = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            StandardOutputEncoding = Encoding.UTF8,
-        })!;
+        using var rust = Start(rustExe, "cpu");
         var errors = rust.StandardError.ReadToEndAsync();
 
         var computer = new Computer { IsCpuEnabled = true };
@@ -77,16 +67,119 @@ internal static class SensorComparison
         return same ? 0 : 1;
     }
 
-    private static List<RustHardware>? Ask(Process rust)
+    /// <summary>
+    /// Both graphics card processes, side by side: today's (this program can be it too) and
+    /// the Rust one. HotCPU must not notice which of them answers.
+    /// </summary>
+    public static int RunGpu(string rustExe)
+    {
+        using var today = Start(Environment.ProcessPath!, Program.GpuWorkerArg);
+        using var rust = Start(rustExe, "gpu");
+        var errors = rust.StandardError.ReadToEndAsync();
+        var values = new Dictionary<(string Id, string Name), Pair>();
+        bool same = true;
+        try
+        {
+            for (int i = 0; i < Rounds; i++)
+            {
+                // In turns, like above.
+                var before = Ask(rust);
+                var expected = Ask(today);
+                var after = before == null ? null : Ask(rust);
+                if (expected == null || after == null)
+                {
+                    Console.Error.WriteLine("A process ended: " + (expected == null ? "today's" : "Rust " + errors.Result));
+                    return 1;
+                }
+                // The first loads and powers have nothing to be measured against yet.
+                if (i > 0)
+                {
+                    same &= SameSensors(expected, after);
+                    AddGpu(values, expected, before!, after);
+                }
+                Thread.Sleep(1000);
+            }
+        }
+        finally
+        {
+            today.StandardInput.Close();
+            rust.StandardInput.Close();
+            today.WaitForExit(5000);
+            rust.WaitForExit(5000);
+        }
+
+        Console.WriteLine($"{"identifier",-34} {"name",-30} {"today",10} {"Rust",10} {"mean diff",10} {"max diff",10}");
+        foreach (var ((id, name), p) in values)
+        {
+            string Mean(List<float> list) => list.Count > 0 ? $"{list.Average():0.00}" : "none";
+            string difference = p.Difference.Count > 0
+                ? $"{p.Difference.Average(),10:0.00} {p.Difference.Max(Math.Abs),10:0.00}" : "";
+            Console.WriteLine($"{id,-34} {name,-30} {Mean(p.Lhm),10} {Mean(p.Rust),10} {difference}");
+        }
+        Console.WriteLine();
+        Console.WriteLine(same ? "Same cards and sensors, in the same order." : "The cards or sensors differ, see above.");
+        return same ? 0 : 1;
+    }
+
+    /// <summary>Everything but the values: names, types, units, identifiers and their order.</summary>
+    private static bool SameSensors(List<GpuHardwareData> expected, List<GpuHardwareData> actual)
+    {
+        static List<string> Lines(List<GpuHardwareData> hardware) => hardware
+            .SelectMany(h => h.Sensors.Select(s => $"{s.Id} | {s.Name} | {s.Type} | {s.Unit}")
+                .Prepend($"{h.Name} | {h.Icon} | {h.Type}")).ToList();
+
+        var today = Lines(expected);
+        var rust = Lines(actual);
+        if (today.SequenceEqual(rust)) return true;
+        foreach (string line in today.Except(rust)) Console.WriteLine("Only today: " + line);
+        foreach (string line in rust.Except(today)) Console.WriteLine("Only Rust:  " + line);
+        if (!today.Except(rust).Any() && !rust.Except(today).Any())
+            Console.WriteLine("Another order. Rust: " + string.Join("; ", rust));
+        return false;
+    }
+
+    private static void AddGpu(
+        Dictionary<(string Id, string Name), Pair> values,
+        List<GpuHardwareData> expected, List<GpuHardwareData> before, List<GpuHardwareData> after)
+    {
+        // An identifier alone is not enough: LibreHardwareMonitor uses load/3 twice for NVIDIA.
+        static Dictionary<(string, string), float> Read(List<GpuHardwareData> hardware) => hardware
+            .SelectMany(h => h.Sensors).GroupBy(s => (s.Id, s.Name)).ToDictionary(g => g.Key, g => g.First().Value);
+
+        var today = Read(expected);
+        var first = Read(before);
+        var second = Read(after);
+        foreach (var key in today.Keys.Union(first.Keys))
+        {
+            if (!values.TryGetValue(key, out var pair)) values[key] = pair = new Pair();
+            if (today.TryGetValue(key, out float lhm)) pair.Lhm.Add(lhm);
+            if (!first.TryGetValue(key, out float one) || !second.TryGetValue(key, out float two)) continue;
+            // An engine's load is an average since the last reading. "before" covers a second, like today's.
+            float value = key.Item2.StartsWith("D3D ") && key.Item1.Contains("/load/") ? one : (one + two) / 2;
+            pair.Rust.Add(value);
+            if (today.ContainsKey(key)) pair.Difference.Add(value - lhm);
+        }
+    }
+
+    private static Process Start(string exe, string argument) => Process.Start(new ProcessStartInfo(exe, argument)
+    {
+        UseShellExecute = false,
+        RedirectStandardInput = true,
+        RedirectStandardOutput = true,
+        RedirectStandardError = true,
+        StandardOutputEncoding = Encoding.UTF8,
+    })!;
+
+    private static List<GpuHardwareData>? Ask(Process rust)
     {
         rust.StandardInput.WriteLine();
         rust.StandardInput.Flush();
         string? line = rust.StandardOutput.ReadLine();
-        return line == null ? null : JsonSerializer.Deserialize<List<RustHardware>>(line)!;
+        return line == null ? null : JsonSerializer.Deserialize<List<GpuHardwareData>>(line)!;
     }
 
     private static void Add(
-        SortedDictionary<string, Pair> pairs, Computer computer, List<RustHardware> before, List<RustHardware> after)
+        SortedDictionary<string, Pair> pairs, Computer computer, List<GpuHardwareData> before, List<GpuHardwareData> after)
     {
         var later = after.SelectMany(h => h.Sensors).ToDictionary(s => s.Id, s => s.Value);
         var values = new Dictionary<string, float>();

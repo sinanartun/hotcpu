@@ -20,7 +20,8 @@ namespace HotCPU
     /// access violation, for example while a graphics driver is being updated:
     /// the driver then removes shared memory that LibreHardwareMonitor still
     /// reads. .NET cannot catch that, so it would end HotCPU. Here it only ends
-    /// the worker (<see cref="GpuSensorWorker"/>), which is started again after
+    /// the worker (rust/sensors, or <see cref="GpuSensorWorker"/> when that was not
+    /// built), which is started again after
     /// a short pause. A worker that hangs in a driver call is ended the same way.
     ///
     /// Protocol: one request line on stdin, one JSON line on stdout. The worker
@@ -77,11 +78,20 @@ namespace HotCPU
         /// <summary>True when the worker kept failing and GPU readings are off until <see cref="Retry"/>.</summary>
         public bool GaveUp { get { lock (_gate) return _gaveUp; } }
 
-        private static ProcessStartInfo DefaultStartInfo() => new()
+        private static ProcessStartInfo DefaultStartInfo() => StartInfoFor(AppContext.BaseDirectory);
+
+        /// <summary>The Rust worker next to the app, or this program itself where it is missing.</summary>
+        internal static ProcessStartInfo StartInfoFor(string appFolder)
         {
-            FileName = Environment.ProcessPath ?? System.Windows.Forms.Application.ExecutablePath,
-            Arguments = Program.GpuWorkerArg,
-        };
+            string rust = System.IO.Path.Combine(appFolder, "sensors", "hotcpu-sensors.exe");
+            return System.IO.File.Exists(rust)
+                ? new() { FileName = rust, Arguments = "gpu" }
+                : new()
+                {
+                    FileName = Environment.ProcessPath ?? System.Windows.Forms.Application.ExecutablePath,
+                    Arguments = Program.GpuWorkerArg,
+                };
+        }
 
         /// <summary>
         /// Asks the worker for new values and waits up to <paramref name="wait"/>

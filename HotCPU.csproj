@@ -59,10 +59,15 @@
     </Content>
   </ItemGroup>
 
-  <!-- Ship the Rust benchmark next to the app when a release binary exists. -->
+  <!-- Ship the Rust programs next to the app when their release binaries exist. -->
   <ItemGroup>
     <None Include="benchmark\target\release\hotcpu-benchmark.exe" Condition="Exists('benchmark\target\release\hotcpu-benchmark.exe')">
       <Link>benchmark\hotcpu-benchmark.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Reads the graphics cards. Without it HotCPU starts itself as the worker, see GpuSensorProcess.cs. -->
+    <None Include="rust\target\release\hotcpu-sensors.exe" Condition="Exists('rust\target\release\hotcpu-sensors.exe')">
+      <Link>sensors\hotcpu-sensors.exe</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
