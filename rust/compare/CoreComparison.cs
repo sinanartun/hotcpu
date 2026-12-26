@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Drawing;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -17,7 +18,8 @@ internal static class CoreComparison
     private sealed record Run(string Settings, string[] Connected, int[] Readings);
     private sealed record Questions(string Folder, List<string> SettingsFiles, string[] Cultures, string[] FullCultures,
         string[] Keys, double[] Numbers, Moment[] Readings, Run[] Runs,
-        Moment[] Computers, object[][][] Disks, object?[][][] Monitors);
+        Moment[] Computers, object[][][] Disks, object?[][][] Monitors, Desktop[] Desktops);
+    private sealed record Desktop(int Style, object[][] Areas, object?[][] Widgets, object[][] Arrangement);
 
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
     private static readonly Random Random = new(20261226);
@@ -143,7 +145,7 @@ internal static class CoreComparison
             Pick(0, 1920, 3440, 3840, 2160), Pick(0, 1080, 1440, 2160, 1720),
         }).ToArray()).ToArray();
         return new(folder, files, cultures, LocalizationService.SupportedCultures.Append("de-AT").Append("az").ToArray(), keys, numbers, readings, runs,
-            computers, disks, monitors);
+            computers, disks, monitors, Enumerable.Range(0, 8000).Select(RandomDesktop).ToArray());
     }
 
     private static readonly string[] Broken =
@@ -218,6 +220,45 @@ internal static class CoreComparison
         if (Random.Next(3) == 0) devices.Add(Make(Pick("Intel(R) Arc(TM) A770 Graphics", "Intel(R) UHD Graphics 770", "Intel(R) Arc(TM) 140V GPU"), "GpuIntel"));
         if (Random.Next(4) == 0) devices.Add(Make("Corsair", "Psu"));
         return new(i * Pick(5, 5, 5, 5, 6), Celsius(), Random.Next(8) == 0 ? Random.Next(4) : 0, devices.ToArray());
+    }
+
+    private static Desktop RandomDesktop(int i)
+    {
+        var areas = new List<object[]>();
+        int left = 0;
+        foreach (var (width, height) in new[] { Pick((3440, 1440), (1920, 1080), (800, 600)), (3840, 2160), (1280, 1024) }.Take(Random.Next(1, 4)))
+        {
+            int y = areas.Count == 0 ? 0 : Random.Next(-300, 300);
+            areas.Add(new object[] { new[] { left, y, width, height }, new[] { left, y + Pick(0, 48), width, height - 48 }, Pick(1f, 1f, 1.25f, 1.5f, 2f) });
+            left = Random.Next(2) == 0 ? left + width : -3840 - Random.Next(2) * 1280;
+        }
+        // Half of them have everything close together.
+        int spread = i % 2 == 0 ? 500 : 5000, x = Random.Next(-3000, 3000), top = Random.Next(1400);
+        int[] Place() => new[] { x + Random.Next(spread) - spread / 2, top + Random.Next(spread) - spread / 2 };
+        float scale = Pick(1f, 1f, 0.75f, 1.13f, 2f);
+        var slots = Enumerable.Range(0, 6).Where(_ => Random.Next(6) != 0).ToArray();
+        return new(Random.Next(15), areas.ToArray(),
+            slots.Select(s => new object?[] { s, scale, Random.Next(2) == 0 ? null : Place(), Random.Next(8) == 0 ? Place().Concat(new[] { 200, 100 }).ToArray() : null }).ToArray(),
+            Random.Next(3) == 0 ? [] : Enumerable.Range(0, 6).Where(_ => Random.Next(4) != 0)
+                .Select(s => new object[] { s, Place().Concat(Random.Next(9) == 0 ? new[] { 0, 0 } : new[] { Random.Next(100, 420), Random.Next(70, 330) }).ToArray() }).ToArray());
+    }
+
+    private static string Places(Desktop desktop)
+    {
+        static Rectangle Rect(object? r) => r is int[] a ? new(a[0], a[1], a[2], a[3]) : default;
+        var style = Enum.GetValues<DesktopWidgetStyle>()[desktop.Style];
+        static Size Bento(Helpers.WidgetSlot slot) => slot switch
+        {
+            Helpers.WidgetSlot.Cost => new(276, 268), Helpers.WidgetSlot.Ram => new(276, 236),
+            Helpers.WidgetSlot.Network => new(276, 248), Helpers.WidgetSlot.Disk => DiskWidgetForm.BentoSize, _ => new(272, 326),
+        };
+        var items = desktop.Widgets.Select(w => new Helpers.WidgetLayoutItem((Helpers.WidgetSlot)(int)w[0]!,
+            Helpers.WidgetLayout.Scale(MetricWidgetStyleRenderer.GetBaseSize(style, Bento((Helpers.WidgetSlot)(int)w[0]!)), (float)w[1]!),
+            w[2] is int[] p ? new Point(p[0], p[1]) : null, w[3] is int[] ? Rect(w[3]) : null)).ToList();
+        var areas = desktop.Areas.Select(a => new Helpers.WidgetArea(Rect(a[0]), Rect(a[1]), (float)a[2])).ToList();
+        var arrangement = desktop.Arrangement.ToDictionary(a => (Helpers.WidgetSlot)(int)a[0], a => Rect(a[1]));
+        return string.Join(", ", Helpers.WidgetLayout.Arrange(items, areas, arrangement).OrderBy(s => s.Key)
+            .Select(s => $"{s.Key} {s.Value.X} {s.Value.Y} {s.Value.Width} {s.Value.Height}"));
     }
 
     private static Moment RandomComputer(int i)
@@ -312,7 +353,7 @@ internal static class CoreComparison
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-AT");
         for (int i = 0; i < q.Runs.Length; i++)
             foreach (var answer in Follow(i, q.Runs[i], q)) yield return answer;
-        foreach (var answer in Computers(q).Concat(DisksAndMonitors(q))) yield return answer;
+        foreach (var answer in Computers(q).Concat(DisksAndMonitors(q)).Concat(q.Desktops.Select(Places))) yield return answer;
         CultureInfo.CurrentCulture = Invariant;
     }
 

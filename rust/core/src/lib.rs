@@ -10,6 +10,7 @@ pub mod folders;
 pub mod hotkey;
 #[cfg(windows)]
 pub mod http;
+pub mod layout;
 pub mod log;
 pub mod metrics;
 pub mod monitor;

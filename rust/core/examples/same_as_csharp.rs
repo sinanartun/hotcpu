@@ -7,6 +7,7 @@ use std::time::Duration;
 use hotcpu_core::alerts::AlertMonitor;
 use hotcpu_core::backup;
 use hotcpu_core::disks::{self, DiskTracker, Sample};
+use hotcpu_core::layout::{self, Area, Item, Point, Size};
 use hotcpu_core::metrics::{self, MetricsTracker};
 use hotcpu_core::monitor;
 use hotcpu_core::monitors::{self, RawMonitor};
@@ -14,11 +15,12 @@ use hotcpu_core::number::Culture;
 use hotcpu_core::power::{self, PowerTracker};
 use hotcpu_core::reading::{CpuStatus, Device, Reading, Sensor};
 use hotcpu_core::sensor_log::SensorLog;
-use hotcpu_core::settings::Settings;
+use hotcpu_core::settings::{Settings, Spot};
 use hotcpu_core::temperature::Unit;
 use hotcpu_core::texts::Texts;
 use hotcpu_core::time::Utc;
 use hotcpu_core::tray::{self, TrayStatus};
+use hotcpu_core::widgets::{Slot, Style};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -35,6 +37,20 @@ struct Questions {
     computers: Vec<Moment>,
     disks: Vec<Vec<DiskInput>>,
     monitors: Vec<Vec<MonitorInput>>,
+    desktops: Vec<Desktop>,
+}
+
+/// Slot, widget scale, saved position and pinned bounds.
+type WidgetInput = (usize, f32, Option<[i32; 2]>, Option<[i32; 4]>);
+
+/// `areas` are the monitors: bounds, working area and scale.
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct Desktop {
+    style: usize,
+    areas: Vec<([i32; 4], [i32; 4], f32)>,
+    widgets: Vec<WidgetInput>,
+    arrangement: Vec<(usize, [i32; 4])>,
 }
 
 /// Name, maker, product and path.
@@ -104,6 +120,7 @@ fn main() {
     questions.runs.iter().enumerate().for_each(|(i, run)| follow(i, run, &questions, &mut answers));
     computers(&questions, &mut answers);
     disks_and_monitors(&questions, &mut answers);
+    questions.desktops.iter().for_each(|desktop| answers.push(places(desktop)));
     std::fs::write(&args[2], serde_json::to_string(&answers).expect("JSON")).expect("a place for the answers");
 }
 
@@ -271,6 +288,27 @@ fn disks_and_monitors(questions: &Questions, answers: &mut Vec<String>) {
             answers.push(format!("{} {} {}", m.id, m.name, m.default_watts()));
         }
     }
+}
+
+fn places(desktop: &Desktop) -> String {
+    let rect = |[x, y, width, height]: [i32; 4]| Spot { x, y, width, height };
+    let area = |&(bounds, working, scale): &([i32; 4], [i32; 4], f32)| Area {
+        bounds: rect(bounds),
+        working: rect(working),
+        scale,
+    };
+    let style = Style::ALL[desktop.style];
+    let items = desktop.widgets.iter().map(|&(slot, scale, saved, pinned)| {
+        let slot = Slot::ALL[slot];
+        let base_size: Size = style.base_size(slot).scaled(scale);
+        Item { slot, base_size, saved: saved.map(|[x, y]| Point { x, y }), pinned: pinned.map(rect) }
+    });
+    let arrangement: Vec<_> = desktop.arrangement.iter().map(|&(slot, r)| (Slot::ALL[slot], rect(r))).collect();
+    let areas: Vec<_> = desktop.areas.iter().map(area).collect();
+    let mut spots = layout::arrange(&items.collect::<Vec<_>>(), &areas, &arrangement);
+    spots.sort_by_key(|(slot, _)| *slot);
+    let text = |(slot, r): &(Slot, Spot)| format!("{slot:?} {} {} {} {}", r.x, r.y, r.width, r.height);
+    spots.iter().map(text).collect::<Vec<_>>().join(", ")
 }
 
 /// Files that were put aside get their time as a name. Collected, they can be compared.

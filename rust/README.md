@@ -127,8 +127,8 @@ On purpose different from the C# program:
 - The JSON log has "°" as it is and `null` for a value that is not a number.
 - Error reports say "Rust" as the runtime, and the file and line instead of a stack.
 
-Still in C#, and coming with the windows in stage 5: the layout of the widgets, and the scores and
-hardware details of the benchmark.
+Still in C#, and coming with the windows in stage 5: the scores and hardware details of the
+benchmark.
 
 ## Stage 0 trials
 
