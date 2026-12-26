@@ -38,17 +38,18 @@ internal static class SensorComparison
         {
             for (int i = 0; i < Rounds; i++)
             {
-                rust.StandardInput.WriteLine();
-                rust.StandardInput.Flush();
+                // Rust before and after LibreHardwareMonitor, never at the same time: a reading
+                // warms up the core it runs on, and the temperature moves in between.
+                var before = Ask(rust);
                 foreach (var hardware in computer.Hardware) hardware.Update();
-                string? line = rust.StandardOutput.ReadLine();
-                if (line == null)
+                var after = before == null ? null : Ask(rust);
+                if (after == null)
                 {
                     Console.Error.WriteLine("The Rust process ended: " + errors.Result);
                     return 1;
                 }
                 // The first power value has nothing to be measured against yet.
-                if (i > 0) Add(pairs, computer, JsonSerializer.Deserialize<List<RustHardware>>(line)!);
+                if (i > 0) Add(pairs, computer, before!, after);
                 Thread.Sleep(1000);
             }
         }
@@ -76,23 +77,36 @@ internal static class SensorComparison
         return same ? 0 : 1;
     }
 
-    private static void Add(SortedDictionary<string, Pair> pairs, Computer computer, List<RustHardware> rust)
+    private static List<RustHardware>? Ask(Process rust)
     {
+        rust.StandardInput.WriteLine();
+        rust.StandardInput.Flush();
+        string? line = rust.StandardOutput.ReadLine();
+        return line == null ? null : JsonSerializer.Deserialize<List<RustHardware>>(line)!;
+    }
+
+    private static void Add(
+        SortedDictionary<string, Pair> pairs, Computer computer, List<RustHardware> before, List<RustHardware> after)
+    {
+        var later = after.SelectMany(h => h.Sensors).ToDictionary(s => s.Id, s => s.Value);
         var values = new Dictionary<string, float>();
         foreach (var sensor in computer.Hardware.SelectMany(h => h.Sensors))
         {
-            if (sensor.Value is not float value) continue;
+            if (sensor.Value is not float reading) continue;
             string id = sensor.Identifier.ToString();
-            values[id] = value;
+            values[id] = reading;
             var pair = Get(id, sensor.Name);
-            pair.Lhm.Add(value);
+            pair.Lhm.Add(reading);
         }
-        foreach (var sensor in rust.SelectMany(h => h.Sensors))
+        foreach (var sensor in before.SelectMany(h => h.Sensors))
         {
+            if (!later.TryGetValue(sensor.Id, out float second)) continue;
+            // Power is an average since the last reading; the one before covers the same second.
+            float value = sensor.Type == "Power" ? sensor.Value : (sensor.Value + second) / 2;
             var pair = Get(sensor.Id, sensor.Name);
             if (pair.Name != sensor.Name) pair.Name = $"{pair.Name} / {sensor.Name}"; // Names must match too.
-            pair.Rust.Add(sensor.Value);
-            if (values.TryGetValue(sensor.Id, out float lhm)) pair.Difference.Add(sensor.Value - lhm);
+            pair.Rust.Add(value);
+            if (values.TryGetValue(sensor.Id, out float lhm)) pair.Difference.Add(value - lhm);
         }
 
         Pair Get(string id, string name)
