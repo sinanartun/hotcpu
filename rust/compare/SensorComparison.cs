@@ -107,6 +107,7 @@ internal static class SensorComparison
             // These are averages since the last reading. "before" covers a second, like today's.
             bool average = key.Item2.StartsWith("D3D ") || !key.Item1.StartsWith("/gpu") &&
                 key.Item1.Split('/') is var id && (id.Contains("load") || id.Contains("power") || id.Contains("throughput")
+                    || id.Contains("clock")
                     || key.Item2.Contains("Effective"));
             float value = average ? one : (one + two) / 2;
             pair.Rust.Add(value);

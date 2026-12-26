@@ -26,10 +26,14 @@ pub mod memory;
 pub mod names;
 #[cfg(windows)]
 pub mod network;
+pub mod partitions;
 #[cfg(windows)]
 pub mod pawnio;
 pub mod sensors;
+pub mod smart;
 pub mod spd;
+#[cfg(windows)]
+pub mod storage;
 
 use serde::Serialize;
 

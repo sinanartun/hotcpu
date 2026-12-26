@@ -5,7 +5,7 @@ is the one that ships. PawnIO stays as the driver.
 
 | Folder | What it is | License |
 | --- | --- | --- |
-| `sensors` | The process that reads the hardware. Ported from LibreHardwareMonitor 0.9.6 and, for the memory modules, RAMSPDToolkit 1.4.2 | MPL-2.0; `modules/` has PawnIO's signed modules, LGPL-2.1 |
+| `sensors` | The process that reads the hardware. Ported from LibreHardwareMonitor 0.9.6 and, for the memory modules, RAMSPDToolkit 1.4.2 and, for the disks, DiskInfoToolkit 1.1.2 | MPL-2.0; `modules/` has PawnIO's signed modules, LGPL-2.1 |
 | `trial` | Stage 0 trials: drawing a widget, reading settings as an updated package | MIT |
 | `compare` | C# program that holds the Rust parts against today's app | MIT |
 
@@ -27,20 +27,27 @@ Intel Arc structures follow Intel's own header, so memory temperature, voltage a
 come from the right place; NVIDIA cards whose subsystem number starts with a zero also get
 Windows' engine loads.
 
-## Stage 2: processor, memory, network, battery
+## Stage 2: processor, memory, disks, network, battery
 
-The same comparison, with other parts. The processor and the
-memory modules (part of `memory`) need PawnIO and Administrator:
+The same comparison, with other parts. The processor and the memory modules (part of `memory`)
+need PawnIO and Administrator, the disks (`storage`) only the latter:
 
 ```powershell
-& $compare sensors target\release\hotcpu-sensors.exe cpu memory network battery
+& $compare sensors target\release\hotcpu-sensors.exe cpu memory storage network battery
 ```
 
 On purpose different from LibreHardwareMonitor 0.9.6: without PawnIO a processor has only its
 load, not a list of zeros; a connection without a speed has a utilization of 0, not "not a
 number"; a battery that was changed is found again;
 a memory module that stops answering loses its temperature instead of keeping the last one; the
-DDR4 tWTR times include their upper bits.
+DDR4 tWTR times include their upper bits; a disk that stops answering loses its temperature; the
+health of NVMe disks behind Intel's RST driver or an ASMedia USB adapter is really read, which
+DiskInfoToolkit asks for and then throws away.
+
+Not taken over from DiskInfoToolkit, because none of it could be tried: disks inside a RAID
+(CSMI, MegaRAID, JMicron and Realtek docks), Silicon Image controllers, two-disk ASM1352R
+adapters, I-O DATA's own USB command, Samsung's NVMe driver from before Windows 10, and the SCSI
+miniport way for old NVIDIA and Marvell controllers. Such a disk is missing or has no health data.
 
 ## Stage 0 trials
 

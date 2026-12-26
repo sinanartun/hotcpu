@@ -8,7 +8,7 @@ use windows::Win32::Devices::DeviceAndDriverInstallation::{
 };
 use windows::Win32::Foundation::{CloseHandle, HANDLE};
 use windows::Win32::Storage::FileSystem::{
-    CreateFileW, FILE_ATTRIBUTE_NORMAL, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING,
+    CreateFileW, FILE_ATTRIBUTE_NORMAL, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING, ReadFile,
 };
 use windows::Win32::System::IO::DeviceIoControl;
 use windows::core::{GUID, HSTRING, PCWSTR};
@@ -65,6 +65,35 @@ impl Device {
         }
         .ok()?;
         Some(answer)
+    }
+
+    /// Like [`ask`](Self::ask), for structures with data behind them. Returns how many bytes
+    /// of the answer were filled in.
+    pub fn exchange(&self, code: u32, question: &[u8], answer: &mut [u8]) -> Option<usize> {
+        let mut returned = 0;
+        // SAFETY: the pointers and sizes describe the two buffers, which outlive the call.
+        unsafe {
+            DeviceIoControl(
+                self.0,
+                code,
+                Some(question.as_ptr().cast()),
+                question.len() as u32,
+                Some(answer.as_mut_ptr().cast()),
+                answer.len() as u32,
+                Some(&mut returned),
+                None,
+            )
+        }
+        .ok()?;
+        Some(returned as usize)
+    }
+
+    /// Reads the first bytes of a disk, which wakes it up.
+    pub fn wake_up(&self) {
+        // The largest sector size there is: disks only read whole sectors.
+        let mut sector = [0; 4096];
+        // SAFETY: the buffer outlives the call.
+        unsafe { _ = ReadFile(self.0, Some(&mut sector), None, None) };
     }
 }
 

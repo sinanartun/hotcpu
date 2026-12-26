@@ -5,7 +5,8 @@
 //! with one line of JSON on stdout, and the process ends when stdin closes.
 //!
 //! The arguments say what to read, in the order of the answer: `hotcpu-sensors cpu memory`.
-//! Only the processor needs PawnIO and Administrator rights; without them it is just its load.
+//! The processor and the memory modules need PawnIO and Administrator rights, the disks just the
+//! latter. Without them, the processor is just its load and there are no disks.
 
 #[cfg(windows)]
 fn main() -> std::process::ExitCode {
@@ -15,7 +16,7 @@ fn main() -> std::process::ExitCode {
     use std::time::Duration;
 
     use hotcpu_sensors::battery::Batteries;
-    use hotcpu_sensors::{Hardware, cpu::Cpus, gpu::Gpus, memory::Memory, network::Network};
+    use hotcpu_sensors::{Hardware, cpu::Cpus, gpu::Gpus, memory::Memory, network::Network, storage::Disks};
     use windows::Win32::System::Diagnostics::Debug::{SEM_FAILCRITICALERRORS, SEM_NOGPFAULTERRORBOX, SetErrorMode};
 
     // HotCPU starts this process again after a crash, so Windows must not show a dialog.
@@ -55,6 +56,10 @@ fn main() -> std::process::ExitCode {
                 let mut gpus = Gpus::open();
                 Box::new(move || gpus.read())
             }
+            "storage" => {
+                let mut disks = Disks::open();
+                Box::new(move || disks.read())
+            }
             "network" => {
                 let mut network = Network::open();
                 Box::new(move || network.read())
@@ -64,7 +69,7 @@ fn main() -> std::process::ExitCode {
                 Box::new(move || batteries.read())
             }
             _ => {
-                eprintln!("hotcpu-sensors [cpu] [memory] [gpu] [network] [battery]");
+                eprintln!("hotcpu-sensors [cpu] [memory] [gpu] [storage] [network] [battery]");
                 return ExitCode::FAILURE;
             }
         });
