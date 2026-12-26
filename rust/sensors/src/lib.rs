@@ -37,7 +37,7 @@ pub mod storage;
 
 use serde::Serialize;
 
-/// One device, in the form HotCPU's worker protocol uses (GpuHardwareData in GpuSensorProcess.cs).
+/// One device, in the form HotCPU's worker protocol uses (WorkerHardware in SensorProcess.cs).
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "PascalCase")]
 pub struct Hardware {

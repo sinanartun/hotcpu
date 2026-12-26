@@ -4,7 +4,7 @@ using HotCPU;
 namespace HotCPU.Tests;
 
 /// <summary>Runs against a stand-in worker, so no graphics driver is involved.</summary>
-public class GpuSensorProcessTests
+public class SensorProcessTests
 {
     private const string Answer =
         "[{\"Name\":\"Test GPU\",\"Icon\":\"\",\"Type\":\"GpuAmd\",\"Sensors\":[{\"Name\":\"Core\",\"Value\":50,\"Type\":\"Temperature\",\"Unit\":\"\",\"Id\":\"/gpu/0\"}]}]";
@@ -14,7 +14,7 @@ public class GpuSensorProcessTests
     private DateTime _now = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
     private int _starts;
 
-    private GpuSensorProcess Create(Func<int, string> script) => new(() =>
+    private SensorProcess Create(Func<int, string> script, bool replaceWhenMissing = true) => new("test", replaceWhenMissing, () =>
     {
         _starts++;
         var psi = new ProcessStartInfo("powershell.exe");
@@ -27,7 +27,7 @@ public class GpuSensorProcessTests
     private static string CrashOnRequest => "[void][Console]::In.ReadLine(); exit 5";
 
     /// <summary>Reads until the ended worker has been noticed.</summary>
-    private void ReadUntil(GpuSensorProcess gpu, Func<bool> done)
+    private void ReadUntil(SensorProcess gpu, Func<bool> done)
     {
         var timer = Stopwatch.StartNew();
         while (!done() && timer.Elapsed < Wait)
@@ -44,13 +44,17 @@ public class GpuSensorProcessTests
         string folder = Directory.CreateTempSubdirectory("HotCPU.Tests").FullName;
         try
         {
-            Assert.Equal(Program.GpuWorkerArg, GpuSensorProcess.StartInfoFor(folder).Arguments);
+            Assert.Equal(Program.GpuWorkerArg, SensorProcess.GpuStartInfo(folder).Arguments);
+
+            Assert.Null(SensorProcess.ForSystem(folder));
 
             string worker = Path.Combine(folder, "sensors", "hotcpu-sensors.exe");
             Directory.CreateDirectory(Path.GetDirectoryName(worker)!);
             File.WriteAllBytes(worker, []);
-            var start = GpuSensorProcess.StartInfoFor(folder);
+            var start = SensorProcess.GpuStartInfo(folder);
             Assert.Equal((worker, "gpu"), (start.FileName, start.Arguments));
+            using var system = SensorProcess.ForSystem(folder);
+            Assert.NotNull(system);
         }
         finally { Directory.Delete(folder, recursive: true); }
     }
@@ -77,9 +81,9 @@ public class GpuSensorProcessTests
     [Fact]
     public void WorkerThatKeepsCrashing_IsTurnedOffUntilRetry()
     {
-        using var gpu = Create(start => start <= GpuSensorProcess.MaxFailures ? CrashOnRequest : Healthy);
+        using var gpu = Create(start => start <= SensorProcess.MaxFailures ? CrashOnRequest : Healthy);
         ReadUntil(gpu, () => gpu.GaveUp);
-        Assert.Equal(GpuSensorProcess.MaxFailures, _starts);
+        Assert.Equal(SensorProcess.MaxFailures, _starts);
         Assert.Empty(gpu.Read(Wait).Hardware);
 
         gpu.Retry();
@@ -110,5 +114,37 @@ public class GpuSensorProcessTests
         Assert.Single(gpu.Read(Wait).Hardware);
         Assert.Equal(2, _starts);
         Assert.False(gpu.GaveUp);
+    }
+
+    [Fact]
+    public void DiskThatDisappears_IsNotLookedFor()
+    {
+        using var system = Create(
+            _ => $"[void][Console]::In.ReadLine(); [Console]::Out.WriteLine('{Answer}'); while ([Console]::In.ReadLine()) {{ [Console]::Out.WriteLine('[]') }}",
+            replaceWhenMissing: false);
+        Assert.Single(system.Read(Wait).Hardware);
+        Assert.Empty(system.Read(Wait).Hardware);
+        _now += TimeSpan.FromMinutes(2);
+        Assert.Empty(system.Read(Wait).Hardware);
+        Assert.Equal(1, _starts);
+    }
+
+    [Fact]
+    public void Restart_StartsANewWorkerWithoutCountingAFailure()
+    {
+        using var system = Create(_ => Healthy, replaceWhenMissing: false);
+        system.Read(Wait);
+        system.Restart();
+        Assert.Single(system.Read(Wait).Hardware);
+        Assert.Equal(2, _starts);
+    }
+
+    [Fact]
+    public void DevicesFromBothSources_KeepTheirUsualOrder()
+    {
+        var hardware = new[] { "Motherboard", "Cooler", "Psu", "Cpu", "Memory", "Storage", "Network", "Battery" }
+            .Select(type => new HardwareTemps(type, "", type)).ToList();
+        TemperatureService.SortLikeLibreHardwareMonitor(hardware);
+        Assert.Equal(["Motherboard", "Cpu", "Memory", "Cooler", "Storage", "Network", "Psu", "Battery"], hardware.Select(h => h.Type));
     }
 }

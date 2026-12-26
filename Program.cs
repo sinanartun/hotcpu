@@ -18,7 +18,7 @@ namespace HotCPU
         /// <summary>Suppresses startup auto-elevation (prevents elevation loops and allows manual non-admin launch).</summary>
         internal const string NoElevateArg = "--no-elevate";
 
-        /// <summary>Starts this executable as the GPU worker (see <see cref="GpuSensorProcess"/>).</summary>
+        /// <summary>Starts this executable as the GPU worker (see <see cref="SensorProcess"/>).</summary>
         internal const string GpuWorkerArg = "--gpu-worker";
 
         /// <summary>
@@ -358,7 +358,7 @@ namespace HotCPU
             LoggerService? loggerService = null;
             try
             {
-                temperatureService = new TemperatureService(_settings, HardwareCrashGuard.CreateDefault(), new GpuSensorProcess());
+                temperatureService = new TemperatureService(_settings, HardwareCrashGuard.CreateDefault(), SensorProcess.ForGpus(), SensorProcess.ForSystem());
                 loggerService = new LoggerService(temperatureService, _settings);
                 _trayIconManager = new TrayIconManager(temperatureService, loggerService, _settings, ExitApplication, StartSensorsAsync);
                 _temperatureService = temperatureService;

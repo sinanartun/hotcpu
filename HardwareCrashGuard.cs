@@ -14,7 +14,7 @@ namespace HotCPU
     /// Some hardware libraries crash with an access violation. .NET cannot
     /// catch that, so the app just disappears, possibly on every start.
     /// Graphics cards, the usual cause, are read in their own process (see
-    /// <see cref="GpuSensorProcess"/>); this guard covers everything else.
+    /// <see cref="SensorProcess"/>); this guard covers everything else.
     ///
     /// Before each risky call the current stage (for example "Storage" or
     /// "Open") is written to a small memory-mapped file, and it is cleared

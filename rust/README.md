@@ -44,6 +44,10 @@ DDR4 tWTR times include their upper bits; a disk that stops answering loses its 
 health of NVMe disks behind Intel's RST driver or an ASMedia USB adapter is really read, which
 DiskInfoToolkit asks for and then throws away.
 
+HotCPU starts `hotcpu-sensors.exe cpu memory storage network battery` next to the one for the
+graphics cards when it was built. When it keeps failing, HotCPU reads these parts with
+LibreHardwareMonitor again until its next start.
+
 Not taken over from DiskInfoToolkit, because none of it could be tried: disks inside a RAID
 (CSMI, MegaRAID, JMicron and Realtek docks), Silicon Image controllers, two-disk ASM1352R
 adapters, I-O DATA's own USB command, Samsung's NVMe driver from before Windows 10, and the SCSI

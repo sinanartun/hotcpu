@@ -72,9 +72,9 @@ internal static class SensorComparison
     }
 
     /// <summary>Everything but the values: names, types, units, identifiers and their order.</summary>
-    private static bool SameSensors(List<GpuHardwareData> expected, List<GpuHardwareData> actual)
+    private static bool SameSensors(List<WorkerHardware> expected, List<WorkerHardware> actual)
     {
-        static List<string> Lines(List<GpuHardwareData> hardware) => hardware
+        static List<string> Lines(List<WorkerHardware> hardware) => hardware
             .SelectMany(h => h.Sensors.Select(s => $"{s.Id} | {s.Name} | {s.Type} | {s.Unit}")
                 .Prepend($"{h.Name} | {h.Icon} | {h.Type}")).ToList();
 
@@ -90,10 +90,10 @@ internal static class SensorComparison
 
     private static void Add(
         Dictionary<(string Id, string Name), Pair> values,
-        List<GpuHardwareData> expected, List<GpuHardwareData> before, List<GpuHardwareData> after)
+        List<WorkerHardware> expected, List<WorkerHardware> before, List<WorkerHardware> after)
     {
         // An identifier alone is not enough: LibreHardwareMonitor uses load/3 twice for NVIDIA.
-        static Dictionary<(string, string), float> Read(List<GpuHardwareData> hardware) => hardware
+        static Dictionary<(string, string), float> Read(List<WorkerHardware> hardware) => hardware
             .SelectMany(h => h.Sensors).GroupBy(s => (s.Id, s.Name)).ToDictionary(g => g.Key, g => g.First().Value);
 
         var today = Read(expected);
@@ -124,12 +124,12 @@ internal static class SensorComparison
         StandardOutputEncoding = Encoding.UTF8,
     })!;
 
-    private static List<GpuHardwareData>? Ask(Process rust)
+    private static List<WorkerHardware>? Ask(Process rust)
     {
         rust.StandardInput.WriteLine();
         rust.StandardInput.Flush();
         string? line = rust.StandardOutput.ReadLine();
-        return line == null ? null : JsonSerializer.Deserialize<List<GpuHardwareData>>(line)!;
+        return line == null ? null : JsonSerializer.Deserialize<List<WorkerHardware>>(line)!;
     }
 
     /// <summary>Today's reading of some parts, as a process that answers like the Rust one.</summary>

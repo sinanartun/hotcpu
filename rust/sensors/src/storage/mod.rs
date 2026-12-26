@@ -8,6 +8,7 @@
 mod commands;
 mod find;
 
+use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::time::{Duration, Instant};
 
 use windows::Win32::Storage::FileSystem::{
@@ -29,21 +30,63 @@ const GENERIC_READ_WRITE: u32 = 0xC000_0000;
 /// Disk makers count in thousands.
 const GIGABYTE: f64 = 1e9;
 
+/// Reads the disks on a thread of their own: one that is asleep needs many seconds to answer,
+/// and the temperature of the processor must not wait for it.
 pub struct Disks {
+    requests: Sender<()>,
+    answers: Receiver<Vec<Hardware>>,
+    asked: Option<Instant>,
+    latest: Option<Vec<Hardware>>,
+}
+
+impl Disks {
+    pub fn open() -> Self {
+        let (requests, requested) = channel();
+        let (answer, answers) = channel();
+        std::thread::spawn(move || {
+            let mut disks = DiskList::open();
+            while requested.recv().is_ok() && answer.send(disks.read()).is_ok() {}
+        });
+        Self { requests, answers, asked: None, latest: None }
+    }
+
+    /// The newest values there are. They are from an earlier reading while a disk takes long.
+    pub fn read(&mut self) -> Vec<Hardware> {
+        const NO_LONGER_TRUE: Duration = Duration::from_secs(20);
+        let asked = *self.asked.get_or_insert_with(|| {
+            _ = self.requests.send(());
+            Instant::now()
+        });
+        let wait = Duration::from_millis(if self.latest.is_some() { 250 } else { 5000 });
+        match self.answers.recv_timeout(wait) {
+            Ok(hardware) => {
+                self.latest = Some(hardware);
+                self.asked = None;
+            }
+            Err(RecvTimeoutError::Timeout) if asked.elapsed() > NO_LONGER_TRUE => self.latest = Some(Vec::new()),
+            Err(RecvTimeoutError::Timeout) => {}
+            // HotCPU starts this process again when it ends.
+            Err(RecvTimeoutError::Disconnected) => panic!("the thread that reads the disks ended"),
+        }
+        self.latest.clone().unwrap_or_default()
+    }
+}
+
+struct DiskList {
     /// What Windows listed the last time.
     listed: Vec<String>,
     disks: Vec<Disk>,
     volumes: Volumes,
 }
 
-impl Disks {
-    pub fn open() -> Self {
+impl DiskList {
+    fn open() -> Self {
         let mut disks = Self { listed: Vec::new(), disks: Vec::new(), volumes: Volumes::list() };
         disks.look_for_changes();
         disks
     }
 
-    pub fn read(&mut self) -> Vec<Hardware> {
+    fn read(&mut self) -> Vec<Hardware> {
         self.look_for_changes();
         for disk in &mut self.disks {
             disk.update(&mut self.volumes);

@@ -28,18 +28,33 @@ namespace HotCPU
         private bool _autoReloadTried;
         private bool _driverMissingLogged;
         private bool _computerOpen;
-        private readonly GpuSensorProcess? _gpuProcess;
+        private readonly SensorProcess? _gpuProcess;
+        // Reads the CPU, memory, disks, network and battery. When it keeps
+        // failing, LibreHardwareMonitor reads them in this process again.
+        private readonly SensorProcess? _systemProcess;
+        private bool _systemProcessInUse;
+        private bool _systemProcessOpening;
+        private IReadOnlyList<WorkerHardware> _systemHardware = Array.Empty<WorkerHardware>();
+        private DateTime _systemHardwareAt;
 
-        // How long a poll waits for the GPU worker. A late answer is used by
-        // the next poll instead.
-        private static readonly TimeSpan GpuWait = TimeSpan.FromMilliseconds(500);
+        // How long a poll waits for a worker. A late answer is used by the next
+        // poll instead.
+        private static readonly TimeSpan WorkerWait = TimeSpan.FromMilliseconds(500);
+
+        // The first answer includes opening the drivers. Without it there is
+        // no CPU temperature to show at all.
+        private static readonly TimeSpan SystemOpenWait = TimeSpan.FromSeconds(10);
+
+        // The last values stay visible this long while a worker is replaced.
+        private static readonly TimeSpan SystemValuesValid = TimeSpan.FromSeconds(10);
 
         public event Action<TemperatureReading>? TemperatureChanged;
         public TemperatureReading CurrentReading { get; private set; } = new(0, "Initializing...", null, new List<HardwareTemps>(), CpuSensorStatus.NotDetected);
 
         /// <param name="gpuProcess">Reads the GPUs outside this process. Without it they are read here.</param>
-        public TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard = null, GpuSensorProcess? gpuProcess = null)
-            : this(settings, crashGuard, gpuProcess, workerComputer: null)
+        /// <param name="systemProcess">The same for the CPU, memory, disks, network and battery.</param>
+        public TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard = null, SensorProcess? gpuProcess = null, SensorProcess? systemProcess = null)
+            : this(settings, crashGuard, gpuProcess, systemProcess, workerComputer: null)
         {
         }
 
@@ -53,13 +68,14 @@ namespace HotCPU
 
         /// <summary>A service that only answers <see cref="ReadOnce"/>, for the hardware chosen in the computer.</summary>
         internal static TemperatureService CreateForWorker(Computer computer) =>
-            new(new AppSettings(), null, null, computer);
+            new(new AppSettings(), null, null, null, computer);
 
-        private TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard, GpuSensorProcess? gpuProcess, Computer? workerComputer)
+        private TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard, SensorProcess? gpuProcess, SensorProcess? systemProcess, Computer? workerComputer)
         {
             _settings = settings;
             _crashGuard = crashGuard;
             _gpuProcess = gpuProcess;
+            _systemProcess = systemProcess;
 
             _timer = new System.Timers.Timer(_settings.RefreshIntervalMs);
             _timer.Elapsed += OnTimerElapsed;
@@ -102,17 +118,20 @@ namespace HotCPU
         private void SelectHardware()
         {
             bool extras = _crashGuard?.IsBlocked(HardwareCrashGuard.OpenMinimal) != true;
-            _computer.IsCpuEnabled = true;
+            _systemProcessInUse = _systemProcess is { GaveUp: false };
+            _systemProcessOpening = _systemProcessInUse;
+            bool here = !_systemProcessInUse;
+            _computer.IsCpuEnabled = here;
             _computer.IsMotherboardEnabled = true;
             _computer.IsGpuEnabled = _gpuProcess == null && extras;
-            _computer.IsStorageEnabled = extras;
+            _computer.IsStorageEnabled = here && extras;
             // Also enabled because users can pin these sensors to the tray
             // or log them (network throughput, RAM load, fans, battery):
-            _computer.IsNetworkEnabled = extras;
+            _computer.IsNetworkEnabled = here && extras;
             _computer.IsControllerEnabled = extras;
-            _computer.IsMemoryEnabled = extras;
+            _computer.IsMemoryEnabled = here && extras;
             _computer.IsPsuEnabled = extras;
-            _computer.IsBatteryEnabled = extras;
+            _computer.IsBatteryEnabled = here && extras;
         }
 
         /// <summary>True when some hardware is skipped because reading it kept crashing.</summary>
@@ -124,6 +143,7 @@ namespace HotCPU
             DebugLog.Info("Temp", "Retrying skipped hardware");
             _crashGuard?.ClearBlocked();
             _gpuProcess?.Retry();
+            _systemProcess?.Retry();
             Reload();
         }
 
@@ -231,6 +251,8 @@ namespace HotCPU
 
                 try
                 {
+                    // PawnIO may be there by now, and the worker only looks once.
+                    _systemProcess?.Restart();
                     SelectHardware();
                     OpenComputer();
                     reading = UpdateTemperatureCore();
@@ -386,6 +408,18 @@ namespace HotCPU
                 _crashGuard?.Exit();
             }
 
+            if (_systemProcessInUse)
+            {
+                AddFromSystemWorker(allHardwareTemps);
+                var cpu = allHardwareTemps.LastOrDefault(h => h.Type == nameof(HardwareType.Cpu));
+                if (cpu != null)
+                {
+                    cpuName = cpu.Name;
+                    mainCpuTemp = GetMainCpuTemp(cpu.Sensors);
+                }
+                // Reload brings LibreHardwareMonitor back for these parts.
+                scheduleReload = _systemProcess!.GaveUp;
+            }
             AddGpusFromWorker(allHardwareTemps);
 
             // === Performance Counters (Non-Admin Fallback for Motherboard) ===
@@ -512,7 +546,48 @@ namespace HotCPU
         {
             if (_gpuProcess == null) return;
 
-            var (hardware, isNew) = _gpuProcess.Read(GpuWait);
+            var (hardware, isNew) = _gpuProcess.Read(WorkerWait);
+            AddFromWorker(target, hardware, isNew);
+        }
+
+        private void AddFromSystemWorker(List<HardwareTemps> target)
+        {
+            var (hardware, isNew) = _systemProcess!.Read(_systemProcessOpening ? SystemOpenWait : WorkerWait);
+            _systemProcessOpening = false;
+            if (hardware.Count > 0)
+            {
+                _systemHardware = hardware;
+                if (isNew) _systemHardwareAt = DateTime.UtcNow;
+            }
+            else if (DateTime.UtcNow - _systemHardwareAt > SystemValuesValid)
+            {
+                _systemHardware = Array.Empty<WorkerHardware>();
+            }
+            AddFromWorker(target, _systemHardware, isNew);
+            SortLikeLibreHardwareMonitor(target);
+        }
+
+        /// <summary>Puts devices from both sources in the order LibreHardwareMonitor lists them.</summary>
+        internal static void SortLikeLibreHardwareMonitor(List<HardwareTemps> hardware)
+        {
+            static int Place(string type) => type switch
+            {
+                nameof(HardwareType.Motherboard) => 0,
+                nameof(HardwareType.Cpu) => 1,
+                nameof(HardwareType.Memory) => 2,
+                nameof(HardwareType.Storage) => 4,
+                nameof(HardwareType.Network) => 5,
+                nameof(HardwareType.Psu) => 6,
+                nameof(HardwareType.Battery) => 7,
+                _ => 3, // fan controllers
+            };
+            var sorted = hardware.OrderBy(h => Place(h.Type)).ToList();
+            hardware.Clear();
+            hardware.AddRange(sorted);
+        }
+
+        private void AddFromWorker(List<HardwareTemps> target, IReadOnlyList<WorkerHardware> hardware, bool isNew)
+        {
             foreach (var hw in hardware)
             {
                 var temps = new HardwareTemps(hw.Name, hw.Icon, hw.Type);
@@ -1094,6 +1169,7 @@ namespace HotCPU
             }
 
             try { _gpuProcess?.Dispose(); } catch { }
+            try { _systemProcess?.Dispose(); } catch { }
 
             // Without the lock a poll may still be using the guard: only tell
             // it that being ended now is not a crash.

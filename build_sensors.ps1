@@ -1,4 +1,4 @@
-# Builds the process that reads the graphics cards (rust\sensors), which HotCPU.csproj puts next to the app.
+# Builds the process that reads the sensors (rust\sensors), which HotCPU.csproj puts next to the app.
 $ErrorActionPreference = "Stop"
 
 Write-Host "Building the sensor process..." -ForegroundColor Cyan

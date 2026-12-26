@@ -65,7 +65,7 @@
       <Link>benchmark\hotcpu-benchmark.exe</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <!-- Reads the graphics cards. Without it HotCPU starts itself as the worker, see GpuSensorProcess.cs. -->
+    <!-- Reads the sensors. Without it HotCPU does that itself with LibreHardwareMonitor, see SensorProcess.cs. -->
     <None Include="rust\target\release\hotcpu-sensors.exe" Condition="Exists('rust\target\release\hotcpu-sensors.exe')">
       <Link>sensors\hotcpu-sensors.exe</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

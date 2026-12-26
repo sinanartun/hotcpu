@@ -12,7 +12,7 @@ using LibreHardwareMonitor.Hardware;
 namespace HotCPU
 {
     /// <summary>
-    /// The process started by <see cref="GpuSensorProcess"/>
+    /// The process started by <see cref="SensorProcess"/>
     /// (<c>HotCPU.exe --gpu-worker</c>). It has no window and answers each line
     /// on stdin with the current GPU sensors as one line of JSON.
     /// </summary>
@@ -55,12 +55,12 @@ namespace HotCPU
             using var service = create();
             foreach (var _ in requests.GetConsumingEnumerable())
             {
-                var hardware = service.ReadOnce(wanted).Select(h => new GpuHardwareData(
+                var hardware = service.ReadOnce(wanted).Select(h => new WorkerHardware(
                     h.Name, h.Icon, h.Type,
                     h.Sensors
                         // JSON has no NaN or infinity, and they mean "no value".
                         .Where(s => float.IsFinite(s.Value))
-                        .Select(s => new GpuSensorData(s.Name, s.Value, s.Type, s.Unit, s.Identifier))
+                        .Select(s => new WorkerSensor(s.Name, s.Value, s.Type, s.Unit, s.Identifier))
                         .ToList()));
                 try { stdout.WriteLine(JsonSerializer.Serialize(hardware)); }
                 catch (IOException) { break; }
