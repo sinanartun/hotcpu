@@ -3,7 +3,9 @@
 use std::path::Path;
 use std::time::Instant;
 
-use windows::Win32::Graphics::DirectWrite::{DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_WEIGHT_NORMAL};
+use windows::Win32::Graphics::DirectWrite::{
+    DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_WEIGHT_NORMAL, DWRITE_FONT_WEIGHT_SEMI_BOLD,
+};
 use windows::core::Result;
 use windows_numerics::Vector2;
 
@@ -13,10 +15,10 @@ use crate::strings::Texts;
 const WIDTH: f32 = 276.0;
 const HEIGHT: f32 = 236.0;
 
-const HEADER: Font = Font { points: 9.0, weight: DWRITE_FONT_WEIGHT_BOLD };
+const HEADER: Font = Font { points: 9.0, weight: DWRITE_FONT_WEIGHT_SEMI_BOLD };
 const HERO: Font = Font { points: 22.0, weight: DWRITE_FONT_WEIGHT_BOLD };
-const PILL: Font = Font { points: 8.5, weight: DWRITE_FONT_WEIGHT_BOLD };
-const TILE_VALUE: Font = Font { points: 10.5, weight: DWRITE_FONT_WEIGHT_BOLD };
+const PILL: Font = Font { points: 8.5, weight: DWRITE_FONT_WEIGHT_SEMI_BOLD };
+const TILE_VALUE: Font = Font { points: 10.5, weight: DWRITE_FONT_WEIGHT_SEMI_BOLD };
 const SMALL: Font = Font { points: 7.8, weight: DWRITE_FONT_WEIGHT_NORMAL };
 
 // The same made-up reading as in ../compare/WidgetSheet.cs.
@@ -108,7 +110,9 @@ fn paint(c: &Canvas, texts: &Texts) -> Result<()> {
     let content = WIDTH - pad * 2.0;
     let mut y = pad;
     let draw = |s: &str, font: Font, color: Color, x: f32, y: f32| -> Result<()> {
-        let layout = c.text.layout(s, font, texts.language, texts.is_rtl())?;
+        // Left to right in every language, like today: a line such as "18.4 GB" must not turn
+        // around in Arabic. The letters of a word are still ordered by the script itself.
+        let layout = c.text.layout(s, font, texts.language, false)?;
         c.draw_text(&layout, x + font.pixels() * GDI_PADDING, y, color)
     };
 
@@ -138,7 +142,7 @@ fn paint(c: &Canvas, texts: &Texts) -> Result<()> {
     c.fill_gradient(
         Rect { w: content * PERCENT / 100.0, ..track },
         3.0,
-        (Vector2 { x: pad, y: y }, Vector2 { x: pad + content, y: y }),
+        (Vector2 { x: pad, y }, Vector2 { x: pad + content, y }),
         (accent, rgb(0, 255, 0)),
     )?;
     y += 16.0;
