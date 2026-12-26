@@ -16,7 +16,7 @@ $work = Join-Path ([IO.Path]::GetTempPath()) "hotcpu-rust-trial-$PID"
 function New-Layout([string]$Version, [string]$Executable, [string]$Source) {
     $folder = Join-Path $work $Version
     New-Item -ItemType Directory -Force "$folder\Images" | Out-Null
-    Copy-Item $Source $folder -Recurse
+    Copy-Item $Source $folder -Recurse -Force # The C# output has an Images folder too.
     Copy-Item "$root\HotCPU.Package\Images\StoreLogo.scale-100.png" "$folder\Images\Logo.png"
     @"
 <?xml version="1.0" encoding="utf-8"?>
