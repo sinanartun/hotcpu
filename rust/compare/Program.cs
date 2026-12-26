@@ -26,6 +26,8 @@ internal static class Program
                 return ServiceCheck.Run();
             case ["core", var rustExample]:
                 return CoreComparison.Compare(rustExample);
+            case ["windows"]:
+                return CoreComparison.ShowComputer();
             case ["baseline", var file]:
                 return SensorComparison.WriteBaseline(file);
             case ["usb"]:

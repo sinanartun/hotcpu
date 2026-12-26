@@ -6,6 +6,10 @@ use std::time::Duration;
 
 use hotcpu_core::alerts::AlertMonitor;
 use hotcpu_core::backup;
+use hotcpu_core::disks::{self, DiskTracker, Sample};
+use hotcpu_core::metrics::{self, MetricsTracker};
+use hotcpu_core::monitor;
+use hotcpu_core::monitors::{self, RawMonitor};
 use hotcpu_core::number::Culture;
 use hotcpu_core::power::{self, PowerTracker};
 use hotcpu_core::reading::{CpuStatus, Device, Reading, Sensor};
@@ -14,6 +18,7 @@ use hotcpu_core::settings::Settings;
 use hotcpu_core::temperature::Unit;
 use hotcpu_core::texts::Texts;
 use hotcpu_core::time::Utc;
+use hotcpu_core::tray::{self, TrayStatus};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -27,7 +32,15 @@ struct Questions {
     numbers: Vec<f64>,
     readings: Vec<Moment>,
     runs: Vec<Run>,
+    computers: Vec<Moment>,
+    disks: Vec<Vec<DiskInput>>,
+    monitors: Vec<Vec<MonitorInput>>,
 }
+
+/// Name, maker, product and path.
+type MonitorInput = (String, Option<(u16, u16)>, String, u32, u32);
+/// ID, bytes read and bytes written.
+type DiskInput = (String, i64, i64);
 
 /// Settings with a sequence of readings.
 #[derive(Deserialize)]
@@ -89,6 +102,8 @@ fn main() {
     texts(&questions, &mut answers);
     numbers(&questions, &mut answers);
     questions.runs.iter().enumerate().for_each(|(i, run)| follow(i, run, &questions, &mut answers));
+    computers(&questions, &mut answers);
+    disks_and_monitors(&questions, &mut answers);
     std::fs::write(&args[2], serde_json::to_string(&answers).expect("JSON")).expect("a place for the answers");
 }
 
@@ -140,6 +155,11 @@ fn numbers(questions: &Questions, answers: &mut Vec<String>) {
                 answers.push(c.custom(v, min, max));
                 answers.push(c.custom(small, min, max));
             }
+            answers.push(metrics::format_speed(v * 1000.0));
+            answers.push(metrics::format_speed_compact(v * 1000.0));
+            answers.push(metrics::format_data(v * 1000.0));
+            answers.push(metrics::format_bytes_per_second(small * 1000.0, &c));
+            answers.push(metrics::format_disk_size((v.abs() * 1e8) as u64, &c));
             answers.push(Unit::Fahrenheit.text(v, &c));
             answers.push(Unit::Celsius.precise(v, &c));
             for currency in ["₺", "kr", "CHF"] {
@@ -177,6 +197,79 @@ fn follow(number: usize, run: &Run, questions: &Questions, answers: &mut Vec<Str
             answers.push(format!("{v:.9}"));
         }
         answers.push(format!("{} {} {}", s.duration.as_secs(), s.now.is_estimated, s.history.len()));
+    }
+}
+
+/// The texts of the tray, and memory and network for the widgets.
+fn computers(questions: &Questions, answers: &mut Vec<String>) {
+    let start = Utc::parse("2026-01-01T00:00:00Z").expect("a time");
+    let mut tracker = MetricsTracker::default();
+    for (i, moment) in questions.computers.iter().enumerate() {
+        let file = &questions.settings_files[questions.runs.len() + i % 500];
+        let settings = Settings::load(&Path::new(&questions.folder).join(file), "TR");
+        let texts = Texts::new(["de-AT", "ar-SA", "en-US"][i % 3]);
+        let (reading, now) = (moment.reading(), start + Duration::from_secs(moment.seconds));
+
+        let status = TrayStatus::of(&reading, &settings, &texts);
+        answers.push(format!("{:?} {:?} {}", status.celsius, status.level, status.needs_administrator));
+        answers.push(status.hover_text);
+        for device in &reading.devices {
+            answers.push(format!("{:?}", monitor::main_cpu_temperature(device)));
+            answers.push(format!("{:?}", disks::find_temperature(&reading, &device.name)));
+            for sensor in &device.sensors {
+                answers.push(tray::hover_text(&device.name, sensor, i % 2 == 0, &settings, &texts));
+            }
+        }
+
+        tracker.record(&reading, now);
+        if i % 50 == 49 {
+            tracker.reset_session(now);
+        }
+        let ((memory, percents), session) = (tracker.memory(), tracker.session());
+        answers.push(session.now.adapter);
+        for v in [memory.used_gb, memory.available_gb, memory.total_gb, memory.percent] {
+            answers.push(format!("{v:.6}"));
+        }
+        for v in [session.now.download, session.now.upload, session.peak_download] {
+            answers.push(format!("{v:.3}"));
+        }
+        for v in [session.downloaded_bytes, session.uploaded_bytes] {
+            answers.push(format!("{v:.0}"));
+        }
+        let lengths = [&percents, &session.download_history, &session.upload_history].map(|h| h.len());
+        answers.push(format!("{lengths:?}"));
+    }
+}
+
+fn disks_and_monitors(questions: &Questions, answers: &mut Vec<String>) {
+    let start = Utc::parse("2026-01-01T00:00:00Z").expect("a time");
+    let mut tracker = DiskTracker::default();
+    for (i, disks) in questions.disks.iter().enumerate() {
+        let sample = |(id, read_bytes, written_bytes): &DiskInput| Sample {
+            id: id.clone(),
+            read_bytes: *read_bytes,
+            written_bytes: *written_bytes,
+            ..Sample::default()
+        };
+        // Every tenth pause is too long for a speed.
+        let now = start + Duration::from_secs(i as u64 * 2 + i as u64 / 10 * 40);
+        for d in tracker.record(disks.iter().map(sample).collect(), now) {
+            let speeds = [d.read_speed, d.write_speed, d.peak_speed].map(|v| format!("{v:.3}")).join(" ");
+            answers.push(format!("{} {speeds} {}", d.sample.id, d.read_history.len()));
+        }
+    }
+    for list in &questions.monitors {
+        let raw = |(name, model, device_path, width, height): &MonitorInput| RawMonitor {
+            name: name.clone(),
+            model: *model,
+            device_path: device_path.clone(),
+            width: *width,
+            height: *height,
+            ..RawMonitor::default()
+        };
+        for m in monitors::describe(&list.iter().map(raw).collect::<Vec<_>>()) {
+            answers.push(format!("{} {} {}", m.id, m.name, m.default_watts()));
+        }
     }
 }
 

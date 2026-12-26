@@ -16,7 +16,8 @@ internal static class CoreComparison
     private sealed record Moment(int Seconds, float Temperature, int Status, Device[] Devices);
     private sealed record Run(string Settings, string[] Connected, int[] Readings);
     private sealed record Questions(string Folder, List<string> SettingsFiles, string[] Cultures, string[] FullCultures,
-        string[] Keys, double[] Numbers, Moment[] Readings, Run[] Runs);
+        string[] Keys, double[] Numbers, Moment[] Readings, Run[] Runs,
+        Moment[] Computers, object[][][] Disks, object?[][][] Monitors);
 
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
     private static readonly Random Random = new(20261226);
@@ -125,7 +126,24 @@ internal static class CoreComparison
         var readings = Enumerable.Range(0, 3000).Select(RandomMoment).ToArray();
         var runs = Enumerable.Range(0, 60).Select(i => new Run(files[Broken.Length + 2 + i],
             new[] { Pick("mon-a", "MON-A", "x"), "Mon-B" }, Enumerable.Range(i * 50, 50).ToArray())).ToArray();
-        return new(folder, files, cultures, LocalizationService.SupportedCultures.Append("de-AT").Append("az").ToArray(), keys, numbers, readings, runs);
+        var computers = Enumerable.Range(0, 1500).Select(RandomComputer).ToArray();
+        long[] read = new long[4], written = new long[4];
+        var disks = Enumerable.Range(0, 300).Select(_ => Enumerable.Range(0, 4).Where(_ => Random.Next(6) != 0).Select(d =>
+        {
+            // Now and then a counter starts again.
+            read[d] = Random.Next(30) == 0 ? 0 : read[d] + Random.NextInt64(1L << Random.Next(1, 34));
+            written[d] = Random.Next(30) == 0 ? 0 : written[d] + Random.NextInt64(1L << Random.Next(1, 34));
+            return new object[] { $"Disk {d}", read[d], written[d] };
+        }).ToArray()).ToArray();
+        var monitors = Enumerable.Range(0, 300).Select(_ => Enumerable.Range(0, Random.Next(1, 5)).Select(i => new object?[]
+        {
+            Pick("CU34G2XP", " ", "", "Dell ü"),
+            Random.Next(4) == 0 ? null : new object[] { Pick<ushort>(0xE305, 0xAC10, 0xFFFF, 0), Pick<ushort>(0x2402, 1) },
+            Pick("", "odd path", "ığ", $@"\\?\DISPLAY#Dela1b2#5&{i}&0&UID1#{{guid}}", @"\\?\DISPLAY##5", @"\\?\DISPLAY#AOC2402"),
+            Pick(0, 1920, 3440, 3840, 2160), Pick(0, 1080, 1440, 2160, 1720),
+        }).ToArray()).ToArray();
+        return new(folder, files, cultures, LocalizationService.SupportedCultures.Append("de-AT").Append("az").ToArray(), keys, numbers, readings, runs,
+            computers, disks, monitors);
     }
 
     private static readonly string[] Broken =
@@ -202,6 +220,37 @@ internal static class CoreComparison
         return new(i * Pick(5, 5, 5, 5, 6), Celsius(), Random.Next(8) == 0 ? Random.Next(4) : 0, devices.ToArray());
     }
 
+    private static Moment RandomComputer(int i)
+    {
+        object[] Sensor(string name, float value, string type, string unit) => new object[] { name, value, type, unit, $"/s/{Random.Next(5)}" };
+        float Celsius() => Pick(0f, MathF.Round(Random.NextSingle() * 110, 1));
+        string Long(string name) => Random.Next(8) == 0 ? name + new string('x', Random.Next(20, 140)) : name;
+        Device Make(string name, string kind, params object[][] sensors) => new(Long(name), kind, sensors.Where(_ => Random.Next(6) != 0).ToArray());
+        float Speed() => Pick(0f, Random.NextSingle() * 1000, Random.NextSingle() * 3e8f);
+        Device Memory(string name, string part) => Make(name, Pick("Memory", "memory"),
+            Sensor(part + "Memory Used", Random.NextSingle() * 60, "Data", "GB"), Sensor(part + "Memory Available", Random.NextSingle() * 60, "Data", "GB"),
+            Sensor(part + "Memory", Random.NextSingle() * 104, "Load", "%"));
+        var devices = new List<Device>();
+        if (Random.Next(5) != 0) devices.Add(Make("Ryzen 9", "Cpu", Sensor(Pick("Core #1", "SoC", "CCD1 (Tdie)"), Celsius(), "Temperature", "°C"),
+            Sensor(Pick("Package", "Core (Tctl/Tdie)", "Core #2", "VRM"), Celsius(), "Temperature", "°C"), Sensor("Bus", Random.NextSingle() * 200, "Clock", "MHz"),
+            Sensor("Fan", Random.NextSingle() * 3000, "Fan", "RPM"), Sensor("VCore", Random.NextSingle() * 2, "Voltage", "V"), Sensor("Odd", 2.25f, "Factor", "")));
+        if (Random.Next(2) == 0) devices.Add(Memory("Virtual Memory", "Virtual "));
+        if (Random.Next(4) != 0) devices.Add(Memory(Pick("Total Memory", "Generic Memory"), Pick("", "", "Physical ")));
+        for (int n = Random.Next(3); n > 0; n--) devices.Add(Make(Pick("WDC WD40", "wdc wd40", "Samsung SSD 990"), "Storage",
+            Sensor("Temperature", Celsius(), "Temperature", "°C"), Sensor("Read Rate", Speed(), "Throughput", "B/s"), Sensor("Used Space", Random.NextSingle() * 100, "Load", "%")));
+        for (int n = Random.Next(4); n > 0; n--) devices.Add(Make(Pick("Ethernet", "Realtek Gaming 2.5GbE Family Controller", " Wi-Fi ", "vEthernet (Default)", "Bluetooth"), "Network",
+            Sensor("Upload Speed", Speed(), "Throughput", Pick("B/s", "B/s", "KB/s", "Mbps")), Sensor("Download Speed", Speed(), "Throughput", "B/s"), Sensor("Network Utilization", 3, "Load", "%")));
+        for (int n = Random.Next(3); n > 0; n--) devices.Add(Make("NVIDIA GeForce RTX 5080", "GpuNvidia", Sensor("Hot Spot", Celsius(), "Temperature", "°C"), Sensor("Core", Celsius(), "Temperature", "°C")));
+        return new(i * 5 + i / 20 * 30, Celsius(), Random.Next(4) == 0 ? Random.Next(4) : 0, devices.ToArray());
+    }
+
+    private static TemperatureReading Reading(Moment moment, AppSettings settings) => new(moment.Temperature, "Ryzen", settings, moment.Devices.Select(d =>
+    {
+        var device = new HardwareTemps(d.Name, "", d.Kind);
+        device.Sensors.AddRange(d.Sensors.Select(s => new SensorTemp((string)s[0], (float)s[1], (string)s[2], (string)s[3], [], (string)s[4])));
+        return device;
+    }).ToList(), (CpuSensorStatus)moment.Status);
+
     private static IEnumerable<string> Answer(Questions q)
     {
         foreach (var name in q.SettingsFiles)
@@ -246,6 +295,11 @@ internal static class CoreComparison
                     yield return v.ToString(format);
                     yield return small.ToString(format);
                 }
+                yield return SessionSystemMetricsTracker.FormatSpeed(v * 1000);
+                yield return SessionSystemMetricsTracker.FormatSpeedCompact(v * 1000);
+                yield return SessionSystemMetricsTracker.FormatDataSize(v * 1000);
+                yield return Helpers.StringHelper.FormatBytesPerSecond(small * 1000);
+                yield return Helpers.StringHelper.FormatDiskSize((long)(Math.Abs(v) * 1e8));
                 TemperatureFormat.Apply(new AppSettings { UseFahrenheit = true });
                 yield return TemperatureFormat.Text(v);
                 TemperatureFormat.Apply(new AppSettings());
@@ -258,7 +312,96 @@ internal static class CoreComparison
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-AT");
         for (int i = 0; i < q.Runs.Length; i++)
             foreach (var answer in Follow(i, q.Runs[i], q)) yield return answer;
+        foreach (var answer in Computers(q).Concat(DisksAndMonitors(q))) yield return answer;
         CultureInfo.CurrentCulture = Invariant;
+    }
+
+    /// <summary>The texts of the tray, and memory and network for the widgets.</summary>
+    private static IEnumerable<string> Computers(Questions q)
+    {
+        static string Number(double? value) => value is { } v ? $"Some({(v % 1 == 0 ? v.ToString("0.0", Invariant) : ((float)v).ToString(Invariant))})" : "None";
+        var tracker = new SessionSystemMetricsTracker();
+        for (int i = 0; i < q.Computers.Length; i++)
+        {
+            var settings = Load(Path.Combine(q.Folder, q.SettingsFiles[q.Runs.Length + i % 500]));
+            TemperatureFormat.Apply(settings);
+            CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(new[] { "de-AT", "ar-SA", "en-US" }[i % 3]);
+            LocalizationService.SetCulture(CultureInfo.CurrentCulture);
+            var reading = Reading(q.Computers[i], settings);
+            var now = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(q.Computers[i].Seconds);
+
+            var status = TrayStatus.From(reading, settings);
+            yield return $"{Number(status.Celsius)} {status.Level} {(status.NeedsAdministrator ? "true" : "false")}";
+            yield return status.HoverText;
+            foreach (var device in reading.AllTemps)
+            {
+                yield return Number(TemperatureService.GetMainCpuTemp(device.Sensors));
+                double? disk = DiskMonitor.FindTemperature(reading, device.Name);
+                // Rust shows all digits of the larger number type.
+                yield return disk is { } d && d % 1 != 0 ? $"Some({d.ToString(Invariant)})" : Number(disk);
+                foreach (var sensor in device.Sensors) yield return TrayHoverText.ForSensor(device.Name, sensor, i % 2 == 0);
+            }
+
+            tracker.RecordReading(reading, now);
+            if (i % 50 == 49) tracker.ResetNetworkSession(now);
+            var (ram, net) = (tracker.GetRamSnapshot(), tracker.GetNetworkSnapshot());
+            yield return net.AdapterName;
+            foreach (double v in new[] { ram.UsedGb, ram.AvailableGb, ram.TotalGb, ram.UsagePercent }) yield return v.ToString("F6", Invariant);
+            foreach (double v in new[] { net.DownloadBytesPerSec, net.UploadBytesPerSec, net.PeakDownloadBytesPerSec }) yield return v.ToString("F3", Invariant);
+            foreach (double v in new[] { net.SessionDownloadedBytes, net.SessionUploadedBytes }) yield return v.ToString("F0", Invariant);
+            yield return $"[{ram.UsageHistory.Length}, {net.DownloadHistory.Length}, {net.UploadHistory.Length}]";
+        }
+        CultureInfo.CurrentCulture = Invariant;
+    }
+
+    private static IEnumerable<string> DisksAndMonitors(Questions q)
+    {
+        var tracker = new DiskTracker();
+        for (int i = 0; i < q.Disks.Length; i++)
+        {
+            var samples = q.Disks[i].Select(d => new DiskSample((string)d[0], "", "", false, null, 0, 0, (long)d[1], (long)d[2])).ToList();
+            // Every tenth pause is too long for a speed.
+            var now = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(i * 2 + i / 10 * 40);
+            foreach (var d in tracker.Record(samples, now))
+                yield return string.Create(Invariant, $"{d.Id} {d.ReadSpeed:F3} {d.WriteSpeed:F3} {d.PeakSpeed:F3} {d.ReadHistory.Length}");
+        }
+        foreach (var list in q.Monitors)
+        {
+            var raw = list.Select(m => new Helpers.MonitorInfoProvider.RawMonitor((string?)m[0], m[1] != null,
+                m[1] is object[] a ? (ushort)a[0] : (ushort)0, m[1] is object[] b ? (ushort)b[1] : (ushort)0, (string?)m[2], (int)m[3]!, (int)m[4]!));
+            foreach (var m in Helpers.MonitorInfoProvider.BuildMonitors(raw))
+                yield return $"{m.Id} {m.Name} {Helpers.MonitorInfoProvider.GetDefaultWatts(m.Width, m.Height)}";
+        }
+    }
+
+    /// <summary>
+    /// What the C# program says about this computer, to hold against
+    /// <c>cargo test -p hotcpu-core of_this_computer -- --ignored --nocapture --test-threads 1</c>.
+    /// </summary>
+    public static int ShowComputer()
+    {
+        CultureInfo.CurrentCulture = Invariant;
+        static string Text(bool value) => value ? "true" : "false";
+        foreach (var d in DiskMonitor.ReadDisks())
+            Console.WriteLine($"disk {d.Name} [{d.Volumes}] system {Text(d.IsSystem)} {(d.TemperatureC is { } t ? $"Some({t:0.0})" : "None")} total {d.TotalBytes} id length {d.Id.Length}");
+        foreach (var m in Helpers.MonitorInfoProvider.GetConnected()) Console.WriteLine($"monitor {m.Id} {m.Name} {m.Width}x{m.Height}");
+        bool isAdministrator = CpuDriverHelper.IsRunningAsAdministrator();
+        Console.WriteLine($"driver {CpuDriverHelper.GetPawnIoDriverState()}");
+        Console.WriteLine($"administrator {Text(isAdministrator)}");
+        Console.WriteLine($"region {RegionInfo.CurrentRegion.TwoLetterISORegionName}");
+        Console.WriteLine($"startup {Text(StartupManager.IsStartupEnabledAsync().GetAwaiter().GetResult())}");
+        Console.WriteLine($"log path {new AppSettings().LogPath}");
+        const string category = "Thermal Zone Information";
+        if (PerformanceCounterCategory.Exists(category))
+        {
+            foreach (var zone in new PerformanceCounterCategory(category).GetInstanceNames())
+            {
+                using var counter = new PerformanceCounter(category, "High Precision Temperature", zone, readOnly: true);
+                counter.NextValue();
+                Console.WriteLine($"zone Perf_TZ_{zone} {counter.NextValue() / 10 - 273.15:0.0}");
+            }
+        }
+        return 0;
     }
 
     /// <summary>The Rust side is told that the region is Turkey.</summary>
@@ -283,13 +426,7 @@ internal static class CoreComparison
         {
             var moment = q.Readings[place];
             var now = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(moment.Seconds);
-            var devices = moment.Devices.Select(d =>
-            {
-                var device = new HardwareTemps(d.Name, "", d.Kind);
-                device.Sensors.AddRange(d.Sensors.Select(s => new SensorTemp((string)s[0], (float)s[1], (string)s[2], (string)s[3], [], (string)s[4])));
-                return device;
-            }).ToList();
-            var reading = new TemperatureReading(moment.Temperature, "Ryzen", settings, devices, (CpuSensorStatus)moment.Status);
+            var reading = Reading(moment, settings);
             yield return reading.TooltipText;
             yield return $"{reading.DisplayText} {reading.Level}";
             foreach (var alert in alerts.Update(reading, settings, now)) yield return $"{alert.DeviceName} {((float)alert.Celsius).ToString(Invariant)}";

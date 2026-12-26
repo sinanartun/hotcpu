@@ -20,8 +20,13 @@ pub fn starts_with(text: &str, start: &str) -> bool {
     start.chars().map(upper).all(|c| text.next() == Some(c))
 }
 
-/// One letter in capitals; letters that would become several stay as they are.
+/// One letter in capitals for comparing. "ı" and the long s are letters of their own then.
 pub fn upper(c: char) -> char {
+    if matches!(c, 'ı' | 'ſ') { c } else { capital(c) }
+}
+
+/// One letter in capitals; letters that would become several stay as they are.
+pub fn capital(c: char) -> char {
     let mut upper = c.to_uppercase();
     match (upper.next(), upper.next()) {
         (Some(u), None) => u,
@@ -51,8 +56,8 @@ mod tests {
 
     #[test]
     fn case_is_ignored_letter_by_letter() {
-        assert!(same("Ağrı", "AĞRI".replace('I', "ı").as_str()));
-        assert!(!same("straße", "STRASSE"));
+        assert!(same("Ağrı", "AĞRı"));
+        assert!(!same("straße", "STRASSE") && !same("ı", "I"));
         assert!(starts_with("Core #1", "core") && !starts_with("Co", "core"));
         assert!(contains("NVIDIA GeForce", "geforce"));
     }

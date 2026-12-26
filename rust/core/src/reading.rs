@@ -1,17 +1,23 @@
 //! What the sensors say at one moment.
 
+use serde::Deserialize;
+
 use crate::temperature::{Level, Limits, Unit};
 use crate::text;
 use crate::texts::Texts;
 
-#[derive(Clone, Debug, PartialEq)]
+/// In the JSON of the sensor processes the fields have the names of the C# program.
+#[derive(Clone, Debug, Deserialize, PartialEq)]
+#[serde(rename_all = "PascalCase")]
 pub struct Sensor {
     pub name: String,
     pub value: f32,
     /// "Temperature", "Load", "Power" and so on.
+    #[serde(rename = "Type")]
     pub kind: String,
     pub unit: String,
     /// Stays the same between starts; the settings refer to it.
+    #[serde(rename = "Id")]
     pub identifier: String,
 }
 
@@ -21,10 +27,12 @@ impl Sensor {
     }
 }
 
-#[derive(Clone, Debug, Default, PartialEq)]
+#[derive(Clone, Debug, Default, Deserialize, PartialEq)]
+#[serde(rename_all = "PascalCase")]
 pub struct Device {
     pub name: String,
     /// "Cpu", "GpuNvidia", "Storage" and so on.
+    #[serde(rename = "Type")]
     pub kind: String,
     pub sensors: Vec<Sensor>,
 }

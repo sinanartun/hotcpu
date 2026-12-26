@@ -90,7 +90,7 @@ impl Culture {
 
     pub fn upper(&self, text: &str) -> String {
         let dotted = self.has_dotted_i();
-        text.chars().map(|c| if dotted && c == 'i' { 'İ' } else { text::upper(c) }).collect()
+        text.chars().map(|c| if dotted && c == 'i' { 'İ' } else { text::capital(c) }).collect()
     }
 
     pub fn lower(&self, text: &str) -> String {

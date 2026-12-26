@@ -3,6 +3,7 @@
 
 pub mod alerts;
 pub mod backup;
+pub mod disks;
 pub mod driver;
 pub mod errors;
 pub mod folders;
@@ -10,6 +11,9 @@ pub mod hotkey;
 #[cfg(windows)]
 pub mod http;
 pub mod log;
+pub mod metrics;
+pub mod monitor;
+pub mod monitors;
 pub mod number;
 pub mod power;
 pub mod reading;
@@ -23,5 +27,9 @@ mod testing;
 pub mod text;
 pub mod texts;
 pub mod time;
+pub mod tray;
 pub mod update;
 pub mod widgets;
+pub mod worker;
+#[cfg(windows)]
+pub mod zones;

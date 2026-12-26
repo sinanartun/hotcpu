@@ -6,6 +6,7 @@ is the one that ships. PawnIO stays as the driver.
 | Folder | What it is | License |
 | --- | --- | --- |
 | `sensors` | The process that reads the hardware. Ported from LibreHardwareMonitor 0.9.6 and, for the memory modules, RAMSPDToolkit 1.4.2 and, for the disks, DiskInfoToolkit 1.1.2 | MPL-2.0; `modules/` has PawnIO's signed modules, LGPL-2.1 |
+| `core` | What HotCPU does behind its windows: settings, texts, alerts, logs, costs, error reports, driver setup, updates and the readings of the sensor processes | MIT |
 | `trial` | Stage 0 trials: drawing a widget, reading settings as an updated package | MIT |
 | `compare` | C# program that holds the Rust parts against today's app | MIT |
 
@@ -81,6 +82,52 @@ On purpose different from LibreHardwareMonitor 0.9.6:
 - The T-Balancer is left out. Its code there does not run on .NET 10.
 - The F71808E has no "Voltage #7", because there is no such input.
 - A fan that a Framework laptop does not have is left out instead of showing -1 RPM.
+
+## Stage 4: core
+
+`core` is not used by the C# program. It reads and writes the same settings file, so both can be
+used in turns. The tests run on Linux too, except for what asks Windows itself:
+
+```powershell
+cargo test -p hotcpu-core
+```
+
+This gives both programs the same 1,500 made-up settings files, numbers, languages and readings.
+It reads no hardware and changes no settings:
+
+```powershell
+cargo build --release -p hotcpu-core --examples
+& $compare core target\release\examples\same_as_csharp.exe
+```
+
+What both say about this computer (driver, disks, monitors, thermal zones, CPU temperature), to
+hold side by side; the first needs `hotcpu-sensors.exe` in `target\release`:
+
+```powershell
+cargo test -p hotcpu-core of_this_computer -- --ignored --nocapture --test-threads 1
+& $compare windows
+```
+
+This downloads PawnIO's installer and checks its signature, but does not run it:
+
+```powershell
+cargo test -p hotcpu-core the_published_installer_is_accepted -- --ignored
+```
+
+On purpose different from the C# program:
+
+- The sensors are only read by `hotcpu-sensors.exe`. When the process for everything but the
+  graphics cards fails five times in ten minutes, it is tried again after ten minutes; there is no
+  LibreHardwareMonitor to take over. For the same reason there is no list of libraries that crashed
+  HotCPU itself (`HardwareCrashGuard`).
+- Until a processor was read its name is "CPU", not the one from Windows' list of devices.
+- Empty entries in the lists of the settings are dropped. An unreadable `LastUpdateCheckUtc` only
+  loses its own value, not the whole file.
+- The JSON log has "°" as it is and `null` for a value that is not a number.
+- Error reports say "Rust" as the runtime, and the file and line instead of a stack.
+
+Still in C#, and coming with the windows in stage 5: the layout of the widgets, and the scores and
+hardware details of the benchmark.
 
 ## Stage 0 trials
 
