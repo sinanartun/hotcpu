@@ -215,43 +215,39 @@ impl Amd {
                 log: self.log.as_ref().and_then(Log::read).filter(|data| is_current(data, file_time_now())),
                 in_log: self.log.as_ref().map(|log| log.sensors.as_slice()).unwrap_or_default(),
             };
-            let mut keep = |id, key, scale| match newest.value(id) {
-                Some(value) => {
-                    sensors.set(key, value * scale);
-                    true
+            // The order is the one HotCPU lists the sensors in. The ones that `clear` when there
+            // is no value come from this interface alone; the others may have an older answer.
+            let mut show = |id, key, scale, clear: bool| {
+                match newest.value(id) {
+                    Some(value) => sensors.set(key, value * scale),
+                    None if clear => sensors.clear(key),
+                    None => {}
                 }
-                // An older interface may have answered for this one.
-                None => newest.supports(id),
+                newest.supports(id)
             };
-            keep(sensor::CORE_CLOCK, keys.core_clock, 1.0);
-            keep(sensor::MEMORY_CLOCK, keys.memory_clock, 1.0);
-            keep(sensor::EDGE, keys.core, 1.0);
-            keep(sensor::MEMORY, keys.memory, 1.0);
-            keep(sensor::VR_VDDC, keys.vddc, 1.0);
-            keep(sensor::VR_MVDD, keys.mvdd, 1.0);
-            keep(sensor::LIQUID, keys.liquid, 1.0);
-            keep(sensor::PLX, keys.plx, 1.0);
-            keep(sensor::HOT_SPOT, keys.hot_spot, 1.0);
-            keep(sensor::FAN_RPM, keys.fan, 1.0);
-            keep(sensor::FAN_PERCENT, keys.fan_percent, 1.0);
-            keep(sensor::CORE_VOLTAGE, keys.core_voltage, 0.001);
-            keep(sensor::CORE_LOAD, keys.core_load, 1.0);
-            if self.family >= FAMILY_NAVI3 || !keep(sensor::ASIC_POWER, keys.package, 1.0) {
-                keep(sensor::BOARD_POWER, keys.package, 1.0);
+            show(sensor::CORE_CLOCK, keys.core_clock, 1.0, false);
+            show(sensor::SOC_CLOCK, keys.soc_clock, 1.0, true);
+            show(sensor::MEMORY_CLOCK, keys.memory_clock, 1.0, false);
+            show(sensor::EDGE, keys.core, 1.0, false);
+            show(sensor::MEMORY, keys.memory, 1.0, false);
+            show(sensor::VR_VDDC, keys.vddc, 1.0, false);
+            show(sensor::VR_MVDD, keys.mvdd, 1.0, false);
+            show(sensor::LIQUID, keys.liquid, 1.0, false);
+            show(sensor::PLX, keys.plx, 1.0, false);
+            show(sensor::HOT_SPOT, keys.hot_spot, 1.0, false);
+            show(sensor::SOC, keys.soc, 1.0, true);
+            show(sensor::FAN_RPM, keys.fan, 1.0, false);
+            show(sensor::FAN_PERCENT, keys.fan_percent, 1.0, false);
+            show(sensor::CORE_VOLTAGE, keys.core_voltage, 0.001, false);
+            show(sensor::SOC_VOLTAGE, keys.soc_voltage, 0.001, true);
+            show(sensor::MEMORY_VOLTAGE, keys.memory_voltage, 0.001, true);
+            show(sensor::CORE_LOAD, keys.core_load, 1.0, false);
+            show(sensor::MEMORY_LOAD, keys.memory_load, 1.0, true);
+            if self.family >= FAMILY_NAVI3 || !show(sensor::ASIC_POWER, keys.package, 1.0, false) {
+                show(sensor::BOARD_POWER, keys.package, 1.0, false);
             }
-            keep(sensor::CORE_POWER, keys.core_power, 1.0);
-            keep(sensor::SOC_POWER, keys.soc_power, 1.0);
-
-            // Only this interface has these.
-            for (id, key, scale) in [
-                (sensor::SOC_CLOCK, keys.soc_clock, 1.0),
-                (sensor::SOC, keys.soc, 1.0),
-                (sensor::SOC_VOLTAGE, keys.soc_voltage, 0.001),
-                (sensor::MEMORY_VOLTAGE, keys.memory_voltage, 0.001),
-                (sensor::MEMORY_LOAD, keys.memory_load, 1.0),
-            ] {
-                sensors.set_or_clear(key, newest.value(id).map(|value| value * scale));
-            }
+            show(sensor::CORE_POWER, keys.core_power, 1.0, false);
+            show(sensor::SOC_POWER, keys.soc_power, 1.0, false);
         }
     }
 }
