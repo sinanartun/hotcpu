@@ -16,6 +16,7 @@ fn main() -> std::process::ExitCode {
     use std::time::Duration;
 
     use hotcpu_sensors::battery::Batteries;
+    use hotcpu_sensors::usb::{Controllers, PowerSupplies};
     use hotcpu_sensors::{
         Hardware, cpu::Cpus, gpu::Gpus, memory::Memory, motherboard::Motherboard, network::Network, storage::Disks,
     };
@@ -58,6 +59,10 @@ fn main() -> std::process::ExitCode {
                 let mut memory = Memory::open();
                 Box::new(move || memory.read())
             }
+            "controllers" => {
+                let mut controllers = Controllers::open();
+                Box::new(move || controllers.read())
+            }
             "gpu" => {
                 let mut gpus = Gpus::open();
                 Box::new(move || gpus.read())
@@ -70,12 +75,18 @@ fn main() -> std::process::ExitCode {
                 let mut network = Network::open();
                 Box::new(move || network.read())
             }
+            "psu" => {
+                let mut supplies = PowerSupplies::open();
+                Box::new(move || supplies.read())
+            }
             "battery" => {
                 let mut batteries = Batteries::open();
                 Box::new(move || batteries.read())
             }
             _ => {
-                eprintln!("hotcpu-sensors [motherboard] [cpu] [memory] [gpu] [storage] [network] [battery]");
+                eprintln!(
+                    "hotcpu-sensors [motherboard] [cpu] [memory] [gpu] [controllers] [storage] [network] [psu] [battery]"
+                );
                 return ExitCode::FAILURE;
             }
         });

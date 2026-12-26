@@ -59,21 +59,28 @@ Not taken over from DiskInfoToolkit, because none of it could be tried: disks in
 adapters, I-O DATA's own USB command, Samsung's NVMe driver from before Windows 10, and the SCSI
 miniport way for old NVIDIA and Marvell controllers. Such a disk is missing or has no health data.
 
-## Stage 3: motherboard
+## Stage 3: motherboard, fan controllers, power supplies
 
 `motherboard` reads the monitoring chips (Nuvoton, ITE, Fintek, Winbond), the embedded controllers
-of ASUS and Framework, and the BMC of servers. It needs PawnIO and Administrator:
+of ASUS and Framework, and the BMC of servers. It needs PawnIO and Administrator. `controllers` reads
+fan controllers and liquid coolers on USB (Aqua Computer, AeroCool, Arctic, MSI, NZXT, Razer) and the
+Heatmaster on a serial port. `psu` reads the power supplies of Corsair and MSI. Without such a device
+the answer is an empty list.
 
 ```powershell
-& $compare sensors target\release\hotcpu-sensors.exe motherboard
+& $compare sensors target\release\hotcpu-sensors.exe motherboard controllers psu
 ```
 
 What each input is called on which motherboard is in `sensors/src/motherboard/*.txt`. A new
 motherboard only needs a new section there.
 
-On purpose different from LibreHardwareMonitor 0.9.6: fans are only read, never controlled; the
-F71808E has no "Voltage #7", because there is no such input; a fan that a Framework laptop does
-not have is left out instead of showing -1 RPM.
+On purpose different from LibreHardwareMonitor 0.9.6:
+
+- Fans are only read, never controlled. LibreHardwareMonitor sets an NZXT GRID+ V3 to 40% when it
+  starts, and an Arctic controller to 30% when it ends.
+- The T-Balancer is left out. Its code there does not run on .NET 10.
+- The F71808E has no "Voltage #7", because there is no such input.
+- A fan that a Framework laptop does not have is left out instead of showing -1 RPM.
 
 ## Stage 0 trials
 

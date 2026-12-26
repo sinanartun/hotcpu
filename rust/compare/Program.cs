@@ -26,6 +26,11 @@ internal static class Program
                 return ServiceCheck.Run();
             case ["baseline", var file]:
                 return SensorComparison.WriteBaseline(file);
+            case ["usb"]:
+                // Next to: cargo test -p hotcpu-sensors identifiers_of_this_computer -- --ignored --nocapture
+                foreach (var device in HidSharp.DeviceList.Local.GetHidDevices())
+                    Console.WriteLine(new LibreHardwareMonitor.Hardware.Identifier(device));
+                return 0;
             case ["widgets", var file]:
                 WidgetSheet.Save(file);
                 return 0;
@@ -33,7 +38,7 @@ internal static class Program
                 SaveTrialSettings();
                 return 0;
             default:
-                Console.Error.WriteLine("sensors <hotcpu-sensors.exe> <cpu, memory, gpu, storage, network, battery> | service | baseline <file.json> | widgets <file.png>");
+                Console.Error.WriteLine("sensors <hotcpu-sensors.exe> <motherboard, cpu, memory, gpu, controllers, storage, network, psu, battery> | service | usb | baseline <file.json> | widgets <file.png>");
                 return 1;
         }
     }

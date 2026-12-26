@@ -4,7 +4,7 @@
 
 //! Locks that hardware monitoring programs share, so that they do not disturb each other.
 
-use windows::Win32::Foundation::{CloseHandle, HANDLE, WAIT_ABANDONED, WAIT_OBJECT_0};
+use windows::Win32::Foundation::{CloseHandle, HANDLE, HLOCAL, LocalFree, WAIT_ABANDONED, WAIT_OBJECT_0};
 use windows::Win32::Security::Authorization::{ConvertStringSecurityDescriptorToSecurityDescriptorW, SDDL_REVISION_1};
 use windows::Win32::Security::{PSECURITY_DESCRIPTOR, SECURITY_ATTRIBUTES};
 use windows::Win32::System::Threading::{
@@ -38,11 +38,19 @@ impl Lock {
         Self::named(w!("ASRockOCMark"))
     }
 
+    pub fn razer() -> Self {
+        Self::named(w!(r"Global\RazerReadWriteGuardMutex"))
+    }
+
+    pub fn usb() -> Self {
+        Self::named(w!(r"Global\Access_USB_Sensors"))
+    }
+
     fn named(name: PCWSTR) -> Self {
         // Everyone may use it, because another monitoring program may run without Administrator rights.
         let mut everyone = PSECURITY_DESCRIPTOR::default();
-        // SAFETY: the texts are constants. The descriptor is one small allocation per lock,
-        // which lives until the process ends. The mutex handle is closed by Drop.
+        // SAFETY: the texts are constants. The descriptor is freed after its only use, and the
+        // mutex handle is closed by Drop.
         unsafe {
             let rule = w!("D:(A;;GA;;;WD)");
             _ = ConvertStringSecurityDescriptorToSecurityDescriptorW(rule, SDDL_REVISION_1, &mut everyone, None);
@@ -52,6 +60,7 @@ impl Lock {
                 ..Default::default()
             };
             let created = CreateMutexW(Some(&security), false, name);
+            _ = LocalFree(Some(HLOCAL(everyone.0)));
             Self(created.or_else(|_| OpenMutexW(SYNCHRONIZATION_SYNCHRONIZE, false, name)).ok())
         }
     }

@@ -128,9 +128,9 @@ namespace HotCPU
             // Also enabled because users can pin these sensors to the tray
             // or log them (network throughput, RAM load, fans, battery):
             _computer.IsNetworkEnabled = here && extras;
-            _computer.IsControllerEnabled = extras;
+            _computer.IsControllerEnabled = here && extras;
             _computer.IsMemoryEnabled = here && extras;
-            _computer.IsPsuEnabled = extras;
+            _computer.IsPsuEnabled = here && extras;
             _computer.IsBatteryEnabled = here && extras;
         }
 

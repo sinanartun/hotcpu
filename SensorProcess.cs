@@ -31,7 +31,7 @@ namespace HotCPU
     internal sealed class SensorProcess : IDisposable
     {
         /// <summary>What the second process reads. The order is the one in which it answers.</summary>
-        internal const string SystemParts = "motherboard cpu memory storage network battery";
+        internal const string SystemParts = "motherboard cpu memory controllers storage network psu battery";
 
         /// <summary>This many failures within <see cref="FailureWindow"/> turn the readings off.</summary>
         internal const int MaxFailures = 5;

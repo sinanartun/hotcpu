@@ -25,6 +25,9 @@ pub enum Kind {
     Level,
     TimeSpan,
     Timing,
+    Noise,
+    Conductivity,
+    Frequency,
 }
 
 impl Kind {
@@ -47,6 +50,9 @@ impl Kind {
             Self::Level => "Level",
             Self::TimeSpan => "TimeSpan",
             Self::Timing => "Timing",
+            Self::Noise => "Noise",
+            Self::Conductivity => "Conductivity",
+            Self::Frequency => "Frequency",
         }
     }
 
@@ -66,7 +72,7 @@ impl Kind {
             Self::Data => "GB",
             Self::Energy => "mWh",
             Self::TimeSpan => "s",
-            Self::Timing => "",
+            Self::Timing | Self::Noise | Self::Conductivity | Self::Frequency => "",
         }
     }
 

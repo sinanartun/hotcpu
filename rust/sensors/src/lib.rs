@@ -35,6 +35,7 @@ pub mod smart;
 pub mod spd;
 #[cfg(windows)]
 pub mod storage;
+pub mod usb;
 
 use serde::Serialize;
 

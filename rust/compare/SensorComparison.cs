@@ -145,6 +145,7 @@ internal static class SensorComparison
             IsMotherboardEnabled = parts.Contains("motherboard"),
             IsCpuEnabled = parts.Contains("cpu"), IsMemoryEnabled = parts.Contains("memory"),
             IsStorageEnabled = parts.Contains("storage"), IsNetworkEnabled = parts.Contains("network"),
+            IsControllerEnabled = parts.Contains("controllers"), IsPsuEnabled = parts.Contains("psu"),
             IsBatteryEnabled = parts.Contains("battery"),
         }), _ => true);
     }

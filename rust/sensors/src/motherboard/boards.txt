@@ -45,6 +45,9 @@ t 0 CPU
 t 1 Motherboard
 f 0 CPU Fan
 f 1 Chassis Fan #1
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 Power Fan
 
 [ite-a] ASUS CROSSHAIR_III_FORMULA
 v 8 CMOS Battery
