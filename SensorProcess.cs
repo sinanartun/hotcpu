@@ -35,6 +35,13 @@ namespace HotCPU
 
         /// <summary>This many failures within <see cref="FailureWindow"/> turn the readings off.</summary>
         internal const int MaxFailures = 5;
+
+        /// <summary>
+        /// The same for <see cref="SystemParts"/>. LibreHardwareMonitor can take over
+        /// there, so it does before the longer pauses leave the CPU without a temperature.
+        /// </summary>
+        internal const int MaxSystemFailures = 3;
+
         internal static readonly TimeSpan FailureWindow = TimeSpan.FromMinutes(10);
 
         private static readonly TimeSpan[] RestartDelays =
@@ -55,6 +62,7 @@ namespace HotCPU
         private readonly object _gate = new();
         private readonly string _name;
         private readonly bool _replaceWhenMissing;
+        private readonly int _maxFailures;
         private readonly Func<ProcessStartInfo> _startInfo;
         private readonly Func<DateTime> _now;
         private readonly AutoResetEvent _answered = new(false);
@@ -78,10 +86,11 @@ namespace HotCPU
         /// Start the worker again when a device disappears. Right for graphics
         /// cards; disks and network connections come and go by themselves.
         /// </param>
-        internal SensorProcess(string name, bool replaceWhenMissing, Func<ProcessStartInfo> startInfo, Func<DateTime>? now = null)
+        internal SensorProcess(string name, bool replaceWhenMissing, Func<ProcessStartInfo> startInfo, Func<DateTime>? now = null, int maxFailures = MaxFailures)
         {
             _name = name;
             _replaceWhenMissing = replaceWhenMissing;
+            _maxFailures = maxFailures;
             _startInfo = startInfo;
             _now = now ?? (() => DateTime.UtcNow);
         }
@@ -96,7 +105,7 @@ namespace HotCPU
         {
             string worker = RustWorker(appFolder);
             return System.IO.File.Exists(worker)
-                ? new("system", replaceWhenMissing: false, () => new() { FileName = worker, Arguments = SystemParts })
+                ? new("system", replaceWhenMissing: false, () => new() { FileName = worker, Arguments = SystemParts }, maxFailures: MaxSystemFailures)
                 : null;
         }
 
@@ -288,7 +297,7 @@ namespace HotCPU
             _failures.Enqueue(now);
             while (_failures.Count > 0 && now - _failures.Peek() > FailureWindow) _failures.Dequeue();
 
-            if (_failures.Count >= MaxFailures)
+            if (_failures.Count >= _maxFailures)
             {
                 _gaveUp = true;
                 DebugLog.Warn("Sensors", $"{_name} {reason}; {_failures.Count} failures in a short time, not started again");

@@ -14,14 +14,14 @@ public class SensorProcessTests
     private DateTime _now = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
     private int _starts;
 
-    private SensorProcess Create(Func<int, string> script, bool replaceWhenMissing = true) => new("test", replaceWhenMissing, () =>
+    private SensorProcess Create(Func<int, string> script, bool replaceWhenMissing = true, int maxFailures = SensorProcess.MaxFailures) => new("test", replaceWhenMissing, () =>
     {
         _starts++;
         var psi = new ProcessStartInfo("powershell.exe");
         foreach (var arg in new[] { "-NoProfile", "-NonInteractive", "-Command", script(_starts) })
             psi.ArgumentList.Add(arg);
         return psi;
-    }, () => _now);
+    }, () => _now, maxFailures);
 
     private static string Healthy => $"while ([Console]::In.ReadLine()) {{ [Console]::Out.WriteLine('{Answer}') }}";
     private static string CrashOnRequest => "[void][Console]::In.ReadLine(); exit 5";
@@ -127,6 +127,16 @@ public class SensorProcessTests
         _now += TimeSpan.FromMinutes(2);
         Assert.Empty(system.Read(Wait).Hardware);
         Assert.Equal(1, _starts);
+    }
+
+    [Fact]
+    public void SystemWorker_GivesUpBeforeTheLongPauses()
+    {
+        using var system = Create(_ => CrashOnRequest, replaceWhenMissing: false, SensorProcess.MaxSystemFailures);
+        var start = _now;
+        ReadUntil(system, () => system.GaveUp);
+        Assert.Equal(SensorProcess.MaxSystemFailures, _starts);
+        Assert.True(_now - start < TimeSpan.FromSeconds(30));
     }
 
     [Fact]
