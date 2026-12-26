@@ -44,7 +44,7 @@ DDR4 tWTR times include their upper bits; a disk that stops answering loses its 
 health of NVMe disks behind Intel's RST driver or an ASMedia USB adapter is really read, which
 DiskInfoToolkit asks for and then throws away.
 
-HotCPU starts `hotcpu-sensors.exe motherboard cpu memory storage network battery` next to the one for the
+HotCPU starts `hotcpu-sensors.exe motherboard cpu memory controllers storage network psu battery` next to the one for the
 graphics cards when it was built. When it keeps failing, HotCPU reads these parts with
 LibreHardwareMonitor again until its next start.
 This runs the app's own code with and without the process, ends the process, and looks whether
