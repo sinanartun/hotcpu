@@ -51,6 +51,21 @@ pub fn energy_unit(raw: u32) -> f64 {
     0.5f64.powi(((raw >> 8) & 0x1F) as i32)
 }
 
+/// Joules per step of an Intel CPU's energy counters, or None for the ones without counters.
+pub fn intel_energy_unit(family: u32, model: u32, raw: u32) -> Option<f64> {
+    if family != 6 {
+        return None;
+    }
+    let bits = ((raw >> 8) & 0x1F) as i32;
+    match model {
+        // Core 2, the first Atoms and the first Core i.
+        0x0F | 0x17 | 0x1C | 0x36 | 0x1A | 0x1E | 0x1F | 0x25 | 0x2C | 0x2E | 0x2F => None,
+        // Silvermont and Airmont count in microjoules.
+        0x37 | 0x4A | 0x4D | 0x5A | 0x5D | 0x4C => Some(1.0e-6 * 2f64.powi(bits)),
+        _ => Some(energy_unit(raw)),
+    }
+}
+
 /// Watts between two readings of a 32-bit energy counter that may have wrapped around.
 pub fn watts(last: u32, now: u32, unit: f64, seconds: f64) -> Option<f32> {
     (seconds > 0.0).then(|| (now.wrapping_sub(last) as f64 * unit / seconds) as f32)
@@ -83,6 +98,13 @@ mod tests {
     fn intel_counts_down_from_the_limit() {
         assert_eq!(intel_temperature(0x8000_0000 | (40 << 16), 100.0), Some(60.0));
         assert_eq!(intel_temperature(40 << 16, 100.0), None);
+    }
+
+    #[test]
+    fn intel_energy_units_depend_on_the_model() {
+        assert_eq!(intel_energy_unit(6, 0xB7, 14 << 8), Some(1.0 / 16384.0));
+        assert_eq!(intel_energy_unit(6, 0x4C, 5 << 8), Some(32.0e-6));
+        assert_eq!(intel_energy_unit(6, 0x1E, 14 << 8), None);
     }
 
     #[test]

@@ -9,6 +9,23 @@ is the one that ships. PawnIO stays as the driver.
 | `trial` | Stage 0 trials: drawing a widget, reading settings as an updated package | MIT |
 | `compare` | C# program that holds the Rust parts against today's app | MIT |
 
+## Stage 1: graphics cards
+
+HotCPU reads the graphics cards through `hotcpu-sensors.exe gpu` when that was built
+(`..\build_sensors.ps1`, which the publish scripts run). Without it, HotCPU starts itself with
+`--gpu-worker` as before. This compares the two for 15 seconds; Administrator is not needed:
+
+```powershell
+cargo build --release
+dotnet build compare -c Release
+& "compare\bin\Release\net10.0-windows10.0.19041.0\win-x64\HotCPU.RustCompare.exe" gpu target\release\hotcpu-sensors.exe
+```
+
+On purpose different from LibreHardwareMonitor 0.9.6: fans are only read, never controlled; the
+Intel Arc structures follow Intel's own header, so memory temperature, voltage and bandwidth
+come from the right place; NVIDIA cards whose subsystem number starts with a zero also get
+Windows' engine loads.
+
 ## Stage 0 trials
 
 Run these from this folder on Windows. The first one needs PawnIO and a terminal that runs as
@@ -19,7 +36,7 @@ cargo build --release
 dotnet build compare -c Release
 $compare = "compare\bin\Release\net10.0-windows10.0.19041.0\win-x64\HotCPU.RustCompare.exe"
 
-# 1. CPU temperature and power, next to LibreHardwareMonitor's
+# 1. CPU temperature and power, next to LibreHardwareMonitor's (Administrator)
 & $compare sensors target\release\hotcpu-sensors.exe
 
 # 2. The memory widget in 29 languages, by both programs, and a search for missing letters

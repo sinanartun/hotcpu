@@ -12,7 +12,13 @@ pub mod cpu;
 pub mod cpuid;
 pub mod decode;
 #[cfg(windows)]
+mod dll;
+#[cfg(windows)]
+pub mod gpu;
+pub mod names;
+#[cfg(windows)]
 pub mod pawnio;
+pub mod sensors;
 
 use serde::Serialize;
 
