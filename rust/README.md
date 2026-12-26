@@ -100,8 +100,8 @@ cargo build --release -p hotcpu-core --examples
 & $compare core target\release\examples\same_as_csharp.exe
 ```
 
-What both say about this computer (driver, disks, monitors, thermal zones, CPU temperature), to
-hold side by side; the first needs `hotcpu-sensors.exe` in `target\release`:
+What both say about this computer (driver, disks, monitors, thermal zones), to
+hold side by side. The first also shows a whole reading, with `target\release\hotcpu-sensors.exe`:
 
 ```powershell
 cargo test -p hotcpu-core of_this_computer -- --ignored --nocapture --test-threads 1
