@@ -1,0 +1,134 @@
+# The sensors behind the embedded controllers of motherboards.
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# Converted from LibreHardwareMonitor 0.9.6 (Hardware/Motherboard/Lpc/EC/EmbeddedController.cs).
+#
+# [chipset family], then its sensors: key, register, bytes, type, name; "blank" is the value of an unused input
+# Then the motherboards of the family, as they are called in models.txt, with the keys of their sensors
+
+[amd400]
+TempChipset 0x03a 1 temperature Chipset
+TempCPU 0x03b 1 temperature CPU
+TempMB 0x03c 1 temperature Motherboard
+TempTSensor 0x03d 1 temperature T Sensor blank -40
+TempVrm 0x03e 1 temperature VRM
+VoltageCPU 0x0a2 2 voltage CPU Core
+FanCPUOpt 0x0bc 2 fan CPU Optional Fan
+FanVrmHS 0x0b2 2 fan VRM Heat Sink Fan
+FanWaterFlow 0x0b4 2 flow Water flow
+CurrCPU 0x0f4 1 current CPU
+TempWaterIn 0x10d 1 temperature Water In blank -40
+TempWaterOut 0x10b 1 temperature Water Out blank -40
+= PRIME_X470_PRO TempChipset TempCPU TempMB TempVrm TempVrm FanCPUOpt CurrCPU VoltageCPU
+
+[amd500]
+TempChipset 0x03a 1 temperature Chipset
+TempCPU 0x03b 1 temperature CPU
+TempMB 0x03c 1 temperature Motherboard
+TempTSensor 0x03d 1 temperature T Sensor blank -40
+TempVrm 0x03e 1 temperature VRM
+VoltageCPU 0x0a2 2 voltage CPU Core
+FanCPUOpt 0x0b0 2 fan CPU Optional Fan
+FanVrmHS 0x0b2 2 fan VRM Heat Sink Fan
+FanChipset 0x0b4 2 fan Chipset Fan
+FanWaterFlow 0x0bc 2 flow Water flow
+CurrCPU 0x0f4 1 current CPU
+TempWaterIn 0x100 1 temperature Water In blank -40
+TempWaterOut 0x101 1 temperature Water Out blank -40
+= PRIME_X570_PRO TempChipset TempCPU TempMB TempVrm TempTSensor FanChipset
+= PROART_X570_CREATOR_WIFI TempChipset TempCPU TempMB TempVrm TempTSensor FanCPUOpt CurrCPU VoltageCPU
+= PRO_WS_X570_ACE TempChipset TempCPU TempMB TempVrm FanChipset CurrCPU VoltageCPU
+= ROG_CROSSHAIR_VIII_HERO TempChipset TempCPU TempMB TempTSensor TempVrm TempWaterIn TempWaterOut FanCPUOpt FanChipset FanWaterFlow CurrCPU VoltageCPU
+= ROG_CROSSHAIR_VIII_HERO_WIFI TempChipset TempCPU TempMB TempTSensor TempVrm TempWaterIn TempWaterOut FanCPUOpt FanChipset FanWaterFlow CurrCPU VoltageCPU
+= ROG_CROSSHAIR_VIII_FORMULA TempChipset TempCPU TempMB TempTSensor TempVrm TempWaterIn TempWaterOut FanCPUOpt FanChipset FanWaterFlow CurrCPU VoltageCPU
+= ROG_CROSSHAIR_VIII_DARK_HERO TempChipset TempCPU TempMB TempTSensor TempVrm TempWaterIn TempWaterOut FanCPUOpt FanWaterFlow CurrCPU VoltageCPU
+= ROG_CROSSHAIR_VIII_IMPACT TempChipset TempCPU TempMB TempTSensor TempVrm FanChipset CurrCPU VoltageCPU
+= ROG_STRIX_B550_E_GAMING TempChipset TempCPU TempMB TempTSensor TempVrm FanCPUOpt
+= ROG_STRIX_B550_I_GAMING TempChipset TempCPU TempMB TempTSensor TempVrm FanVrmHS CurrCPU VoltageCPU
+= ROG_STRIX_X570_E_GAMING TempChipset TempCPU TempMB TempTSensor TempVrm FanChipset CurrCPU VoltageCPU
+= ROG_STRIX_X570_E_GAMING_WIFI_II TempChipset TempCPU TempMB TempTSensor TempVrm
+= ROG_STRIX_X570_F_GAMING TempChipset TempCPU TempMB TempTSensor FanChipset
+= ROG_STRIX_X570_I_GAMING TempTSensor FanVrmHS FanChipset CurrCPU VoltageCPU TempChipset TempVrm
+
+[amd600]
+FanCPUOpt 0x0b0 2 fan CPU Optional Fan
+TempWaterIn 0x100 1 temperature Water In blank -40
+TempWaterOut 0x101 1 temperature Water Out blank -40
+= ROG_CROSSHAIR_X670E_EXTREME TempWaterIn TempWaterOut FanCPUOpt
+= ROG_CROSSHAIR_X670E_HERO TempWaterIn TempWaterOut FanCPUOpt
+= ROG_CROSSHAIR_X670E_GENE TempWaterIn TempWaterOut FanCPUOpt
+= ROG_STRIX_X670E_E_GAMING_WIFI TempWaterIn TempWaterOut FanCPUOpt
+= ROG_STRIX_X670E_F_GAMING_WIFI TempWaterIn TempWaterOut FanCPUOpt
+
+[amd800]
+TempCPU 0x030 1 temperature CPU
+TempCPUPackage 0x031 1 temperature CPU Package
+TempMB 0x032 1 temperature Motherboard
+TempVrm 0x033 1 temperature VRM
+TempTSensor 0x036 1 temperature T Sensor blank -40
+FanCPUOpt 0x0b0 2 fan CPU Optional Fan
+= TUF_GAMING_X870_PLUS_WIFI TempVrm FanCPUOpt
+= ROG_STRIX_X870_I_GAMING_WIFI TempCPU TempCPUPackage TempMB TempVrm
+
+[intel100]
+TempChipset 0x03a 1 temperature Chipset
+TempVrm 0x03e 1 temperature VRM
+TempTSensor 0x03d 1 temperature T Sensor blank -40
+FanWaterPump 0x0bc 2 fan Water Pump
+CurrCPU 0x0f4 1 current CPU
+VoltageCPU 0x0a2 2 voltage CPU Core
+= Z170_A TempTSensor TempChipset FanWaterPump CurrCPU VoltageCPU
+= Z170_PRO_GAMING TempChipset TempVrm TempTSensor
+
+[intel300]
+TempVrm 0x03e 1 temperature VRM
+TempChipset 0x03a 1 temperature Chipset
+TempTSensor 0x03d 1 temperature T Sensor blank -40
+TempWaterIn 0x100 1 temperature Water In blank -40
+TempWaterOut 0x101 1 temperature Water Out blank -40
+FanCPUOpt 0x0b0 2 fan CPU Optional Fan
+= ROG_STRIX_Z390_E_GAMING TempVrm TempChipset TempTSensor FanCPUOpt
+= ROG_STRIX_Z390_F_GAMING TempVrm TempChipset TempTSensor FanCPUOpt
+= ROG_STRIX_Z390_I_GAMING TempVrm TempChipset TempTSensor
+= ROG_MAXIMUS_XI_FORMULA TempVrm TempChipset TempWaterIn TempWaterOut TempTSensor FanCPUOpt
+
+[intel400]
+TempChipset 0x03a 1 temperature Chipset
+TempTSensor 0x03d 1 temperature T Sensor blank -40
+TempVrm 0x03e 1 temperature VRM
+FanCPUOpt 0x0b0 2 fan CPU Optional Fan
+FanWaterFlow 0x0be 2 flow Water Flow
+CurrCPU 0x0f4 1 current CPU
+TempWaterIn 0x100 1 temperature Water In blank -40
+TempWaterOut 0x101 1 temperature Water Out blank -40
+= ROG_MAXIMUS_XII_Z490_FORMULA TempTSensor TempVrm TempWaterIn TempWaterOut FanWaterFlow
+= ROG_MAXIMUS_XII_HERO_WIFI TempTSensor TempChipset TempVrm TempWaterIn TempWaterOut CurrCPU FanCPUOpt FanWaterFlow
+
+[intel600]
+TempTSensor 0x03d 1 temperature T Sensor blank -40
+TempVrm 0x03e 1 temperature VRM
+TempWaterIn 0x100 1 temperature Water In blank -40
+TempWaterOut 0x101 1 temperature Water Out blank -40
+TempWaterBlockIn 0x102 1 temperature Water Block In blank -40
+FanWaterFlow 0x0be 2 flow Water Flow
+= ROG_STRIX_Z690_A_GAMING_WIFI_D4 TempTSensor TempVrm
+= ROG_STRIX_Z690_G_GAMING_WIFI TempTSensor TempVrm
+= ROG_MAXIMUS_Z690_HERO TempTSensor TempWaterIn TempWaterOut FanWaterFlow
+= ROG_MAXIMUS_Z690_FORMULA TempTSensor TempVrm TempWaterIn TempWaterOut TempWaterBlockIn FanWaterFlow
+= ROG_MAXIMUS_Z690_EXTREME_GLACIAL TempVrm TempWaterIn TempWaterOut TempWaterBlockIn FanWaterFlow
+= PRIME_Z690_A TempTSensor TempVrm
+
+[intel700]
+TempVrm 0x033 1 temperature VRM
+FanCPUOpt 0x0b0 2 fan CPU Optional Fan
+TempTSensor 0x109 1 temperature T Sensor blank -40
+TempTSensor2 0x105 1 temperature T Sensor 2 blank -40
+TempWaterIn 0x100 1 temperature Water In blank -40
+TempWaterOut 0x101 1 temperature Water Out blank -40
+FanWaterFlow 0x0be 2 flow Water Flow
+= ROG_MAXIMUS_Z790_HERO TempVrm TempTSensor TempWaterIn TempWaterOut FanWaterFlow FanCPUOpt
+= ROG_MAXIMUS_Z790_DARK_HERO TempVrm FanCPUOpt TempTSensor TempWaterIn TempWaterOut FanWaterFlow
+= ROG_STRIX_Z790_I_GAMING_WIFI TempTSensor TempTSensor2
+= ROG_STRIX_Z790_E_GAMING_WIFI TempWaterIn
+= ROG_STRIX_Z790_E_GAMING_WIFI_II TempTSensor TempVrm FanCPUOpt
+= ROG_MAXIMUS_Z790_FORMULA TempWaterIn TempWaterOut

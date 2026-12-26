@@ -24,6 +24,20 @@ impl Lock {
         Self::named(w!(r"Global\Access_SMBUS.HTP.Method"))
     }
 
+    /// For the ports that motherboard chips are on.
+    pub fn isa() -> Self {
+        Self::named(w!(r"Global\Access_ISABUS.HTP.Method"))
+    }
+
+    /// For the embedded controller of the motherboard.
+    pub fn controller() -> Self {
+        Self::named(w!(r"Global\Access_EC"))
+    }
+
+    pub fn asrock() -> Self {
+        Self::named(w!("ASRockOCMark"))
+    }
+
     fn named(name: PCWSTR) -> Self {
         // Everyone may use it, because another monitoring program may run without Administrator rights.
         let mut everyone = PSECURITY_DESCRIPTOR::default();
@@ -49,6 +63,19 @@ impl Lock {
         let result = unsafe { WaitForSingleObject(mutex, milliseconds) };
         (result == WAIT_OBJECT_0 || result == WAIT_ABANDONED).then_some(Guard(Some(mutex)))
     }
+}
+
+impl Lock {
+    /// Takes the lock for as long as the result lives.
+    pub fn own(self, milliseconds: u32) -> Option<Owned> {
+        Some(Owned { _guard: self.wait(milliseconds)?, _lock: self })
+    }
+}
+
+/// The fields are dropped in this order: first released, then closed.
+pub struct Owned {
+    _guard: Guard,
+    _lock: Lock,
 }
 
 impl Drop for Lock {

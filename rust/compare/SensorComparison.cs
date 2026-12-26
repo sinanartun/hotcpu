@@ -142,6 +142,7 @@ internal static class SensorComparison
         }
         GpuSensorWorker.Run(() => TemperatureService.CreateForWorker(new Computer
         {
+            IsMotherboardEnabled = parts.Contains("motherboard"),
             IsCpuEnabled = parts.Contains("cpu"), IsMemoryEnabled = parts.Contains("memory"),
             IsStorageEnabled = parts.Contains("storage"), IsNetworkEnabled = parts.Contains("network"),
             IsBatteryEnabled = parts.Contains("battery"),

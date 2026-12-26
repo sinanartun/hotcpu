@@ -5,8 +5,8 @@
 //! with one line of JSON on stdout, and the process ends when stdin closes.
 //!
 //! The arguments say what to read, in the order of the answer: `hotcpu-sensors cpu memory`.
-//! The processor and the memory modules need PawnIO and Administrator rights, the disks just the
-//! latter. Without them, the processor is just its load and there are no disks.
+//! The motherboard, the processor and the memory modules need PawnIO and Administrator rights, the disks just the
+//! latter. Without them, the processor is just its load and there are no disks or motherboard.
 
 #[cfg(windows)]
 fn main() -> std::process::ExitCode {
@@ -16,7 +16,9 @@ fn main() -> std::process::ExitCode {
     use std::time::Duration;
 
     use hotcpu_sensors::battery::Batteries;
-    use hotcpu_sensors::{Hardware, cpu::Cpus, gpu::Gpus, memory::Memory, network::Network, storage::Disks};
+    use hotcpu_sensors::{
+        Hardware, cpu::Cpus, gpu::Gpus, memory::Memory, motherboard::Motherboard, network::Network, storage::Disks,
+    };
     use windows::Win32::System::Diagnostics::Debug::{SEM_FAILCRITICALERRORS, SEM_NOGPFAULTERRORBOX, SetErrorMode};
 
     // HotCPU starts this process again after a crash, so Windows must not show a dialog.
@@ -44,6 +46,10 @@ fn main() -> std::process::ExitCode {
     let mut readers: Vec<Box<dyn FnMut() -> Vec<Hardware>>> = Vec::new();
     for part in std::env::args().skip(1) {
         readers.push(match part.as_str() {
+            "motherboard" => {
+                let mut motherboard = Motherboard::open();
+                Box::new(move || motherboard.read())
+            }
             "cpu" => {
                 let mut cpus = Cpus::open();
                 Box::new(move || cpus.read())
@@ -69,7 +75,7 @@ fn main() -> std::process::ExitCode {
                 Box::new(move || batteries.read())
             }
             _ => {
-                eprintln!("hotcpu-sensors [cpu] [memory] [gpu] [storage] [network] [battery]");
+                eprintln!("hotcpu-sensors [motherboard] [cpu] [memory] [gpu] [storage] [network] [battery]");
                 return ExitCode::FAILURE;
             }
         });

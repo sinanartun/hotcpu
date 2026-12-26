@@ -1,0 +1,4284 @@
+# What the inputs of a monitoring chip are wired to, for every known motherboard.
+# This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+# If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# Converted from LibreHardwareMonitor 0.9.6 (Hardware/Motherboard/SuperIOHardware.cs).
+#
+# [chip family] maker model...     "*" is every other one; "second" is the second chip of that kind
+# c control, v voltage, t temperature, f fan; then the input's number and its name
+# "2+" is this input and all after it, with the number at the end of the name counting up
+# "= Ri/Rf" or "= Ri/Rf/Vf": the voltage divider, volts = value + (value - Vf) * Ri / Rf
+
+[ite-a] *
+c 0+ Fan #1
+v 0 Vcore
+v 1 Voltage #2
+v 2 Voltage #3
+v 3 Voltage #4
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 Voltage #8
+v 8 CMOS Battery
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[ite-a] ASRock *
+v 0 Vcore
+v 1 Voltage #2
+v 2 Voltage #3
+v 3 Voltage #4
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 Voltage #8
+v 8 CMOS Battery
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[ite-a] ASRock P55_Deluxe
+v 0 Vcore
+v 2 +3.3V
+v 4 +12V = 30/10
+v 5 +5V = 6.8/10
+v 8 CMOS Battery
+t 0 CPU
+t 1 Motherboard
+f 0 CPU Fan
+f 1 Chassis Fan #1
+
+[ite-a] ASUS CROSSHAIR_III_FORMULA
+v 8 CMOS Battery
+t 0 CPU
+f 0+ Fan #1
+
+[ite-a] ASUS M2N_SLI_Deluxe
+v 0 Vcore
+v 1 +3.3V
+v 3 +5V = 6.8/10
+v 4 +12V = 30/10
+v 7 +5VSB = 6.8/10
+v 8 CMOS Battery
+t 0 CPU
+t 1 Motherboard
+f 0 CPU Fan
+f 1 Chassis Fan #1
+f 2 Power Fan
+
+[ite-a] ASUS M4A79XTD_EVO
+v 3 +5V = 6.8/10
+v 8 CMOS Battery
+t 0 CPU
+t 1 Motherboard
+f 0 CPU Fan
+f 1 Chassis Fan #1
+f 2 Chassis Fan #2
+
+[ite-a] DFI *
+c 0+ Fan #1
+v 0 Vcore
+v 1 CPU Termination
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 4 +12V = 30/10
+v 5 Voltage #6
+v 6 DIMM
+v 7 +5VSB = 6.8/10
+v 8 CMOS Battery
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[ite-a] DFI LP_BI_P45_T2RS_Elite
+v 0 Vcore
+v 1 CPU Termination
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 4 +12V = 30/10
+v 5 Northbridge Core
+v 6 DIMM
+v 7 +5VSB = 6.8/10
+v 8 CMOS Battery
+t 0 CPU
+t 1 System
+t 2 Chipset
+f 0 Fan #1
+f 1 Fan #2
+f 2 Fan #3
+
+[ite-a] DFI LP_DK_P55_T3EH9
+v 0 Vcore
+v 1 CPU Termination
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 4 +12V = 30/10
+v 5 Phase Locked Loop
+v 6 DIMM
+v 7 +5VSB = 6.8/10
+v 8 CMOS Battery
+t 0 Chipset
+t 1 CPU PWM
+t 2 CPU
+f 0 Fan #1
+f 1 Fan #2
+f 2 Fan #3
+
+[ite-a] Gigabyte *
+c 0+ Fan #1
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 Voltage #8
+v 8 CMOS Battery
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[ite-a] Gigabyte EP45_DS3R EP45_UD3R X38_DS5
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 7 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 0 System
+t 1 CPU
+f 0 CPU Fan
+f 1 System Fan #2
+f 2 Power Fan
+f 3 System Fan #1
+
+[ite-a] Gigabyte EX58_EXTREME
+v 0 Vcore
+v 1 DIMM
+v 3 +5V = 6.8/10
+v 8 CMOS Battery
+t 0 System
+t 1 CPU
+t 2 Northbridge
+f 0 CPU Fan
+f 1 System Fan #2
+f 2 Power Fan
+f 3 System Fan #1
+
+[ite-a] Gigabyte EX58_UD3R H55_USB3 P55A_UD3 P55M_UD4 P55_UD4
+c 0 CPU Fan
+c 1 System Fan #2
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 5 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 0 System
+t 2 CPU
+f 0 CPU Fan
+f 1 System Fan #2
+f 2 Power Fan
+f 3 System Fan #1
+
+[ite-a] Gigabyte G41MT_S2 G41MT_S2P G41M_COMBO
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 7 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 2 CPU
+f 0 CPU Fan
+f 1 System Fan
+
+[ite-a] Gigabyte H55N_USB3
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 5 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 0 System
+t 2 CPU
+f 0 CPU Fan
+f 1 System Fan
+
+[ite-a] Gigabyte MA770T_UD3 MA770T_UD3P MA790X_UD3P
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 4 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 0 System
+t 1 CPU
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 Power Fan
+
+[ite-a] Gigabyte MA785GMT_UD2H MA785GM_US2H
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 4 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 0 System
+t 1 CPU
+f 0 CPU Fan
+f 1 System Fan
+f 2 Northbridge Fan
+
+[ite-a] Gigabyte MA78LM_S2H
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 4 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 0 System
+t 1 CPU
+t 2 VRM
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 Power Fan
+
+[ite-a] Gigabyte MA790X_DS4
+c 0 CPU Fan DC Control
+c 2 CPU Fan PWM Control
+c 1 System Fan #1 Control
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 4 +12V = 24.3/8.2
+v 8 VBat
+t 0 System
+t 1 CPU
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 4 Power Fan
+
+[ite-a] Gigabyte P35_DS3 P35_DS3L
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 7 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 0 System
+t 1 CPU
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 Power Fan
+
+[ite-a] Gigabyte X58A_UD3R
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 5 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 0 System
+t 1 CPU
+t 2 Northbridge
+f 0 CPU Fan
+f 1 System Fan #2
+f 2 Power Fan
+f 3 System Fan #1
+
+[ite-a] Gigabyte _965P_S3
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 7 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 0 System
+t 1 CPU
+f 0 CPU Fan
+f 1 System Fan
+
+[ite-a] Gigabyte _970A_UD3
+c 0 PWM #1
+c 1 PWM #2
+c 2 PWM #3
+v 0 Vcore
+v 1 DIMM
+v 2 +3.3V
+v 3 +5V = 6.8/10
+v 4 +12V = 24.3/8.2
+v 8 CMOS Battery
+t 0 System
+t 1 CPU
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 4 Power Fan
+
+[ite-b] *
+c 0+ Fan #1
+v 0 Voltage #1
+v 1 Voltage #2
+v 2 Voltage #3
+v 3 Voltage #4
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[ite-b] ASUS *
+c 0+ Fan #1
+v 0 Vcore
+v 1 Voltage #2
+v 2 Voltage #3
+v 3 Voltage #4
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 Voltage #8
+v 8 CMOS Battery
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[ite-b] ASUS PRIME_X370_PRO
+c 0+ Fan #1
+v 0 Vcore
+v 1 Southbridge 2.5V
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Voltage #4
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3.3V = 10/10
+v 8 CMOS Battery = 10/10
+v 9 Voltage #10
+t 0 CPU
+t 1 Motherboard
+t 2 VRM
+t 3+ Temperature #4
+f 0 CPU Fan
+f 1 Chassis Fan #1
+f 2 Chassis Fan #2
+f 3 AIO Pump
+f 4 CPU Optional Fan
+f 5 Water Pump
+f 6+ Fan #7
+
+[ite-b] ASUS ROG_STRIX_X470_I
+c 0+ Fan #0
+v 0 Vcore
+v 1 Southbridge 2.5V
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 7 +3.3V = 10/10
+v 8 CMOS Battery = 10/10
+t 0 CPU
+t 1 Motherboard
+t 2 Thermistor Sensor
+t 3 PCIe x16
+t 4 VRM
+t 5 Temperature #6
+f 0 CPU Fan
+f 1 Chassis Fan #1
+f 2 Chassis Fan #2
+
+[ite-b] ASUS ROG_ZENITH_EXTREME
+c 0+ Fan #1
+v 0 Vcore = 10/10
+v 1 DIMM A/B = 10/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Southbridge 1.05V = 10/10
+v 5 DIMM C/D = 10/10
+v 6 Phase Locked Loop = 10/10
+v 7 +3.3V = 10/10
+v 8 CMOS Battery = 10/10
+t 0 CPU
+t 1 Motherboard
+t 2 CPU Socket
+t 3 Temperature #4
+t 4 Temperature #5
+t 5 VRM
+f 0 CPU Fan
+f 1 Chassis Fan #1
+f 2 Chassis Fan #2
+f 3 High Amp Fan
+f 4 Fan 5
+f 5 Fan 6
+
+[ite-b] ASUS TUF_GAMING_B450_PLUS_II
+c 0 CPU Fan Control
+c 1 Chassis Fan #1 Control
+c 2 Chassis Fan #2 Control
+c 3 Chassis Fan #3 Control
+c 5 AIO Pump Control
+v 0 Vcore
+v 1 Vccp2
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 3VSB = 10/10
+v 8 VBat = 10/10
+t 0 CPU
+t 1 Motherboard
+t 2 Temperature #3
+t 3 Temperature #4
+t 4 Temperature #5
+t 5 Temperature #6
+f 0 CPU Fan
+f 1 Chassis Fan #1
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 5 AIO Pump
+
+[ite-b] ASUS TUF_X470_PLUS_GAMING
+c 0+ Fan #1
+v 0 Vcore
+v 1 Southbridge 2.5V
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Voltage #4
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3.3V = 10/10
+v 8 CMOS Battery = 10/10
+v 9 Voltage #10
+t 0 CPU
+t 1 Motherboard
+t 2 PCH
+t 3+ Temperature #4
+f 0 CPU Fan
+f 1+ Fan #2
+
+[ite-b] Biostar B660GTN
+c 1 CPU Fan
+c 2 CPU Optional Fan
+c 4 System Fan
+v 0 Vcore
+v 1 DIMM
+v 2 +12V = 5/1
+v 3 +5V = 147/100
+v 8 CMOS Battery = 10/10
+t 0 System 1
+t 1 System 2
+t 2 CPU
+f 1 CPU Fan
+f 2 CPU Optional fan
+f 4 System Fan
+
+[ite-b] Biostar X670E_Valkyrie
+c 0 CPU Fan
+c 1 CPU Optional Fan
+c 2+ System Fan #1
+v 0 Vcore
+v 1 DIMM
+v 2 +12V = 10/2
+v 3 Voltage #4
+v 4 Voltage #5
+v 5 VDDP
+v 6 VSOC
+t 0 CPU
+t 1 VRM
+t 2 System
+f 0 CPU Fan
+f 1 CPU Optional Fan
+f 2+ System Fan #1
+
+[ite-b] ECS *
+c 0+ Fan #1
+v 0 Voltage #1
+v 1 Voltage #2
+v 2 Voltage #3
+v 3 AVCC = 10/10
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[ite-b] ECS A890GXM_A
+v 0 Vcore
+v 1 DIMM
+v 2 Northbridge
+v 3 AVCC = 10/10
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 CPU
+t 1 System
+t 2 Northbridge
+f 0 CPU Fan
+f 1 System Fan
+f 2 Power Fan
+
+[ite-b] Gigabyte A320M_S2H_CF
+c 0 CPU Fan
+c 1 System Fan
+v 0 Vcore
+v 1 +3.3V = 29.4/45.3
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 4 CPU Vcore SoC
+v 5 CPU VDDP
+v 6 DRAM
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+v 9 AVCC3 = 1/1
+t 0 System
+t 1 Chipset
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 VSoC MOS
+f 0 CPU Fan
+f 1 System Fan
+
+[ite-b] Gigabyte AB350_Gaming_3 AX370_Gaming_5 AX370_Gaming_K7
+c 0+ Fan #1
+v 0 Vcore
+v 1 +3.3V = 0.65/1
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 VSOC
+v 5 VDDP
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+v 9 AVCC3 = 7.53/1
+t 0 System
+t 1 Chipset
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+f 0+ Fan #1
+
+[ite-b] Gigabyte B360M_H
+c 0 CPU Fan
+c 1 System Fan
+v 0 Vcore
+v 1 +3.3V = 29.4/45.3
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 5 VCCSA
+v 6 DIMM A/B
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+t 0 System
+t 1 PCH
+t 2 CPU
+t 4 VRM MOS
+f 0 CPU Fan
+f 1 System Fan
+
+[ite-b] Gigabyte B360_AORUS_GAMING_3_WIFI_CF
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 PCH Fan
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 29.4/45.3
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 4 CPU Vcore
+v 5 CPU System Agent
+v 6 DIMM A/B
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+t 0 System #1
+t 1 EC_TEMP1
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 PCH
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 PCH Fan
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte B450M_AORUS_ELITE B450_AORUS_ELITE B450_GAMING_X
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 1 Chipset
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 VSoC MOS
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+
+[ite-b] Gigabyte B450M_DS3H B450M_H B450M_K B450M_S2H B450_I_AORUS_PRO_WIFI
+c 0 CPU Fan
+c 1 System Fan
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 1 Chipset
+t 2 CPU
+t 4 VRM MOS
+t 5 VSoC MOS
+f 0 CPU Fan
+f 1 System Fan
+
+[ite-b] Gigabyte B450M_GAMING B450_AORUS_M
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 1 Chipset
+t 2 CPU
+t 4 VRM MOS
+t 5 VSoC MOS
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+
+[ite-b] Gigabyte B450_AORUS_PRO
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 1 Chipset
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 VSoC MOS
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte B550I_AORUS_PRO_AX B550M_AORUS_ELITE B550M_DS3H B550M_DS3H_AC B550M_GAMING B550M_H B550M_S2H
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 1 VSoC MOS
+t 2 CPU
+t 4 VRM MOS
+t 5 Chipset
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+
+[ite-b] Gigabyte B550M_AORUS_PRO B550M_AORUS_PRO_AX B550_AORUS_ELITE B550_AORUS_ELITE_AX B550_GAMING_X B550_UD_AC
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System #1
+t 1 System #2
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 Chipset
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte B550_AORUS_MASTER B550_AORUS_PRO B550_AORUS_PRO_AC B550_AORUS_PRO_AX B550_VISION_D
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System #1
+t 1 External #1
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 Chipset
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte B560I_AORUS_PRO_AX B560M_AORUS_ELITE B560M_AORUS_PRO B560M_AORUS_PRO_AX
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 29.4/45.3
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 4 iGPU VAGX
+v 5 CPU System Agent
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+v 9 AVCC3 = 59.9/9.8
+t 0 System #1
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 System #2
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte B650E_AORUS_ELITE_AX_ICE B650M_AORUS_ELITE B650M_AORUS_ELITE_AX B650M_AORUS_PRO B650M_AORUS_PRO_AX B650_AORUS_ELITE B650_AORUS_ELITE_AX B650_AORUS_ELITE_AX_ICE B650_AORUS_ELITE_AX_V2 B650_AORUS_ELITE_V2 B650_GAMING_X_AX
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 System Fan #4 / Pump
+c 5 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 29.4/45.3
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 4 Vcore SoC
+v 5 Vcore Misc
+v 6 Dual DDR5 5V = 1.5/1
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+v 9 AVCC3 = 10/10
+t 0 System
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 VSoC MOS
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 System Fan #4 / Pump
+f 5 CPU Optional Fan
+
+[ite-b] Gigabyte B650I_AX
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+v 0 Vcore
+v 1 +3.3V = 29.4/45.3
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 4 Vcore SoC
+v 5 Vcore Misc
+t 0 System
+t 1 PCH
+t 2 CPU
+t 4 VRM MOS
+t 5 VSoC MOS
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+
+[ite-b] Gigabyte B650_EAGLE_AX
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 29.4/45.3
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 4 Vcore SoC
+v 5 Vcore Misc
+v 6 Dual DDR5 5V = 1.5/1
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+v 9 AVCC3 = 10/10
+t 0 System
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 VSoC MOS
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte B660M_DS3H_AX_DDR4
+c 0 CPU Fan
+c 2 System Fan #1
+c 3 System Fan #2
+c 4 System Fan #3
+v 0 Vcore
+v 1 VAXG
+v 2 CPU Input Auxiliary
+v 3 DIMM A/B
+v 4 +12V
+v 5 +3.3V
+v 6 +5V
+t 0 CPU
+t 1 PCH
+t 2 PCIe x16
+t 3 System #1
+t 4 System #2
+t 5 VRAM MOS
+f 0 CPU Fan
+f 2 System Fan #1
+f 3 System Fan #2
+f 4 System Fan #3
+
+[ite-b] Gigabyte B660_DS3H_AC_DDR4 B660_DS3H_DDR4
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3 / Pump
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 iGPU
+v 5 CPU Input Auxiliary
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System #1
+t 1 Chipset
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 System #2
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3 / Pump
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte B75M_D3H
+c 2 CPU Fan
+c 1 System Fan
+v 0 CPU Termination
+v 1 +3.3V = 6.49/10
+v 3 +5V = 15/10
+v 2 +12V = 10/2
+v 4 iGPU VAXG
+v 5 Vcore
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 2 CPU
+f 0 CPU Fan
+f 1 System Fan
+
+[ite-b] Gigabyte H61M_DS2_REV_1_2 H61M_USB3_B3_REV_2_0
+v 0 CPU Termination
+v 2 +12V = 30.9/10
+v 5 Vcore
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 2 CPU
+f 0 CPU Fan
+f 1 System Fan
+
+[ite-b] Gigabyte H67A_UD3H_B3 H67A_USB3_B3
+v 0 CPU Termination
+v 1 +5V = 15/10
+v 2 +12V = 30.9/10
+v 5 Vcore
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 2 CPU
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 Power Fan
+f 3 System Fan #2
+
+[ite-b] Gigabyte H81M_HD3
+c 0 CPU Fan
+c 1 System Fan
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 iGPU
+v 5 CPU Input Auxiliary
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 2 CPU
+t 0 System
+f 0 CPU Fan
+f 1 System Fan
+
+[ite-b] Gigabyte H97_D3H
+c 0 CPU Fan
+c 1 CPU Optional Fan
+c 4 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 iGPU
+v 5 CPU Input Auxiliary
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 2 CPU
+t 0 System
+f 0 CPU Fan
+f 1 CPU Optional Fan
+f 4 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+
+[ite-b] Gigabyte P67A_UD3R_B3 P67A_UD3_B3 P67A_UD4_B3 Z68AP_D3 Z68XP_UD3R Z68X_UD3H_B3
+v 0 CPU Termination
+v 1 +3.3V = 6.49/10
+v 2 +12V = 30.9/10
+v 3 +5V = 7.15/10
+v 5 Vcore
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 2 CPU
+f 0 CPU Fan
+f 1 System Fan #2
+f 2 Power Fan
+f 3 System Fan #1
+
+[ite-b] Gigabyte X399_AORUS_Gaming_7
+c 0+ Fan #1
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 DIMM C/D
+v 5 Vcore SoC
+v 6 DIMM A/B
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+v 9 AVCC3 = 54/10
+t 0 System #1
+t 1 Chipset
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM
+f 0+ Fan #1
+
+[ite-b] Gigabyte X470_AORUS_GAMING_7_WIFI
+c 0+ Fan #1
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM A/B
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+v 9 AVCC3 = 54/10
+t 0 System #1
+t 1 Chipset
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM
+f 0+ Fan #1
+
+[ite-b] Gigabyte X570_AORUS_MASTER X570_AORUS_ULTRA
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 PCH Fan
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 29.4/45.3
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM A/B
+v 7 +3V Standby = 1/10
+v 8 CMOS Battery = 1/10
+t 0 System #1
+t 1 EC_TEMP1
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 PCH
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 PCH Fan
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte X570_AORUS_PRO
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 PCH Fan
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 29.4/45.3
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM A/B
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System #1
+t 1 External #1
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 PCH
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 PCH Fan
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte X570_GAMING_X
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 PCH Fan
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 29.4/45.3
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 4 Vcore SoC
+v 5 VDDP
+v 6 DIMM A/B
+t 0 System #1
+t 1 System #2
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 PCH
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 PCH Fan
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte X670E_AORUS_XTREME X870E_AORUS_PRO X870E_AORUS_PRO_ICE X870E_AORUS_XTREME_AI_TOP
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 6.49/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Vcore SoC
+v 5 Vcore Misc
+v 6 CPU VDDIO Memory
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System #1
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 External #1
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte X670_AORUS_ELITE_AX
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 6.49/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 Vcore SoC
+v 5 Vcore Misc
+v 6 CPU VDDIO Memory
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System #1
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte X79_UD3
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+v 0 CPU Termination
+v 1 DIMM A/B
+v 2 +12V = 10/2
+v 3 +5V = 15/10
+v 4 VIN4
+v 5 VCore
+v 6 DIMM C/D
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+t 0 System
+t 1 CPU
+t 2 Northbridge
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 System Fan #4
+
+[ite-b] Gigabyte X870_AORUS_ELITE_WIFI7 X870_AORUS_ELITE_WIFI7_ICE
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 CPU Optional Fan
+t 0 System #1
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 EC
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte Z170N_WIFI
+c 0 CPU Fan
+c 1 System Fan
+v 0 Vcore
+v 1 +3.3V = 6.5/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 5 iGPU VAXG
+v 6 DIMM A/B
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+v 9 AVCC3 = 54/10
+t 0 System #1
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM
+t 5 System #2
+f 0 CPU Fan
+f 1 System Fan
+
+[ite-b] Gigabyte Z390_AORUS_PRO
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 6.49/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 CPU VCCGT
+v 5 CPU System Agent
+v 6 DDR
+v 7 Voltage #7
+v 8 +3V Standby = 1/1/-0.312
+v 9 CMOS Battery = 6/1/0.01
+v 10 AVCC3 = 6/1/0.048
+t 0 System #1
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 EC_TEMP1/System #2
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte Z390_AORUS_ULTRA Z390_M_GAMING Z390_UD
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+v 0 Vcore
+v 1 +3.3V = 6.49/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 CPU VCCGT
+v 5 CPU System Agent
+v 6 VDDQ
+v 7 DDRVTT
+v 8 PCHCore
+v 9 CPU VCCIO
+v 10 DDRVPP
+t 0 System #1
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 System #2
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+
+[ite-b] Gigabyte Z68A_D3H_B3
+v 0 CPU Termination
+v 1 +3.3V = 6.49/10
+v 2 +12V = 30.9/10
+v 3 +5V = 7.15/10
+v 5 Vcore
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 2 CPU
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 Power Fan
+f 3 System Fan #2
+
+[ite-b] Gigabyte Z68X_UD7_B3
+v 0 CPU Termination
+v 1 +3.3V = 6.49/10
+v 2 +12V = 30.9/10
+v 3 +5V = 7.15/10
+v 5 Vcore
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 1 CPU
+t 2 System #3
+f 0 CPU Fan
+f 1 Power Fan
+f 2 System Fan #1
+f 3 System Fan #2
+f 4 System Fan #3
+
+[ite-b] Gigabyte Z690_AORUS_MASTER Z690_AORUS_PRO Z690_AORUS_ULTRA Z790_AORUS_PRO_X
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3 / Pump
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 6.49/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 iGPU VAXG
+v 5 CPU Input Auxiliary
+v 6 Dual DDR5 5V = 1.5/1
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+v 9 AVCC3
+t 0 System #1
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 External #1
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3 / Pump
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte Z690_GAMING_X_DDR4
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 CPU Optional Fan
+c 5 System Fan #4 / Pump
+t 0 System #1
+t 1 PCH
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 System #2
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 CPU Optional Fan
+f 5 System Fan #4 / Pump
+
+[ite-b] Gigabyte Z790_GAMING_X Z790_GAMING_X_AX
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3
+c 4 System Fan #4 / Pump
+c 5 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 6.49/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 iGPU
+v 5 CPU Input Auxiliary
+v 6 Dual DDR5 5V = 1.5/1
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+v 9 AVCC3
+t 0 System #1
+t 1 Chipset
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 System #2
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3
+f 4 System Fan #4 / Pump
+f 5 CPU Optional Fan
+
+[ite-b] Gigabyte Z790_UD Z790_UD_AC
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+c 3 System Fan #3 / Pump
+c 4 CPU Optional Fan
+v 0 Vcore
+v 1 +3.3V = 6.49/10
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 iGPU
+v 5 CPU Input Auxiliary
+v 6 Dual DDR5 5V = 1.5/1
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+v 9 AVCC3
+t 0 System #1
+t 1 Chipset
+t 2 CPU
+t 3 PCIe x16
+t 4 VRM MOS
+t 5 System #2
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 3 System Fan #3 / Pump
+f 4 CPU Optional Fan
+
+[ite-b] Gigabyte _970A_DS3P
+c 0 CPU Fan
+c 1 System Fan #1
+c 2 System Fan #2
+v 0 Vcore
+v 1 DIMM
+v 2 +12V = 5/1
+v 3 +5V = 1.5/1
+v 4 +3.3V = 6.5/10
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 1 CPU Package
+t 2 CPU Cores
+f 0 CPU Fan
+f 1 System Fan #1
+f 2 System Fan #2
+f 4 Power Fan
+
+[ite-b] Shuttle FH67
+v 0 Vcore
+v 1 DIMM
+v 2 PCH VCCIO
+v 3 CPU VCCIO
+v 4 Graphics
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 System
+t 1 CPU
+f 0 Fan #1
+f 1 CPU Fan
+
+[ite-c] *
+c 0+ Fan #1
+v 0 Voltage #1
+v 1 Voltage #2
+v 2 Voltage #3
+v 3 Voltage #4
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[ite-c] Gigabyte B550_AORUS_MASTER B550_AORUS_PRO B550_AORUS_PRO_AC B550_AORUS_PRO_AX B550_VISION_D X570_AORUS_MASTER X570_AORUS_PRO X570_AORUS_ULTRA
+c 0 System Fan #5 / Pump
+c 1 System Fan #6 / Pump
+c 2 System Fan #4
+v 0 VIN0
+v 1 DDRVTT AB
+v 2 Chipset Core
+v 3 Voltage #4
+v 4 CPU VDD18
+v 5 PM_CLDO12
+v 6 Voltage #7
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+t 0 PCIe x8
+t 1 External #2
+t 2 System #2
+f 0 System Fan #5 / Pump
+f 1 System Fan #6 / Pump
+f 2 System Fan #4
+
+[ite-c] Gigabyte X470_AORUS_GAMING_7_WIFI
+c 0+ Fan #1
+v 0 VIN0
+v 1 DDR VTT
+v 2 Chipset Core
+v 3 VIN3
+v 4 CPU VDD18
+v 5 Chipset Core +2.5V = 0.5/1
+v 6 +3V Standby = 1/10
+v 7 CMOS Battery = 0.7/1
+t 0 PCIe x8
+t 2 System #2
+f 0+ Fan #1
+
+[ite-c] Gigabyte X870E_AORUS_PRO X870E_AORUS_PRO_ICE X870E_AORUS_XTREME_AI_TOP
+c 0 System Fan #5 / Pump
+c 1 System Fan #6 / Pump
+c 2 System Fan #4
+v 0 VIN0
+v 1 Voltage #2
+v 2 PM_VCC18
+v 3 VIN3
+v 4 CPU VDD18
+v 5 PM_VDD1V
+v 6 VIN6
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+t 0 PCIe x4
+t 1 External #2
+t 2 System #2
+f 0 System Fan #5 / Pump
+f 1 System Fan #6 / Pump
+f 2 System Fan #4 
+
+[ite-c] Gigabyte X870_AORUS_ELITE_WIFI7 X870_AORUS_ELITE_WIFI7_ICE Z690_AORUS_MASTER Z690_AORUS_PRO Z790_AORUS_PRO_X
+c 0 System Fan #5 / Pump
+c 1 System Fan #6 / Pump
+c 2 System Fan #4
+v 0 Vcore
+v 1 DIMM I/O
+v 2 Chipset +0.82V
+v 3 Voltage #4
+v 4 CPU System Agent
+v 5 Chipset +1.8V
+v 6 Voltage #7
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 PCIe x4
+t 1 External #2
+t 2 System #2
+f 0 System Fan #5 / Pump
+f 1 System Fan #6 / Pump
+f 2 System Fan #4
+
+[ite-c] Gigabyte Z390_AORUS_PRO
+c 0 System Fan #5 / Pump
+c 1 System Fan #6 / Pump
+c 2 System Fan #4
+v 0 VCore
+v 1 DDRVTT AB
+v 2 Chipset Core
+v 3 VIN3
+v 4 VCCIO
+v 5 Voltage #7
+v 6 DDR VPP
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+t 0 PCIe x8
+t 1 External #2
+t 2 System #2
+f 0 System Fan #5 / Pump
+f 1 System Fan #6 / Pump
+f 2 System Fan #4
+
+[f71858] *
+v 0 VCC3V = 150/150
+v 1 VSB3V = 150/150
+v 2 Battery = 150/150
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[fintek] *
+c 0+ Fan #1
+v 0 VCC3V = 150/150
+v 1 Vcore
+v 2 Voltage #3
+v 3 Voltage #4
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 VSB3V = 150/150
+v 8 CMOS Battery = 150/150
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[fintek] EVGA *
+v 0 VCC3V = 150/150
+v 1 Vcore
+v 2 Voltage #3
+v 3 Voltage #4
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 VSB3V = 150/150
+v 8 CMOS Battery = 150/150
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[fintek] EVGA X58_3X_SLI
+c 0 CPU Fan
+c 1 Power Fan
+c 2 Chassis Fan
+c 3 Chipset Fan
+v 0 VCC3V = 150/150
+v 1 Vcore = 47/100
+v 2 DIMM = 47/100
+v 3 CPU Termination = 24/100
+v 4 IOH Vcore = 24/100
+v 5 +5V = 51/12
+v 6 +12V = 56/6.8
+v 7 +3V Standby = 150/150
+v 8 CMOS Battery = 150/150
+t 0 CPU
+t 1 VREG
+t 2 System
+f 0 CPU Fan
+f 1 Power Fan
+f 2 Chassis Fan
+f 3 Chipset Fan
+
+[fintek] EVGA X58_SLI_Classified
+v 0 VCC3V = 150/150
+v 1 Vcore = 47/100
+v 2 DIMM = 47/100
+v 3 CPU Termination = 24/100
+v 4 IOH Vcore = 24/100
+v 5 +5V = 51/12
+v 6 +12V = 56/6.8
+v 7 +3V Standby = 150/150
+v 8 CMOS Battery = 150/150
+t 0 CPU
+t 1 VREG
+t 2 System
+f 0 CPU Fan
+f 1 Power Fan
+f 2 Chassis Fan
+
+[fintek] MSI *
+c 0+ Fan Control #1
+v 0 VCC3V = 150/150
+v 1 Vcore
+v 2 Voltage #3
+v 3 Voltage #4
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 VSB3V = 150/150
+v 8 CMOS Battery = 150/150
+t 0+ Temperature #1
+f 0+ Fan #1
+
+[fintek] MSI Z68_MS7672 Z77_MS7751
+c 0 CPU Fan
+c 1+ System Fan #1
+v 0 VCC3V = 150/150
+v 1 Vcore
+v 2 iGPU
+v 3 +5V = 20/4.7
+v 4 +12V = 68/6.8
+v 5 DIMM = 150/150
+v 6 CPU I/O
+v 7 +3.3V = 150/150
+v 8 CMOS Battery = 150/150
+t 0 CPU
+t 1 Probe
+t 2 System
+f 0 CPU Fan
+f 1+ System Fan #1
+
+[w83627ehf] *
+c 0 System Fan
+c 1 CPU Fan
+c 2 Auxiliary Fan
+v 0 Vcore
+v 1 Voltage #2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 Voltage #10
+t 0 CPU
+t 1 Auxiliary
+t 2 System
+f 0 System Fan
+f 1 CPU Fan
+f 2 Auxiliary Fan
+f 3 CPU Fan #2
+f 4 Auxiliary Fan #2
+
+[w83627ehf] ASRock AOD790GX_128M
+c 0 System Fan
+c 1 CPU Fan
+c 2 Auxiliary Fan
+v 0 Vcore
+v 2 AVCC = 34/34
+v 4 +3.3V = 10/10
+v 5 +5V = 20/10
+v 6 +12V = 28/5
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 0 CPU
+t 2 Motherboard
+f 0 CPU Fan
+f 1 Chassis Fan
+
+[w83667hg] *
+c 0 System Fan
+c 1 CPU Fan
+c 2 Auxiliary Fan
+v 0 Vcore
+v 1 Voltage #2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 0 CPU
+t 1 Auxiliary
+t 2 System
+f 0 System Fan
+f 1 CPU Fan
+f 2 Auxiliary Fan
+f 3 CPU Fan #2
+f 4 Auxiliary Fan #2
+
+[w83667hg] ASRock _880GMH_USB3
+c 0 System Fan
+c 1 CPU Fan
+c 2 Auxiliary Fan
+v 0 Vcore
+v 3 +3.3V = 34/34
+v 5 +5V = 15/7.5
+v 6 +12V = 56/10
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 0 CPU
+t 2 Motherboard
+f 0 Chassis Fan
+f 1 CPU Fan
+f 2 Power Fan
+
+[w83667hg] ASUS P6T P6X58D_E RAMPAGE_II_GENE
+c 0 System Fan
+c 1 CPU Fan
+c 2 Auxiliary Fan
+v 0 Vcore
+v 1 +12V = 11.5/1.91
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +5V = 15/7.5
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 0 CPU
+t 2 Motherboard
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Power Fan
+f 3 Chassis Fan #2
+f 4 Chassis Fan #3
+
+[w83667hg] ASUS RAMPAGE_EXTREME
+c 0 System Fan
+c 1 CPU Fan
+c 2 Auxiliary Fan
+v 0 Vcore
+v 1 +12V = 12/2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +5V = 15/7.5
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 0 CPU
+t 2 Motherboard
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Power Fan
+f 3 Chassis Fan #2
+f 4 Chassis Fan #3
+
+[w83627hf] *
+c 0 Fan 1
+c 1 Fan 2
+v 0 Vcore
+v 1 Voltage #2
+v 2 Voltage #3
+v 3 AVCC = 34/51
+v 4 Voltage #5
+v 5 +5VSB = 34/51
+v 6 CMOS Battery
+t 0 CPU
+t 1 Auxiliary
+t 2 System
+f 0 System Fan
+f 1 CPU Fan
+f 2 Auxiliary Fan
+
+[w83627thf] *
+c 0 System Fan
+c 1 CPU Fan
+c 2 Auxiliary Fan
+v 0 Vcore
+v 1 Voltage #2
+v 2 Voltage #3
+v 3 AVCC = 34/51
+v 4 Voltage #5
+v 5 +5VSB = 34/51
+v 6 CMOS Battery
+t 0 CPU
+t 1 Auxiliary
+t 2 System
+f 0 System Fan
+f 1 CPU Fan
+f 2 Auxiliary Fan
+
+[nct5585d] *
+
+[nct5585d] ASRock X870E_NOVA_WIFI
+c 1 MOS Fan
+v 0 Vcore
+v 1 DRAM
+v 2 +3.3V (AVCC) = 34/34
+v 3 +3.3V (3VCC) = 34/34
+v 4 VDD Misc
+v 7 3VSB = 34/34
+v 8 VBat = 34/34
+v 12 Voltage #2
+v 13 Voltage #3
+v 14 Voltage #7
+v 15 Voltage #9
+t 1 MOS
+t 2 CPU (PECI)
+t 3 Auxiliary 3
+f 1 MOS Fan
+
+[nct6771f] *
+c 0+ Fan #1
+v 0 Vcore
+v 1 Voltage #2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 0 CPU Core
+t 1 Temperature #1
+t 2 Temperature #2
+t 3 Temperature #3
+f 0+ Fan #1
+
+[nct6771f] ASRock B85M_DGS
+c 0 Chassis Fan #2
+c 1 CPU Fan
+c 2 Chassis Fan #1
+v 0 Vcore = 1/1
+v 1 +12V = 56/10
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 VIN1
+v 5 +5V = 12/3
+v 6 VIN3
+v 7 +3V Standby = 34/34
+t 0 CPU
+t 2 Auxiliary
+t 3 Motherboard
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Power Fan
+f 3 Chassis Fan #2
+
+[nct6771f] ASRock H61M_DGS
+c 0 Chassis Fan
+c 1 CPU Fan
+v 0 Vcore
+v 1 +12V = 28/5
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 #Voltage #5
+v 5 +5V = 2/1
+v 6 #Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 1 CPU
+t 3 Motherboard
+f 0 Chassis Fan
+f 1 CPU Fan
+f 2 Power Fan
+
+[nct6771f] ASRock Z77Pro4M
+c 0+ Fan #1
+v 0 Vcore
+v 1 +12V = 56/10
+v 2 AVCC = 10/10
+v 3 +3.3V = 10/10
+v 5 +5V = 20/10
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+t 0 CPU Core
+t 1 CPU
+t 2 Auxiliary
+t 3 Motherboard
+f 0+ Fan #1
+
+[nct6771f] ASUS P8P67 P8P67_EVO P8P67_PRO
+c 0 Chassis Fan #2
+c 1 CPU Fan
+c 2 Chassis Fan #1
+v 0 Vcore
+v 1 +12V = 11/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +5V = 12/3
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 0 CPU
+t 2 Auxiliary
+t 3 Motherboard
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Power Fan
+f 3 Chassis Fan #2
+
+[nct6771f] ASUS P8P67_M_PRO
+v 0 Vcore
+v 1 +12V = 11/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +5V = 12/3
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 0 CPU
+t 3 Motherboard
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Power Fan
+f 4 Auxiliary Fan
+
+[nct6771f] ASUS P8Z68_V_PRO
+c 0+ Fan #1
+v 0 Vcore
+v 1 +12V = 11/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +5V = 12/3
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 0 CPU
+t 2 Auxiliary
+t 3 Motherboard
+f 0+ Fan #1
+
+[nct6771f] ASUS P9X79
+c 0+ Fan #1
+v 0 Vcore
+v 1 +12V = 11/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +5V = 12/3
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 0 CPU
+t 3 Motherboard
+f 0+ Fan #1
+
+[nct610xd] *
+c 0+ Fan #1
+v 0 Vcore
+v 1 Voltage #0
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #1
+v 5 Voltage #2
+v 6 Reserved
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 Voltage #10
+t 0 CPU Core
+t 1 Auxiliary
+t 2 System0
+t 3 System1
+t 4 System2
+t 5 System3
+f 0+ Fan #1
+
+[nct610xd] Supermicro X11SWN_E
+c 1 Fan #1
+v 0 Vcore
+v 1 +12V = 94/10.25
+v 2 AVSB = 34/34
+v 3 3VCC = 34/34
+v 4 +5V = 14/8.2
+v 5 VDIMM
+v 6 3VSB = 34/34
+v 7 VBat = 34/34
+t 1 System
+t 2 Peripheral
+t 4 CPU Core
+f 1 Fan #1
+
+[nct6779d] *
+c 0+ Fan #1
+v 0 Vcore
+v 1 Voltage #2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 Voltage #11
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 CPU Core
+t 1 Temperature #1
+t 2 Temperature #2
+t 3 Temperature #3
+t 4 Temperature #4
+t 5 Temperature #5
+t 6 Temperature #6
+f 0+ Fan #1
+
+[nct6779d] ASRock *
+c 0+ Fan #1
+v 0 Vcore = 10/10
+v 1 Voltage #2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 Voltage #11
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 CPU Core
+t 1 Temperature #1
+t 2 Temperature #2
+t 3 Temperature #3
+t 4 Temperature #4
+t 5 Temperature #5
+t 6 Temperature #6
+f 0+ Fan #1
+
+[nct6779d] ASRock A320M_HDV
+c 0+ Fan #1
+v 0 Vcore = 10/10
+v 1 Chipset 1.05V
+v 2 AVCC = 10/10
+v 3 +3.3V = 10/10
+v 4 +12V = 56/10
+v 5 VcoreRef
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+v 12 +5V = 20/10
+t 2 Motherboard
+t 5 Auxiliary
+f 0+ Fan #1
+
+[nct6779d] ASRock AB350M AB350M_HDV AB350M_Pro4 AB350_Pro4 B450M_Pro4 B450M_Steel_Legend B450_Pro4 B450_Steel_Legend Fatal1ty_AB350_Gaming_K4
+c 0+ Fan #1
+v 0 Vcore = 10/10
+v 2 AVCC = 10/10
+v 3 +3.3V = 10/10
+v 4 +12V = 28/5
+v 5 Vcore Refin
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 34/34
+v 11 Chipset 1.05V
+v 12 +5V = 20/10
+v 14 +1.8V
+t 0 CPU Core
+t 1 CPU
+t 2 Motherboard
+t 3 Auxiliary
+t 4 VRM
+t 5 Auxiliary Index #2
+f 0+ Fan #1
+
+[nct6779d] ASRock B450M_Pro4_R2_0
+c 0 Chassis #1
+c 1 CPU Fan
+c 2 Chassis #2
+c 3 CPU Pump
+c 4 Chassis #3
+v 0 Vcore = 10/10
+v 2 AVCC = 10/10
+v 3 +3.3V = 10/10
+v 4 +12V = 28/5
+v 5 Vcore Refin
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 34/34
+v 11 Chipset 1.05V
+v 12 +5V = 20/10
+v 14 +1.8V
+t 2 Motherboard
+f 0 Chassis #1
+f 1 CPU Fan
+f 2 Chassis #2
+f 3 CPU Pump
+f 4 Chassis #3
+
+[nct6779d] ASRock B650M_C
+c 1 CPU Fan #1
+c 0 CPU Fan #2
+c 3 Chassis Fan #1
+c 4 Chassis Fan #2
+c 6 Chassis Fan #3
+v 0 Vcore
+v 1 +12V = 56/10
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +5V = 20/10
+v 5 +1.05V ALW
+v 7 +3.3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 Vcore SoC = 1/1
+v 11 Vcore Misc = 1/1
+v 13 +1.8V = 1/1
+v 14 DIMM
+t 9 CPU Core
+t 2 Motherboard
+f 1 CPU Fan #1
+f 0 CPU Fan #2
+f 3 Chassis Fan #1
+f 4 Chassis Fan #2
+f 6 Chassis Fan #3
+
+[nct6779d] ASRock B850M_STEEL_LEGEND_WIFI
+c 1 CPU Fan #1
+c 0 CPU Fan #2 / Pump
+c 3 Chassis Fan #1
+c 4 Chassis Fan #2
+c 6 Chassis Fan #3
+v 0 Vcore = 10/10
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+t 0 CPU Core
+t 1 CPU
+t 2 Motherboard
+t 9 PCH TS10
+t 24 Thermistor Sensor
+f 1 CPU Fan #1
+f 0 CPU Fan #2 / Pump
+f 3 Chassis Fan #1
+f 4 Chassis Fan #2
+f 6 Chassis Fan #3
+
+[nct6779d] ASRock X399_Phantom_Gaming_6
+c 0+ Fan #1
+v 0 Vcore = 10/10
+v 1 Chipset 1.05V
+v 2 AVCC = 10/10
+v 3 +3.3V = 10/10
+v 4 +12V = 56/10
+v 5 VDDCR_SOC
+v 6 DIMM
+v 7 +3V Standby = 10/10
+v 8 CMOS Battery = 10/10
+v 12 +5V = 20/10
+v 13 +1.8V = 10/10
+t 0 CPU Core
+t 1 Motherboard
+t 2 Auxiliary
+t 3 Chipset
+t 4 Core VRM
+t 5 Core SoC
+f 0+ Fan #1
+
+[nct6779d] ASRock X570_Phantom_Gaming_4
+c 0 Chassis Fan #3
+c 1 CPU Fan #1
+c 2 CPU Fan #2
+c 3 Chassis Fan #1
+c 4 Chassis Fan #2
+c 5 Chipset Fan
+v 0 Vcore = 1/1
+v 1 +5V = 2/1
+v 2 AVCC = 1/1
+v 3 +3.3V = 1/1
+v 4 +12V = 56/10
+v 5 CPU SoC
+v 6 DIMM
+v 7 +3V Standby = 1/1
+v 8 CMOS Battery = 1/1
+v 9 DIMM Termination
+v 11 VPPM = 3/1
+v 12 PREM CPU SoC
+v 13 DIMM Write
+v 14 +1.8V = 1/1
+t 8 CPU
+t 9 Chipset
+t 2 Motherboard
+f 0 Chassis Fan #3
+f 1 CPU Fan #1
+f 2 CPU Fan #2
+f 3 Chassis Fan #1
+f 4 Chassis Fan #2
+f 5 Chipset Fan
+
+[nct6779d] ASRock X570_Phantom_Gaming_ITX
+c 0 CPU Fan #1
+c 1 Chassis Fan
+c 2 CPU Fan #2
+c 3 Chipset Fan
+v 0 +12V
+v 1 +5V
+v 2 Vcore
+v 3 Voltage #1
+v 4 DIMM
+v 5 CPU I/O
+v 6 CPU System Agent
+v 7 Voltage #2
+v 8 AVCC3
+v 9 CPU Termination
+v 10 VRef
+v 11 VSB
+v 12 AVSB
+v 13 CMOS Battery
+t 0 Motherboard
+t 2 CPU
+t 3 Southbridge
+f 0 CPU Fan #1
+f 1 Chassis Fan #1
+f 2 CPU Fan #2
+f 3 Chipset Fan
+
+[nct6779d] ASRock X570_Taichi
+c 0 Chassis #3
+c 1 CPU #1
+c 2 CPU #2
+c 3 Chassis #1
+c 4 Chassis #2
+c 5 Southbridge Fan
+c 6 Chassis #4
+v 0 Vcore = 10/10
+v 1 Voltage #2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 Voltage #11
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+t 2 Motherboard
+t 8 CPU
+t 9 Southbridge
+f 0 Chassis #3
+f 1 CPU #1
+f 2 CPU #2
+f 3 Chassis #1
+f 4 Chassis #2
+f 5 Southbridge Fan
+f 6 Chassis #4
+
+[nct6779d] ASRock X870E_NOVA_WIFI
+c 0 Chassis Fan #1
+c 1 CPU Fan #1
+c 2 CPU Fan #2
+c 3 AIO Pump
+c 4 Water Pump
+c 5 Chassis Fan #2
+c 6 Chassis Fan #3
+v 0 Vcore
+v 1 +12V = 56/10
+v 2 Analog VCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +5V = 20/10
+v 5 +1.05 Standby
+v 6 Voltage #4
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 SoC = 1/1
+v 11 Voltage #6 = 34/34
+v 12 Voltage #2
+v 13 +1.8V = 10/10
+v 14 Voltage #7
+v 15 Voltage #9
+t 0 CPU Socket
+t 1 Motherboard
+t 2 Auxiliary #0
+t 3 Auxiliary #1
+t 4 Thermistor Sensor #1
+t 5 Thermistor Sensor #2
+t 6 Auxiliary #4
+t 7 Thermistor Sensor #3
+t 8 CPU Core
+t 9 CPU (PECI)
+t 10 Virtual
+f 0 Chassis Fan #1
+f 1 CPU Fan #1
+f 2 CPU Fan #2
+f 3 AIO Pump
+f 4 Water Pump
+f 5 Chassis Fan #2
+f 6 Chassis Fan #3
+
+[nct6779d] ASRock X870E_TAICHI
+c 1 CPU Fan #1
+c 2 CPU Fan #2
+c 3 AIO Pump
+c 0 Chassis Fan #1
+c 4 Chassis Fan #2
+v 0 Vcore
+v 1 +12V = 56/10
+v 3 +3.3V = 34/34
+v 4 +5V = 20/10
+v 5 +1.05V Always-on
+v 7 +3.3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 10 Vcore SoC = 1/1
+v 11 Vcore Misc = 1/1
+v 13 +1.8V = 1/1
+t 2 Motherboard
+t 5 Thermistor Sensor #1
+t 6 Thermistor Sensor #2
+t 8 Thermistor Sensor #3
+f 1 CPU Fan #1
+f 2 CPU Fan #2
+f 3 AIO Pump
+f 0 Chassis Fan #1
+f 4 Chassis Fan #2
+
+[nct6779d] ASRock Z690_Extreme
+c 1 CPU Fan #1
+c 2 CPU Fan #2
+c 3 Chassis Fan #1
+c 4 Chassis Fan #2
+c 0 Chassis Fan #3
+c 5 Chassis Fan #4
+c 6 Chassis Fan #5
+v 0 Vcore
+v 1 +5V = 20/10
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 110/10
+v 5 CPU Input Auxiliary = 1/1
+v 6 DIMM
+v 7 +3.3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 CPU 1.05V = 1/1
+v 11 Chipset 0.82V = 1/1
+v 12 Chipset 1.0V
+v 13 CPU System Agent = 1/1
+v 14 +5V Standby = 2.35/1
+t 0 CPU Core
+t 2 Motherboard
+f 1 CPU Fan #1
+f 2 CPU Fan #2
+f 3 Chassis Fan #1
+f 4 Chassis Fan #2
+f 0 Chassis Fan #3
+f 5 Chassis Fan #4
+f 6 Chassis Fan #5
+
+[nct6779d] ASRock Z690_Steel_Legend
+c 1 CPU Fan #1
+c 2 CPU Fan #2
+c 3 Chassis Fan #1
+c 4 Chassis Fan #2
+c 0 Chassis Fan #3
+c 5 Chassis Fan #4
+c 6 Chassis Fan #5
+v 0 Vcore
+v 1 +5V = 20/10
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 110/10
+v 5 CPU Input Auxiliary = 1/1
+v 6 DRAM
+v 7 +3.3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 CPU 1.05V = 1/1
+v 11 Chipset 0.82V = 1/1
+v 12 Chipset 1.0V
+v 13 CPU System Agent = 1/1
+v 14 +5V Standby = 2.35/1
+t 0 CPU Core
+t 1 VRM
+t 2 Motherboard
+f 1 CPU Fan #1
+f 2 CPU Fan #2
+f 3 Chassis Fan #1
+f 4 Chassis Fan #2
+f 0 Chassis Fan #3
+f 5 Chassis Fan #4
+f 6 Chassis Fan #5
+
+[nct6779d] ASRock Z790_Nova_WiFi
+c 0 Chassis #3
+c 1 CPU #1
+c 2 CPU #2
+c 3 Chassis #1
+c 4 Chassis #2
+c 5 Chassis #4
+c 6 Chassis #5
+v 0 Vcore
+v 1 +5V = 20/10
+v 3 +3.3V = 34/34
+v 4 +12V = 110/10
+v 5 CPU Input Auxiliary = 1/1
+v 13 CPU System Agent = 1/1
+v 14 +5V Standby = 235/100
+t 0 CPU Core
+t 2 Motherboard
+t 3 External #1
+t 4 External #2
+t 5 External #3
+f 0 Chassis #3
+f 1 CPU #1
+f 2 CPU #2
+f 3 Chassis #1
+f 4 Chassis #2
+f 5 Chassis #4
+f 6 Chassis #5
+
+[nct6779d] ASRock Z790_Pro_RS
+c 1 CPU Fan #1
+c 2 CPU Fan #2
+c 3 Chassis Fan #1
+c 4 Chassis Fan #2
+c 0 Chassis Fan #3
+c 5 Chassis Fan #4
+c 6 Chassis Fan #5
+v 0 Vcore
+v 1 +5V = 20/10
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 110/10
+v 5 CPU Input Auxiliary = 1/1
+v 6 Integrated Memory Controller
+v 7 +3.3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 CPU 1.05V = 1/1
+v 11 Chipset 0.82V = 1/1
+v 12 Chipset 1.0V
+v 13 CPU System Agent = 1/1
+v 14 +5V Standby = 2.35/1
+t 0 CPU Core
+t 2 Motherboard
+f 1 CPU Fan #1
+f 2 CPU Fan #2
+f 3 Chassis Fan #1
+f 4 Chassis Fan #2
+f 0 Chassis Fan #3
+f 5 Chassis Fan #4
+f 6 Chassis Fan #5
+
+[nct6779d] ASRock Z790_Taichi
+c 0 Chassis Fan #5
+c 1 Chassis Fan #6
+c 6 Chassis Fan #3
+v 0 +1.8V
+v 1 Chipset 0.82V
+v 3 +3.3V = 34/34
+v 4 CPU 1.05V
+v 12 Chipset 1.05V = 5/100
+f 0 Chassis Fan #5
+f 1 Chassis Fan #6
+f 6 Chassis Fan #3
+
+[nct6779d] ASUS B150M_C B150M_C_D3
+c 1 CPU Fan
+c 0 System Fan #1
+c 2 System Fan #2
+v 0 Vcore = 2/2
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 PCH
+t 0 CPU (PECI)
+t 1 CPU
+t 2 Motherboard
+f 1 CPU Fan
+f 0 Chassis Fan #1
+f 2 Chassis Fan #2
+
+[nct6779d] ASUS P8Z77_V
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+v 0 Vcore
+v 1 Voltage #2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 Voltage #11
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 CPU Core
+t 1 Auxiliary
+t 2 Motherboard
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+
+[nct6779d] ASUS PRIME_B650_PLUS
+c 1 CPU Fan
+c 0 Chassis Fan #1
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 5 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 CPU VDDIO Memory = 1/1
+t 22 CPU
+t 2 Motherboard
+t 3 CPU Package
+f 1 CPU Fan
+f 4 CPU Optional Fan
+f 0 Chassis Fan #1
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 5 AIO Pump
+
+[nct6779d] ASUS PRIME_X870_P
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 4 CPU_OPT
+c 5 Chassis Fan #4
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 34/34
+v 10 CPU VDDIO Memory = 1/1
+v 11 Voltage #12
+v 12 +1.8V Standby
+v 13 Voltage #14
+v 14 Voltage #15
+v 15 Voltage #16
+t 2 Motherboard
+t 7 VRM
+t 22 CPU
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 CPU_OPT
+f 5 Chassis Fan #4
+f 6 AIO Pump
+
+[nct6779d] ASUS PROART_B760_CREATOR_D4
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 4 Chassis Fan #4
+c 5 CPU Optional Fan
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 3VCC = 34/34
+v 4 +12V = 11/1
+v 5 IVR Atom L2 Cluster #1
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 Voltage #11
+v 11 IVR Atom L2 Cluster #0 = 1/1
+v 12 PCH
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 CPU Package
+t 1 CPU
+t 2 Motherboard
+t 8 Thermistor Sensor
+t 13 PCH
+t 22 PECI 0 Calibrated
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 Chassis Fan #4
+f 5 CPU Optional Fan
+f 6 AIO Pump
+
+[nct6779d] ASUS PROART_X670E_CREATOR_WIFI
+c 0+ Fan #1
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+t 22 CPU
+t 2 Motherboard
+t 24 Thermistor Sensor
+t 1 Temperature #1
+f 0+ Fan #1
+
+[nct6779d] ASUS PROART_X870E_CREATOR_WIFI
+c 0+ Fan #1
+v 0 Vcore
+v 1 Voltage #2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 Voltage #11
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+t 2 Motherboard
+t 22 CPU
+f 0+ Fan #1
+
+[nct6779d] ASUS ROG_CROSSHAIR_VIII_DARK_HERO ROG_CROSSHAIR_VIII_FORMULA ROG_CROSSHAIR_VIII_HERO ROG_CROSSHAIR_VIII_HERO_WIFI
+c 0 Chassis Fan 1
+c 1 CPU Fan
+c 2 Chassis Fan 2
+c 3 Chassis Fan 3
+c 4 High Amp Fan
+c 5 Waterpump
+c 6 AIO Pump
+v 0 Vcore
+v 1 Voltage #2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 CPU SoC
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 Voltage #11
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 DIMM
+v 14 Voltage #15
+t 0 PECI 0
+t 1 CPU
+t 2 Motherboard
+t 3 AUX 0
+t 4 AUX 1
+t 5 AUX 2
+t 6 AUX 3
+t 7 AUX 4
+t 8 SMBus 0
+t 9 SMBus 1
+t 10 PECI 1
+t 11 PCH Chip CPU Max
+t 12 PCH Chip
+t 13 PCH CPU
+t 14 PCH MCH
+t 15 Agent 0 DIMM 0
+t 16 Agent 0 DIMM 1
+t 17 Agent 1 DIMM 0
+t 18 Agent 1 DIMM 1
+t 19 Device 0
+t 20 Device 1
+t 21 PECI 0 Calibrated
+t 22 PECI 1 Calibrated
+t 23 Virtual
+f 0 Chassis Fan 1
+f 1 CPU Fan
+f 2 Chassis Fan 2
+f 3 Chassis Fan 3
+f 4 High Amp Fan
+f 5 Waterpump
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_CROSSHAIR_X670E_GENE ROG_CROSSHAIR_X670E_HERO
+c 0+ Fan #1
+v 0 Vcore = 2/2
+v 1 +5V = 4/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 Voltage #11
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 CPU Core
+t 1 Temperature #1
+t 2 Motherboard
+t 3 Temperature #3
+t 4 Temperature #4
+t 5 Temperature #5
+t 6 Temperature #6
+t 8 Temperature #7
+t 22 CPU
+t 24 Thermistor Sensor
+f 0+ Fan #1
+
+[nct6779d] ASUS ROG_CROSSHAIR_X870E_APEX
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Extra Flow Fan
+c 4 Unused
+c 5 Water Pump
+c 6 AIO Pump
+v 0 Vcore = 15/136
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 VMISC = 9/82
+v 6 CPU SOC = 9/82
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 VTT = 34/34
+v 10 Chipset 0 VDD = 1/1
+v 11 Chipset 1 VDD = 1/1
+v 12 Chipset Standby
+v 13 CPU VDDIO Memory = 9/82
+v 14 1.8V PLL = 17/36
+t 0 CPU Package
+t 1 VRM
+t 2 Motherboard
+t 21 CPU
+t 22 CPU
+t 3 Temperature #3
+t 4 Temperature #4
+t 5 Temperature #5
+t 6 Temperature #6
+t 7 Temperature #7
+t 8 Temperature #8
+t 9 Temperature #9
+t 10 Temperature #10
+t 11 Temperature #11
+t 12 Temperature #12
+t 13 Temperature #13
+t 14 Temperature #14
+t 15 Temperature #15
+t 16 Temperature #16
+t 17 Temperature #17
+t 18 Temperature #18
+t 19 Temperature #19
+t 20 Temperature #20
+t 23 Temperature #23
+t 24 Temperature #24
+t 25 Temperature #25
+t 26 Temperature #26
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Extra Flow Fan
+f 4 Unused
+f 5 Water Pump
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_CROSSHAIR_X870E_HERO
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 4 Chassis Fan #4
+c 5 Water Pump
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 CPU VDDIO Memory = 1/1
+t 0 CPU Package
+t 2 Motherboard
+t 22 CPU
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 Chassis Fan #4
+f 5 Water Pump
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_MAXIMUS_XII_Z490_FORMULA
+c 0 Chassis Fan 1
+c 1 CPU Fan
+c 2 Chassis Fan 2
+c 3 Chassis Fan 3
+c 4 Chassis Fan 4
+c 5 Waterpump
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 3VCC = 34/34
+v 4 +12V = 11/1
+v 5 IVR Atom L2 Cluster #1
+v 6 Voltage #7
+v 7 3VSB = 34/34
+v 8 VBat = 34/34
+v 9 VTT = 1/1
+v 10 Voltage #11
+v 11 IVR Atom L2 Cluster #0 = 1/1
+v 12 PCH
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 Temperature #1
+t 1 CPU
+t 2 Motherboard
+t 4 Temperature #4
+t 5 Temperature #5
+t 6 Temperature #6
+t 7 Temperature #7
+t 12 PCH
+t 21 Temperature #9
+f 0 Chassis Fan 1
+f 1 CPU Fan
+f 2 Chassis Fan 2
+f 3 Chassis Fan 3
+f 4 Chassis Fan 4
+f 5 Waterpump
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_MAXIMUS_XI_FORMULA
+c 0 Chassis Fan 1
+c 1 CPU Fan
+c 2 Chassis Fan 2
+c 3 Chassis Fan 3
+c 4 High Amp Fan
+c 5 Water Pump+
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 VIN8
+v 6 CPU Graphics
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 DIMM
+v 11 CPU VCCIO = 1/1
+v 12 PCH Core
+v 13 Phase Locked Loop
+v 14 CPU System Agent
+t 0 Motherboard
+t 1 CPU
+t 2 Motherboard
+t 6 CPU (Weighted)
+t 7 CPU (PECI)
+t 8 CPU
+f 0 Chassis Fan 1
+f 1 CPU Fan
+f 2 Chassis Fan 2
+f 3 Chassis Fan 3
+f 4 High Amp Fan
+f 5 Water Pump+
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_MAXIMUS_X_APEX
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 4 AIO Pump
+v 0 Vcore = 2/2
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 CPU Graphics = 2/2
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 DIMM = 1/1
+v 11 CPU System Agent
+v 12 PCH Core
+v 13 Phase Locked Loop
+v 14 CPU VCCIO/IMC
+t 0 CPU (PECI)
+t 1 T2
+t 2 T1
+t 3 CPU
+t 4 PCH
+t 5 Temperature #4
+t 6 Temperature #5
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 AIO Pump
+
+[nct6779d] ASUS ROG_MAXIMUS_X_HERO_WIFI_AC
+c 0 Chassis Fan 1
+c 1 CPU Fan
+c 2 Chassis Fan 2
+c 3 Chassis Fan 3
+c 4 AIO Pump
+c 5 HAMP
+v 0 Vcore = 2/2
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 CPU Graphics = 2/2
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 DIMM = 1/1
+v 11 CPU System Agent
+v 12 PCH Core
+v 13 Phase Locked Loop
+v 14 CPU VCCIO/IMC
+t 0 CPU (PECI)
+t 1 T2
+t 2 Motherboard
+t 4 Temperature #3
+t 5 Temperature #4
+t 6 Temperature #5
+f 0 Chassis Fan 1
+f 1 CPU Fan
+f 2 Chassis Fan 2
+f 3 Chassis Fan 3
+f 4 AIO Pump
+f 5 HAMP
+
+[nct6779d] ASUS ROG_MAXIMUS_Z690_EXTREME_GLACIAL
+c 0 Chassis Fan 1
+c 1 CPU Fan
+c 2 Radiator Fan 1
+c 3 Radiator Fan 2
+c 4 Chassis Fan 2
+c 5 Water Pump 1
+c 6 Water Pump 2
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 3VCC = 34/34
+v 4 +12V = 11/1
+v 5 IVR Atom L2 Cluster #1
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 Voltage #11
+v 11 IVR Atom L2 Cluster #0 = 1/1
+v 12 PCH
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 Temperature #1
+t 1 CPU
+t 2 Motherboard
+t 4 Temperature #4
+t 5 Temperature #5
+t 6 Temperature #6
+t 7 Temperature #7
+t 12 PCH
+t 21 Temperature #9
+f 0 Chassis Fan 1
+f 1 CPU Fan
+f 2 Radiator Fan 1
+f 3 Radiator Fan 2
+f 4 Chassis Fan 2
+f 5 Water Pump 1
+f 6 Water Pump 2
+
+[nct6779d] ASUS ROG_MAXIMUS_Z690_FORMULA
+c 0 Chassis Fan 1
+c 1 CPU Fan
+c 2 Chassis Fan 2
+c 3 Chassis Fan 3
+c 4 Chassis Fan 4
+c 5 Waterpump
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 3VCC = 34/34
+v 4 +12V = 11/1
+v 5 IVR Atom L2 Cluster #1
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 Voltage #10
+v 11 IVR Atom L2 Cluster #0 = 1/1
+v 12 PCH
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 Temperature #1
+t 1 CPU
+t 2 Motherboard
+t 4 Temperature #4
+t 5 Temperature #5
+t 6 Temperature #6
+t 7 Temperature #7
+t 12 PCH
+t 21 Temperature #9
+f 0 Chassis Fan 1
+f 1 CPU Fan
+f 2 Chassis Fan 2
+f 3 Chassis Fan 3
+f 4 Chassis Fan 4
+f 5 Waterpump
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_MAXIMUS_Z690_HERO
+c 0 Chassis Fan 1
+c 1 CPU Fan
+c 2 Chassis Fan 2
+c 3 Chassis Fan 3
+c 4 Chassis Fan 4
+c 5 Waterpump
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 3VCC = 34/34
+v 4 +12V = 11/1
+v 5 IVR Atom L2 Cluster #1
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 Voltage #11
+v 11 IVR Atom L2 Cluster #0 = 1/1
+v 12 PCH
+v 13 Voltage #14 
+v 14 Voltage #15
+t 0 CPU Package
+t 1 CPU (Weighted)
+t 2 Motherboard
+t 12 PCH
+t 21 CPU
+f 0 Chassis Fan 1
+f 1 CPU Fan
+f 2 Chassis Fan 2
+f 3 Chassis Fan 3
+f 4 Chassis Fan 4
+f 5 Waterpump
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_MAXIMUS_Z790_DARK_HERO
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 4 Chassis Fan #4
+c 5 Water Pump
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 3VCC = 34/34
+v 4 +12V = 11/1
+v 5 IVR Atom L2 Cluster #1
+v 6 Voltage #6
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 Voltage #11 = 1/1
+v 11 IVR Atom L2 Cluster #0 = 1/1
+v 12 PCH
+v 13 CPU System Agent = 1/1
+v 14 CPU Input Auxiliary = 1/1
+v 15 Voltage #15
+t 0 CPU Package
+t 2 Motherboard
+t 12 Chipset
+t 13 PCH
+t 22 CPU
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 Chassis Fan #4
+f 5 Water Pump
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_MAXIMUS_Z790_HERO
+c 0+ Fan #1
+t 0 CPU Package
+t 1 CPU
+t 2 Motherboard
+t 8 Temperature #8
+t 9 Temperature #9
+t 10 Temperature #10
+t 11 Temperature #11
+t 12 Temperature #12
+t 13 Chipset
+t 14 Temperature #14
+t 15 Temperature #15
+t 16 Temperature #16
+t 17 Temperature #17
+t 18 Temperature #18
+t 19 Temperature #19
+t 20 Temperature #20
+t 21 Temperature #21
+f 0+ Fan #1
+
+[nct6779d] ASUS ROG_STRIX_B550_F_GAMING_WIFI
+c 0+ Fan #1
+v 0 Vcore = 2/2
+v 1 +5V = 4/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 Voltage #11
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 CPU Core
+f 0+ Fan #1
+
+[nct6779d] ASUS ROG_STRIX_B550_I_GAMING
+c 0 Chassis Fan
+c 1 CPU Fan
+c 4 AIO Pump
+v 0 Vcore = 10/10
+v 1 +5V = 4/1
+v 2 AVCC = 10/10
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+t 1 CPU
+t 2 Motherboard
+t 11 PCH Chip CPU Max
+t 12 PCH Chip
+t 13 PCH CPU
+t 14 PCH MCH
+t 15 Agent 0 DIMM 0
+t 17 Agent 1 DIMM 0
+t 19 Device 0
+t 20 Device 1
+t 21 PECI 0 Calibrated
+t 22 PECI 1 Calibrated
+t 23 Virtual
+f 0 Chassis Fan
+f 1 CPU Fan
+f 4 AIO Pump
+
+[nct6779d] ASUS ROG_STRIX_B760_I_GAMING_WIFI
+c 0 Chassis Fan
+c 1 CPU Fan
+c 5 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 3VCC = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination = 1/1
+v 10 IMC VDD = 1/1
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+v 15 Voltage #16
+t 0 CPU Package
+t 1 CPU
+t 2 Motherboard
+t 3 VRM
+t 8 Thermistor Sensor
+t 13 PCH
+t 22 CPU Calibrated
+f 0 Chassis Fan
+f 1 CPU Fan
+f 5 AIO Pump
+
+[nct6779d] ASUS ROG_STRIX_B850_E_GAMING_WIFI
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 4 Chassis Fan #4
+c 5 Chassis Fan #5
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4.02/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 10.98/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 VTT = 34/34
+v 10 CPU VDDIO Memory = 34/34
+v 11 VMisc = 34/34
+v 12 1.8V Standby = 7.66/10
+v 13 Voltage #14
+v 14 Voltage #15
+v 15 Voltage #16
+t 21 CPU
+t 2 Motherboard
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 Chassis Fan #4
+f 5 Chassis Fan #5
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_STRIX_B850_I_GAMING_WIFI
+c 0 Chassis Fan
+c 1 CPU Fan
+c 5 Extra Flow Fan
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4.02/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 10.98/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 VTT = 34/34
+v 10 CPU VDDIO Memory = 34/34
+v 11 VMISC = 34/34
+v 12 1,8V Standby = 7.66/10
+v 13 Voltage #14
+v 14 Voltage #15
+v 15 Voltage #16
+t 22 CPU
+t 2 Motherboard
+t 6 T-Sensor
+f 0 Chassis Fan
+f 1 CPU Fan
+f 5 Extra Flow Fan
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_STRIX_X570_I_GAMING
+c 0 Chassis Fan
+c 1 CPU Fan
+c 4 AIO Pump
+v 0 Vcore = 10/10
+v 1 +5V = 4/1
+v 2 AVCC = 10/10
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+t 1 CPU
+t 2 Motherboard
+t 3 Temperature #3
+t 4 Temperature #4
+t 5 Temperature #5
+t 6 Temperature #6
+t 7 Temperature #7
+t 21 Temperature #21
+f 0 Chassis Fan
+f 1 CPU Fan
+f 4 AIO Pump
+
+[nct6779d] ASUS ROG_STRIX_X670E_A_GAMING_WIFI ROG_STRIX_X670E_E_GAMING_WIFI ROG_STRIX_X670E_F_GAMING_WIFI
+c 0+ Fan #1
+v 0 Vcore = 2/2
+v 1 +5V = 4/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 Voltage #11
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 CPU Core
+t 1 VRM
+t 2 Motherboard
+t 3 Temperature #3
+t 4 Temperature #4
+t 5 Temperature #5
+t 6 Temperature #6
+t 24 Thermistor Sensor
+f 0+ Fan #1
+
+[nct6779d] ASUS ROG_STRIX_X870E_E_GAMING_WIFI
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 4 Chassis Fan #4
+c 5 Chassis Fan #5
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 CPU VDDIO Memory = 1/1
+t 2 Motherboard
+t 22 CPU
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 Chassis Fan #4
+f 5 Chassis Fan #5
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_STRIX_X870_I_GAMING_WIFI
+c 0 Chassis
+c 1 CPU
+c 5 Chipset / Disk
+c 6 AIO Pump
+v 0 Vcore
+v 1 +5V = 4.02/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 10.98/1
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 VTT = 34/34
+v 10 CPU VDDIO Memory = 34/34
+v 11 VMISC = 34/34
+v 12 1.8V Standby = 7.66/10
+t 22 CPU
+t 2 Motherboard
+f 0 Chassis
+f 1 CPU
+f 5 Chipset / Disk
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_STRIX_Z790_E_GAMING_WIFI_II
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 4 Chassis Fan #4
+c 5 Chassis Fan #5
+c 6 AIO Pump
+t 0 CPU Package
+t 2 Motherboard
+t 12 Chipset
+t 13 PCH
+t 22 CPU
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 Chassis Fan #4
+f 5 Chassis FAN #5
+f 6 AIO Pump
+
+[nct6779d] ASUS ROG_ZENITH_II_EXTREME
+c 0 Chassis Fan
+c 1 CPU Fan
+c 2 CPU Optional Fan
+c 4 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 3 +3.3V = 34/34
+v 4 +12V = 6/1
+v 11 DIMM C/D = 10/10
+v 13 DIMM A/B
+v 14 Phase Locked Loop
+t 1 CPU
+t 2 Motherboard
+t 3 Temperature #3
+t 4 Temperature #4
+t 5 Temperature #5
+t 6 Temperature #6
+t 7 Temperature #7
+t 21 Temperature #21
+f 0 Chassis Fan
+f 1 CPU Fan
+f 2 CPU Optional Fan
+f 4 AIO Pump
+
+[nct6779d] ASUS TUF_GAMING_B550M_PLUS_WIFI
+c 0+ Fan #1
+v 0 Vcore
+v 1 Voltage #2
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 Voltage #5
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 Voltage #11
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+t 0 PECI 0
+t 1 CPU
+t 2 System
+t 3 AUX 0
+t 4 AUX 1
+t 5 AUX 2
+t 6 AUX 3
+t 7 AUX 4
+t 8 SMBus 0
+t 9 SMBus 1
+t 10 PECI 1
+t 11 PCH Chip CPU Max
+t 12 PCH Chip
+t 13 PCH CPU
+t 14 PCH MCH
+t 15 Agent 0 DIMM 0
+t 16 Agent 0 DIMM 1
+t 17 Agent 1 DIMM 0
+t 18 Agent 1 DIMM 1
+t 19 Device 0
+t 20 Device 1
+t 21 PECI 0 Calibrated
+t 22 PECI 1 Calibrated
+t 23 Virtual
+f 0+ Fan #1
+
+[nct6779d] ASUS TUF_GAMING_B760M_PLUS_WIFI_D4
+c 0 Chassis Fan 1
+c 1 CPU Fan
+c 2 CPU Optional Fan
+c 3 Chassis Fan 2
+c 4 Chassis Fan 3
+c 5 AIO Pump
+v 0 Vcore = 15/136
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 VTT = 1/1
+v 10 DRAM = 1/1
+v 11 Voltage #12
+v 12 Voltage #13
+v 13 Voltage #14
+v 14 Voltage #15
+v 15 Voltage #16
+v 16 Voltage #17
+t 0 CPU Package
+t 1 Temperature #2
+t 2 Motherboard
+t 3 Temperature #4
+t 23 CPU
+f 0 Chassis Fan 1
+f 1 CPU Fan
+f 2 CPU Optional Fan
+f 3 Chassis Fan 2
+f 4 Chassis Fan 3
+f 5 AIO Pump
+
+[nct6779d] ASUS TUF_GAMING_B850M_PLUS_II
+c 0 Chassis Fan #1
+c 1 CPU Fan
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 4 CPU Optional Fan
+c 5 AIO Pump
+v 0 Vcore
+v 1 +5V = 4.02/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 10.98/1
+v 5 Voltage #6
+v 6 Voltage #7
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 VTT = 34/34
+v 10 CPU VDDIO Memory = 34/34
+v 11 VMISC = 34/34
+v 12 1,8V Standby = 7.66/10
+v 13 Voltage #14
+v 14 Voltage #15
+v 15 Voltage #16
+t 22 CPU
+t 2 Motherboard
+t 6 T-Sensor
+f 0 Chassis Fan #1
+f 1 CPU Fan
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 CPU Optional Fan
+f 5 AIO Pump
+
+[nct6779d] ASUS TUF_GAMING_X570_PLUS_WIFI
+c 1 CPU Fan
+c 6 CPU Optional Fan
+c 0 Chassis Fan #1
+c 2 Chassis Fan #2
+c 3 Chassis Fan #3
+c 4 Chipset Fan
+c 5 AIO Pump
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+t 22 CPU
+t 2 Motherboard
+t 10 Chipset
+f 1 CPU Fan
+f 6 CPU Optional Fan
+f 0 Chassis Fan #1
+f 2 Chassis Fan #2
+f 3 Chassis Fan #3
+f 4 Chipset Fan
+f 5 AIO Pump
+
+[nct6779d] ASUS Z170_A
+c 0 Chassis Fan 1
+c 1 CPU Fan
+c 2 Chassis Fan 2
+c 3 Chassis Fan 3
+c 4 Chassis Fan 4
+c 5 Water Pump
+v 0 Vcore = 2/2
+v 1 +5V = 4/1
+v 2 AVSB = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 CPU Graphics = 2/2
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 10 DIMM = 1/1
+v 11 CPU System Agent
+v 12 PCH Core
+v 13 Phase Locked Loop
+v 14 CPU VCCIO/IMC
+t 0 CPU (PECI)
+t 1 CPU
+t 2 Motherboard
+t 3 CPU
+t 4 PCH
+t 5 Temperature #4
+t 6 Temperature #5
+f 0 Chassis Fan 1
+f 1 CPU Fan
+f 2 Chassis Fan 2
+f 3 Chassis Fan 3
+f 4 Chassis Fan 4
+f 5 CPU Fan Optional
+
+[nct6779d] MSI B360M_PRO_VDH
+c 1 CPU Fan
+c 2 System Fan #1
+c 3 System Fan #2
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 6 CPU I/O
+v 7 +3V Standby = 34/34
+v 9 CPU Termination
+v 10 CPU System Agent
+v 12 Northbridge/SoC
+v 13 DIMM = 1/1
+t 0 CPU
+t 1 Auxiliary
+t 2 Motherboard
+t 5 Temperature #1
+f 1 CPU Fan
+f 2 System Fan #1
+f 3 System Fan #2
+
+[nct6779d] MSI B450A_PRO
+c 0 Pump Fan
+c 1 CPU Fan
+c 2 System Fan #1
+c 3 System Fan #2
+c 4 System Fan #3
+c 5 System Fan #4
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 7 +3V Standby = 34/34
+v 9 CPU Termination
+v 10 CPU System Agent
+v 12 Northbridge/SoC
+v 13 DIMM = 1/1
+t 1 CPU
+t 2 System
+t 3 VRM MOS
+t 5 PCH
+t 8 SMBus 0
+f 0 Pump Fan
+f 1 CPU Fan
+f 2 System Fan #1
+f 3 System Fan #2
+f 4 System Fan #3
+f 5 System Fan #4
+
+[nct6779d] MSI X570_Gaming_Plus
+c 0 Pump Fan
+c 1 CPU Fan
+c 2 System Fan #1
+c 3 System Fan #2
+c 4 System Fan #3
+c 5 System Fan #4
+c 6 Chipset Fan
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 6 VIN4
+v 7 +3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 11 Voltage #11
+v 12 CPU NB/SoC
+v 13 DIMM = 1/1
+v 14 Voltage #14
+t 2 System
+t 3 MOS
+t 5 Chipset
+t 9 CPU
+f 0 Pump Fan
+f 1 CPU Fan
+f 2 System Fan #1
+f 3 System Fan #2
+f 4 System Fan #3
+f 5 System Fan #4
+f 6 Chipset Fan
+
+[nct6779d] MSI X570_MS7C35
+c 0 Pump Fan
+c 1 CPU Fan
+c 2 System Fan #1
+c 3 System Fan #2
+c 4 System Fan #3
+c 5 System Fan #4
+c 6 Chipset Fan
+v 0 Vcore
+v 1 +5V = 12/3
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 220/20
+v 6 VRM MOS
+v 7 +3.3V Standby = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU 1.8V
+v 10 CPU VDDP
+v 11 Voltage #6
+v 12 CPU NB/SoC
+v 13 DIMM = 1/1
+v 14 +5V Standby = 768/330
+t 1 CPU Socket
+t 2 System
+t 3 VRM MOS
+t 5 Chipset
+t 23 CPU
+t 24 MOS CPU
+t 25 PCH
+f 0 Pump Fan
+f 1 CPU Fan
+f 2 System Fan #1
+f 3 System Fan #2
+f 4 System Fan #3
+f 5 System Fan #4
+f 6 Chipset Fan
+
+[nct6779d] MSI Z270_PC_MATE
+c 0 Pump Fan
+c 1 CPU Fan
+c 2 System Fan #1
+c 3 System Fan #2
+c 4 System Fan #3
+c 5 System Fan #4
+v 0 Vcore
+v 1 +5V = 4/1
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 4 +12V = 11/1
+v 5 Voltage #6
+v 6 CPU I/O
+v 7 +3V Standby = 34/34
+v 9 CPU Termination
+v 10 CPU System Agent
+v 11 Voltage #12
+v 12 PCH
+v 13 DIMM = 1/1
+v 14 Voltage #15
+t 0 CPU
+t 1 Auxiliary
+t 2 Motherboard
+f 0 Pump Fan
+f 1 CPU Fan
+f 2 System Fan #1
+f 3 System Fan #2
+f 4 System Fan #3
+f 5 System Fan #4
+
+[nct6779d] MSI Z390_GAMING_EDGE_AC
+c 0 Pump Fan
+c 1 CPU Fan
+c 5 System Fan #1
+c 2 System Fan #2
+c 4 System Fan #3
+c 3 System Fan #4
+c 6 System Fan #5
+v 0 Vcore
+v 2 AVCC = 34/34
+v 3 +3.3V = 34/34
+v 8 CMOS Battery = 34/34
+v 9 CPU Termination
+v 1 +5V = 4/1
+t 2 System
+t 1 MOS
+t 0 CPU Core
+t 3 M.2
+t 4 PCI-E
+t 5 CPU Socket
+f 0 Pump Fan
+f 1 CPU Fan
+f 5 System Fan #1
+f 2 System Fan #2
+f 4 System Fan #3
+f 3 System Fan #4
+f 6 System Fan #5
+
+[nct6779d] ASRock Z790_Nova_WiFi second
+c 0 VRM
+c 1 MOS
+v 0 1.05V CPU
+v 1 CPU I/O
+v 4 0.82V Chipset
+v 12 1.05V Chipset = 5/100
+f 0 VRM
+f 1 MOS
+
+[nct6687d] *
+c 0 CPU Fan
+c 1 Pump Fan
+c 2 System Fan #1
+c 3 System Fan #2
+c 4 System Fan #3
+c 5 System Fan #4
+c 6 System Fan #5
+c 7 System Fan #6
+v 0 +12V
+v 1 +5V
+v 2 Vcore
+v 3 Voltage #1
+v 4 DIMM
+v 5 CPU I/O
+v 6 CPU System Agent
+v 7 Voltage #2
+v 8 AVCC3
+v 9 CPU Termination
+v 10 VRef
+v 11 VSB
+v 12 AVSB
+v 13 CMOS Battery
+t 0 CPU
+t 1 System
+t 2 VRM MOS
+t 3 PCH
+t 4 CPU Socket
+t 5 PCIe x1
+t 6 M2 #1
+f 0 CPU Fan
+f 1 Pump Fan
+f 2 System Fan #1
+f 3 System Fan #2
+f 4 System Fan #3
+f 5 System Fan #4
+f 6 System Fan #5
+f 7 System Fan #6
+
+[nct6687d] ASRock X870E_TAICHI
+c 0 Water Pump
+c 1 Chassis Fan #3
+c 2 Chassis Fan #4
+t 0 CPU
+t 2 VRM MOS
+f 0 Water Pump
+f 1 Chassis Fan #3
+f 2 Chassis Fan #4
+
+[nct6687d] ASRock Z790_Taichi
+c 0 CPU Fan #1
+c 1 Chassis Fan #4
+c 2 CPU Fan #2
+c 3 Chassis Fan #2
+c 4 Chassis Fan #1
+c 5 MOS Fan #1
+t 0 CPU
+t 1 Motherboard
+t 2 MOS
+f 0 CPU Fan #1
+f 1 Chassis Fan #4
+f 2 CPU Fan #2
+f 3 Chassis Fan #2
+f 4 Chassis Fan #1
+f 5 MOS Fan #1
+
+[nct6687d] MSI B550A_PRO
+c 0 CPU Fan
+c 1 Pump Fan
+c 2 System Fan #1
+c 3 System Fan #2
+c 4 System Fan #3
+c 5 System Fan #4
+c 6 System Fan #5
+c 7 System Fan #6
+v 0 +12V
+v 1 +5V
+v 2 CPU Northbridge/SoC
+v 3 DIMM = 1/1
+v 4 Vcore = -1/2
+v 5 Chipset
+v 6 CPU System Agent
+v 8 +3.3V
+v 9 +1.8V
+v 10 CPU VDDP
+v 11 +3V Standby
+v 12 AVSB
+t 0 CPU Core
+t 1 System
+t 2 VRM MOS
+t 3 Chipset
+t 4 CPU Socket
+t 5 PCIe x1
+f 0 CPU Fan
+f 1 Pump Fan
+f 2 System Fan #1
+f 3 System Fan #2
+f 4 System Fan #3
+f 5 System Fan #4
+f 6 System Fan #5
+f 7 System Fan #6
+
+[nct6687d] MSI B650M_Gaming_Plus_Wifi
+c 0 CPU Fan
+c 1 CPU Pump Fan
+c 2 System Fan #1
+c 3 System Fan #2
+c 4 System Fan #3
+v 0 +12V
+v 1 +5V
+v 2 CPU Northbridge/SoC
+v 3 CPU VDDIO = 1/1
+v 4 Vcore = -1/2
+v 8 +3.3V
+v 11 +3V Standby
+v 12 AVSB
+v 9 CPU Termination
+v 13 CMOS Battery
+t 0 CPU
+t 1 System
+t 2 VRM MOS
+t 3 Chipset
+t 4 CPU Socket
+f 0 CPU Fan
+f 1 CPU Pump Fan
+f 2 System Fan #1
+f 3 System Fan #2
+f 4 System Fan #3
+
+[nct6687d] MSI Z790_GODLIKE_MAX
+c 0 CPU Fan
+c 1 Pump Fan #1
+c 2 System Fan #1
+c 3 System Fan #2
+c 4 System Fan #3
+c 5 System Fan #4
+c 6 System Fan #5
+c 7 System Fan #6
+v 0 +12V
+v 1 +5V
+v 2 Vcore
+v 3 Voltage #1
+v 4 DIMM
+v 5 CPU I/O
+v 6 CPU System Agent
+v 7 Voltage #2
+v 8 AVCC3
+v 9 CPU Termination
+v 10 VRef
+v 11 VSB
+v 12 AVSB
+v 13 CMOS Battery
+t 0 CPU
+t 1 System
+t 2 VRM MOS
+t 3 PCH
+t 4 CPU Socket
+t 5 Thermistor Sensor 1
+t 6 Thermistor Sensor 2
+t 7 PCIe #1
+t 8 PCIe #2
+t 9 M2 #1
+t 10 M2 #4
+f 0 CPU Fan
+f 1 Pump Fan #1
+f 8 Pump Fan #2
+f 2 System Fan #1
+f 3 System Fan #2
+f 4 System Fan #3
+f 5 System Fan #4
+f 6 System Fan #5
+f 7 System Fan #6
+f 16 System Fan #7
+f 9 EZ-Connect Fan
+
+[nct6687dr] *
+c 0 CPU Fan
+c 1 Pump Fan
+c 2 Chipset Fan
+c 10 System Fan #1
+c 11 System Fan #2
+c 12 System Fan #3
+c 13 System Fan #4
+c 14 System Fan #5
+c 15 System Fan #6
+c 3 EZ-Connect Fan
+v 0 +12V
+v 1 +5V
+v 2 CPU Northbridge/SoC
+v 3 DIMM = 1/1
+v 4 Vcore = -1/2
+v 5 Chipset
+v 6 CPU System Agent
+v 8 +3.3V
+v 9 VREF
+v 10 +1.8V
+v 11 +3V Standby
+v 12 AVSB
+v 13 CMOS Battery
+t 0 CPU Core
+t 1 System
+t 2 VRM MOS
+t 3 Chipset
+f 0 CPU Fan
+f 1 Pump Fan #1
+f 2 Chipset Fan
+f 10 System Fan #1
+f 11 System Fan #2
+f 12 System Fan #3
+f 13 System Fan #4
+f 14 System Fan #5
+f 15 System Fan #6
+f 3 EZ-Connect Fan
+
+[nct6687dr] MSI X870E_ACE_MAX
+c 0 CPU Fan
+c 1 Pump Fan
+c 2 Chipset Fan
+c 10 System Fan #1
+c 11 System Fan #2
+c 12 System Fan #3
+c 13 System Fan #4
+c 14 System Fan #5
+c 15 System Fan #6
+c 3 EZ-Connect Fan
+v 0 +12V
+v 1 +5V
+v 2 CPU Northbridge/SoC
+v 3 DIMM = 1/1
+v 4 Vcore = -1/2
+v 5 Chipset
+v 6 CPU System Agent
+v 8 +3.3V
+v 9 VREF
+v 10 +1.8V
+v 11 +3V Standby
+v 12 AVSB
+v 13 CMOS Battery
+t 0 CPU Core
+t 1 System
+t 2 VRM MOS
+t 3 Chipset
+t 5 Chipset #2
+t 6 Thermistor Sensor
+f 0 CPU Fan
+f 1 Pump Fan #1
+f 2 Chipset Fan
+f 10 System Fan #1
+f 11 System Fan #2
+f 12 System Fan #3
+f 13 System Fan #4
+f 14 System Fan #5
+f 15 System Fan #6
+f 3 EZ-Connect Fan
+
+[nct6687dr] MSI X870E_CARBON_WIFI X870E_GODLIKE
+c 0 CPU Fan
+c 1 Pump Fan
+c 2 Chipset Fan
+c 10 System Fan #1
+c 11 System Fan #2
+c 12 System Fan #3
+c 13 System Fan #4
+c 14 System Fan #5
+c 15 System Fan #6
+c 3 EZ-Connect Fan
+c 9 System Fan #7
+v 0 +12V
+v 1 +5V
+v 2 CPU Northbridge/SoC
+v 3 DIMM = 1/1
+v 4 Vcore = -1/2
+v 5 Chipset
+v 6 CPU System Agent
+v 8 +3.3V
+v 9 VREF
+v 10 +1.8V
+v 11 +3V Standby
+v 12 AVSB
+v 13 CMOS Battery
+t 0 CPU Core
+t 1 System
+t 2 VRM MOS
+t 3 Chipset
+t 5 PCIe x1
+t 6 Thermistor Sensor
+f 0 CPU Fan
+f 1 Pump Fan #1
+f 2 Chipset Fan
+f 10 System Fan #1
+f 11 System Fan #2
+f 12 System Fan #3
+f 13 System Fan #4
+f 14 System Fan #5
+f 15 System Fan #6
+f 3 EZ-Connect Fan
+f 9 System Fan #7
+
+[nct6687dr] MSI X870E_EDGE_TI_WIFI X870E_TOMAHAWK_MAX_WIFI_PZ X870E_TOMAHAWK_WIFI
+c 0 CPU Fan
+c 1 Pump Fan
+c 2 Chipset Fan
+c 10 System Fan #1
+c 11 System Fan #2
+c 12 System Fan #3
+c 13 System Fan #4
+c 14 System Fan #5
+c 15 System Fan #6
+c 3 EZ-Connect Fan
+v 0 +12V
+v 1 +5V
+v 2 CPU Northbridge/SoC
+v 3 DIMM = 1/1
+v 4 Vcore = -1/2
+v 5 Chipset
+v 6 CPU System Agent
+v 8 +3.3V
+v 9 VREF
+v 10 +1.8V
+v 11 +3V Standby
+v 12 AVSB
+v 13 CMOS Battery
+t 0 CPU Core
+t 1 System
+t 2 VRM MOS
+t 3 Chipset
+t 4 CPU Socket
+f 0 CPU Fan
+f 1 Pump Fan #1
+f 2 Chipset Fan
+f 10 System Fan #1
+f 11 System Fan #2
+f 12 System Fan #3
+f 13 System Fan #4
+f 14 System Fan #5
+f 15 System Fan #6
+f 3 EZ-Connect Fan
+
+[nct6687dr] MSI Z890A_PRO_WIFI Z890I_EDGE_TI_WIFI Z890P_PRO_WIFI Z890S_PRO_WIFI Z890S_PRO_WIFI_PROJECT_ZERO Z890_EDGE_TI_WIFI Z890_GAMING_PLUS_WIFI
+c 0 CPU Fan
+c 1 Pump Fan
+c 2 Chipset Fan
+c 10 System Fan #1
+c 11 System Fan #2
+c 12 System Fan #3
+c 13 System Fan #4
+c 14 System Fan #5
+c 15 System Fan #6
+c 3 EZ-Connect Fan
+v 0 +12V
+v 1 +5V
+v 2 Vcore
+v 3 VIN5
+v 4 VDIMM
+v 5 Chipset
+v 7 Unknown_3
+v 8 +3.3V
+v 9 VTT
+v 10 +1.8V
+v 11 +3V Standby
+v 12 AVSB
+v 13 CMOS Battery
+t 0 CPU Core
+t 1 System
+t 2 VRM MOS
+t 3 Chipset
+f 0 CPU Fan
+f 1 Pump Fan #1
+f 2 Chipset Fan
+f 10 System Fan #1
+f 11 System Fan #2
+f 12 System Fan #3
+f 13 System Fan #4
+f 14 System Fan #5
+f 15 System Fan #6
+f 3 EZ-Connect Fan
+
+[nct6687dr] MSI Z890_ACE Z890_CARBON_WIFI Z890_TOMAHAWK_WIFI Z890_UNIFY_X
+c 0 CPU Fan
+c 1 Pump Fan
+c 2 Chipset Fan
+c 10 System Fan #1
+c 11 System Fan #2
+c 12 System Fan #3
+c 13 System Fan #4
+c 14 System Fan #5
+c 15 System Fan #6
+c 3 EZ-Connect Fan
+v 0 +12V
+v 1 +5V
+v 2 Vcore
+v 3 VIN5
+v 4 VDIMM
+v 5 Chipset
+v 7 VIN7
+v 8 +3.3V
+v 9 VTT
+v 10 +1.8V
+v 11 +3V Standby
+v 12 AVSB
+v 13 CMOS Battery
+t 0 CPU Core
+t 1 System
+t 2 VRM MOS
+t 3 Chipset
+t 4 CPU Socket
+t 5 PCIe x1
+t 6 M2 #1
+f 0 CPU Fan
+f 1 Pump Fan #1
+f 2 Chipset Fan
+f 10 System Fan #1
+f 11 System Fan #2
+f 12 System Fan #3
+f 13 System Fan #4
+f 14 System Fan #5
+f 15 System Fan #6
+f 3 EZ-Connect Fan
+
+[other] *
+c 0+ Fan #1
+v 0+ Voltage #1
+t 0+ Temperature #1
+f 0+ Fan #1

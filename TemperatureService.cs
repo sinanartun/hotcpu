@@ -52,7 +52,7 @@ namespace HotCPU
         public TemperatureReading CurrentReading { get; private set; } = new(0, "Initializing...", null, new List<HardwareTemps>(), CpuSensorStatus.NotDetected);
 
         /// <param name="gpuProcess">Reads the GPUs outside this process. Without it they are read here.</param>
-        /// <param name="systemProcess">The same for the CPU, memory, disks, network and battery.</param>
+        /// <param name="systemProcess">The same for the motherboard, CPU, memory, disks, network and battery.</param>
         public TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard = null, SensorProcess? gpuProcess = null, SensorProcess? systemProcess = null)
             : this(settings, crashGuard, gpuProcess, systemProcess, workerComputer: null)
         {
@@ -122,7 +122,7 @@ namespace HotCPU
             _systemProcessOpening = _systemProcessInUse;
             bool here = !_systemProcessInUse;
             _computer.IsCpuEnabled = here;
-            _computer.IsMotherboardEnabled = true;
+            _computer.IsMotherboardEnabled = here;
             _computer.IsGpuEnabled = _gpuProcess == null && extras;
             _computer.IsStorageEnabled = here && extras;
             // Also enabled because users can pin these sensors to the tray

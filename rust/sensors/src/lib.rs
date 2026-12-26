@@ -23,6 +23,7 @@ pub mod gpu;
 mod lock;
 #[cfg(windows)]
 pub mod memory;
+pub mod motherboard;
 pub mod names;
 #[cfg(windows)]
 pub mod network;
