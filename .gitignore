@@ -148,3 +148,6 @@ benchmark/target/
 *.wmv
 *.m4v
 
+
+# Rust workspace build output
+rust/target/

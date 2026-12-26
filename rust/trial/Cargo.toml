@@ -1,0 +1,25 @@
+[package]
+name = "hotcpu-trial"
+description = "Trials for moving HotCPU to Rust. Not shipped."
+license = "MIT"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct2D",
+    "Win32_Graphics_Direct2D_Common",
+    "Win32_Graphics_DirectWrite",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Imaging",
+    "Win32_Storage_Packaging_Appx",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+] }
+serde_json = "1"
+windows-core = "0.101"
+windows-numerics = "0.101"
