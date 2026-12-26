@@ -27,6 +27,7 @@ pub mod temperature;
 mod testing;
 pub mod text;
 pub mod texts;
+pub mod theme;
 pub mod time;
 pub mod tray;
 pub mod update;

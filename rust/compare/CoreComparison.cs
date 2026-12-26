@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using HotCPU.Helpers;
 using HotCPU.Localization;
 
 namespace HotCPU.RustCompare;
@@ -18,7 +19,7 @@ internal static class CoreComparison
     private sealed record Run(string Settings, string[] Connected, int[] Readings);
     private sealed record Questions(string Folder, List<string> SettingsFiles, string[] Cultures, string[] FullCultures,
         string[] Keys, double[] Numbers, Moment[] Readings, Run[] Runs,
-        Moment[] Computers, object[][][] Disks, object?[][][] Monitors, Desktop[] Desktops);
+        Moment[] Computers, object[][][] Disks, object?[][][] Monitors, Desktop[] Desktops, int[][] Colors);
     private sealed record Desktop(int Style, object[][] Areas, object?[][] Widgets, object[][] Arrangement);
 
     private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
@@ -145,7 +146,8 @@ internal static class CoreComparison
             Pick(0, 1920, 3440, 3840, 2160), Pick(0, 1080, 1440, 2160, 1720),
         }).ToArray()).ToArray();
         return new(folder, files, cultures, LocalizationService.SupportedCultures.Append("de-AT").Append("az").ToArray(), keys, numbers, readings, runs,
-            computers, disks, monitors, Enumerable.Range(0, 8000).Select(RandomDesktop).ToArray());
+            computers, disks, monitors, Enumerable.Range(0, 8000).Select(RandomDesktop).ToArray(),
+            Enumerable.Range(0, 300).Select(_ => new[] { Random.Next(256), Random.Next(256), Random.Next(256) }).ToArray());
     }
 
     private static readonly string[] Broken =
@@ -265,6 +267,9 @@ internal static class CoreComparison
     {
         object[] Sensor(string name, float value, string type, string unit) => new object[] { name, value, type, unit, $"/s/{Random.Next(5)}" };
         float Celsius() => Pick(0f, MathF.Round(Random.NextSingle() * 110, 1));
+        float Percent() => Pick(0f, Random.NextSingle() * 100);
+        float Clock() => Pick(0f, 800f, MathF.Round(Random.NextSingle() * 6000, 1));
+        float Watts() => Pick(0f, Random.NextSingle() * 400);
         string Long(string name) => Random.Next(8) == 0 ? name + new string('x', Random.Next(20, 140)) : name;
         Device Make(string name, string kind, params object[][] sensors) => new(Long(name), kind, sensors.Where(_ => Random.Next(6) != 0).ToArray());
         float Speed() => Pick(0f, Random.NextSingle() * 1000, Random.NextSingle() * 3e8f);
@@ -274,14 +279,19 @@ internal static class CoreComparison
         var devices = new List<Device>();
         if (Random.Next(5) != 0) devices.Add(Make("Ryzen 9", "Cpu", Sensor(Pick("Core #1", "SoC", "CCD1 (Tdie)"), Celsius(), "Temperature", "°C"),
             Sensor(Pick("Package", "Core (Tctl/Tdie)", "Core #2", "VRM"), Celsius(), "Temperature", "°C"), Sensor("Bus", Random.NextSingle() * 200, "Clock", "MHz"),
-            Sensor("Fan", Random.NextSingle() * 3000, "Fan", "RPM"), Sensor("VCore", Random.NextSingle() * 2, "Voltage", "V"), Sensor("Odd", 2.25f, "Factor", "")));
+            Sensor("Fan", Random.NextSingle() * 3000, "Fan", "RPM"), Sensor("VCore", Random.NextSingle() * 2, "Voltage", "V"), Sensor("Odd", 2.25f, "Factor", ""),
+            Sensor(Pick("CPU Core Max", "Core #1"), Percent(), "Load", "%"), Sensor(Pick("CPU Total", "Core #2"), Percent(), "Load", "%"),
+            Sensor(Pick("Cores (Average Effective)", "Core #1"), Clock(), "Clock", "MHz"), Sensor(Pick("Cores (Average)", "Core #2"), Clock(), "Clock", "MHz"),
+            Sensor("Core #1 (SMU)", Watts(), "Power", "W"), Sensor(Pick("Package", "SoC"), Watts(), "Power", "W")));
         if (Random.Next(2) == 0) devices.Add(Memory("Virtual Memory", "Virtual "));
         if (Random.Next(4) != 0) devices.Add(Memory(Pick("Total Memory", "Generic Memory"), Pick("", "", "Physical ")));
         for (int n = Random.Next(3); n > 0; n--) devices.Add(Make(Pick("WDC WD40", "wdc wd40", "Samsung SSD 990"), "Storage",
             Sensor("Temperature", Celsius(), "Temperature", "°C"), Sensor("Read Rate", Speed(), "Throughput", "B/s"), Sensor("Used Space", Random.NextSingle() * 100, "Load", "%")));
         for (int n = Random.Next(4); n > 0; n--) devices.Add(Make(Pick("Ethernet", "Realtek Gaming 2.5GbE Family Controller", " Wi-Fi ", "vEthernet (Default)", "Bluetooth"), "Network",
             Sensor("Upload Speed", Speed(), "Throughput", Pick("B/s", "B/s", "KB/s", "Mbps")), Sensor("Download Speed", Speed(), "Throughput", "B/s"), Sensor("Network Utilization", 3, "Load", "%")));
-        for (int n = Random.Next(3); n > 0; n--) devices.Add(Make("NVIDIA GeForce RTX 5080", "GpuNvidia", Sensor("Hot Spot", Celsius(), "Temperature", "°C"), Sensor("Core", Celsius(), "Temperature", "°C")));
+        for (int n = Random.Next(3); n > 0; n--) devices.Add(Make("NVIDIA GeForce RTX 5080", "GpuNvidia", Sensor("Hot Spot", Celsius(), "Temperature", "°C"), Sensor("Core", Celsius(), "Temperature", "°C"),
+            Sensor("Memory Controller", Percent(), "Load", "%"), Sensor("GPU Core", Percent(), "Load", "%"), Sensor("Memory", Clock(), "Clock", "MHz"),
+            Sensor("GPU Core", Clock(), "Clock", "MHz"), Sensor(Pick("GPU Package", "GPU"), Watts(), "Power", "W")));
         return new(i * 5 + i / 20 * 30, Celsius(), Random.Next(4) == 0 ? Random.Next(4) : 0, devices.ToArray());
     }
 
@@ -353,8 +363,19 @@ internal static class CoreComparison
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("de-AT");
         for (int i = 0; i < q.Runs.Length; i++)
             foreach (var answer in Follow(i, q.Runs[i], q)) yield return answer;
-        foreach (var answer in Computers(q).Concat(DisksAndMonitors(q)).Concat(q.Desktops.Select(Places))) yield return answer;
+        foreach (var answer in Computers(q).Concat(DisksAndMonitors(q)).Concat(q.Colors.SelectMany(Paint)).Concat(q.Desktops.Select(Places))) yield return answer;
         CultureInfo.CurrentCulture = Invariant;
+    }
+
+    private static IEnumerable<string> Paint(int[] color)
+    {
+        var accent = Color.FromArgb(color[0], color[1], color[2]);
+        foreach (var theme in ThemeHelper.ConcreteThemes)
+        {
+            var (fill, border, text) = ThemeHelper.GetReadableBadgeColors(accent, theme);
+            var colors = new[] { fill, border, text, ThemeHelper.EnsureContrast(accent, theme.Surface) };
+            yield return $"{theme.Id} {string.Join(' ', colors.Select(c => c.ToArgb().ToString("x8")))}";
+        }
     }
 
     /// <summary>The texts of the tray, and memory and network for the widgets.</summary>
@@ -374,6 +395,11 @@ internal static class CoreComparison
             var status = TrayStatus.From(reading, settings);
             yield return $"{Number(status.Celsius)} {status.Level} {(status.NeedsAdministrator ? "true" : "false")}";
             yield return status.HoverText;
+            foreach (var kind in new[] { DesktopWidgetKind.Cpu, DesktopWidgetKind.Gpu })
+            {
+                var m = DesktopWidgetForm.ExtractWidgetMetrics(reading, kind);
+                yield return $"{m.ModelName} {Number(m.TemperatureC)} {Number(m.UsagePercent)} {Number(m.ClockMhz)} {Number(m.PowerWatts)}";
+            }
             foreach (var device in reading.AllTemps)
             {
                 yield return Number(TemperatureService.GetMainCpuTemp(device.Sensors));

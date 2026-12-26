@@ -18,9 +18,10 @@ use hotcpu_core::sensor_log::SensorLog;
 use hotcpu_core::settings::{Settings, Spot};
 use hotcpu_core::temperature::Unit;
 use hotcpu_core::texts::Texts;
+use hotcpu_core::theme::{self, Color};
 use hotcpu_core::time::Utc;
 use hotcpu_core::tray::{self, TrayStatus};
-use hotcpu_core::widgets::{Slot, Style};
+use hotcpu_core::widgets::{DeviceMetrics, Slot, Style};
 use serde::Deserialize;
 
 #[derive(Deserialize)]
@@ -38,6 +39,7 @@ struct Questions {
     disks: Vec<Vec<DiskInput>>,
     monitors: Vec<Vec<MonitorInput>>,
     desktops: Vec<Desktop>,
+    colors: Vec<[u8; 3]>,
 }
 
 /// Slot, widget scale, saved position and pinned bounds.
@@ -120,6 +122,7 @@ fn main() {
     questions.runs.iter().enumerate().for_each(|(i, run)| follow(i, run, &questions, &mut answers));
     computers(&questions, &mut answers);
     disks_and_monitors(&questions, &mut answers);
+    questions.colors.iter().for_each(|colors| paint(colors, &mut answers));
     questions.desktops.iter().for_each(|desktop| answers.push(places(desktop)));
     std::fs::write(&args[2], serde_json::to_string(&answers).expect("JSON")).expect("a place for the answers");
 }
@@ -218,6 +221,17 @@ fn follow(number: usize, run: &Run, questions: &Questions, answers: &mut Vec<Str
 }
 
 /// The texts of the tray, and memory and network for the widgets.
+/// One accent color in every theme.
+fn paint(&[r, g, b]: &[u8; 3], answers: &mut Vec<String>) {
+    let text = |c: Color| format!("{:02x}{:02x}{:02x}{:02x}", c.a, c.r, c.g, c.b);
+    for theme in &theme::THEMES {
+        let accent = Color::rgb(r, g, b);
+        let badge = theme.badge(accent, theme.surface);
+        let colors = [badge.fill, badge.border, badge.text, accent.readable_on(theme.surface, 4.5)];
+        answers.push(format!("{} {}", theme.name, colors.map(text).join(" ")));
+    }
+}
+
 fn computers(questions: &Questions, answers: &mut Vec<String>) {
     let start = Utc::parse("2026-01-01T00:00:00Z").expect("a time");
     let mut tracker = MetricsTracker::default();
@@ -230,6 +244,10 @@ fn computers(questions: &Questions, answers: &mut Vec<String>) {
         let status = TrayStatus::of(&reading, &settings, &texts);
         answers.push(format!("{:?} {:?} {}", status.celsius, status.level, status.needs_administrator));
         answers.push(status.hover_text);
+        for metrics in [DeviceMetrics::cpu(&reading), DeviceMetrics::gpu(&reading)] {
+            let DeviceMetrics { model, celsius, load, megahertz, watts, .. } = metrics;
+            answers.push(format!("{model} {celsius:?} {load:?} {megahertz:?} {watts:?}"));
+        }
         for device in &reading.devices {
             answers.push(format!("{:?}", monitor::main_cpu_temperature(device)));
             answers.push(format!("{:?}", disks::find_temperature(&reading, &device.name)));

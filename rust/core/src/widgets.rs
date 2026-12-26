@@ -1,6 +1,8 @@
 //! The desktop widgets and their looks, by the names that the settings use.
 
 use crate::layout::Size;
+use crate::reading::{Reading, Sensor};
+use crate::text::contains;
 
 macro_rules! names {
     ($(#[$doc:meta])* $kind:ident { $($name:ident),+ $(,)? }) => {
@@ -62,6 +64,70 @@ impl Style {
     pub fn parse(name: &str) -> Self {
         let name = name.trim();
         Self::ALL.iter().copied().find(|s| s.name().eq_ignore_ascii_case(name)).unwrap_or(Style::Bento)
+    }
+}
+
+/// What the widget of a processor or graphics card shows.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct DeviceMetrics {
+    pub model: String,
+    pub celsius: Option<f32>,
+    pub load: Option<f32>,
+    pub megahertz: Option<f32>,
+    pub watts: Option<f32>,
+    /// The sensor behind `load`, for its history.
+    pub load_identifier: Option<String>,
+}
+
+impl DeviceMetrics {
+    pub fn cpu(reading: &Reading) -> Self {
+        let device = reading.devices.iter().find(|d| d.kind.eq_ignore_ascii_case("Cpu"));
+        let sensors = Sensors(device.map_or(&[], |d| &d.sensors));
+        let name = Some(reading.cpu_name.as_str()).filter(|n| !n.trim().is_empty());
+        let load = sensors
+            .first("Load", |s| contains(&s.name, "Total"))
+            .or_else(|| sensors.first("Load", |s| contains(&s.name, "Core Max")))
+            .or_else(|| sensors.first("Load", |_| true));
+        let clock = |s: &Sensor| contains(&s.name, "Average") && !contains(&s.name, "Effective") && s.value > 0.0;
+        let clock = sensors.first("Clock", clock).or_else(|| sensors.highest("Clock"));
+        let watts = sensors.first("Power", |s| contains(&s.name, "Package") && s.value > 0.0);
+        Self {
+            model: name.or(device.map(|d| d.name.as_str())).unwrap_or("CPU").into(),
+            celsius: reading.has_cpu_temperature().then_some(reading.temperature),
+            load: load.map(|s| s.value),
+            megahertz: clock.map(|s| s.value),
+            watts: watts.or_else(|| sensors.highest("Power")).map(|s| s.value),
+            load_identifier: load.map(|s| s.identifier.clone()),
+        }
+    }
+
+    pub fn gpu(reading: &Reading) -> Self {
+        let device = reading.devices.iter().find(|d| d.is_gpu());
+        let sensors = Sensors(device.map_or(&[], |d| &d.sensors));
+        let load = sensors.first("Load", |s| contains(&s.name, "Core")).or_else(|| sensors.first("Load", |_| true));
+        let clock = sensors.first("Clock", |s| contains(&s.name, "Core") && s.value > 0.0);
+        Self {
+            model: device.map_or("GPU", |d| &d.name).into(),
+            celsius: device.and_then(|d| d.max_temperature()),
+            load: load.map(|s| s.value),
+            megahertz: clock.or_else(|| sensors.highest("Clock")).map(|s| s.value),
+            watts: sensors.first("Power", |s| s.value > 0.0).map(|s| s.value),
+            load_identifier: load.map(|s| s.identifier.clone()),
+        }
+    }
+}
+
+struct Sensors<'a>(&'a [Sensor]);
+
+impl<'a> Sensors<'a> {
+    fn first(&self, kind: &str, fits: impl Fn(&Sensor) -> bool) -> Option<&'a Sensor> {
+        self.0.iter().find(|s| s.kind == kind && fits(s))
+    }
+
+    /// The first of the highest values above zero.
+    fn highest(&self, kind: &str) -> Option<&'a Sensor> {
+        let sensors = self.0.iter().filter(|s| s.kind == kind && s.value > 0.0);
+        sensors.reduce(|best, s| if s.value > best.value { s } else { best })
     }
 }
 
