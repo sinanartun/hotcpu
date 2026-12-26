@@ -47,6 +47,12 @@ DiskInfoToolkit asks for and then throws away.
 HotCPU starts `hotcpu-sensors.exe cpu memory storage network battery` next to the one for the
 graphics cards when it was built. When it keeps failing, HotCPU reads these parts with
 LibreHardwareMonitor again until its next start.
+This runs the app's own code with and without the process, ends the process, and looks whether
+the CPU temperature comes back (Administrator, about three minutes, with HotCPU closed):
+
+```powershell
+& $compare service
+```
 
 Not taken over from DiskInfoToolkit, because none of it could be tried: disks inside a RAID
 (CSMI, MegaRAID, JMicron and Realtek docks), Silicon Image controllers, two-disk ASM1352R

@@ -22,6 +22,8 @@ internal static class Program
             case [TodayArg, ..]:
                 SensorComparison.RunToday(args[1..]);
                 return 0;
+            case ["service"]:
+                return ServiceCheck.Run();
             case ["baseline", var file]:
                 return SensorComparison.WriteBaseline(file);
             case ["widgets", var file]:
@@ -31,7 +33,7 @@ internal static class Program
                 SaveTrialSettings();
                 return 0;
             default:
-                Console.Error.WriteLine("sensors <hotcpu-sensors.exe> <cpu, memory, gpu, storage, network, battery> | baseline <file.json> | widgets <file.png>");
+                Console.Error.WriteLine("sensors <hotcpu-sensors.exe> <cpu, memory, gpu, storage, network, battery> | service | baseline <file.json> | widgets <file.png>");
                 return 1;
         }
     }
