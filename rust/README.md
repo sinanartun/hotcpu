@@ -93,7 +93,8 @@ cargo test -p hotcpu-core
 ```
 
 This gives both programs the same 1,500 made-up settings files, numbers, languages and readings.
-It reads no hardware and changes no settings:
+It reads no hardware and changes no settings. The numbers follow Windows; on Linux .NET has other
+data, so a few rare regions such as km-KH differ there:
 
 ```powershell
 cargo build --release -p hotcpu-core --examples

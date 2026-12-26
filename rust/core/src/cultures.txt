@@ -1,15 +1,16 @@
-# How cultures write numbers in .NET: decimal sign, thousands sign, minus sign, digits per group.
-# A region that is not here writes them like its language; the rest is like en-US.
-. , - 3 | ak am asa bem bez bgc bho bm bo ce ceb cgg chr csw cy dav doi ebu ee en es-419 es-BR es-BZ es-CU es-DO es-GT es-HN es-MX es-NI es-PA es-PE es-PR es-SV es-US fil ga gd guz gv ha haw ig ii ja jmc kam kde ki kln km kn ko kok ks-Deva ksb kw lag lg lkt luo luy mai mas mer mg mgo mi mn mni ms mt my naq nd nus nyn om pcm qu raj rof rwk saq sat sbp sd-Deva si sn so sw syr ta-MY ta-SG teo th ti to ug vai vun xog yi yo yue za zh zu
-, . - 3 | ast az bs ca da de dsb el en-AT en-BE en-DE en-DK en-ID en-NL en-SI es fr-LU fr-MA fur fy gl hsb ia id is it jgo jv kgp kkj kl ku lb lij ln lo lu mgh mk ms-BN ms-ID mua nds nl nnh pt qu-BO rn ro rw sc seh sg sr su sw-CD tr vi vmw wo yrl
-, \u{a0} - 3 | af agq bas be bg blo br cs cv de-AT dua dyo en-FI en-SE eo es-CR ewo ff fr-CA hu hy ie ka kab kea kk ksf ky lv nmg oc os pl prg pt-AO pt-CH pt-CV pt-GQ pt-GW pt-LU pt-MO pt-MZ pt-PT pt-ST pt-TL ru sah shi sk smn sq szl tg tk tt tzm uk uz yav zgh
+# How cultures write numbers in .NET on Windows 11: decimal sign, thousands sign, minus sign, digits per
+# group. A region that is not here writes them like its language; the rest is like en-US.
+. , - 3 | ak am asa bem bez bgc bho bm bo ce ceb cgg chr csw cy dav doi ebu ee en es-419 es-BR es-BZ es-CU es-DO es-GT es-HN es-MX es-NI es-PA es-PE es-PR es-SV es-US fil ga gd guz gv ha haw ig ii ja jmc kam kde ki kln kn ko kok ks-Deva ksb kw lag lg lkt luo luy mai mas mer mg mgo mi mn mni ms mt my naq nd nds nus nyn oc om pcm prg qu raj rof rwk saq sat sbp sd-Deva si sn so sw syr ta-MY ta-SG teo th ti to ug vai vun xog yi yo yue za zh zu
+, . - 3 | ast az bs ca da de dsb el en-AT en-BE en-DE en-DK en-ID en-NL en-SI es fr-LU fr-MA fur fy gl hsb ia id is it jgo jv kgp kkj kl km ku lb lij ln lo lu mgh mk ms-BN ms-ID mua nl nnh pt qu-BO rn ro rw sc seh sg sr su sw-CD tr vi vmw wo yrl
+, \u{a0} - 3 | af agq bas be bg blo br cs cv de-AT dua dyo en-FI en-SE en-ZA eo es-CR ewo ff fr-CA hu hy ie ka kab kea kk ksf ky lv nmg nr os pl pt-AO pt-CH pt-CV pt-GQ pt-GW pt-LU pt-MO pt-MZ pt-PT pt-ST pt-TL ru sah shi sk smn sq ss st szl tg tk ts tt tzm uk uz ve yav zgh
 . , - 3,2 | as bn brx ccp dz en-IN gu hi kxv ml mr ne or pa sa ta te xnr
+, , - 3 | mn-Mong-MN
 , \u{202f} - 3 | fr vec
 \u{66b} \u{66c} \u{61c}- 3 | ar sd
 , \u{a0} \u{2212} 3 | et fi ksh lt nb nn no se sv
 \u{66b} \u{66c} \u{200e}-\u{200e} 3 | ks lrc mzn pa-Arab ps ur-IN uz-Arab
 . \u{2e41} - 3 | ff-Adlm
-. \u{a0} - 3 | dje khq mfe ses twq xh
+. \u{a0} - 3 | dje khq mfe nso ses tn twq xh
 , . \u{2212} 3 | eu fo hr sl
 . , \u{200e}- 3 | ar-AE ar-EH he ur
 . \u{2019} \u{2212} 3 | gsw rm
