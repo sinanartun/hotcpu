@@ -129,7 +129,9 @@ internal static class SensorComparison
         rows.AddRange(hardware.Sensors.Select(s => new
         {
             Hardware = hardware.Name, HardwareType = hardware.HardwareType.ToString(),
-            Id = s.Identifier.ToString(), s.Name, Type = s.SensorType.ToString(), s.Value,
+            Id = s.Identifier.ToString(), s.Name, Type = s.SensorType.ToString(),
+            // JSON has no NaN or infinity, and they mean "no value".
+            Value = s.Value is float v && float.IsFinite(v) ? v : (float?)null,
         }));
         foreach (var sub in hardware.SubHardware) Collect(sub, rows);
     }
