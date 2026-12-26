@@ -18,13 +18,26 @@ HotCPU reads the graphics cards through `hotcpu-sensors.exe gpu` when that was b
 ```powershell
 cargo build --release
 dotnet build compare -c Release
-& "compare\bin\Release\net10.0-windows10.0.19041.0\win-x64\HotCPU.RustCompare.exe" gpu target\release\hotcpu-sensors.exe
+$compare = "compare\bin\Release\net10.0-windows10.0.19041.0\win-x64\HotCPU.RustCompare.exe"
+& $compare sensors target\release\hotcpu-sensors.exe gpu
 ```
 
 On purpose different from LibreHardwareMonitor 0.9.6: fans are only read, never controlled; the
 Intel Arc structures follow Intel's own header, so memory temperature, voltage and bandwidth
 come from the right place; NVIDIA cards whose subsystem number starts with a zero also get
 Windows' engine loads.
+
+## Stage 2: processor, memory, network, battery
+
+The same comparison, with other parts. The processor needs PawnIO and Administrator:
+
+```powershell
+& $compare sensors target\release\hotcpu-sensors.exe cpu memory network battery
+```
+
+On purpose different from LibreHardwareMonitor 0.9.6: without PawnIO a processor has only its
+load, not a list of zeros; a connection without a speed has a utilization of 0, not "not a
+number"; a battery that was changed is found again.
 
 ## Stage 0 trials
 
@@ -37,7 +50,7 @@ dotnet build compare -c Release
 $compare = "compare\bin\Release\net10.0-windows10.0.19041.0\win-x64\HotCPU.RustCompare.exe"
 
 # 1. CPU temperature and power, next to LibreHardwareMonitor's (Administrator)
-& $compare sensors target\release\hotcpu-sensors.exe
+& $compare sensors target\release\hotcpu-sensors.exe cpu
 
 # 2. The memory widget in 29 languages, by both programs, and a search for missing letters
 & $compare widgets csharp.png

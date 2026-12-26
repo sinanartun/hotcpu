@@ -41,6 +41,29 @@ pub fn amd_ccd_base(model: u32) -> Option<u32> {
     }
 }
 
+/// Where the core's and the SoC's voltage are, after the start of the voltage registers.
+pub fn amd_voltage_planes(model: u32) -> (u32, u32) {
+    match model {
+        0x31 => (0x14, 0x10),
+        0x71 | 0x21 | 0x61 | 0x44 => (0x10, 0xC),
+        _ => (0xC, 0x10),
+    }
+}
+
+/// Volts from a voltage number, of which only the lowest eight bits count.
+pub fn amd_voltage(raw: u32) -> f32 {
+    (1.55 - 0.00625 * f64::from(raw & 0xFF)) as f32
+}
+
+/// Times 100 MHz, from the register that describes a performance state.
+pub fn amd_multiplier(family: u32, raw: u32) -> f64 {
+    if family == 0x1A {
+        f64::from((raw & 0xFFF) * 5) / 100.0
+    } else {
+        2.0 * f64::from(raw & 0xFF) / f64::from((raw >> 8) & 0x3F)
+    }
+}
+
 /// IA32_THERM_STATUS or IA32_PACKAGE_THERM_STATUS: °C, or None when the reading is not valid.
 pub fn intel_temperature(raw: u32, tj_max: f32) -> Option<f32> {
     (raw & 0x8000_0000 != 0).then_some(tj_max - ((raw & 0x007F_0000) >> 16) as f32)
@@ -83,8 +106,8 @@ mod tests {
 
     #[test]
     fn early_ryzens_have_an_offset() {
-        assert_eq!(amd_tctl_offset("AMD Ryzen 7 2700X Eight-Core Processor"), -10.0);
-        assert_eq!(amd_tctl_offset("AMD Ryzen 9 9950X 16-Core Processor"), 0.0);
+        assert_eq!(amd_tctl_offset("AMD Ryzen 7 2700X"), -10.0);
+        assert_eq!(amd_tctl_offset("AMD Ryzen 9 9950X"), 0.0);
     }
 
     #[test]
@@ -92,6 +115,13 @@ mod tests {
         assert_eq!(amd_ccd(0), None);
         assert_eq!(amd_ccd(2840), Some(50.0));
         assert_eq!(amd_ccd(0xFFF), None); // 206.9 °C
+    }
+
+    #[test]
+    fn amd_clock_and_voltage_numbers() {
+        assert_eq!(amd_multiplier(0x1A, 860), 43.0);
+        assert_eq!(amd_multiplier(0x19, 0x0AAF), 35.0);
+        assert_eq!(amd_voltage(0xFF20), 1.35);
     }
 
     #[test]

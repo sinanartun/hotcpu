@@ -7,6 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
 using System.Threading;
+using LibreHardwareMonitor.Hardware;
 
 namespace HotCPU
 {
@@ -23,7 +24,10 @@ namespace HotCPU
         [DllImport("kernel32.dll")]
         private static extern uint SetErrorMode(uint mode);
 
-        public static void Run()
+        public static void Run() => Run(TemperatureService.CreateForGpuWorker, TemperatureService.IsGpu);
+
+        /// <param name="create">Called once somebody is there to notice the end of this process.</param>
+        internal static void Run(Func<TemperatureService> create, Func<HardwareType, bool> wanted)
         {
             // A driver crash here is expected and handled by HotCPU: no dialog.
             SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
@@ -48,10 +52,10 @@ namespace HotCPU
             { IsBackground = true };
             reader.Start();
 
-            using var service = TemperatureService.CreateForGpuWorker();
+            using var service = create();
             foreach (var _ in requests.GetConsumingEnumerable())
             {
-                var hardware = service.ReadGpus().Select(h => new GpuHardwareData(
+                var hardware = service.ReadOnce(wanted).Select(h => new GpuHardwareData(
                     h.Name, h.Icon, h.Type,
                     h.Sensors
                         // JSON has no NaN or infinity, and they mean "no value".

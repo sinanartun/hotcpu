@@ -39,15 +39,23 @@ namespace HotCPU
 
         /// <param name="gpuProcess">Reads the GPUs outside this process. Without it they are read here.</param>
         public TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard = null, GpuSensorProcess? gpuProcess = null)
-            : this(settings, crashGuard, gpuProcess, gpuWorker: false)
+            : this(settings, crashGuard, gpuProcess, workerComputer: null)
         {
         }
 
         /// <summary>The service used inside the GPU worker process: opens and reads graphics cards only.</summary>
-        internal static TemperatureService CreateForGpuWorker() =>
-            new(new AppSettings(), null, null, gpuWorker: true);
+        internal static TemperatureService CreateForGpuWorker() => CreateForWorker(new Computer
+        {
+            IsGpuEnabled = true,
+            // LibreHardwareMonitor finds Intel graphics through the CPU.
+            IsCpuEnabled = System.Runtime.Intrinsics.X86.X86Base.IsSupported && IsIntelCpu(),
+        });
 
-        private TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard, GpuSensorProcess? gpuProcess, bool gpuWorker)
+        /// <summary>A service that only answers <see cref="ReadOnce"/>, for the hardware chosen in the computer.</summary>
+        internal static TemperatureService CreateForWorker(Computer computer) =>
+            new(new AppSettings(), null, null, computer);
+
+        private TemperatureService(AppSettings settings, HardwareCrashGuard? crashGuard, GpuSensorProcess? gpuProcess, Computer? workerComputer)
         {
             _settings = settings;
             _crashGuard = crashGuard;
@@ -57,18 +65,8 @@ namespace HotCPU
             _timer.Elapsed += OnTimerElapsed;
             _timer.AutoReset = false; // Prevent reentrancy
 
-            if (gpuWorker)
-            {
-                _computer = new Computer
-                {
-                    IsGpuEnabled = true,
-                    // LibreHardwareMonitor finds Intel graphics through the CPU.
-                    IsCpuEnabled = System.Runtime.Intrinsics.X86.X86Base.IsSupported && IsIntelCpu(),
-                };
-                return;
-            }
-
-            _computer = new Computer();
+            _computer = workerComputer ?? new Computer();
+            if (workerComputer != null) return;
             SelectHardware();
 
             // Initialize Performance Counters
@@ -132,8 +130,11 @@ namespace HotCPU
         /// <summary>Windows is shutting down: being ended during a poll is not a crash.</summary>
         public void PrepareForShutdown() => _crashGuard?.Disarm();
 
-        /// <summary>Reads the graphics cards once. Used by the GPU worker process.</summary>
-        internal List<HardwareTemps> ReadGpus()
+        internal static bool IsGpu(HardwareType type) =>
+            type is HardwareType.GpuAmd or HardwareType.GpuNvidia or HardwareType.GpuIntel;
+
+        /// <summary>Reads the wanted hardware once. Used by the worker process.</summary>
+        internal List<HardwareTemps> ReadOnce(Func<HardwareType, bool> wanted)
         {
             lock (_computerLock)
             {
@@ -142,8 +143,7 @@ namespace HotCPU
                 if (!_computerOpen) OpenComputer();
                 foreach (var hardware in _computer.Hardware)
                 {
-                    if (hardware.HardwareType is not (HardwareType.GpuAmd or HardwareType.GpuNvidia or HardwareType.GpuIntel))
-                        continue;
+                    if (!wanted(hardware.HardwareType)) continue;
                     var temps = ReadHardware(hardware);
                     if (temps != null) result.Add(temps);
                 }

@@ -8,14 +8,24 @@
 //! settings.json are saved with them.
 
 #[cfg(windows)]
+pub mod battery;
+#[cfg(windows)]
 pub mod cpu;
 pub mod cpuid;
 pub mod decode;
 #[cfg(windows)]
+mod device;
+#[cfg(windows)]
 mod dll;
 #[cfg(windows)]
 pub mod gpu;
+#[cfg(windows)]
+mod lock;
+#[cfg(windows)]
+pub mod memory;
 pub mod names;
+#[cfg(windows)]
+pub mod network;
 #[cfg(windows)]
 pub mod pawnio;
 pub mod sensors;
@@ -42,14 +52,4 @@ pub struct Sensor {
     pub kind: &'static str,
     pub unit: &'static str,
     pub id: String,
-}
-
-impl Sensor {
-    pub fn temperature(cpu_id: &str, index: usize, name: impl Into<String>, value: f32) -> Self {
-        Self { name: name.into(), value, kind: "Temperature", unit: "°C", id: format!("{cpu_id}/temperature/{index}") }
-    }
-
-    pub fn power(cpu_id: &str, index: usize, name: impl Into<String>, value: f32) -> Self {
-        Self { name: name.into(), value, kind: "Power", unit: "W", id: format!("{cpu_id}/power/{index}") }
-    }
 }

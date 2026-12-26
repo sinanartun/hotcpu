@@ -16,65 +16,14 @@ internal static class SensorComparison
         public readonly List<float> Lhm = [], Rust = [], Difference = [];
     }
 
-    public static int Run(string rustExe)
-    {
-        using var rust = Start(rustExe, "cpu");
-        var errors = rust.StandardError.ReadToEndAsync();
-
-        var computer = new Computer { IsCpuEnabled = true };
-        computer.Open();
-        var pairs = new SortedDictionary<string, Pair>(StringComparer.Ordinal);
-        try
-        {
-            for (int i = 0; i < Rounds; i++)
-            {
-                // Rust before and after LibreHardwareMonitor, never at the same time: a reading
-                // warms up the core it runs on, and the temperature moves in between.
-                var before = Ask(rust);
-                foreach (var hardware in computer.Hardware) hardware.Update();
-                var after = before == null ? null : Ask(rust);
-                if (after == null)
-                {
-                    Console.Error.WriteLine("The Rust process ended: " + errors.Result);
-                    return 1;
-                }
-                // The first power value has nothing to be measured against yet.
-                if (i > 0) Add(pairs, computer, before!, after);
-                Thread.Sleep(1000);
-            }
-        }
-        finally
-        {
-            computer.Close();
-            rust.StandardInput.Close();
-            rust.WaitForExit(5000);
-        }
-
-        Console.WriteLine($"{"identifier",-28} {"name",-24} {"LHM",8} {"Rust",8} {"mean diff",10} {"max diff",9}");
-        bool same = pairs.Values.Any(p => p.Difference.Count > 0);
-        foreach (var (id, p) in pairs)
-        {
-            if (p.Rust.Count == 0) continue; // Not read in Rust yet.
-            same &= p.Lhm.Count > 0;
-            string lhm = p.Lhm.Count > 0 ? $"{p.Lhm.Average():0.00}" : "none";
-            string difference = p.Difference.Count > 0
-                ? $"{p.Difference.Average():0.00}".PadLeft(10) + $"{p.Difference.Max(Math.Abs):0.00}".PadLeft(10) : "";
-            Console.WriteLine($"{id,-28} {p.Name,-24} {lhm,8} {p.Rust.Average(),8:0.00} {difference}");
-        }
-        Console.WriteLine();
-        Console.WriteLine("Only in LibreHardwareMonitor: " + string.Join(", ",
-            pairs.Where(p => p.Value.Rust.Count == 0).Select(p => $"{p.Key} ({p.Value.Name})")));
-        return same ? 0 : 1;
-    }
-
     /// <summary>
-    /// Both graphics card processes, side by side: today's (this program can be it too) and
-    /// the Rust one. HotCPU must not notice which of them answers.
+    /// Reads some parts of the computer with both programs: today's (this program can be it too)
+    /// and the Rust one. HotCPU must not notice which of them answers.
     /// </summary>
-    public static int RunGpu(string rustExe)
+    public static int Run(string rustExe, string[] parts)
     {
-        using var today = Start(Environment.ProcessPath!, Program.GpuWorkerArg);
-        using var rust = Start(rustExe, "gpu");
+        using var today = Start(Environment.ProcessPath!, [Program.TodayArg, .. parts]);
+        using var rust = Start(rustExe, parts);
         var errors = rust.StandardError.ReadToEndAsync();
         var values = new Dictionary<(string Id, string Name), Pair>();
         bool same = true;
@@ -82,7 +31,8 @@ internal static class SensorComparison
         {
             for (int i = 0; i < Rounds; i++)
             {
-                // In turns, like above.
+                // Rust before and after today's, never at the same time: a reading warms up the
+                // core it runs on, and the values move in between.
                 var before = Ask(rust);
                 var expected = Ask(today);
                 var after = before == null ? null : Ask(rust);
@@ -95,7 +45,7 @@ internal static class SensorComparison
                 if (i > 0)
                 {
                     same &= SameSensors(expected, after);
-                    AddGpu(values, expected, before!, after);
+                    Add(values, expected, before!, after);
                 }
                 Thread.Sleep(1000);
             }
@@ -117,7 +67,7 @@ internal static class SensorComparison
             Console.WriteLine($"{id,-34} {name,-30} {Mean(p.Lhm),10} {Mean(p.Rust),10} {difference}");
         }
         Console.WriteLine();
-        Console.WriteLine(same ? "Same cards and sensors, in the same order." : "The cards or sensors differ, see above.");
+        Console.WriteLine(same ? "Same devices and sensors, in the same order." : "The devices or sensors differ, see above.");
         return same ? 0 : 1;
     }
 
@@ -138,7 +88,7 @@ internal static class SensorComparison
         return false;
     }
 
-    private static void AddGpu(
+    private static void Add(
         Dictionary<(string Id, string Name), Pair> values,
         List<GpuHardwareData> expected, List<GpuHardwareData> before, List<GpuHardwareData> after)
     {
@@ -154,14 +104,17 @@ internal static class SensorComparison
             if (!values.TryGetValue(key, out var pair)) values[key] = pair = new Pair();
             if (today.TryGetValue(key, out float lhm)) pair.Lhm.Add(lhm);
             if (!first.TryGetValue(key, out float one) || !second.TryGetValue(key, out float two)) continue;
-            // An engine's load is an average since the last reading. "before" covers a second, like today's.
-            float value = key.Item2.StartsWith("D3D ") && key.Item1.Contains("/load/") ? one : (one + two) / 2;
+            // These are averages since the last reading. "before" covers a second, like today's.
+            bool average = key.Item2.StartsWith("D3D ") || !key.Item1.StartsWith("/gpu") &&
+                key.Item1.Split('/') is var id && (id.Contains("load") || id.Contains("power") || id.Contains("throughput")
+                    || key.Item2.Contains("Effective"));
+            float value = average ? one : (one + two) / 2;
             pair.Rust.Add(value);
             if (today.ContainsKey(key)) pair.Difference.Add(value - lhm);
         }
     }
 
-    private static Process Start(string exe, string argument) => Process.Start(new ProcessStartInfo(exe, argument)
+    private static Process Start(string exe, string[] arguments) => Process.Start(new ProcessStartInfo(exe, arguments)
     {
         UseShellExecute = false,
         RedirectStandardInput = true,
@@ -178,35 +131,20 @@ internal static class SensorComparison
         return line == null ? null : JsonSerializer.Deserialize<List<GpuHardwareData>>(line)!;
     }
 
-    private static void Add(
-        SortedDictionary<string, Pair> pairs, Computer computer, List<GpuHardwareData> before, List<GpuHardwareData> after)
+    /// <summary>Today's reading of some parts, as a process that answers like the Rust one.</summary>
+    public static void RunToday(string[] parts)
     {
-        var later = after.SelectMany(h => h.Sensors).ToDictionary(s => s.Id, s => s.Value);
-        var values = new Dictionary<string, float>();
-        foreach (var sensor in computer.Hardware.SelectMany(h => h.Sensors))
+        if (parts is ["gpu"])
         {
-            if (sensor.Value is not float reading) continue;
-            string id = sensor.Identifier.ToString();
-            values[id] = reading;
-            var pair = Get(id, sensor.Name);
-            pair.Lhm.Add(reading);
+            GpuSensorWorker.Run();
+            return;
         }
-        foreach (var sensor in before.SelectMany(h => h.Sensors))
+        GpuSensorWorker.Run(() => TemperatureService.CreateForWorker(new Computer
         {
-            if (!later.TryGetValue(sensor.Id, out float second)) continue;
-            // Power is an average since the last reading; the one before covers the same second.
-            float value = sensor.Type == "Power" ? sensor.Value : (sensor.Value + second) / 2;
-            var pair = Get(sensor.Id, sensor.Name);
-            if (pair.Name != sensor.Name) pair.Name = $"{pair.Name} / {sensor.Name}"; // Names must match too.
-            pair.Rust.Add(value);
-            if (values.TryGetValue(sensor.Id, out float lhm)) pair.Difference.Add(value - lhm);
-        }
-
-        Pair Get(string id, string name)
-        {
-            if (!pairs.TryGetValue(id, out var pair)) pairs[id] = pair = new Pair { Name = name };
-            return pair;
-        }
+            IsCpuEnabled = parts.Contains("cpu"), IsMemoryEnabled = parts.Contains("memory"),
+            IsStorageEnabled = parts.Contains("storage"), IsNetworkEnabled = parts.Contains("network"),
+            IsBatteryEnabled = parts.Contains("battery"),
+        }), _ => true);
     }
 
     /// <summary>Every sensor of this PC, as the list that the later stages have to reach.</summary>

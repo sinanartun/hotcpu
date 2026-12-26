@@ -5,8 +5,6 @@
 //! Talks to the PawnIO driver, which the user installs separately. It only runs modules that
 //! PawnIO's author has signed; the ones used here are in `modules/`.
 
-use std::ffi::c_void;
-
 use windows::Win32::Foundation::{CloseHandle, HANDLE};
 use windows::Win32::Storage::FileSystem::{
     CreateFileW, FILE_ATTRIBUTE_NORMAL, FILE_SHARE_READ, FILE_SHARE_WRITE, OPEN_EXISTING,
@@ -52,27 +50,37 @@ impl Module {
         }
     }
 
-    /// Runs a function of the module that takes one number and returns one.
-    fn call(&self, function: &str, input: u64) -> Result<u64> {
-        let mut request = [0u8; NAME_LENGTH + 8];
+    /// Runs a function of the module. What it does not fill in of the output stays as it is.
+    pub fn run(&self, function: &str, input: &[u64], output: &mut [u64]) -> Result<()> {
+        let mut request = vec![0u8; NAME_LENGTH];
         request[..function.len()].copy_from_slice(function.as_bytes());
-        request[NAME_LENGTH..].copy_from_slice(&input.to_le_bytes());
-        let mut output = 0u64;
-        let mut read = 0u32;
+        request.extend(input.iter().flat_map(|number| number.to_le_bytes()));
+        let mut returned = 0;
         // SAFETY: both buffers outlive the call and their sizes are the ones passed.
         unsafe {
             DeviceIoControl(
                 self.0,
                 EXECUTE,
-                Some(request.as_ptr().cast::<c_void>()),
+                Some(request.as_ptr().cast()),
                 request.len() as u32,
-                Some((&raw mut output).cast()),
-                8,
-                Some(&mut read),
+                Some(output.as_mut_ptr().cast()),
+                size_of_val(output) as u32,
+                Some(&mut returned),
                 None,
-            )?;
+            )
         }
-        Ok(output)
+    }
+
+    fn call(&self, function: &str, input: u64) -> Result<u64> {
+        let mut output = [0];
+        self.run(function, &[input], &mut output)?;
+        Ok(output[0])
+    }
+
+    /// A register that this processor does not have, or that PawnIO does not allow, counts as
+    /// zero, like in LibreHardwareMonitor.
+    pub fn msr_or_zero(&self, register: u32) -> u64 {
+        self.msr(register).unwrap_or(0)
     }
 
     pub fn msr(&self, register: u32) -> Result<u64> {

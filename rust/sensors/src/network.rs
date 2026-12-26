@@ -1,0 +1,219 @@
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+// If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
+// Ported from LibreHardwareMonitor 0.9.6 (Hardware/Network).
+
+//! Traffic of each network connection.
+
+use std::ffi::c_void;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Instant;
+
+use windows::Win32::Foundation::{ERROR_BUFFER_OVERFLOW, ERROR_SUCCESS, HANDLE};
+use windows::Win32::NetworkManagement::IpHelper::{
+    GAA_FLAG_INCLUDE_ALL_INTERFACES, GAA_FLAG_SKIP_ANYCAST, GAA_FLAG_SKIP_DNS_SERVER, GAA_FLAG_SKIP_MULTICAST,
+    GAA_FLAG_SKIP_UNICAST, GetAdaptersAddresses, GetIfEntry2, IF_TYPE_OTHER, IF_TYPE_SOFTWARE_LOOPBACK, IF_TYPE_TUNNEL,
+    IP_ADAPTER_ADDRESSES_LH, MIB_IF_ROW2, MIB_IPINTERFACE_ROW, MIB_NOTIFICATION_TYPE, NotifyIpInterfaceChange,
+};
+use windows::Win32::Networking::WinSock::AF_UNSPEC;
+
+use crate::sensors::{Key, Kind, SensorList, escape};
+use crate::{Hardware, names};
+
+const ICON: &str = "🌐";
+
+/// Set by Windows when a connection appears, disappears or changes.
+static CHANGED: AtomicBool = AtomicBool::new(false);
+
+unsafe extern "system" fn on_change(_: *const c_void, _: *const MIB_IPINTERFACE_ROW, _: MIB_NOTIFICATION_TYPE) {
+    CHANGED.store(true, Ordering::Relaxed);
+}
+
+#[derive(Clone, Copy)]
+struct Counters {
+    sent: u64,
+    received: u64,
+    at: Instant,
+}
+
+struct Adapter {
+    /// Its GUID, in braces.
+    id: String,
+    name: String,
+    index: u32,
+}
+
+struct Connection {
+    adapter: Adapter,
+    last: Counters,
+    sensors: SensorList,
+    uploaded: Key,
+    downloaded: Key,
+    upload_speed: Key,
+    download_speed: Key,
+    utilization: Key,
+}
+
+pub struct Network {
+    connections: Vec<Connection>,
+    /// Whether Windows tells about changes. Otherwise the connections are listed every time.
+    notified: bool,
+}
+
+impl Network {
+    pub fn open() -> Self {
+        let mut handle = HANDLE::default();
+        // SAFETY: the callback only sets a flag. It stays registered until the process ends.
+        let result = unsafe { NotifyIpInterfaceChange(AF_UNSPEC, Some(on_change), None, 0, &mut handle) };
+        let mut network = Self { connections: Vec::new(), notified: result == ERROR_SUCCESS };
+        network.refresh();
+        network
+    }
+
+    pub fn read(&mut self) -> Vec<Hardware> {
+        if CHANGED.swap(false, Ordering::Relaxed) || !self.notified {
+            self.refresh();
+        }
+        self.connections
+            .iter_mut()
+            .map(|connection| {
+                connection.update();
+                connection.sensors.hardware(ICON, "Network")
+            })
+            .collect()
+    }
+
+    /// New connections go to the end, the ones that are already shown keep their place.
+    fn refresh(&mut self) {
+        let Some(mut adapters) = adapters() else { return };
+        adapters.sort_by(|a, b| names::compare(&a.name, &b.name));
+        self.connections.retain_mut(|connection| match adapters.iter().position(|a| a.id == connection.adapter.id) {
+            Some(place) => {
+                connection.adapter.index = adapters.remove(place).index;
+                true
+            }
+            None => false,
+        });
+        self.connections.extend(adapters.into_iter().map(Connection::new));
+    }
+}
+
+impl Connection {
+    fn new(adapter: Adapter) -> Self {
+        let mut sensors = SensorList::new(&adapter.name, format!("/nic/{}", escape(&adapter.id)));
+        let uploaded = sensors.add("Data Uploaded", 2, Kind::Data);
+        let downloaded = sensors.add("Data Downloaded", 3, Kind::Data);
+        let upload_speed = sensors.add("Upload Speed", 7, Kind::Throughput);
+        let download_speed = sensors.add("Download Speed", 8, Kind::Throughput);
+        let utilization = sensors.add("Network Utilization", 1, Kind::Load);
+        let last = match counters(adapter.index) {
+            Some((counters, _)) => counters,
+            None => Counters { sent: 0, received: 0, at: Instant::now() },
+        };
+        Self { adapter, last, sensors, uploaded, downloaded, upload_speed, download_speed, utilization }
+    }
+
+    fn update(&mut self) {
+        const GIGABYTE: f64 = (1024 * 1024 * 1024) as f64;
+        let Some((now, bits_per_second)) = counters(self.adapter.index) else { return };
+        let seconds = (now.at - self.last.at).as_secs_f64();
+        let (sent, received) = traffic(self.last, now);
+
+        self.sensors.set(self.uploaded, (now.sent as f64 / GIGABYTE) as f32);
+        self.sensors.set(self.downloaded, (now.received as f64 / GIGABYTE) as f32);
+        self.sensors.set(self.upload_speed, (sent as f64 / seconds) as f32);
+        self.sensors.set(self.download_speed, (received as f64 / seconds) as f32);
+        self.sensors.set(self.utilization, utilization((sent + received) as f64 / seconds, bits_per_second));
+        self.last = now;
+    }
+}
+
+/// Bytes sent and received since the last reading. The counters start again at zero after
+/// sleep, for example.
+fn traffic(last: Counters, now: Counters) -> (u64, u64) {
+    if now.sent < last.sent || now.received < last.received {
+        (now.sent, now.received)
+    } else {
+        (now.sent - last.sent, now.received - last.received)
+    }
+}
+
+/// Percent of the link's speed. A connection without a cable has none, or an "unknown" one.
+fn utilization(bytes_per_second: f64, bits_per_second: u64) -> f32 {
+    if bits_per_second == 0 || bits_per_second == u64::MAX {
+        return 0.0;
+    }
+    (bytes_per_second * 8.0 / bits_per_second as f64 * 100.0).min(100.0) as f32
+}
+
+/// The counters of an interface and its speed in bits per second.
+fn counters(index: u32) -> Option<(Counters, u64)> {
+    let mut row = MIB_IF_ROW2 { InterfaceIndex: index, ..Default::default() };
+    // SAFETY: the row says which interface is meant, the rest is filled in.
+    let result = unsafe { GetIfEntry2(&mut row) };
+    let counters = Counters { sent: row.OutOctets, received: row.InOctets, at: Instant::now() };
+    (result == ERROR_SUCCESS).then_some((counters, row.ReceiveLinkSpeed))
+}
+
+/// All interfaces except loopback, tunnels and those of an unknown kind.
+fn adapters() -> Option<Vec<Adapter>> {
+    // Everything but the names is skipped.
+    let flags = GAA_FLAG_INCLUDE_ALL_INTERFACES
+        | GAA_FLAG_SKIP_UNICAST
+        | GAA_FLAG_SKIP_ANYCAST
+        | GAA_FLAG_SKIP_MULTICAST
+        | GAA_FLAG_SKIP_DNS_SERVER;
+    let mut size = 32 * 1024u32;
+    // The list can grow between two calls.
+    for _ in 0..5 {
+        let mut buffer = vec![0u64; size.div_ceil(8) as usize]; // u64 for the alignment.
+        let first = buffer.as_mut_ptr().cast::<IP_ADAPTER_ADDRESSES_LH>();
+        // SAFETY: the buffer is as large as `size` says.
+        let result = unsafe { GetAdaptersAddresses(AF_UNSPEC.0.into(), flags, None, Some(first), &mut size) };
+        if result == ERROR_BUFFER_OVERFLOW.0 {
+            continue;
+        }
+        if result != ERROR_SUCCESS.0 {
+            return None;
+        }
+        let mut found = Vec::new();
+        let mut next = first.cast_const();
+        // SAFETY: Windows filled a linked list whose nodes and texts all lie in the buffer.
+        while let Some(adapter) = unsafe { next.as_ref() } {
+            next = adapter.Next;
+            if [IF_TYPE_SOFTWARE_LOOPBACK, IF_TYPE_TUNNEL, IF_TYPE_OTHER].contains(&adapter.IfType) {
+                continue;
+            }
+            // SAFETY: as above; every field of the union is a plain number.
+            unsafe {
+                found.push(Adapter {
+                    id: adapter.AdapterName.to_string().unwrap_or_default(),
+                    name: String::from_utf16_lossy(adapter.FriendlyName.as_wide()),
+                    index: adapter.Anonymous1.Anonymous.IfIndex,
+                });
+            }
+        }
+        return Some(found);
+    }
+    None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn counters_may_start_again() {
+        let at = Instant::now();
+        let last = Counters { sent: 100, received: 1000, at };
+        assert_eq!(traffic(last, Counters { sent: 150, received: 1000, at }), (50, 0));
+        assert_eq!(traffic(last, Counters { sent: 10, received: 2000, at }), (10, 2000));
+    }
+
+    #[test]
+    fn a_connection_without_speed_is_idle() {
+        assert_eq!(utilization(0.0, 0), 0.0);
+        assert_eq!(utilization(0.0, u64::MAX), 0.0);
+        assert_eq!(utilization(12_500_000.0, 1_000_000_000), 10.0);
+        assert_eq!(utilization(f64::INFINITY, 1_000_000_000), 100.0);
+    }
+}

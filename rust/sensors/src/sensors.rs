@@ -19,6 +19,11 @@ pub enum Kind {
     Factor,
     SmallData,
     Throughput,
+    Data,
+    Energy,
+    Level,
+    TimeSpan,
+    Timing,
 }
 
 impl Kind {
@@ -35,6 +40,11 @@ impl Kind {
             Self::Factor => "Factor",
             Self::SmallData => "SmallData",
             Self::Throughput => "Throughput",
+            Self::Data => "Data",
+            Self::Energy => "Energy",
+            Self::Level => "Level",
+            Self::TimeSpan => "TimeSpan",
+            Self::Timing => "Timing",
         }
     }
 
@@ -45,11 +55,15 @@ impl Kind {
             Self::Power => "W",
             Self::Clock => "MHz",
             Self::Temperature => "°C",
-            Self::Load | Self::Control => "%",
+            Self::Load | Self::Control | Self::Level => "%",
             Self::Fan => "RPM",
             Self::Factor => "x",
             Self::SmallData => "MB",
             Self::Throughput => "B/s",
+            Self::Data => "GB",
+            Self::Energy => "mWh",
+            Self::TimeSpan => "s",
+            Self::Timing => "",
         }
     }
 
@@ -102,6 +116,11 @@ impl SensorList {
             value: None,
         });
         Key(self.entries.len() - 1)
+    }
+
+    /// For a sensor whose name says what is happening now. Its identifier stays.
+    pub fn rename(&mut self, key: Key, name: &str) {
+        self.entries[key.0].name = names::clean_sensor(name, &self.device);
     }
 
     pub fn show(&mut self, key: Key) {

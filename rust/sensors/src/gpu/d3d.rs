@@ -10,38 +10,19 @@ use std::ffi::c_void;
 use std::time::Instant;
 
 use windows::Wdk::Graphics::Direct3D::*;
-use windows::Win32::Devices::DeviceAndDriverInstallation::{
-    CM_GET_DEVICE_INTERFACE_LIST_PRESENT, CM_Get_Device_Interface_List_SizeW, CM_Get_Device_Interface_ListW, CR_SUCCESS,
-};
 use windows::Win32::Devices::Display::GUID_DISPLAY_DEVICE_ARRIVAL;
 use windows::Win32::System::Registry::{HKEY_LOCAL_MACHINE, RRF_RT_REG_SZ, RegGetValueW};
 use windows::core::{HSTRING, PCWSTR};
 
+use crate::device::interfaces;
 use crate::names;
 use crate::sensors::{Key, Kind, SensorList};
 
 pub const MEGABYTE: f32 = 1024.0 * 1024.0;
 
-/// Interface names of the graphics cards that are present, such as
-/// `\\?\PCI#VEN_1002&DEV_731F&SUBSYS_57051682&REV_C4#6&e539058&0&00000019#{1ca05180-...}`.
+/// Interface names of the graphics cards that are present.
 pub fn devices() -> Vec<String> {
-    let mut size = 0;
-    // SAFETY: the buffer has the size that Windows asked for.
-    let list = unsafe {
-        let present = CM_GET_DEVICE_INTERFACE_LIST_PRESENT;
-        if CM_Get_Device_Interface_List_SizeW(&mut size, &GUID_DISPLAY_DEVICE_ARRIVAL, PCWSTR::null(), present)
-            != CR_SUCCESS
-        {
-            return Vec::new();
-        }
-        let mut list = vec![0u16; size as usize];
-        if CM_Get_Device_Interface_ListW(&GUID_DISPLAY_DEVICE_ARRIVAL, PCWSTR::null(), &mut list, present) != CR_SUCCESS
-        {
-            return Vec::new();
-        }
-        list
-    };
-    list.split(|&c| c == 0).filter(|name| !name.is_empty()).map(String::from_utf16_lossy).collect()
+    interfaces(&GUID_DISPLAY_DEVICE_ARRIVAL)
 }
 
 /// The device instance path in an interface name: `PCI\VEN_1002&DEV_731F&...\6&e539058&0&00000019`.
