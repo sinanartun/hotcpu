@@ -52,6 +52,17 @@ impl Report {
     }
 }
 
+/// Whether it arrived.
+#[cfg(windows)]
+pub fn send(report: &Report) -> Result<bool, Problem> {
+    let status = crate::http::post_json(URL, &report.to_json())?.status;
+    let arrived = (200..300).contains(&status);
+    if !arrived {
+        log::info("Report", &format!("The server refused an error report: HTTP {status}"));
+    }
+    Ok(arrived)
+}
+
 /// What a report says about the PC, and the names that must not be in it.
 #[derive(Clone, Debug, Default)]
 pub struct About {

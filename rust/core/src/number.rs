@@ -208,10 +208,10 @@ mod tests {
             assert_eq!((c.fixed(value, 1).as_str(), c.custom(value, 1, 1).as_str()), (fixed, custom), "{value}");
         }
         assert_eq!(c.custom(99.95f32, 1, 1), "100.0");
-        assert_eq!(c.custom(1234567.85f32, 1, 1), "1234568.0");
+        assert_eq!(c.custom(1_234_567.9f32, 1, 1), "1234568.0");
         assert_eq!(
-            (c.custom(3.0, 0, 1), c.custom(3.14, 0, 3), c.custom(120.0, 0, 0)),
-            ("3".into(), "3.14".into(), "120".into())
+            (c.custom(3.0, 0, 1), c.custom(3.25, 0, 3), c.custom(120.0, 0, 0)),
+            ("3".into(), "3.25".into(), "120".into())
         );
     }
 }

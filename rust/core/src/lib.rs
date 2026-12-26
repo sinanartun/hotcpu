@@ -3,19 +3,25 @@
 
 pub mod alerts;
 pub mod backup;
+pub mod driver;
 pub mod errors;
 pub mod folders;
 pub mod hotkey;
+#[cfg(windows)]
+pub mod http;
 pub mod log;
 pub mod number;
 pub mod power;
 pub mod reading;
 pub mod sensor_log;
 pub mod settings;
+#[cfg(windows)]
+pub mod startup;
 pub mod temperature;
 #[cfg(test)]
 mod testing;
 pub mod text;
 pub mod texts;
 pub mod time;
+pub mod update;
 pub mod widgets;
