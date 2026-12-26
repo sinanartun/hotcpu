@@ -1,0 +1,195 @@
+//! Answers the questions that `HotCPU.RustCompare core` asks the C# program too.
+//! Usage: same_as_csharp <questions.json> <answers.json>
+
+use std::path::Path;
+use std::time::Duration;
+
+use hotcpu_core::alerts::AlertMonitor;
+use hotcpu_core::backup;
+use hotcpu_core::number::Culture;
+use hotcpu_core::power::{self, PowerTracker};
+use hotcpu_core::reading::{CpuStatus, Device, Reading, Sensor};
+use hotcpu_core::sensor_log::SensorLog;
+use hotcpu_core::settings::Settings;
+use hotcpu_core::temperature::Unit;
+use hotcpu_core::texts::Texts;
+use hotcpu_core::time::Utc;
+use serde::Deserialize;
+
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct Questions {
+    folder: String,
+    settings_files: Vec<String>,
+    cultures: Vec<String>,
+    full_cultures: Vec<String>,
+    keys: Vec<String>,
+    numbers: Vec<f64>,
+    readings: Vec<Moment>,
+    runs: Vec<Run>,
+}
+
+/// Settings with a sequence of readings.
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct Run {
+    settings: String,
+    connected: Vec<String>,
+    readings: Vec<usize>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct Moment {
+    seconds: u64,
+    temperature: f32,
+    status: usize,
+    devices: Vec<DeviceInput>,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "PascalCase")]
+struct DeviceInput {
+    name: String,
+    kind: String,
+    sensors: Vec<(String, f32, String, String, String)>,
+}
+
+impl Moment {
+    fn reading(&self) -> Reading {
+        let sensor = |(name, value, kind, unit, identifier): &(String, f32, String, String, String)| Sensor {
+            name: name.clone(),
+            value: *value,
+            kind: kind.clone(),
+            unit: unit.clone(),
+            identifier: identifier.clone(),
+        };
+        let device = |d: &DeviceInput| Device {
+            name: d.name.clone(),
+            kind: d.kind.clone(),
+            sensors: d.sensors.iter().map(sensor).collect(),
+        };
+        const STATUS: [CpuStatus; 4] =
+            [CpuStatus::Available, CpuStatus::DriverMissing, CpuStatus::ElevationRequired, CpuStatus::NotDetected];
+        Reading {
+            temperature: self.temperature,
+            cpu_name: "Ryzen".into(),
+            cpu_status: STATUS[self.status],
+            devices: self.devices.iter().map(device).collect(),
+        }
+    }
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    let questions = std::fs::read(&args[1]).expect("the questions");
+    let questions: Questions = serde_json::from_slice(&questions).expect("questions as the C# program writes them");
+    let mut answers = Vec::new();
+    settings(&questions, &mut answers);
+    texts(&questions, &mut answers);
+    numbers(&questions, &mut answers);
+    questions.runs.iter().enumerate().for_each(|(i, run)| follow(i, run, &questions, &mut answers));
+    std::fs::write(&args[2], serde_json::to_string(&answers).expect("JSON")).expect("a place for the answers");
+}
+
+fn settings(questions: &Questions, answers: &mut Vec<String>) {
+    let folder = Path::new(&questions.folder);
+    for name in &questions.settings_files {
+        let mut settings = Settings::load(&folder.join(name), "TR");
+        settings.save(&folder.join(format!("{name}.rust")));
+        answers.push(settings.log_path.clone());
+
+        let file = backup::import_file(&folder.join(name), &Settings::default());
+        answers.push(if file.is_some() { "read" } else { "refused" }.into());
+        if let Some(mut file) = file {
+            file.save(&folder.join(format!("{name}.imported.rust")));
+        }
+        std::fs::write(folder.join(format!("{name}.exported.rust")), backup::export(&settings)).expect("a file");
+    }
+}
+
+fn texts(questions: &Questions, answers: &mut Vec<String>) {
+    for culture in &questions.cultures {
+        let texts = Texts::new(culture);
+        answers.push(format!("{culture} {} {}", texts.get("Common_Save"), texts.is_right_to_left()));
+        answers.push(
+            [1234.5, -0.5].map(|v| texts.culture.fixed(v, 1)).join(" ") + " " + &texts.culture.grouped(-1_234_567_890),
+        );
+    }
+    for culture in &questions.full_cultures {
+        let texts = Texts::new(culture);
+        for key in &questions.keys {
+            answers.push(texts.get(key).into());
+            answers.push(texts.upper(key));
+            answers.push(texts.culture.lower(texts.get(key)));
+            answers.push(texts.format(key, &["12 GB", "Core", "-5", "x"]));
+        }
+    }
+}
+
+fn numbers(questions: &Questions, answers: &mut Vec<String>) {
+    for culture in ["", "tr-TR", "fa-IR", "sv-SE", "hi-IN"] {
+        let c = Culture::new(culture);
+        for &v in &questions.numbers {
+            let small = v as f32;
+            for decimals in 0..4 {
+                answers.push(c.fixed(v, decimals));
+                answers.push(c.fixed(small, decimals));
+            }
+            for (min, max) in [(0, 0), (1, 1), (0, 1), (0, 3)] {
+                answers.push(c.custom(v, min, max));
+                answers.push(c.custom(small, min, max));
+            }
+            answers.push(Unit::Fahrenheit.text(v, &c));
+            answers.push(Unit::Celsius.precise(v, &c));
+            for currency in ["₺", "kr", "CHF"] {
+                answers.push(power::format_cost(v, currency));
+            }
+            answers.push(power::format_duration(Duration::from_secs_f64(v.clamp(0.0, 1e7))));
+        }
+    }
+}
+
+fn follow(number: usize, run: &Run, questions: &Questions, answers: &mut Vec<String>) {
+    let mut settings = Settings::load(&Path::new(&questions.folder).join(&run.settings), "TR");
+    let log_path = Path::new(&questions.folder).join(format!("log{number}.rust"));
+    settings.log_path = log_path.to_string_lossy().into();
+    let texts = Texts::new("de-AT");
+    let start = Utc::parse("2026-01-01T00:00:00Z").expect("a time");
+    let (mut log, mut alerts, mut tracker) = (SensorLog::default(), AlertMonitor::default(), PowerTracker::default());
+    for &place in &run.readings {
+        let moment = &questions.readings[place];
+        let (reading, now) = (moment.reading(), start + Duration::from_secs(moment.seconds));
+        answers.push(reading.tooltip(settings.unit(), &texts));
+        answers.push(format!("{} {:?}", reading.display_text(), reading.level(&settings.cpu_limits())));
+        for alert in alerts.update(&reading, &settings, now) {
+            answers.push(format!("{} {}", alert.device, alert.celsius));
+        }
+        if let Some(entry) = log.entry(&reading, &settings, now.parts()) {
+            log.write(&entry, &settings, now.parts());
+            collect_old(&questions.folder, number);
+        }
+        let s = tracker.record(Some(&reading), &settings, &run.connected, now);
+        for v in [s.now.wall, s.now.cpu, s.now.gpu, s.now.overhead, s.now.monitors, s.peak_watts, s.average_watts] {
+            answers.push(format!("{v:.6}"));
+        }
+        for v in [s.kwh, s.cost, s.hourly_cost, s.daily_cost] {
+            answers.push(format!("{v:.9}"));
+        }
+        answers.push(format!("{} {} {}", s.duration.as_secs(), s.now.is_estimated, s.history.len()));
+    }
+}
+
+/// Files that were put aside get their time as a name. Collected, they can be compared.
+fn collect_old(folder: &str, number: usize) {
+    let start = format!("log{number}.rust.");
+    for file in std::fs::read_dir(folder).expect("the folder").flatten() {
+        if file.file_name().to_string_lossy().starts_with(&start) {
+            let all = Path::new(folder).join(format!("log{number}.old.rust"));
+            let text = std::fs::read_to_string(&all).unwrap_or_default();
+            let more = std::fs::read_to_string(file.path()).expect("the old file");
+            std::fs::write(all, text + &more).expect("a file");
+            std::fs::remove_file(file.path()).expect("the old file goes away");
+        }
+    }
+}

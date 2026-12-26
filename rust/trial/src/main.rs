@@ -6,7 +6,6 @@ mod draw;
 mod package;
 #[cfg(windows)]
 mod ram_widget;
-mod strings;
 
 #[cfg(windows)]
 fn main() -> std::process::ExitCode {

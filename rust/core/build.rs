@@ -19,13 +19,15 @@ fn main() {
         .collect();
     files.sort();
 
-    let mut code = String::from("pub static LANGUAGES: &[(&str, &[(&str, &str)])] = &[\n");
+    let mut code = String::from("pub static TRANSLATIONS: &[(&str, &[(&str, &str)])] = &[\n");
     for (language, name) in files {
         let path = Path::new(RESOURCES).join(&name);
         println!("cargo:rerun-if-changed={}", path.display());
         writeln!(code, "({language:?}, &[").unwrap();
         let text = std::fs::read_to_string(&path).expect("resource file");
-        for (key, value) in parse(&text) {
+        let mut entries = parse(&text);
+        entries.sort(); // The program looks them up by halving.
+        for (key, value) in entries {
             writeln!(code, "({key:?}, {value:?}),").unwrap();
         }
         code.push_str("]),\n");
@@ -46,5 +48,27 @@ fn parse(resx: &str) -> Vec<(&str, String)> {
 }
 
 fn unescape(s: &str) -> String {
-    s.replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&apos;", "'").replace("&amp;", "&")
+    let mut out = String::new();
+    let mut rest = s;
+    while let Some((before, after)) = rest.split_once('&') {
+        let (name, after) = after.split_once(';').expect("the end of an escape");
+        out += before;
+        out.push(match name {
+            "lt" => '<',
+            "gt" => '>',
+            "quot" => '"',
+            "apos" => '\'',
+            "amp" => '&',
+            _ => {
+                let code = name.strip_prefix('#').expect("a known escape");
+                let code = match code.strip_prefix('x') {
+                    Some(hex) => u32::from_str_radix(hex, 16),
+                    None => code.parse(),
+                };
+                code.ok().and_then(char::from_u32).expect("a character")
+            }
+        });
+        rest = after;
+    }
+    out + rest
 }

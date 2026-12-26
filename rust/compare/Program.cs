@@ -24,6 +24,8 @@ internal static class Program
                 return 0;
             case ["service"]:
                 return ServiceCheck.Run();
+            case ["core", var rustExample]:
+                return CoreComparison.Compare(rustExample);
             case ["baseline", var file]:
                 return SensorComparison.WriteBaseline(file);
             case ["usb"]:
@@ -38,7 +40,7 @@ internal static class Program
                 SaveTrialSettings();
                 return 0;
             default:
-                Console.Error.WriteLine("sensors <hotcpu-sensors.exe> <motherboard, cpu, memory, gpu, controllers, storage, network, psu, battery> | service | usb | baseline <file.json> | widgets <file.png>");
+                Console.Error.WriteLine("sensors <hotcpu-sensors.exe> <motherboard, cpu, memory, gpu, controllers, storage, network, psu, battery> | service | core <same_as_csharp.exe> | usb | baseline <file.json> | widgets <file.png>");
                 return 1;
         }
     }

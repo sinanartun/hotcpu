@@ -10,7 +10,7 @@ use windows::core::Result;
 use windows_numerics::Vector2;
 
 use crate::draw::{Canvas, Color, Font, Rect, Text, argb, rgb};
-use crate::strings::Texts;
+use hotcpu_core::texts::Texts;
 
 const WIDTH: f32 = 276.0;
 const HEIGHT: f32 = 236.0;
@@ -53,7 +53,7 @@ pub fn contact_sheet(file: &Path) -> Result<bool> {
     canvas.save_png(file)?;
 
     // Drawn in software, so the time on a graphics card will be shorter.
-    let english = Texts::all().find(|t| t.language == "en-US").expect("English is always there");
+    let english = Texts::new("en-US");
     let start = Instant::now();
     const FRAMES: u32 = 200;
     for _ in 0..FRAMES {
@@ -76,7 +76,8 @@ pub fn check_glyphs() -> Result<bool> {
             // Line ends have no glyph of their own.
             for line in value.lines().filter(|l| !l.is_empty()) {
                 checked += 1;
-                let missing = Text::missing_glyphs(&text.layout(line, SMALL, texts.language, texts.is_rtl())?)?;
+                let missing =
+                    Text::missing_glyphs(&text.layout(line, SMALL, texts.language, texts.is_right_to_left())?)?;
                 if missing > 0 {
                     bad += 1;
                     println!("{} {key}: {missing} missing in {line:?}", texts.language);
