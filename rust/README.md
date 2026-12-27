@@ -150,13 +150,23 @@ target\release\examples\widget_sheet.exe rust.png Dark tr-TR 150 96
 Both also run on Linux with Wine 9 (`dotnet publish -r win-x64 --self-contained true`), with other
 fonts. Wine draws colors that fade out much too bright; Windows does not.
 
+The widgets as real windows, with made-up values that change every second. Settings that are changed
+on them go to the file, never to HotCPU's own:
+
+```powershell
+target\release\examples\desk.exe $env:TEMP\desk.json tr-TR
+```
+
 On purpose different from the C# program:
 
+- One kind of window for all six widgets, and menus that Windows runs, so the arrow keys, the first
+  letters and screen readers work in them.
 - The color of a dial starts and ends at its edge. GDI+ starts it again there, so a thin line in the
   wrong color showed on the outside.
 - All widgets have the same menu button and the same background in dark themes.
 - Values that are missing look the same in every style: "--%", "-- GHz", "-- W".
-- Text that is too long ends with "…" everywhere.
+- Text that is too long ends with "…" everywhere, and before the menu button.
+- Texts are about 3% narrower: GDI+ adds a little space between all letters.
 
 ## Stage 0 trials
 

@@ -84,7 +84,7 @@ impl Rect {
     }
 
     /// Moved into `area`; to its top left corner when it is too large.
-    fn clamped(self, area: &Rect) -> Self {
+    pub fn clamped(self, area: &Rect) -> Self {
         let x = self.x.clamp(area.x, area.x.max(area.right() - self.width));
         let y = self.y.clamp(area.y, area.y.max(area.bottom() - self.height));
         Self { x, y, ..self }

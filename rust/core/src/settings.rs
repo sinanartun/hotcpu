@@ -388,6 +388,34 @@ impl Settings {
         if crate::text::contains(kind, "Gpu") { self.gpu_limits() } else { self.cpu_limits() }
     }
 
+    /// Whether the user turned this widget on.
+    pub fn is_shown(&self, slot: Slot) -> bool {
+        match slot {
+            Slot::Cpu => self.show_cpu_widget,
+            Slot::Gpu => self.show_gpu_widget,
+            Slot::Cost => self.show_cost_widget,
+            Slot::Ram => self.show_ram_widget,
+            Slot::Network => self.show_network_widget,
+            Slot::Disk => self.show_disk_widget,
+        }
+    }
+
+    pub fn set_shown(&mut self, slot: Slot, is_shown: bool) {
+        *match slot {
+            Slot::Cpu => &mut self.show_cpu_widget,
+            Slot::Gpu => &mut self.show_gpu_widget,
+            Slot::Cost => &mut self.show_cost_widget,
+            Slot::Ram => &mut self.show_ram_widget,
+            Slot::Network => &mut self.show_network_widget,
+            Slot::Disk => &mut self.show_disk_widget,
+        } = is_shown;
+    }
+
+    /// The user's own scale for the widgets (1 = 100%).
+    pub fn widget_scale(&self) -> f32 {
+        self.widget_scale_percent as f32 / 100.0
+    }
+
     /// Where the user put this widget in the current style. The size is the one it had there, or
     /// nothing when it came from an older version.
     pub fn spot(&self, slot: Slot) -> Option<Spot> {

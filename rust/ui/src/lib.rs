@@ -2,5 +2,11 @@
 #![cfg(windows)]
 
 pub mod canvas;
+pub mod desk;
+pub mod hotkey;
+pub mod menu;
+pub mod painter;
 pub mod picture;
+pub mod screens;
 pub mod widgets;
+pub mod window;

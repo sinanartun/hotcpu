@@ -82,7 +82,7 @@ pub fn menu_button(size: Rect) -> Rect {
 pub fn draw(c: &Canvas, look: &Look, content: &Content, menu: MenuButton) {
     let size = look.style.base_size(content.slot());
     let area = Rect::new(0.0, 0.0, size.width as f32, size.height as f32);
-    c.set_language(look.texts.language);
+    c.set_language(look.texts.language, false);
     parts::background(c, look.theme, area);
     parts::frame(c, look.theme, area);
     match (content, look.style) {

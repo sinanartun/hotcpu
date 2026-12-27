@@ -172,6 +172,7 @@ pub struct Canvas {
     dpi_scale: Cell<f32>,
     zoom: Cell<f32>,
     language: RefCell<HSTRING>,
+    is_right_to_left: Cell<bool>,
     error: RefCell<Option<windows::core::Error>>,
 }
 
@@ -206,6 +207,7 @@ impl Canvas {
                 dpi_scale: Cell::new(1.0),
                 zoom: Cell::new(1.0),
                 language: RefCell::new(HSTRING::from("en-US")),
+                is_right_to_left: Cell::new(false),
                 error: RefCell::new(None),
             })
         }
@@ -232,9 +234,12 @@ impl Canvas {
         unsafe { self.target.SetTransform(&Matrix3x2 { m11: scale, m12: 0.0, m21: 0.0, m22: scale, m31: x, m32: y }) };
     }
 
-    /// Chinese and Japanese share letters that look different, so the font depends on this.
-    pub fn set_language(&self, language: &str) {
+    /// Chinese and Japanese share letters that look different, so the font depends on the language.
+    /// `is_right_to_left` is for sentences in Arabic and the like. The widgets do without it: a line
+    /// such as "18.4 GB" must not turn around, and the letters of a word are ordered anyway.
+    pub fn set_language(&self, language: &str, is_right_to_left: bool) {
         *self.language.borrow_mut() = HSTRING::from(language);
+        self.is_right_to_left.set(is_right_to_left);
     }
 
     /// The width of a thin line. It does not grow with the scaling of the monitor.
@@ -245,6 +250,13 @@ impl Canvas {
     /// The size of a pixel on the screen.
     pub fn pixel(&self) -> f32 {
         self.hairline() / self.zoom.get()
+    }
+
+    /// GDI+ draws lines of up to one and a half pixels with one pixel, which keeps frames and curves
+    /// fine. The widgets were designed with it.
+    fn stroke_width(&self, width: f32) -> f32 {
+        let pixel = self.pixel();
+        if width <= 1.5 * pixel + 0.001 { pixel } else { width }
     }
 
     fn check<T>(&self, result: Result<T>) -> Option<T> {
@@ -315,7 +327,7 @@ impl Canvas {
     pub fn outline(&self, rect: Rect, radius: f32, paint: impl Into<Paint>, width: f32) {
         let Some(brush) = self.brush(paint.into()) else { return };
         // SAFETY: as in fill.
-        unsafe { self.target.DrawRoundedRectangle(&rect.rounded(radius), &brush, width, None) };
+        unsafe { self.target.DrawRoundedRectangle(&rect.rounded(radius), &brush, self.stroke_width(width), None) };
     }
 
     pub fn ellipse(&self, rect: Rect, paint: impl Into<Paint>) {
@@ -327,7 +339,7 @@ impl Canvas {
     pub fn ring(&self, rect: Rect, paint: impl Into<Paint>, width: f32) {
         let Some(brush) = self.brush(paint.into()) else { return };
         // SAFETY: as in fill.
-        unsafe { self.target.DrawEllipse(&rect.ellipse(), &brush, width, None) };
+        unsafe { self.target.DrawEllipse(&rect.ellipse(), &brush, self.stroke_width(width), None) };
     }
 
     /// A part of the ellipse in the rectangle. 0° is on the right and angles go clockwise.
@@ -406,7 +418,7 @@ impl Canvas {
             Ends::Round => &self.strokes.round,
         };
         // SAFETY: as in fill.
-        unsafe { self.target.DrawGeometry(&path, &brush, pen.width, style) };
+        unsafe { self.target.DrawGeometry(&path, &brush, self.stroke_width(pen.width), style) };
     }
 
     fn path(
@@ -433,9 +445,7 @@ impl Canvas {
         self.layout(text, font).map_or((0.0, 0.0), |(_, width, height)| (width + 2.0 * font.margin(), height))
     }
 
-    /// One line of text with its top left corner at the point. It runs from left to right in every
-    /// language: a line such as "18.4 GB" must not turn around in Arabic. The letters of a word are
-    /// still ordered by the script itself.
+    /// One line of text with its top left corner at the point.
     pub fn text(&self, text: &str, font: Font, color: Color, x: f32, y: f32) {
         let Some((layout, ..)) = self.layout(text, font) else { return };
         self.draw_layout(&layout, x + font.margin(), y, color);
@@ -459,7 +469,8 @@ impl Canvas {
 
     fn draw_layout(&self, layout: &IDWriteTextLayout, x: f32, y: f32, color: Color) {
         let Some(brush) = self.brush(color.into()) else { return };
-        let options = D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT;
+        // Without colors for signs such as "⚡": they are in the color of the text.
+        let options = D2D1_DRAW_TEXT_OPTIONS_NONE;
         // SAFETY: as in fill.
         unsafe { self.target.DrawTextLayout(Vector2 { x, y }, layout, &brush, options) };
     }
@@ -483,6 +494,11 @@ impl Canvas {
                 let layout = self.write.CreateTextLayout(&wide, &format, 0.0, 0.0)?;
                 let mut metrics = DWRITE_TEXT_METRICS::default();
                 layout.GetMetrics(&mut metrics)?;
+                if self.is_right_to_left.get() {
+                    // It starts at the right end, so it needs one.
+                    layout.SetMaxWidth(metrics.width)?;
+                    layout.SetReadingDirection(DWRITE_READING_DIRECTION_RIGHT_TO_LEFT)?;
+                }
                 Ok((layout, metrics.width, metrics.height))
             })()
         })

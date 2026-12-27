@@ -147,8 +147,9 @@ impl Page<'_> {
     }
 
     /// "CPU  ·  AMD Ryzen 9", shortened to the width.
-    fn name(&self, width: f32) -> String {
-        format!("{}  ·  {}", self.title, self.c.cut(self.model, SMALL, width))
+    /// Title and model, no wider than this.
+    fn name(&self, font: Font, width: f32) -> String {
+        self.c.cut(&format!("{}  ·  {}", self.title, self.model), font, width)
     }
 
     fn cut_text(&self, text: &str, font: Font, color: Color, x: f32, y: f32, width: f32) {
@@ -303,7 +304,7 @@ impl Page<'_> {
     fn gauge(&self) {
         let (c, theme, w, texts) = (self.c, self.theme, self.w, self.look.texts);
         let pad = 16.0;
-        text_around(c, &self.name(w - pad * 2.0 - 44.0), SMALL, theme.dim_text, w / 2.0, 12.0);
+        text_around(c, &self.name(SMALL, w - 56.0), SMALL, theme.dim_text, w / 2.0, 12.0);
 
         let size = 148.0;
         let dial = Rect::new((w - size) / 2.0, 34.0, size, size);
@@ -491,7 +492,7 @@ impl Page<'_> {
         let pad = 15.0;
         let width = w - pad * 2.0;
         self.chip_icon(pad, 13.0, 13.0);
-        c.text(&self.name(width - 60.0), HEADER, theme.text, pad + 18.0, 11.0);
+        c.text(&self.name(HEADER, w - pad - 46.0), HEADER, theme.text, pad + 18.0, 11.0);
         let rows = [
             ("Widget_Temperature", self.temperature(), self.heat(20.0, 100.0), theme.temperature),
             ("Widget_Utilization", self.percent(1), self.bar_load / 100.0, theme.load),
@@ -511,7 +512,7 @@ impl Page<'_> {
     fn cockpit(&self) {
         let (c, theme, w) = (self.c, self.theme, self.w);
         let (pad, size) = (14.0, 102.0);
-        c.text(&self.name(w - pad * 2.0 - 58.0), SMALL, theme.dim_text, pad, 10.0);
+        c.text(&self.name(SMALL, w - pad - 28.0), SMALL, theme.dim_text, pad, 10.0);
         let heat = if self.bar_celsius.is_some() { self.heat(25.0, 100.0).max(0.03) } else { 0.0 };
         let load = if self.load.is_some() { (self.bar_load / 100.0).max(0.02) } else { 0.0 };
         let dials = [
@@ -713,7 +714,7 @@ impl Page<'_> {
         let (c, theme) = (self.c, self.theme);
         let (pad, top, gap) = (14.0, 32.0, 10.0);
         self.chip_icon(pad, 12.0, 12.0);
-        c.text(&self.name(self.w - pad * 2.0 - 58.0), SMALL, theme.dim_text, pad + 17.0, 11.0);
+        c.text(&self.name(SMALL, self.w - pad - 45.0), SMALL, theme.dim_text, pad + 17.0, 11.0);
         let w = (self.w - pad * 2.0 - gap) / 2.0;
         let h = (self.h - top - pad - gap) / 2.0;
         let clock = self.short_clock(1);

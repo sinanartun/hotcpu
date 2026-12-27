@@ -561,7 +561,7 @@ impl Page<'_> {
         self.c.fill(Rect::new(0.0, 0.0, 4.0, h), 0.0, v.color);
         self.text(&v.title, Font::semibold(8.2), self.accent, (x, 10.0, 130.0, 16.0), Left);
         self.hero(Font::bold(16.5), theme.text, (x, 28.0, 140.0, 28.0), Left);
-        self.text(&v.subtitle, Font::regular(7.8), theme.dim_text, (x, 60.0, 145.0, 18.0), Left);
+        self.text(&v.subtitle, Font::regular(7.8), theme.dim_text, (x, 60.0, 138.0, 18.0), Left);
         self.chart(158.0, 14.0, 114.0, h - 28.0);
 
         let x = 282.0;

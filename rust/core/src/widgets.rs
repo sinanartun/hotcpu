@@ -33,6 +33,25 @@ names! {
 }
 
 impl Style {
+    /// In the order of the menus and Settings.
+    pub const CATALOG: [Style; 15] = [
+        Style::Bento,
+        Style::Gauge,
+        Style::Cockpit,
+        Style::RingMatrix,
+        Style::AnalogVu,
+        Style::Histogram,
+        Style::IStat,
+        Style::Nothing,
+        Style::Editorial,
+        Style::SciFi,
+        Style::Terminal,
+        Style::WideBanner,
+        Style::Pillar,
+        Style::Compact,
+        Style::Minimal,
+    ];
+
     /// The size of a widget at 96 DPI and a widget scale of 100%.
     pub fn base_size(self, slot: Slot) -> Size {
         let (width, height) = match self {
@@ -64,6 +83,48 @@ impl Style {
     pub fn parse(name: &str) -> Self {
         let name = name.trim();
         Self::ALL.iter().copied().find(|s| s.name().eq_ignore_ascii_case(name)).unwrap_or(Style::Bento)
+    }
+}
+
+/// A value that a bar or dial moves to smoothly.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Glide {
+    target: Option<f32>,
+    shown: Option<f32>,
+}
+
+impl Glide {
+    /// The part of the way that one step takes.
+    const PACE: f32 = 0.16;
+
+    pub fn shown(&self) -> Option<f32> {
+        self.shown
+    }
+
+    /// The first value is shown at once, so that nothing starts from zero.
+    pub fn set(&mut self, value: Option<f32>) {
+        self.target = value;
+        if value.is_none() || self.shown.is_none() {
+            self.shown = value;
+        }
+    }
+
+    pub fn finish(&mut self) {
+        self.shown = self.target;
+    }
+
+    /// Says whether there is still some way to go. Closer than `close` counts as there.
+    pub fn step(&mut self, close: f32) -> bool {
+        match (self.shown, self.target) {
+            (Some(shown), Some(target)) if (target - shown).abs() > close => {
+                self.shown = Some(shown + (target - shown) * Self::PACE);
+                true
+            }
+            _ => {
+                self.finish();
+                false
+            }
+        }
     }
 }
 
@@ -142,5 +203,28 @@ mod tests {
         assert_eq!(Style::parse(""), Style::Bento);
         assert_eq!(Style::parse("Neon"), Style::Bento);
         assert_eq!(Style::ALL.len(), 15);
+        assert!(Style::ALL.iter().all(|s| Style::CATALOG.contains(s)));
+    }
+
+    #[test]
+    fn bars_glide_to_a_new_value() {
+        let mut bar = Glide::default();
+        bar.set(Some(40.0));
+        assert_eq!(bar.shown(), Some(40.0));
+        bar.set(Some(80.0));
+        assert_eq!(bar.shown(), Some(40.0));
+        let mut before = 40.0;
+        let mut steps = 1;
+        while bar.step(0.15) {
+            let shown = bar.shown().unwrap();
+            assert!(shown > before && shown < 80.0);
+            before = shown;
+            steps += 1;
+        }
+        assert_eq!(bar.shown(), Some(80.0));
+        assert!((20..60).contains(&steps), "{steps}");
+        bar.set(None);
+        assert_eq!(bar.shown(), None);
+        assert!(!bar.step(0.15));
     }
 }
