@@ -29,6 +29,27 @@ pub struct Sample {
     pub written_bytes: i64,
 }
 
+/// A disk that stays in the computer, for the hardware details of the benchmark.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Model {
+    pub name: String,
+    pub serial: String,
+    /// STORAGE_BUS_TYPE
+    pub bus: u32,
+    pub bytes: u64,
+    pub is_system: bool,
+}
+
+impl Model {
+    pub const RAID: u32 = 8;
+    pub const STORAGE_SPACES: u32 = 16;
+
+    /// Not FireWire (4), USB (7), iSCSI (9), an SD card (12) or a virtual disk (14, 15).
+    pub fn is_internal(&self) -> bool {
+        !matches!(self.bus, 4 | 7 | 9 | 12 | 14 | 15)
+    }
+}
+
 /// Speeds are in bytes per second.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Disk {
@@ -132,7 +153,7 @@ fn parse_temperature(descriptor: &[u8]) -> Option<f64> {
 }
 
 #[cfg(windows)]
-pub use self::windows::{DiskMonitor, read};
+pub use self::windows::{DiskMonitor, read, read_models};
 
 #[cfg(windows)]
 mod windows {
@@ -147,7 +168,7 @@ mod windows {
     use ::windows::Win32::System::WindowsProgramming::{DRIVE_FIXED, DRIVE_REMOVABLE};
     use ::windows::core::{HSTRING, Owned};
 
-    use super::{Disk, DiskTracker, Reading, Sample, Utc, find_temperature, parse_temperature};
+    use super::{Disk, DiskTracker, Model, Reading, Sample, Utc, find_temperature, parse_temperature};
     use crate::{folders, text};
 
     const MAX_DISKS: usize = 32;
@@ -180,7 +201,7 @@ mod windows {
 
     pub fn read() -> Vec<Sample> {
         let volumes = volumes();
-        let system = folders::windows_folder().to_string_lossy().chars().take(3).collect::<String>();
+        let system = system_root();
         let mut samples: Vec<Sample> = Vec::new();
         for number in 0..MAX_DISKS {
             let Some(disk) = open(&format!(r"\\.\PhysicalDrive{number}")) else { continue };
@@ -209,6 +230,29 @@ mod windows {
             });
         }
         samples
+    }
+
+    /// Such as `C:\`.
+    fn system_root() -> String {
+        folders::windows_folder().to_string_lossy().chars().take(3).collect()
+    }
+
+    pub fn read_models() -> Vec<Model> {
+        let system = system_root();
+        let volumes = volumes();
+        let model = |number: usize| {
+            let disk = open(&format!(r"\\.\PhysicalDrive{number}"))?;
+            let identity = Identity::read(&disk);
+            if identity.is_removable || identity.name.is_empty() {
+                return None;
+            }
+            // DISK_GEOMETRY_EX: the size follows the 24 bytes of DISK_GEOMETRY.
+            let geometry = ask(&disk, IOCTL_DISK_GET_DRIVE_GEOMETRY_EX, &[], 256);
+            let bytes = geometry.map_or(0, |g| u64::from_le_bytes(g[24..32].try_into().expect("eight bytes")));
+            let is_system = volumes.iter().any(|v| v.disk == number as u32 && text::same(&v.root, &system));
+            Some(Model { name: identity.name, serial: identity.serial, bus: identity.bus, bytes, is_system })
+        };
+        (0..MAX_DISKS).filter_map(model).collect()
     }
 
     struct Volume {
@@ -250,6 +294,7 @@ mod windows {
         name: String,
         serial: String,
         is_removable: bool,
+        bus: u32,
     }
 
     impl Identity {
@@ -265,7 +310,8 @@ mod windows {
                 bytes[..end].iter().map(char).collect::<String>().trim().to_owned()
             };
             let name = format!("{} {}", text(12), text(16)).trim().to_owned();
-            Self { name, serial: text(24), is_removable: d[10] != 0 }
+            let bus = u32::from_le_bytes(d[28..32].try_into().expect("four bytes"));
+            Self { name, serial: text(24), is_removable: d[10] != 0, bus }
         }
     }
 

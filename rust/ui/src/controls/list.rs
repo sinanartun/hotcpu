@@ -72,7 +72,8 @@ impl Control {
         // SAFETY: everything that is created here is released here, but for the list of pictures.
         unsafe {
             let dc = CreateCompatibleDC(None);
-            let picture = CreateDIBSection(Some(dc), &info, DIB_RGB_COLORS, &mut std::ptr::null_mut(), None, 0).ok();
+            let mut pixels = std::ptr::null_mut();
+            let picture = CreateDIBSection(Some(dc), &info, DIB_RGB_COLORS, &mut pixels, None, 0).ok();
             let boxes = picture.and_then(|picture| {
                 let before = SelectObject(dc, picture.into());
                 let area = RECT { left: 0, top: 0, right: 2 * size, bottom: size };
@@ -85,6 +86,12 @@ impl Control {
                 });
                 SelectObject(dc, before);
                 let _ = GdiFlush();
+                if self.look.is_right_to_left() {
+                    // Windows mirrors the pictures in such a list, but a check mark is the same everywhere.
+                    let count = 2 * (size * size) as usize;
+                    let pixels = std::slice::from_raw_parts_mut(pixels.cast::<u32>(), count);
+                    pixels.chunks_exact_mut(size as usize).for_each(<[u32]>::reverse);
+                }
                 let boxes = drawn.ok().map(|()| ImageList_Create(size, size, ILC_COLOR24, 2, 0));
                 if let Some(boxes) = boxes {
                     ImageList_Add(boxes, picture, None);

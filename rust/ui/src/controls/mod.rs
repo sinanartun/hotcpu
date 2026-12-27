@@ -148,6 +148,9 @@ pub enum Tone {
     Dim,
     Accent,
     Warning,
+    /// Something went well, or badly.
+    Good,
+    Bad,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -163,6 +166,9 @@ pub struct CardState {
     /// How many pixels a logical one has.
     pub scale: f32,
 }
+
+/// Draws something of its own in this area, at 100% scaling.
+pub type DrawPicture = Box<dyn Fn(&Canvas, Rect)>;
 
 /// Draws a card in this area, at 100% scaling.
 pub type DrawCard = Box<dyn Fn(&Canvas, Rect, &CardState)>;
@@ -184,6 +190,7 @@ pub(crate) enum Kind {
     },
     Color(Cell<Color>),
     Card(DrawCard),
+    Picture(DrawPicture),
     Slider(slider::Slider),
     Combo {
         draw_item: Option<DrawItem>,
@@ -217,7 +224,7 @@ impl Control {
         let tab = WS_TABSTOP;
         let button = |style: i32| (w!("BUTTON"), WINDOW_STYLE(style as u32) | tab);
         let (class, style) = match &kind {
-            Kind::Label { .. } => (w!("STATIC"), WINDOW_STYLE(SS_NOPREFIX)),
+            Kind::Label { .. } | Kind::Picture(_) => (w!("STATIC"), WINDOW_STYLE(SS_NOPREFIX)),
             Kind::Link | Kind::Button(_) | Kind::Navigation { .. } | Kind::Color(_) => button(BS_PUSHBUTTON),
             Kind::Check => button(BS_AUTOCHECKBOX),
             Kind::Card(_) => button(BS_AUTORADIOBUTTON),
@@ -316,6 +323,12 @@ impl Control {
             let _ = unsafe { SetWindowTextW(self.handle(), &HSTRING::from(text)) };
             self.redraw();
         }
+    }
+
+    /// What an empty input shows, and how much can be typed.
+    pub fn set_hint(&self, hint: &str, max_length: usize) {
+        self.send(EM_SETCUEBANNER, 1, HSTRING::from(hint).as_ptr() as isize);
+        self.send(EM_LIMITTEXT, max_length, 0);
     }
 
     pub fn set_tone(&self, new: Tone) {
@@ -458,6 +471,9 @@ impl Control {
                 self.changed();
             }
             Kind::Combo { .. } if code == CBN_SELCHANGE => self.changed(),
+            // Its frame depends on whether the list is open.
+            Kind::Combo { .. } if code == CBN_DROPDOWN || code == CBN_CLOSEUP => self.redraw(),
+            Kind::Text if code == EN_CHANGE => self.changed(),
             Kind::Number(_) if code == EN_KILLFOCUS => self.finish_number(),
             _ => {}
         }
@@ -529,12 +545,17 @@ impl Control {
     }
 
     fn is_clickable(&self) -> bool {
-        !self.is_native() && !matches!(self.kind, Kind::Label { .. } | Kind::Combo { .. })
+        !self.is_native() && !matches!(self.kind, Kind::Label { .. } | Kind::Picture(_) | Kind::Combo { .. })
     }
 
-    fn has_focus(&self) -> bool {
+    pub fn has_focus(&self) -> bool {
         // SAFETY: no preconditions.
         unsafe { GetFocus() == self.handle() }
+    }
+
+    pub fn focus(&self) {
+        // SAFETY: our own control.
+        let _ = unsafe { SetFocus(Some(self.handle())) };
     }
 
     /// Whether to show where the keyboard is: only after the user used it.

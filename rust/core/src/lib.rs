@@ -3,6 +3,9 @@
 
 pub mod alerts;
 pub mod backup;
+// The parts that ask Windows are what uses most of it.
+#[cfg_attr(not(windows), allow(dead_code, unused_imports))]
+pub mod benchmark;
 pub mod disks;
 pub mod driver;
 pub mod errors;

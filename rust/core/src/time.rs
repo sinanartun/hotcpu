@@ -59,6 +59,38 @@ impl Utc {
         }
     }
 
+    /// On the user's clock.
+    #[cfg(windows)]
+    pub fn local(self) -> DateTime {
+        use windows::Win32::Foundation::SYSTEMTIME;
+        use windows::Win32::System::Time::SystemTimeToTzSpecificLocalTime;
+
+        let t = self.parts();
+        let utc = SYSTEMTIME {
+            wYear: t.year as u16,
+            wMonth: t.month as u16,
+            wDayOfWeek: 0,
+            wDay: t.day as u16,
+            wHour: t.hour as u16,
+            wMinute: t.minute as u16,
+            wSecond: t.second as u16,
+            wMilliseconds: 0,
+        };
+        let mut local = SYSTEMTIME::default();
+        // SAFETY: both times live for the length of the call.
+        match unsafe { SystemTimeToTzSpecificLocalTime(None, &utc, &mut local) } {
+            Ok(()) => DateTime {
+                year: local.wYear.into(),
+                month: local.wMonth.into(),
+                day: local.wDay.into(),
+                hour: local.wHour.into(),
+                minute: local.wMinute.into(),
+                ..t
+            },
+            Err(_) => t,
+        }
+    }
+
     /// Reads "2026-12-25T10:11:12.1234567Z". An offset such as "+03:00" is taken off; a time without
     /// one counts as UTC.
     pub fn parse(text: &str) -> Option<Self> {

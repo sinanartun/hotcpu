@@ -49,6 +49,7 @@ impl Temperature {
             parts.temperature.show_unit();
             shell.show_sensors();
             parts.widgets.redraw_styles();
+            parts.benchmark.redraw();
             shell.host.changed();
         });
         y += 42.0;

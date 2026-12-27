@@ -15,7 +15,9 @@ use windows::core::{Result, w};
 use super::limits::Track;
 use super::list::List;
 use super::slider::Slider;
-use super::{BOLD, Control, DrawCard, DrawItem, FONT, Kind, Look, Role, Tone, input, set_scroll_bar_theme};
+use super::{
+    BOLD, Control, DrawCard, DrawItem, DrawPicture, FONT, Kind, Look, Role, Tone, input, set_scroll_bar_theme,
+};
 use crate::canvas::{Canvas, Font, Paint, Rect};
 use crate::menu::colorref;
 use crate::window::{Handler, Window};
@@ -183,6 +185,11 @@ impl Page {
         self.add(Kind::Check, text, Rect::new(x, y, width, 22.0), Stretch::None)
     }
 
+    /// The name is for screen readers.
+    pub fn picture(&self, name: &str, draw: DrawPicture, place: Rect, stretch: Stretch) -> Result<Rc<Control>> {
+        self.add(Kind::Picture(draw), name, place, stretch)
+    }
+
     /// Cut off when it does not fit.
     pub fn check_in(&self, text: &str, place: Rect) -> Result<Rc<Control>> {
         self.add(Kind::Check, text, place, Stretch::None)
@@ -278,6 +285,11 @@ impl Page {
         }
     }
 
+    /// The width between two equal distances from the sides. A scroll bar makes it smaller.
+    pub fn width_between(&self, distance: f32) -> f32 {
+        self.inside.size().0 as f32 / self.inside.look.scale() - 2.0 * (distance + self.inside.margin.0)
+    }
+
     /// Where the page ends.
     pub fn set_height(&self, height: f32) {
         self.inside.height.set(height);
@@ -368,7 +380,7 @@ impl Inside {
 
     fn put(&self, window: HWND, area: RECT) {
         let (width, height) = (area.right - area.left, area.bottom - area.top);
-        let flags = SWP_NOZORDER | SWP_NOACTIVATE;
+        let flags = SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOCOPYBITS;
         // SAFETY: a window on this page.
         let _ = unsafe { SetWindowPos(window, None, area.left, area.top - self.scrolled.get(), width, height, flags) };
     }

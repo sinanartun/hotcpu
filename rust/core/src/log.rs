@@ -64,11 +64,36 @@ impl From<windows::core::Error> for Problem {
         let win32 = (code >> 16 == 0x8007).then_some(code as i32 & 0xFFFF);
         Self {
             kind: "windows::Error".into(),
-            message: e.message(),
+            message: Some(e.message()).filter(|text| !text.is_empty()).unwrap_or_else(|| network_message(e.code())),
             code: Some(e.code().0),
             is_expected: win32.is_some_and(|c| c == CANCELLED || (12_001..=12_175).contains(&c)),
         }
     }
+}
+
+/// What WinHTTP says about an error of its own, which `message` does not find, or the plain code.
+#[cfg(windows)]
+fn network_message(code: windows::core::HRESULT) -> String {
+    use windows::Win32::System::Diagnostics::Debug::{
+        FORMAT_MESSAGE_FROM_HMODULE, FORMAT_MESSAGE_IGNORE_INSERTS, FormatMessageW,
+    };
+    use windows::Win32::System::LibraryLoader::GetModuleHandleW;
+    use windows::core::{PWSTR, w};
+
+    let mut text = [0u16; 512];
+    // SAFETY: the buffer is as long as said, and the library stays loaded.
+    let length = unsafe {
+        let library = GetModuleHandleW(w!("winhttp.dll")).ok();
+        let flags = FORMAT_MESSAGE_FROM_HMODULE | FORMAT_MESSAGE_IGNORE_INSERTS;
+        let number = code.0 as u32 & 0xFFFF;
+        library.map_or(0, |library| {
+            let source = Some(library.0.cast_const());
+            FormatMessageW(flags, source, number, 0, PWSTR(text.as_mut_ptr()), text.len() as u32, None)
+        })
+    };
+    let message = String::from_utf16_lossy(&text[..length as usize]);
+    let message = message.trim();
+    if message.is_empty() { format!("0x{:08X}", code.0) } else { message.into() }
 }
 
 pub fn info(area: &str, message: &str) {

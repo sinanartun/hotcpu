@@ -5,6 +5,8 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use hotcpu_core::alerts::Alert;
+use hotcpu_core::benchmark::run::Benchmark;
+use hotcpu_core::driver::NO_ELEVATE;
 use hotcpu_core::driver::SetupMode;
 use hotcpu_core::driver::setup::Relaunch;
 use hotcpu_core::errors;
@@ -15,7 +17,7 @@ use hotcpu_core::time::Utc;
 use hotcpu_ui::settings::{Host, Options, SettingsWindow};
 use windows::Win32::UI::WindowsAndMessaging::PostQuitMessage;
 
-use crate::app::{App, needs_driver};
+use crate::app::{App, benchmark_program, needs_driver};
 use crate::process::{self, RESTARTED};
 
 struct Program(Weak<App>);
@@ -78,7 +80,11 @@ impl Host for Program {
     }
 
     fn restart(&self) {
-        if process::relaunch(&format!("{RESTARTED}{}", process::trial_arguments()), false) == Relaunch::Started {
+        // Who started it without asking for administrator rights does not get the question now either.
+        let no_elevate = std::env::args().any(|argument| argument == NO_ELEVATE);
+        let no_elevate = if no_elevate { format!(" {NO_ELEVATE}") } else { String::new() };
+        let arguments = format!("{RESTARTED}{no_elevate}{}", process::trial_arguments());
+        if process::relaunch(&arguments, false) == Relaunch::Started {
             // SAFETY: ends the message loop of this thread.
             unsafe { PostQuitMessage(0) };
         }
@@ -113,6 +119,18 @@ impl Host for Program {
 
     fn set_up_driver(&self) {
         self.with(|app| app.show_setup(SetupMode::WhenNeeded));
+    }
+
+    fn benchmark(&self) -> Option<Benchmark> {
+        Some(self.0.upgrade()?.benchmark.clone())
+    }
+
+    fn has_benchmark(&self) -> bool {
+        benchmark_program().is_some()
+    }
+
+    fn start_benchmark(&self) {
+        self.with(App::start_benchmark);
     }
 
     fn open(&self, address: &str) {

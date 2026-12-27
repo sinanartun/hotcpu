@@ -1,8 +1,10 @@
 //! The Settings window. What the user changes counts when it is saved; only the theme, the look of
 //! the widgets and the temperature unit show at once, and closing the window takes them back.
 
+mod benchmark;
 mod general;
 mod logging;
+mod publish;
 mod sensors;
 mod temperature;
 mod widgets;
@@ -11,6 +13,7 @@ use std::cell::{Cell, OnceCell, RefCell};
 use std::rc::{Rc, Weak};
 use std::sync::Arc;
 
+use hotcpu_core::benchmark::run::Benchmark;
 use hotcpu_core::hotkey::Hotkey;
 use hotcpu_core::log::{self, Problem};
 use hotcpu_core::reading::Reading;
@@ -34,6 +37,8 @@ use crate::painter::Painter;
 use crate::window::{Handler, Window};
 use crate::{dialog, screens};
 
+pub(crate) use publish::CLASS as PUBLISH_CLASS;
+
 pub(crate) const CLASS: PCWSTR = w!("HotCPU.Settings");
 
 const STYLE: WINDOW_STYLE = WINDOW_STYLE(WS_CAPTION.0 | WS_SYSMENU.0 | WS_THICKFRAME.0 | WS_CLIPCHILDREN.0);
@@ -46,12 +51,17 @@ const BOTTOM_BAR: f32 = 60.0;
 const RIGHT_EDGE: f32 = 540.0;
 
 const TIMER: usize = 1;
+const COPIED_TIMER: usize = 2;
+/// The page of the benchmark.
+const BENCHMARK: usize = 5;
 /// Sent to itself, so that a button is finished with its click when its window goes.
 const CLOSE: u32 = WM_APP + 1;
 const ASK_RESTART: u32 = WM_APP + 2;
 /// Windows answered whether HotCPU may start with it.
 const STARTUP_KNOWN: u32 = WM_APP + 3;
 const STARTUP_SET: u32 = WM_APP + 4;
+/// Another thread has something for the page of the benchmark.
+const ANSWERED: u32 = WM_APP + 5;
 
 /// The program behind the window.
 pub trait Host {
@@ -67,7 +77,11 @@ pub trait Host {
     /// The answer comes with [`SettingsWindow::show_update_result`].
     fn check_for_updates(&self);
     fn set_up_driver(&self);
-    /// Opens a page in the browser or the Store.
+    fn benchmark(&self) -> Option<Benchmark>;
+    fn has_benchmark(&self) -> bool;
+    /// What it does comes with [`SettingsWindow::benchmark_changed`].
+    fn start_benchmark(&self);
+    /// Opens a page in the browser or the Store, or a folder.
     fn open(&self, address: &str);
 }
 
@@ -110,6 +124,7 @@ struct Parts {
     tray: sensors::SensorList,
     widgets: widgets::Widgets,
     logging: logging::Logging,
+    benchmark: benchmark::BenchmarkPage,
 }
 
 struct Before {
@@ -251,6 +266,13 @@ impl SettingsWindow {
         }
     }
 
+    /// It was opened or closed, or a run has ended.
+    pub fn benchmark_changed(&self) {
+        if let Some(parts) = self.shell.parts.get() {
+            parts.benchmark.refresh(&self.shell);
+        }
+    }
+
     pub fn show_update_result(&self, found: Found) {
         if let Some(parts) = self.shell.parts.get() {
             parts.general.show_update_result(&self.shell, found);
@@ -268,13 +290,14 @@ impl Shell {
         let version = format!("v{}", self.options.version);
         sidebar.line(&version, Font::regular(8.25), Tone::Dim, 19.0, 41.0)?;
 
-        let pages = (0..5).map(|_| page(Backdrop::Page, Border::None)).collect::<Result<Vec<_>>>()?;
+        let pages = (0..6).map(|_| page(Backdrop::Page, Border::None)).collect::<Result<Vec<_>>>()?;
         let names = [
             ("SettingsForm_Tab_General", "⚙"),
             ("SettingsForm_Tab_Temperature", "🌡"),
             ("SettingsForm_Tab_Tray", "🖥"),
             ("SettingsForm_Tab_Widgets", "🧩"),
             ("SettingsForm_Tab_Logging", "📝"),
+            ("SettingsForm_Tab_Benchmark", "⚡"),
         ];
         let mut navigation = Vec::new();
         for (at, (name, sign)) in names.into_iter().enumerate() {
@@ -301,6 +324,7 @@ impl Shell {
             tray: sensors::SensorList::for_tray(&builder, &pages[2])?,
             widgets: widgets::Widgets::build(&builder, &pages[3])?,
             logging: logging::Logging::build(&builder, &pages[4])?,
+            benchmark: benchmark::BenchmarkPage::build(&builder, &pages[BENCHMARK])?,
             sidebar,
             bottom,
             save,
@@ -322,6 +346,7 @@ impl Shell {
         parts.temperature.load(&settings);
         parts.widgets.load(self, &settings)?;
         parts.logging.load(&settings);
+        parts.benchmark.load(&settings);
         self.show_sensors();
         Ok(())
     }
@@ -337,6 +362,9 @@ impl Shell {
         let Some(parts) = self.parts.get() else { return };
         parts.pages.iter().enumerate().for_each(|(i, page)| page.set_visible(i == at));
         parts.navigation.iter().enumerate().for_each(|(i, button)| button.set_active(i == at));
+        if at == BENCHMARK {
+            parts.benchmark.refresh(self);
+        }
     }
 
     fn arrange(&self) {
@@ -390,6 +418,19 @@ impl Shell {
         let _ = unsafe { PostMessageW(Some(self.window.get()), message, WPARAM(0), LPARAM(0)) };
     }
 
+    /// Saves the name for the leaderboard at once, but nothing else that is only shown until now.
+    fn save_name(&self, name: &str) {
+        let shown = {
+            let mut settings = self.settings.borrow_mut();
+            settings.benchmark_display_name = name.into();
+            let shown = settings.clone();
+            self.before.borrow().restore(&mut settings);
+            shown
+        };
+        self.host.save();
+        *self.settings.borrow_mut() = shown;
+    }
+
     /// Asks Windows on another thread, because that can take a moment.
     fn ask_startup(&self, message: u32, ask: impl FnOnce() -> (usize, bool) + Send + 'static) {
         let window = self.window.get().0 as usize;
@@ -421,6 +462,7 @@ impl Shell {
             parts.tray.store(&mut settings.tray_sensor_ids);
             parts.widgets.store(&mut settings);
             parts.logging.store(&mut settings);
+            settings.benchmark_display_name = parts.benchmark.name();
             let wants_start = settings.start_with_windows;
             *self.settings.borrow_mut() = settings;
             wants_start
@@ -549,7 +591,8 @@ impl Handler for Shell {
     fn message(&self, window: HWND, message: u32, w: WPARAM, l: LPARAM) -> Option<LRESULT> {
         match message {
             WM_COMMAND if l.0 == 0 || w.0 <= 2 => match MESSAGEBOX_RESULT(w.0 as u16 as i32) {
-                IDOK => self.press_focused(),
+                // Windows sends the number of the button that has the keyboard, and ours have none.
+                IDOK | MESSAGEBOX_RESULT(0) => self.press_focused(),
                 IDCANCEL => self.post(CLOSE),
                 _ => return None,
             },
@@ -563,6 +606,16 @@ impl Handler for Shell {
             }
             STARTUP_SET => self.startup_answered(*CHANGES.get(w.0).unwrap_or(&Change::Failed), l.0 != 0),
             WM_TIMER if w.0 == TIMER => self.show_sensors(),
+            WM_TIMER if w.0 == COPIED_TIMER => {
+                if let Some(parts) = self.parts.get() {
+                    parts.benchmark.end_copied(self);
+                }
+            }
+            ANSWERED => {
+                if let Some(parts) = self.parts.get() {
+                    parts.benchmark.answered(self);
+                }
+            }
             WM_SIZE => self.arrange(),
             WM_GETMINMAXINFO => {
                 // SAFETY: Windows points at the description for the length of this message.

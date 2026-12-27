@@ -8,6 +8,8 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use hotcpu_core::alerts::{Alert, AlertMonitor};
+use hotcpu_core::benchmark::Files;
+use hotcpu_core::benchmark::run::{self, Benchmark, Request};
 use hotcpu_core::disks::DiskMonitor;
 use hotcpu_core::driver::{self, SetupMode};
 use hotcpu_core::errors;
@@ -57,6 +59,7 @@ enum Command {
     ShowWidget(Slot, bool),
     HideWidgets,
     ClickThrough,
+    Benchmark,
     Settings,
     Exit,
 }
@@ -81,6 +84,7 @@ pub struct App {
     disks: DiskMonitor,
     /// For the power of the monitors.
     connected: RefCell<Vec<String>>,
+    pub benchmark: Benchmark,
     alerts: RefCell<AlertMonitor>,
     log: RefCell<SensorLog>,
     pub updates: RefCell<UpdateReminder>,
@@ -122,7 +126,14 @@ impl Handler for Messages {
 }
 
 impl App {
-    pub fn start(settings: Settings, settings_file: PathBuf, texts: Rc<Texts>, setup: SetupMode) -> Result<Rc<Self>> {
+    /// `local` is the folder for logs and results.
+    pub fn start(
+        settings: Settings,
+        settings_file: PathBuf,
+        local: PathBuf,
+        texts: Rc<Texts>,
+        setup: SetupMode,
+    ) -> Result<Rc<Self>> {
         let app = Rc::new(Self {
             settings: Rc::new(RefCell::new(settings)),
             settings_file,
@@ -140,6 +151,7 @@ impl App {
             metrics: RefCell::default(),
             disks: DiskMonitor::default(),
             connected: RefCell::default(),
+            benchmark: Benchmark::new(Files(local)),
             alerts: RefCell::default(),
             log: RefCell::default(),
             updates: RefCell::default(),
@@ -226,6 +238,7 @@ impl App {
         let now = Utc::now();
         self.power.borrow_mut().record(Some(&reading), &self.settings.borrow(), &self.connected.borrow(), now);
         self.metrics.borrow_mut().record(&reading, now);
+        self.benchmark.record(&reading);
         *self.reading.borrow_mut() = Some(Arc::clone(&reading));
         self.show_icons();
         self.show_values();
@@ -456,6 +469,7 @@ impl App {
 
         entries.extend([
             Entry::Menu(texts.get("Widget_Desktop").into(), widgets),
+            Entry::new(texts.get("Tray_Menu_Benchmark"), Command::Benchmark),
             Entry::new(texts.get("Tray_Menu_Settings"), Command::Settings),
             Entry::Separator,
             Entry::new(texts.get("Tray_Menu_Exit"), Command::Exit),
@@ -494,7 +508,48 @@ impl App {
             }
             // SAFETY: ends the message loop of this thread.
             Command::Exit => unsafe { PostQuitMessage(0) },
+            Command::Benchmark => self.start_benchmark(),
             Command::Settings => self.show_settings(),
+        }
+    }
+
+    /// Opens the benchmark, or says why that does not work.
+    pub fn start_benchmark(self: &Rc<Self>) {
+        let Some(inbox) = self.inbox.get().cloned() else { return };
+        let Some(program) = benchmark_program() else {
+            let texts = Rc::clone(&self.texts.borrow());
+            let text = format!(
+                "{}\n\ncd benchmark\ncargo build --release\ntarget\\release\\hotcpu-benchmark.exe → benchmark\\",
+                texts.get("Bench_NotFound")
+            );
+            return crate::start::tell(&texts, &text, texts.get("Bench_NotFound_Title"), MB_ICONWARNING);
+        };
+        let request = Request {
+            program,
+            version: crate::start::version(),
+            language: self.texts.borrow().language,
+            theme: self.theme(),
+            name: self.settings.borrow().benchmark_display_name.clone(),
+        };
+        self.benchmark.start(request, move |event| {
+            inbox.send(move |app| {
+                app.benchmark_changed();
+                if let run::Event::Failed(problem) = event {
+                    let texts = Rc::clone(&app.texts.borrow());
+                    let text = texts.format("Bench_StartFailed", &[&problem.message]);
+                    crate::start::tell(&texts, &text, "HotCPU Benchmark", MB_ICONERROR);
+                }
+            });
+        });
+        if let Some(reading) = &*self.reading.borrow() {
+            self.benchmark.record(reading);
+        }
+        self.benchmark_changed();
+    }
+
+    fn benchmark_changed(&self) {
+        if let Some(window) = &*self.settings_window.borrow() {
+            window.benchmark_changed();
         }
     }
 
@@ -643,6 +698,10 @@ impl App {
             });
         }
     }
+}
+
+pub fn benchmark_program() -> Option<PathBuf> {
+    run::find_program(std::env::current_exe().ok()?.parent()?)
 }
 
 pub fn needs_driver(reading: &Reading) -> bool {

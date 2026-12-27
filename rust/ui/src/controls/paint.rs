@@ -63,6 +63,9 @@ impl Control {
                     Tone::Dim => theme.dim_text,
                     Tone::Accent => theme.accent,
                     Tone::Warning => theme.warning.readable_on(theme.background, 4.5),
+                    Tone::Good if theme.is_dark => Color::rgb(110, 231, 183),
+                    Tone::Good => Color::rgb(16, 124, 65),
+                    Tone::Bad => Color::rgb(255, 69, 0).readable_on(theme.background, 4.5),
                 };
                 if *wraps {
                     c.paragraph(&self.text(), *font, color, area.inset(TEXT_INDENT, 0.0));
@@ -131,6 +134,7 @@ impl Control {
                 self.start(c);
                 self.draw_focus(c, area.inset(2.0, 2.0));
             }
+            Kind::Picture(draw) => draw(c, area),
             Kind::Slider(slider) => self.draw_slider(c, area, theme, slider, is_hot),
             Kind::Combo { .. } => {
                 let half = c.pixel() / 2.0;

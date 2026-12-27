@@ -63,8 +63,13 @@ impl Logging {
         let all = text("SettingsForm_SelectAll");
         let all = page.check(all, (X + 400.0).min(560.0 - look.check_width(all)), 253.0)?;
         let sensors = SensorList::new(page, Rect::new(X, 279.0, 520.0, 150.0))?;
-        let (list, choose_all) = (Rc::clone(&sensors.list), Rc::clone(&all));
-        all.on_change(move || list.check_all(choose_all.is_checked()));
+        // Not itself: it would never go.
+        let (list, choose_all) = (Rc::clone(&sensors.list), Rc::downgrade(&all));
+        all.on_change(move || {
+            if let Some(all) = choose_all.upgrade() {
+                list.check_all(all.is_checked());
+            }
+        });
         Ok(Self { is_on, path, seconds, format, average, min, max, sensors })
     }
 

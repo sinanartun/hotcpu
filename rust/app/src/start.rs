@@ -18,7 +18,7 @@ use windows::Win32::Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName, 
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
 use windows::Win32::System::SystemInformation::OSVERSIONINFOW;
 use windows::Win32::UI::WindowsAndMessaging::*;
-use windows::core::{HSTRING, h};
+use windows::core::HSTRING;
 
 use crate::app::App;
 use crate::process::{self, OnlyOne, RESTARTED, TRIAL};
@@ -55,7 +55,7 @@ pub fn run() {
     let Some(only_one) = OnlyOne::claim(&name, wait) else {
         let settings = Settings::load(&settings_file, &settings::region());
         let texts = texts_for(&settings);
-        return tell(&texts, texts.get("App_AlreadyRunning"), MB_ICONINFORMATION);
+        return tell(&texts, texts.get("App_AlreadyRunning"), "HotCPU", MB_ICONINFORMATION);
     };
 
     log::start(places.local.join("hotcpu-debug.log"));
@@ -78,7 +78,7 @@ pub fn run() {
     if setup == SetupMode::WhenNeeded {
         splash::start();
     }
-    match App::start(settings, settings_file, Rc::clone(&texts), setup) {
+    match App::start(settings, settings_file, places.local, Rc::clone(&texts), setup) {
         Ok(app) => {
             run_messages();
             app.close();
@@ -87,7 +87,7 @@ pub fn run() {
         Err(e) => {
             log::error("App", "Starting failed", &Problem::from(e));
             let place = r"%LOCALAPPDATA%\HotCPU\hotcpu-debug.log";
-            tell(&texts, &texts.format("App_StartFailed", &[place]), MB_ICONERROR);
+            tell(&texts, &texts.format("App_StartFailed", &[place]), "HotCPU", MB_ICONERROR);
         }
     }
     if let Some(reporter) = errors::reporter() {
@@ -141,13 +141,13 @@ pub fn texts_for(settings: &Settings) -> Texts {
     Texts::for_setting(settings.language.as_deref(), &windows)
 }
 
-fn tell(texts: &Texts, text: &str, icon: MESSAGEBOX_STYLE) {
+pub fn tell(texts: &Texts, text: &str, title: &str, icon: MESSAGEBOX_STYLE) {
     let mut style = MB_OK | icon;
     if texts.is_right_to_left() {
         style |= MB_RTLREADING | MB_RIGHT;
     }
     // SAFETY: the texts live for the length of the call.
-    unsafe { MessageBoxW(None, &HSTRING::from(text), h!("HotCPU"), style) };
+    unsafe { MessageBoxW(None, &HSTRING::from(text), &HSTRING::from(title), style) };
 }
 
 /// As the user knows it: "1.15", or "1.15.1".

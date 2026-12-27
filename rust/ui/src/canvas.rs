@@ -235,7 +235,8 @@ impl Canvas {
 
     /// Chinese and Japanese share letters that look different, so the font depends on the language.
     /// `is_right_to_left` is for sentences in Arabic and the like. The widgets do without it: a line
-    /// such as "18.4 GB" must not turn around, and the letters of a word are ordered anyway.
+    /// such as "18.4 GB" must not turn around, and the letters of a word are ordered anyway. For the
+    /// same reason a text without such letters still reads from left to right.
     pub fn set_language(&self, language: &str, is_right_to_left: bool) {
         *self.language.borrow_mut() = HSTRING::from(language);
         self.is_right_to_left.set(is_right_to_left);
@@ -480,6 +481,9 @@ impl Canvas {
         self.check(unsafe {
             (|| {
                 layout.SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP)?;
+                if self.is_right_to_left.get() && !reads_from_right(text) {
+                    layout.SetTextAlignment(DWRITE_TEXT_ALIGNMENT_TRAILING)?;
+                }
                 layout.SetMaxWidth(width.max(1.0))?;
                 let mut metrics = DWRITE_TEXT_METRICS::default();
                 layout.GetMetrics(&mut metrics)?;
@@ -559,7 +563,7 @@ impl Canvas {
                 let layout = self.write.CreateTextLayout(&wide, &format, 0.0, 0.0)?;
                 let mut metrics = DWRITE_TEXT_METRICS::default();
                 layout.GetMetrics(&mut metrics)?;
-                if self.is_right_to_left.get() {
+                if self.is_right_to_left.get() && reads_from_right(text) {
                     // It starts at the right end, so it needs one.
                     layout.SetMaxWidth(metrics.width)?;
                     layout.SetReadingDirection(DWRITE_READING_DIRECTION_RIGHT_TO_LEFT)?;
@@ -605,6 +609,11 @@ impl Canvas {
         }
         Font { points, ..font }
     }
+}
+
+/// Whether it has letters of Arabic, Persian or Urdu.
+fn reads_from_right(text: &str) -> bool {
+    text.chars().any(|c| c.is_alphabetic() && matches!(c, '\u{600}'..='\u{6FF}'))
 }
 
 fn d2d(color: Color) -> D2D1_COLOR_F {

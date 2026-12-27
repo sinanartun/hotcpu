@@ -39,6 +39,18 @@ impl Window {
         Self::create(class, handler, WS_CHILD | style, ex_style, (0, 0, 0, 0), Some(parent))
     }
 
+    /// Stays in front of its owner and goes with it.
+    pub fn owned(
+        owner: HWND,
+        class: PCWSTR,
+        handler: Rc<dyn Handler>,
+        style: WINDOW_STYLE,
+        ex_style: WINDOW_EX_STYLE,
+        bounds: (i32, i32, i32, i32),
+    ) -> Result<Self> {
+        Self::create(class, handler, style, ex_style, bounds, Some(owner))
+    }
+
     fn create(
         class: PCWSTR,
         handler: Rc<dyn Handler>,

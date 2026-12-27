@@ -129,9 +129,6 @@ On purpose different from the C# program:
 - The JSON log has "°" as it is and `null` for a value that is not a number.
 - Error reports say "Rust" as the runtime, and the file and line instead of a stack.
 
-Still in C#, and coming with the windows in stage 5: the scores and hardware details of the
-benchmark.
-
 ## Stage 5: ui
 
 `core/src/layout.rs` and `core/src/theme.rs` are compared together with the rest of the core. The
@@ -166,8 +163,8 @@ target\release\examples\icon_sheet.exe rust-icons.png
 ```
 
 The program itself. `--trial` keeps settings and logs in that folder and lets it run next to the
-installed HotCPU, and leaves the start with Windows as it is. The benchmark is not written yet, so
-the menu and Settings do not have it.
+installed HotCPU, and leaves the start with Windows as it is. It looks for the benchmark in the folder
+`benchmark` beside it, or where a build of `..\benchmark` leaves it.
 
 ```powershell
 cargo build --release -p hotcpu -p hotcpu-sensors
@@ -189,6 +186,9 @@ On purpose different from the C# program:
   letters that are typed instead of getting shorter.
 - Sensors that are chosen for the icons or the log stay chosen when they are missing at the moment
   that Settings is saved.
+- Benchmark: what a button does and how an upload went is a line below the buttons, not a hint that
+  only shows under the mouse. "Clear" also deletes the last result, which came back at the next start.
+  Saving the name on the leaderboard does not save a theme that is only being tried.
 - Texts are about 3% narrower: GDI+ adds a little space between all letters.
 
 ## Stage 0 trials

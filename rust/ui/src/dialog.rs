@@ -223,7 +223,8 @@ pub fn handles(message: &MSG) -> bool {
         let mut name = [0u16; 32];
         let length = GetClassNameW(window, &mut name) as usize;
         let name = &name[..length];
-        let is_ours = *name == *CLASS.as_wide() || *name == *crate::settings::CLASS.as_wide();
+        let ours = [CLASS, crate::settings::CLASS, crate::settings::PUBLISH_CLASS];
+        let is_ours = ours.iter().any(|class| *name == *class.as_wide());
         is_ours && IsDialogMessageW(window, message).as_bool()
     }
 }
