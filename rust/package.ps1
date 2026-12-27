@@ -56,7 +56,7 @@ function Get-Licenses {
         if ($package.license -match "MIT" -and $package.license -notmatch "AND" -and $mit) { $files = $mit }
         # Some leave the text out of what they publish; it is in our folder then.
         if (-not $files) {
-            $name = $package.name -replace "^(ecolor|eframe|egui|emath|epaint).*", "egui" -replace "^accesskit.*", "accesskit"
+            $name = $package.name -replace "^(ecolor|eframe|egui|emath|epaint).*", "egui" -replace "^accesskit(?!_winit).*", "accesskit"
             $files = Get-Item "$PSScriptRoot\licenses\$name.txt" -ErrorAction SilentlyContinue
             if (-not $files) { throw "$key comes without the text of its license. Put it in licenses\$name.txt." }
         }
