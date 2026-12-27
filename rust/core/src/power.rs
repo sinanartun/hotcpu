@@ -11,7 +11,7 @@ use regex_lite::{Regex, RegexBuilder};
 
 use crate::number::Culture;
 use crate::reading::{Device, Reading};
-use crate::settings::Settings;
+use crate::settings::{RATE, Settings};
 use crate::text::{contains, fold, is_blank, same, starts_with};
 use crate::time::Utc;
 
@@ -105,7 +105,7 @@ impl PowerTracker {
     }
 
     pub fn snapshot(&self, settings: &Settings) -> Snapshot {
-        let rate = settings.electricity_rate_per_kwh.clamp(0.0001, 1000.0);
+        let rate = settings.electricity_rate_per_kwh.clamp(RATE.0, RATE.1);
         let hours = self.duration.as_secs_f64() / 3600.0;
         let average = if hours > 0.0001 { self.kwh * 1000.0 / hours } else { self.now.wall };
         Snapshot {

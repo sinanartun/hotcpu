@@ -3,9 +3,11 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
+use hotcpu_core::currency;
 use hotcpu_core::hotkey::{Hotkey, Problem};
 use hotcpu_core::monitors::{self, Monitor};
-use hotcpu_core::settings::{MonitorPower, Settings, WIDGET_SCALE};
+use hotcpu_core::number::Culture;
+use hotcpu_core::settings::{MonitorPower, RATE, Settings, WIDGET_SCALE};
 use hotcpu_core::text;
 use hotcpu_core::widgets::{DeviceMetrics, Slot, Style};
 use windows::core::Result;
@@ -21,41 +23,6 @@ const X: f32 = 16.0;
 /// In rows of three.
 const SLOTS: [Slot; 6] = [Slot::Cpu, Slot::Gpu, Slot::Cost, Slot::Ram, Slot::Network, Slot::Disk];
 const WATTS: (i32, i32) = (0, 300);
-
-/// The sign that is saved, and what follows it in the list.
-const CURRENCIES: [(&str, &str); 31] = [
-    ("$", "USD"),
-    ("€", "EUR"),
-    ("₺", "TRY"),
-    ("£", "GBP"),
-    ("¥", "JPY / CNY"),
-    ("₹", "INR"),
-    ("₩", "KRW"),
-    ("CHF", "Swiss"),
-    ("C$", "CAD"),
-    ("A$", "AUD"),
-    ("R$", "BRL"),
-    ("zł", "PLN"),
-    ("kr", "SEK/NOK/DKK"),
-    ("Kč", "CZK"),
-    ("Ft", "HUF"),
-    ("₽", "RUB"),
-    ("₴", "UAH"),
-    ("₪", "ILS"),
-    ("฿", "THB"),
-    ("₱", "PHP"),
-    ("₫", "VND"),
-    ("Rp", "IDR"),
-    ("RM", "MYR"),
-    ("MX$", "MXN"),
-    ("S$", "SGD"),
-    ("HK$", "HKD"),
-    ("NT$", "TWD"),
-    ("NZ$", "NZD"),
-    ("R", "ZAR"),
-    ("AED", "UAE"),
-    ("SAR", "Saudi"),
-];
 
 const POWER_SUPPLIES: [(&str, i32); 5] = [
     ("80+ Bronze (85%)", 85),
@@ -231,8 +198,9 @@ impl Widgets {
         page.label(currency_name, rate_left + 70.0, y + 6.0)?;
         let currency = page.combo(currency_left, y, 96.0, None)?;
         currency.set_open_width(148.0);
-        let entries = CURRENCIES.map(|(sign, name)| format!("{sign}  {name}"));
+        let entries = currency::ALL.map(|c| format!("{}  {}", c.sign, c.name));
         currency.add_choices(entries.iter().map(String::as_str));
+        builder.on_change(&currency, |shell, parts| parts.widgets.show_usual_rate(&shell.settings.borrow()));
         page.label(supply_name, X, y + 40.0)?;
         let power_supply = page.combo(supply_left, y + 34.0, 196.0, None)?;
         power_supply.add_choices(POWER_SUPPLIES.iter().map(|(name, _)| *name));
@@ -294,10 +262,8 @@ impl Widgets {
         let taken = hotkey.filter(|hotkey| !shell.host.is_hotkey_free(*hotkey));
         self.show_hotkey(shell, hotkey, taken.map(|hotkey| in_use(shell, hotkey)));
 
-        let rate = hotcpu_core::number::Culture::invariant().custom(settings.electricity_rate_per_kwh, 0, 4);
-        self.rate.set_text(&rate);
-        let sign = settings.currency_symbol.as_str();
-        self.currency.choose(CURRENCIES.iter().position(|(s, _)| text::same(s, sign)).unwrap_or(0));
+        self.show_rate(settings.electricity_rate_per_kwh);
+        self.currency.choose(currency::chosen(settings).unwrap_or(0));
         self.overhead.set_number(settings.base_system_overhead_watts);
         let distance = |i: &usize| (POWER_SUPPLIES[*i].1 - settings.psu_efficiency_percent).abs();
         self.power_supply.choose((0..POWER_SUPPLIES.len()).min_by_key(distance).unwrap_or(3));
@@ -317,10 +283,11 @@ impl Widgets {
 
         let rate = self.rate.text().trim().replace(',', ".").parse::<f64>().ok();
         if let Some(rate) = rate.filter(|rate| rate.is_finite() && *rate > 0.0) {
-            settings.electricity_rate_per_kwh = rate.clamp(0.0001, 1000.0);
+            settings.electricity_rate_per_kwh = rate.clamp(RATE.0, RATE.1);
         }
-        if let Some((sign, _)) = self.currency.choice().and_then(|at| CURRENCIES.get(at)) {
-            settings.currency_symbol = (*sign).into();
+        if let Some(currency) = self.currency.choice().and_then(|at| currency::ALL.get(at)) {
+            settings.currency_symbol = currency.sign.into();
+            settings.currency_code = Some(currency.code.into());
         }
         if let Some((_, percent)) = self.power_supply.choice().and_then(|at| POWER_SUPPLIES.get(at)) {
             settings.psu_efficiency_percent = *percent;
@@ -347,6 +314,17 @@ impl Widgets {
 
     pub fn show_click_through(&self, is_on: bool) {
         self.click_through.set_checked(is_on);
+    }
+
+    fn show_rate(&self, rate: f64) {
+        self.rate.set_text(&Culture::invariant().custom(rate, 0, 4));
+    }
+
+    /// A price in another currency means nothing, so the usual one takes its place.
+    fn show_usual_rate(&self, saved: &Settings) {
+        if let Some(at) = self.currency.choice() {
+            self.show_rate(currency::rate_for(at, saved));
+        }
     }
 
     fn show_style(&self, style: Style) {

@@ -124,6 +124,9 @@ miniport way for old NVIDIA and Marvell controllers. Such a disk is missing or h
   letters that are typed instead of getting shorter.
 - Sensors that are chosen for the icons or the log stay chosen when they are missing at the moment
   that Settings is saved.
+- Picking a currency fills in what a household normally pays there for one kWh; the list with its
+  sources is in `core/src/currency.rs`. A saved price is only changed when another currency is picked.
+  Yen and yuan, and the three crowns, are entries of their own. A price may be up to 100,000, not 1,000.
 - Benchmark: what a button does and how an upload went is a line below the buttons, not a hint that
   only shows under the mouse. "Clear" also deletes the last result, which came back at the next start.
   Saving the name on the leaderboard does not save a theme that is only being tried.

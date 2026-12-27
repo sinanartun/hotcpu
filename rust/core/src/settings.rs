@@ -8,6 +8,7 @@ use std::time::Duration;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
 
+use crate::currency;
 use crate::hotkey::Hotkey;
 use crate::log;
 use crate::temperature::{Limits, Unit};
@@ -17,6 +18,8 @@ use crate::widgets::{Slot, Style};
 use crate::{files, folders, sensor_log};
 
 pub const ALERT_SECONDS: (i32, i32) = (5, 600);
+/// What one kWh may cost, in any currency.
+pub const RATE: (f64, f64) = (0.0001, 100_000.0);
 /// Range of the widget size in Settings (percent).
 pub const WIDGET_SCALE: (i32, i32) = (75, 200);
 
@@ -156,6 +159,8 @@ pub struct Settings {
     pub electricity_rate_per_kwh: f64,
     #[serde(deserialize_with = "or_empty")]
     pub currency_symbol: String,
+    /// Tells apart the currencies that share a sign. Versions until 1.15 did not have it.
+    pub currency_code: Option<String>,
     pub psu_efficiency_percent: i32,
     pub base_system_overhead_watts: i32,
     #[serde(deserialize_with = "without_nulls")]
@@ -257,8 +262,9 @@ impl Default for Settings {
             widget_positions: Positions::new(),
             arranged_widget_style: None,
             disk_widget_disk_id: None,
-            electricity_rate_per_kwh: 0.15,
-            currency_symbol: "$".into(),
+            electricity_rate_per_kwh: currency::ALL[0].rate,
+            currency_symbol: currency::ALL[0].sign.into(),
+            currency_code: None,
             psu_efficiency_percent: 91,
             base_system_overhead_watts: 40,
             monitors: Vec::new(),
@@ -508,13 +514,13 @@ impl Settings {
         self.widget_scale_percent = self.widget_scale_percent.clamp(WIDGET_SCALE.0, WIDGET_SCALE.1);
         fill(&mut self.widget_style, "Bento");
 
-        if !self.electricity_rate_per_kwh.is_finite() || self.electricity_rate_per_kwh <= 0.0 {
-            self.electricity_rate_per_kwh = 0.15;
-        }
-        self.electricity_rate_per_kwh = self.electricity_rate_per_kwh.clamp(0.0001, 1000.0);
         self.currency_symbol = self.currency_symbol.trim().into();
         fill(&mut self.currency_symbol, "$");
         shorten(&mut self.currency_symbol, 4);
+        if !self.electricity_rate_per_kwh.is_finite() || self.electricity_rate_per_kwh <= 0.0 {
+            self.electricity_rate_per_kwh = currency::ALL[currency::chosen(self).unwrap_or(0)].rate;
+        }
+        self.electricity_rate_per_kwh = self.electricity_rate_per_kwh.clamp(RATE.0, RATE.1);
         self.psu_efficiency_percent = self.psu_efficiency_percent.clamp(60, 100);
         self.base_system_overhead_watts = self.base_system_overhead_watts.clamp(0, 300);
         self.repair_monitors();
@@ -680,7 +686,7 @@ mod tests {
         );
         assert_eq!((settings.refresh_interval_ms, settings.log_interval_seconds), (250, 1));
         assert_eq!((settings.log_format.as_str(), settings.widget_hotkey.as_str()), ("JSON", "Ctrl+Alt+H"));
-        assert_eq!((settings.electricity_rate_per_kwh, settings.currency_symbol.as_str()), (0.15, "$"));
+        assert_eq!((settings.electricity_rate_per_kwh, settings.currency_symbol.as_str()), (0.18, "$"));
         assert_eq!((settings.psu_efficiency_percent, settings.base_system_overhead_watts), (60, 300));
         assert_eq!(settings.widget_scale_percent, 200);
         let monitors: Vec<_> =
