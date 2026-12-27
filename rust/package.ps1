@@ -54,6 +54,14 @@ function Get-Licenses {
         # One of several licenses is enough.
         $mit = $files | Where-Object Name -Match "mit"
         if ($package.license -match "MIT" -and $package.license -notmatch "AND" -and $mit) { $files = $mit }
+        # Some leave the text out of what they publish; it is in our folder then.
+        if (-not $files) {
+            $name = $package.name -replace "^(ecolor|eframe|egui|emath|epaint).*", "egui" -replace "^accesskit.*", "accesskit"
+            $files = Get-Item "$PSScriptRoot\licenses\$name.txt" -ErrorAction SilentlyContinue
+            if (-not $files) { throw "$key comes without the text of its license. Put it in licenses\$name.txt." }
+        }
+        # epaint brings fonts.
+        $files = @($files) + @(Get-ChildItem "$(Split-Path $package.manifest_path)\fonts\*.txt" -ErrorAction SilentlyContinue)
         "", ("=" * 80), "$key ($($package.license)) $($package.repository)", ""
         $files | ForEach-Object { Get-Content $_.FullName -Raw -Encoding utf8 }
     }
@@ -96,6 +104,8 @@ $manifest = [xml](Get-Content "$root\HotCPU.Package\Package.appxmanifest" -Raw -
 $manifest.Package.Identity.Version = $version
 $manifest.Package.Identity.SetAttribute("ProcessorArchitecture", "x64")
 $manifest.Package.Resources.Resource.Language = "en-US"
+# Windows 10 1809, as in the packages of the C# program.
+$manifest.Package.Dependencies.TargetDeviceFamily.MinVersion = "10.0.17763.0"
 $application = $manifest.Package.Applications.Application
 $application.Executable = "HotCPU\HotCPU.exe"
 $application.EntryPoint = "Windows.FullTrustApplication"
