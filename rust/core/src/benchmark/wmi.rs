@@ -1,5 +1,7 @@
 //! Questions to Windows' own list of the hardware.
 
+use std::sync::Once;
+
 use windows::Win32::System::Com::*;
 use windows::Win32::System::Rpc::{RPC_C_AUTHN_WINNT, RPC_C_AUTHZ_NONE};
 use windows::Win32::System::Variant::{VARIANT, VT_BSTR, VT_I4, VariantClear};
@@ -24,8 +26,12 @@ impl Drop for Com {
 
 impl Wmi {
     pub fn connect() -> Result<Self> {
+        // Beside a thread with windows, WMI leaves an event behind each time the last other thread is
+        // done with COM. So COM stays on for the threads without windows.
+        static STAYS_ON: Once = Once::new();
         // SAFETY: everything passed lives for the length of the calls.
         unsafe {
+            STAYS_ON.call_once(|| _ = CoIncrementMTAUsage());
             CoInitializeEx(None, COINIT_MULTITHREADED).ok()?;
             let com = Com;
             let locator: IWbemLocator = CoCreateInstance(&WbemLocator, None, CLSCTX_INPROC_SERVER)?;
