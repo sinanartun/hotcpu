@@ -109,6 +109,44 @@ public class HardwareCrashGuardTests : IDisposable
         Assert.False(newVersion.IsBlocked("Storage"));
     }
 
+    [Fact]
+    public void StageFileInUseAtStart_WaitsUntilItIsFree()
+    {
+        SimulateCrashIn("Storage", "1.0");
+        var held = HoldStageFile();
+        // A thread of its own: the thread pool can be busy with other tests.
+        var release = new Thread(() => { Thread.Sleep(400); held.Dispose(); });
+        release.Start();
+
+        using (var guard = new HardwareCrashGuard(_dir, "1.0", TimeSpan.FromSeconds(30)))
+        {
+            release.Join();
+            Assert.Equal("Storage", guard.CrashedStage);
+            guard.Enter("Memory");
+            SimulateProcessDeath(guard);
+        }
+
+        // The guard worked after the wait: it wrote the stage down.
+        using var next = new HardwareCrashGuard(_dir, "1.0");
+        Assert.Equal("Memory", next.CrashedStage);
+    }
+
+    [Fact]
+    public void StageFileStaysInUse_StartsWithoutTheGuard()
+    {
+        SimulateCrashIn("Storage", "1.0");
+        using var held = HoldStageFile();
+
+        using var guard = new HardwareCrashGuard(_dir, "1.0", TimeSpan.FromMilliseconds(300));
+        Assert.Null(guard.CrashedStage);
+        guard.Enter("Storage");
+        guard.Exit();
+    }
+
+    // The way a copy of HotCPU that is still closing holds it.
+    private FileStream HoldStageFile() =>
+        new(Path.Combine(_dir, "hardware-stage.bin"), FileMode.Open, FileAccess.ReadWrite, FileShare.Read);
+
     private void SimulateCrashIn(string stage, string version)
     {
         var guard = new HardwareCrashGuard(_dir, version);
