@@ -85,9 +85,9 @@ impl Control {
             }
             Kind::Check => self.draw_check(c, area, theme, is_hot, &from_start, start),
             Kind::Button(role) => {
-                let main = theme.accent_button();
+                let main = theme.main_button();
                 let (mut face, mut text, border) = match role {
-                    Role::Main => (main.fill, main.text, main.fill),
+                    Role::Main => (main.fill, main.text, main.border),
                     Role::Normal => (theme.surface, theme.text, theme.border),
                 };
                 if !self.is_enabled() {

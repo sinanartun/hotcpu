@@ -101,9 +101,10 @@ pub struct Badge {
 }
 
 /// The colors of a window's main button.
-pub struct AccentButton {
+pub struct MainButton {
     pub fill: Color,
     pub hover: Color,
+    pub border: Color,
     pub text: Color,
 }
 
@@ -138,21 +139,11 @@ impl Theme {
         Badge { fill, border: accent.with_alpha(border).over(surface), text: accent.readable_on(fill, 5.0) }
     }
 
-    /// The main button of a window. Bright accents get dark text. The others get white text, on a fill
-    /// that is darkened until the text can be read.
-    pub fn accent_button(&self) -> AccentButton {
-        const BLACK: Color = Color::rgb(0, 0, 0);
-        let accent = self.accent;
-        if Color::WHITE.contrast(accent) < 3.0 {
-            let hover = Color::WHITE.with_alpha(50).over(accent);
-            return AccentButton { fill: accent, hover, text: Color::rgb(20, 20, 20) };
-        }
-        let fill = (0..=255)
-            .step_by(5)
-            .map(|alpha| BLACK.with_alpha(alpha).over(accent))
-            .find(|fill| Color::WHITE.contrast(*fill) >= 4.5)
-            .unwrap_or(BLACK);
-        AccentButton { fill, hover: BLACK.with_alpha(30).over(fill), text: Color::WHITE }
+    /// The main button of a window: a calm tint of the accent under the normal text. The bright accent
+    /// itself is only the border, because text on it is hard to read.
+    pub fn main_button(&self) -> MainButton {
+        let tint = |alpha| self.accent.with_alpha(alpha).over(self.surface);
+        MainButton { fill: tint(30), hover: tint(48), border: self.accent, text: self.text }
     }
 
     /// The background of a widget: its top right and bottom left color.
@@ -438,8 +429,8 @@ mod tests {
     #[test]
     fn main_button_can_be_read_in_every_theme() {
         for theme in &THEMES {
-            let button = theme.accent_button();
-            assert!(button.text.contrast(button.fill) >= 4.5, "{}", theme.name);
+            let button = theme.main_button();
+            assert!(button.text.contrast(button.fill) >= 7.0, "{}", theme.name);
             assert!(button.text.contrast(button.hover) >= 4.5, "{}", theme.name);
         }
     }

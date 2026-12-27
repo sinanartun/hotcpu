@@ -397,9 +397,9 @@ impl State {
         let id = item.CtlID as i32;
         let is_hot = is_hot(item.hwndItem);
         let is_pressed = item.itemState.0 & ODS_SELECTED.0 != 0;
-        let main = theme.accent_button();
+        let main = theme.main_button();
         let (face, text, border) = match id {
-            ACCEPT => (main.fill, main.text, main.fill),
+            ACCEPT => (main.fill, main.text, main.border),
             CLOSE => (theme.surface, theme.text, theme.border),
             _ => (theme.background, if is_hot { theme.text } else { theme.accent }, theme.background),
         };
