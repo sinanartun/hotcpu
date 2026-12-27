@@ -9,6 +9,7 @@ is the one that ships. PawnIO stays as the driver.
 | `core` | What HotCPU does behind its windows: settings, texts, alerts, logs, costs, error reports, driver setup, updates and the readings of the sensor processes | MIT |
 | `trial` | Stage 0 trial: reading settings as an updated package | MIT |
 | `ui` | Windows and widgets, drawn with Direct2D and DirectWrite | MIT |
+| `app` | HotCPU.exe: the running program that puts the other parts together | MIT |
 | `compare` | C# program that holds the Rust parts against today's app | MIT |
 
 ## Stage 1: graphics cards
@@ -155,6 +156,22 @@ on them go to the file, never to HotCPU's own:
 
 ```powershell
 target\release\examples\desk.exe $env:TEMP\desk.json tr-TR
+```
+
+The icons of the notification area, in all sizes:
+
+```powershell
+& $compare icons csharp-icons.png
+target\release\examples\icon_sheet.exe rust-icons.png
+```
+
+The program itself. `--trial` keeps settings and logs in that folder and lets it run next to the
+installed HotCPU. Settings, the benchmark and the driver setup have no windows yet: their menu
+entries do nothing.
+
+```powershell
+cargo build --release -p hotcpu -p hotcpu-sensors
+target\release\HotCPU.exe --trial $env:TEMP\hotcpu-trial
 ```
 
 On purpose different from the C# program:

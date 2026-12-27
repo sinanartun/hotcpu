@@ -3,7 +3,8 @@
 
 use std::sync::OnceLock;
 
-use windows::ApplicationModel::{StartupTask, StartupTaskState};
+use windows::ApplicationModel::Activation::ActivationKind;
+use windows::ApplicationModel::{AppInstance, StartupTask, StartupTaskState};
 use windows::Win32::Foundation::{APPMODEL_ERROR_NO_PACKAGE, ERROR_FILE_NOT_FOUND, ERROR_SUCCESS};
 use windows::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName;
 use windows::Win32::System::Registry::*;
@@ -43,6 +44,12 @@ pub fn is_enabled() -> bool {
         // SAFETY: only asks whether the value is there.
         unsafe { RegGetValueW(HKEY_CURRENT_USER, RUN_KEY, NAME, RRF_RT_ANY, None, None, None) == ERROR_SUCCESS }
     }
+}
+
+/// Whether Windows started the Store version by itself, at sign-in.
+pub fn is_started_by_windows() -> bool {
+    let kind = || AppInstance::GetActivatedEventArgs()?.Kind();
+    is_package() && kind().is_ok_and(|kind| kind == ActivationKind::StartupTask)
 }
 
 pub fn set_enabled(enable: bool) -> Change {

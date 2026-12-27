@@ -10,7 +10,7 @@ use hotcpu_core::theme::Color;
 use windows::Win32::Graphics::Direct2D::Common::*;
 use windows::Win32::Graphics::Direct2D::*;
 use windows::Win32::Graphics::DirectWrite::*;
-use windows::core::{HSTRING, Interface, PCWSTR, Result, w};
+use windows::core::{HSTRING, Interface, PCWSTR, Param, Result, w};
 use windows_numerics::{Matrix3x2, Vector2};
 
 /// GDI+, which the C# program draws with, leaves this space on both sides of a text, as a part of
@@ -106,6 +106,15 @@ impl Font {
     fn margin(self) -> f32 {
         self.pixels() * TEXT_MARGIN
     }
+}
+
+/// For the numbers in the tray icons.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct UserFont<'a> {
+    pub family: &'a str,
+    pub pixels: f32,
+    pub is_bold: bool,
+    pub is_italic: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -475,19 +484,47 @@ impl Canvas {
         unsafe { self.target.DrawTextLayout(Vector2 { x, y }, layout, &brush, options) };
     }
 
-    /// Windows chooses other fonts for letters that the font lacks.
+    /// One line of text in a font of the user's choice, around a point. Width and height tell how
+    /// much room the lines of the font take.
+    pub fn text_around(&self, text: &str, font: &UserFont, color: Color, x: f32, y: f32) {
+        let Some((layout, width, height)) = self.user_layout(text, font) else { return };
+        self.draw_layout(&layout, x - width / 2.0, y - height / 2.0, color);
+    }
+
+    pub fn measure_user(&self, text: &str, font: &UserFont) -> (f32, f32) {
+        self.user_layout(text, font).map_or((0.0, 0.0), |(_, width, height)| (width, height))
+    }
+
+    fn user_layout(&self, text: &str, font: &UserFont) -> Option<(IDWriteTextLayout, f32, f32)> {
+        let weight = if font.is_bold { DWRITE_FONT_WEIGHT_BOLD } else { DWRITE_FONT_WEIGHT_NORMAL };
+        let style = if font.is_italic { DWRITE_FONT_STYLE_ITALIC } else { DWRITE_FONT_STYLE_NORMAL };
+        self.lay_out(text, &HSTRING::from(font.family), font.pixels, weight, style)
+    }
+
     fn layout(&self, text: &str, font: Font) -> Option<(IDWriteTextLayout, f32, f32)> {
+        self.lay_out(text, font.family, font.pixels(), font.weight, DWRITE_FONT_STYLE_NORMAL)
+    }
+
+    /// Windows chooses other fonts for letters that the font lacks, and when there is no such font.
+    fn lay_out(
+        &self,
+        text: &str,
+        family: impl Param<PCWSTR>,
+        pixels: f32,
+        weight: DWRITE_FONT_WEIGHT,
+        style: DWRITE_FONT_STYLE,
+    ) -> Option<(IDWriteTextLayout, f32, f32)> {
         let wide: Vec<u16> = text.encode_utf16().collect();
         // SAFETY: all strings and `metrics` live for the length of the calls.
         self.check(unsafe {
             (|| {
                 let format = self.write.CreateTextFormat(
-                    font.family,
+                    family,
                     None,
-                    font.weight,
-                    DWRITE_FONT_STYLE_NORMAL,
+                    weight,
+                    style,
                     DWRITE_FONT_STRETCH_NORMAL,
-                    font.pixels(),
+                    pixels,
                     &*self.language.borrow(),
                 )?;
                 format.SetWordWrapping(DWRITE_WORD_WRAPPING_NO_WRAP)?;

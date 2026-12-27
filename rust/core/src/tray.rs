@@ -1,11 +1,12 @@
 //! What the tray icon stands for, and what it says when the mouse is on it.
 
-use crate::metrics::{format_bytes_per_second, format_speed};
+use crate::metrics::{bytes_per_second, format_bytes_per_second, format_speed, format_speed_compact};
 use crate::reading::{CpuStatus, Device, Reading, Sensor};
 use crate::settings::Settings;
 use crate::temperature::{CELSIUS, Level, Limits};
 use crate::text;
 use crate::texts::Texts;
+use crate::theme::Color;
 
 /// The most that Windows shows for a tray icon.
 pub const MAX_LENGTH: usize = 127;
@@ -58,6 +59,158 @@ impl TrayStatus {
             hover_text: main_hover_text(reading, settings, texts),
         }
     }
+}
+
+/// The identifier of the icon for the CPU, shown when no sensor is chosen.
+pub const MAIN: &str = "DEFAULT_CPU";
+
+/// One icon next to the clock.
+#[derive(Clone, Debug, PartialEq)]
+pub struct TrayIcon {
+    /// Of the sensor, or `MAIN`.
+    pub id: String,
+    pub hover_text: String,
+    pub face: Face,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Face {
+    /// Up to two lines. Speeds are written a little larger.
+    Text { text: String, color: Color, is_speed: bool },
+    /// HotCPU's pepper with a dot in this color.
+    Pepper(Color),
+    /// HotCPU needs administrator rights.
+    Warning,
+}
+
+/// What the settings ask for. `is_dark` is about the theme.
+pub fn icons(reading: &Reading, settings: &Settings, texts: &Texts, is_dark: bool) -> Vec<TrayIcon> {
+    // Without numbers, several icons would all look the same: show one.
+    if !settings.show_tray_icon_temperature {
+        let status = TrayStatus::of(reading, settings, texts);
+        let face = if status.needs_administrator {
+            Face::Warning
+        } else {
+            // Grey without a temperature.
+            Face::Pepper(status.celsius.map_or(Color::rgb(145, 145, 145), |_| level_color(status.level, settings)))
+        };
+        return vec![TrayIcon { id: MAIN.into(), hover_text: status.hover_text, face }];
+    }
+    let mut chosen: Vec<&str> = Vec::new();
+    for id in &settings.tray_sensor_ids {
+        if !chosen.contains(&id.as_str()) {
+            chosen.push(id);
+        }
+    }
+    if chosen.is_empty() {
+        chosen.push(MAIN);
+    }
+    let icon = |id: &str| {
+        if id == MAIN {
+            main_icon(reading, settings, texts, is_dark)
+        } else {
+            icon(id, reading, settings, texts, is_dark)
+        }
+    };
+    chosen.into_iter().map(icon).collect()
+}
+
+fn main_icon(reading: &Reading, settings: &Settings, texts: &Texts, is_dark: bool) -> TrayIcon {
+    let face = if reading.cpu_status == CpuStatus::ElevationRequired {
+        Face::Warning
+    } else if reading.has_cpu_temperature() {
+        let celsius = f64::from(reading.temperature);
+        let color = temperature_color(reading.level(&settings.cpu_limits()), settings, is_dark);
+        Face::Text { text: settings.unit().number(celsius, &texts.culture), color, is_speed: false }
+    } else {
+        missing(settings, is_dark)
+    };
+    TrayIcon { id: MAIN.into(), hover_text: main_hover_text(reading, settings, texts), face }
+}
+
+fn icon(id: &str, reading: &Reading, settings: &Settings, texts: &Texts, is_dark: bool) -> TrayIcon {
+    let find = |device: &'_ Device| device.sensors.iter().position(|s| s.identifier == id);
+    let Some((device, sensor)) = reading.devices.iter().find_map(|d| Some((d, &d.sensors[find(d)?]))) else {
+        // Unplugged, or not read this time.
+        return TrayIcon { id: id.into(), hover_text: "HotCPU".into(), face: missing(settings, is_dark) };
+    };
+    let is_network =
+        text::same(&device.kind, "Network") || is_network_name(&device.name) || is_network_name(&sensor.name);
+    let is_speed = text::same(&sensor.kind, "Throughput")
+        || text::contains(&sensor.unit, "/s")
+        || text::contains(&sensor.unit, "bps");
+    let is_upload = text::contains(&sensor.name, "upload");
+    let culture = &texts.culture;
+    let celsius = f64::from(sensor.value);
+
+    let number = if is_speed {
+        let speed = bytes_per_second(sensor.value, &sensor.unit);
+        if is_network { format_speed_compact(speed) } else { compact_bytes(speed) }
+    } else if sensor.unit == CELSIUS {
+        settings.unit().number(celsius, culture)
+    } else {
+        match sensor.value {
+            v if v > -10.0 && v < 10.0 => culture.fixed(v, 1),
+            v if (1000.0..10_000.0).contains(&v) => format!("{}k", culture.fixed(v / 1000.0, 1)),
+            v if v >= 10_000.0 => format!("{}k", culture.fixed(v / 1000.0, 0)),
+            v => v.round_ties_even().to_string(),
+        }
+    };
+    // Limits only make sense for temperatures: a fan at 1200 RPM is not critical.
+    let color = if text::same(&sensor.kind, "Temperature") && !is_upload {
+        temperature_color(settings.limits_for(&device.kind).level(celsius), settings, is_dark)
+    } else {
+        text_color(settings, is_dark)
+    };
+    TrayIcon {
+        id: id.into(),
+        hover_text: hover_text(&device.name, sensor, is_network, settings, texts),
+        face: Face::Text {
+            text: if is_upload { format!("↑{number}") } else { number },
+            color,
+            is_speed: is_network || is_speed,
+        },
+    }
+}
+
+fn is_network_name(name: &str) -> bool {
+    ["network", "ethernet", "wi-fi", "wifi"].iter().any(|part| text::contains(name, part))
+}
+
+/// Dashes rather than a number that someone could believe.
+fn missing(settings: &Settings, is_dark: bool) -> Face {
+    Face::Text { text: "--".into(), color: text_color(settings, is_dark), is_speed: false }
+}
+
+/// Two digits and a letter: "12M".
+fn compact_bytes(speed: f64) -> String {
+    let speed = if speed.is_finite() { speed.max(0.0) } else { 0.0 };
+    let (unit, name) = match speed {
+        s if s >= 1e9 => (1e9, 'G'),
+        s if s >= 1e6 => (1e6, 'M'),
+        _ => (1e3, 'K'),
+    };
+    format!("{:02}{name}", (speed / unit).round_ties_even().min(99.0))
+}
+
+/// The user's color for a level. The C# program was meant to blend from one color to the next, but
+/// never did: it already had the full color at each limit.
+fn level_color(level: Level, settings: &Settings) -> Color {
+    Color::from_argb(match level {
+        Level::Cool => settings.cool_color,
+        Level::Warm => settings.warm_color,
+        Level::Hot => settings.hot_color,
+        Level::Critical => settings.critical_color,
+    })
+}
+
+/// For numbers that say nothing about heat, or for all when the user wants no colors.
+fn text_color(settings: &Settings, is_dark: bool) -> Color {
+    Color::from_argb(if is_dark { settings.dark_text_color } else { settings.light_text_color })
+}
+
+fn temperature_color(level: Level, settings: &Settings, is_dark: bool) -> Color {
+    if settings.use_gradient_colors { level_color(level, settings) } else { text_color(settings, is_dark) }
 }
 
 /// The main icon: the CPU and every graphics card, one per line.
@@ -163,6 +316,61 @@ mod tests {
         let missing = status(0.0, CpuStatus::DriverMissing, &[]);
         assert!(missing.celsius.is_none() && !missing.needs_administrator);
         assert!(status(0.0, CpuStatus::ElevationRequired, &[]).needs_administrator);
+    }
+
+    fn faces(cpu: f32, status: CpuStatus, change: impl FnOnce(&mut Settings)) -> Vec<Face> {
+        let mut settings = settings(&[]);
+        change(&mut settings);
+        let icons = icons(&reading(cpu, status), &settings, &Texts::new("en-US"), true);
+        icons.into_iter().map(|icon| icon.face).collect()
+    }
+
+    fn text_of(face: &Face) -> &str {
+        match face {
+            Face::Text { text, .. } => text,
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn every_chosen_sensor_has_an_icon() {
+        let chosen = ["/cpu", "/gpu", "/fan", "/up", "/cpu", "/unplugged"];
+        let choose = |s: &mut Settings| s.tray_sensor_ids = chosen.map(String::from).into();
+        let faces = faces(50.0, CpuStatus::Available, choose);
+        assert_eq!(faces.iter().map(text_of).collect::<Vec<_>>(), ["50", "78", "1.9k", "↑40K", "--"]);
+        let colors = Settings::default();
+        let is_neutral = |face: &Face| matches!(face, Face::Text { color, .. } if *color == text_color(&colors, true));
+        assert_eq!(faces.iter().map(is_neutral).collect::<Vec<_>>(), [false, false, true, true, true]);
+    }
+
+    #[test]
+    fn the_cpu_icon_shows_what_is_missing() {
+        assert_eq!(faces(50.0, CpuStatus::Available, |_| {}).iter().map(text_of).collect::<Vec<_>>(), ["50"]);
+        assert_eq!(text_of(&faces(0.0, CpuStatus::DriverMissing, |_| {})[0]), "--");
+        for show_number in [true, false] {
+            let set = |s: &mut Settings| s.show_tray_icon_temperature = show_number;
+            assert_eq!(faces(0.0, CpuStatus::ElevationRequired, set), [Face::Warning]);
+        }
+        let pepper = faces(0.0, CpuStatus::DriverMissing, |s| s.show_tray_icon_temperature = false);
+        assert_eq!(pepper, [Face::Pepper(Color::rgb(145, 145, 145))]);
+    }
+
+    #[test]
+    fn colors_follow_the_limits() {
+        let color = |celsius: f32, colors: bool| match &faces(celsius, CpuStatus::Available, |s| {
+            s.use_gradient_colors = colors
+        })[0]
+        {
+            Face::Text { color, .. } => *color,
+            other => panic!("{other:?}"),
+        };
+        let s = Settings::default();
+        for (celsius, expected) in
+            [(59.0, s.cool_color), (60.0, s.warm_color), (75.0, s.hot_color), (85.0, s.critical_color)]
+        {
+            assert_eq!(color(celsius, true), Color::from_argb(expected));
+            assert_eq!(color(celsius, false), Color::from_argb(s.dark_text_color));
+        }
     }
 
     #[test]

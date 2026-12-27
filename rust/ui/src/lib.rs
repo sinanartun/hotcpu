@@ -8,5 +8,7 @@ pub mod menu;
 pub mod painter;
 pub mod picture;
 pub mod screens;
+pub mod tray;
+pub mod tray_icon;
 pub mod widgets;
 pub mod window;

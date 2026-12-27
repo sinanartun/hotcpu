@@ -21,6 +21,12 @@ impl Color {
         Self { a, r, g, b }
     }
 
+    /// As the settings store it.
+    pub const fn from_argb(value: i32) -> Self {
+        let [a, r, g, b] = value.to_be_bytes();
+        Self { a, r, g, b }
+    }
+
     pub const fn with_alpha(self, a: u8) -> Self {
         Self { a, ..self }
     }

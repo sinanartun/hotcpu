@@ -41,6 +41,19 @@ impl Picture {
         }
     }
 
+    /// Four bytes for each pixel, from the top left: blue, green, red and alpha, with the colors
+    /// multiplied by alpha.
+    pub fn pixels(&self) -> Result<Vec<u8>> {
+        let (mut width, mut height) = (0, 0);
+        // SAFETY: the buffer has the size that the stride and the length say.
+        unsafe {
+            self.bitmap.GetSize(&mut width, &mut height)?;
+            let mut pixels = vec![0; (width * height * 4) as usize];
+            self.bitmap.CopyPixels(std::ptr::null(), width * 4, &mut pixels)?;
+            Ok(pixels)
+        }
+    }
+
     pub fn save_png(&self, file: &Path) -> Result<()> {
         // SAFETY: the encoder's objects are committed in the order WIC wants.
         unsafe {
