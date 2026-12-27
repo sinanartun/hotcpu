@@ -8,6 +8,7 @@ mod inbox;
 #[cfg(windows)]
 mod process;
 #[cfg(windows)]
+mod settings;
 mod setup;
 mod start;
 

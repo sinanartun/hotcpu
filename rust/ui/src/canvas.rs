@@ -463,6 +463,31 @@ impl Canvas {
         self.draw_layout(&layout, x + font.margin(), y, color);
     }
 
+    /// The height of a text in as many lines as it needs, in logical pixels.
+    pub fn measure_paragraph(&self, text: &str, font: Font, width: f32) -> f32 {
+        self.wrap(text, font, width).map_or(0.0, |(_, height)| height)
+    }
+
+    /// A text in as many lines as it needs. Texts that read from right to left end at the right.
+    pub fn paragraph(&self, text: &str, font: Font, color: Color, rect: Rect) {
+        let Some((layout, _)) = self.wrap(text, font, rect.w) else { return };
+        self.draw_layout(&layout, rect.x, rect.y, color);
+    }
+
+    fn wrap(&self, text: &str, font: Font, width: f32) -> Option<(IDWriteTextLayout, f32)> {
+        let (layout, ..) = self.layout(text, font)?;
+        // SAFETY: the metrics live for the length of the call.
+        self.check(unsafe {
+            (|| {
+                layout.SetWordWrapping(DWRITE_WORD_WRAPPING_WRAP)?;
+                layout.SetMaxWidth(width.max(1.0))?;
+                let mut metrics = DWRITE_TEXT_METRICS::default();
+                layout.GetMetrics(&mut metrics)?;
+                Ok((layout.clone(), metrics.height))
+            })()
+        })
+    }
+
     /// One line of text in the middle of the height of the rectangle, cut off when it is too long.
     pub fn text_in(&self, text: &str, font: Font, color: Color, rect: Rect, align: Align) {
         let Some((layout, width, height)) = self.layout(text, font) else { return };

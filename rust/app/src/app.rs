@@ -34,6 +34,7 @@ use hotcpu_ui::hotkey::GlobalHotkey;
 use hotcpu_ui::menu::{self, Corner, Entry, Item};
 use hotcpu_ui::painter::Painter;
 use hotcpu_ui::screens;
+use hotcpu_ui::settings::SettingsWindow;
 use hotcpu_ui::tray::{self as notification, Tray};
 use hotcpu_ui::window::{Handler, Window};
 use windows::Win32::Foundation::*;
@@ -56,7 +57,6 @@ enum Command {
     ShowWidget(Slot, bool),
     HideWidgets,
     ClickThrough,
-    Benchmark,
     Settings,
     Exit,
 }
@@ -65,13 +65,13 @@ pub struct App {
     pub settings: Rc<RefCell<Settings>>,
     settings_file: PathBuf,
     pub texts: RefCell<Rc<Texts>>,
-    painter: Rc<Painter>,
+    pub painter: Rc<Painter>,
     // Set once by `start`.
     pub window: OnceCell<Window>,
     pub inbox: OnceCell<Inbox>,
     tray: OnceCell<Tray>,
     desk: OnceCell<Rc<Desk>>,
-    hotkey: OnceCell<RefCell<GlobalHotkey>>,
+    pub hotkey: OnceCell<RefCell<GlobalHotkey>>,
 
     pub service: RefCell<Option<Service>>,
     pub reading: RefCell<Option<Arc<Reading>>>,
@@ -83,9 +83,10 @@ pub struct App {
     connected: RefCell<Vec<String>>,
     alerts: RefCell<AlertMonitor>,
     log: RefCell<SensorLog>,
-    updates: RefCell<UpdateReminder>,
+    pub updates: RefCell<UpdateReminder>,
 
     pub setup: RefCell<Option<Setup>>,
+    pub settings_window: RefCell<Option<SettingsWindow>>,
     update_notice: RefCell<Option<Dialog>>,
     error_question: RefCell<Option<Dialog>>,
 
@@ -143,6 +144,7 @@ impl App {
             log: RefCell::default(),
             updates: RefCell::default(),
             setup: RefCell::default(),
+            settings_window: RefCell::default(),
             update_notice: RefCell::default(),
             error_question: RefCell::default(),
             is_driver_warning_shown: Cell::default(),
@@ -194,6 +196,7 @@ impl App {
         // Its thread ends by itself, and the sensor processes with it.
         drop(self.service.take());
         drop(self.setup.take());
+        drop(self.settings_window.take());
         if let Some(hotkey) = self.hotkey.get() {
             hotkey.borrow_mut().set(None);
         }
@@ -240,7 +243,7 @@ impl App {
         Theme::find(&self.settings.borrow().theme_mode, theme::windows_is_light())
     }
 
-    fn show_icons(&self) {
+    pub fn show_icons(&self) {
         let (Some(tray), Some(reading)) = (self.tray.get(), self.reading.borrow().clone()) else { return };
         let settings = self.settings.borrow();
         tray.show(tray::icons(&reading, &settings, &self.texts.borrow(), self.theme().is_dark), &settings);
@@ -268,7 +271,7 @@ impl App {
     }
 
     /// Hands everything that is known to the widgets.
-    fn show_values(&self) {
+    pub fn show_values(&self) {
         let (Some(desk), Some(reading)) = (self.desk.get(), self.reading.borrow().clone()) else { return };
         let device = |metrics: DeviceMetrics| {
             let service = self.service.borrow();
@@ -343,7 +346,7 @@ impl App {
         }
     }
 
-    fn show_alert(&self, alert: &Alert, with_sound: bool) {
+    pub fn show_alert(&self, alert: &Alert, with_sound: bool) {
         let texts = Rc::clone(&self.texts.borrow());
         let degrees = self.settings.borrow().unit().text(alert.celsius.into(), &texts.culture);
         log::info("Tray", &format!("Temperature alert: {} at {:.1} °C", alert.device, alert.celsius));
@@ -366,7 +369,12 @@ impl App {
     fn on_desk(self: &Rc<Self>, event: desk::Event) {
         match event {
             desk::Event::Save => self.save(),
-            desk::Event::ThemeChanged => self.show_icons(),
+            desk::Event::ThemeChanged => {
+                self.show_icons();
+                if let Some(window) = &*self.settings_window.borrow() {
+                    window.refresh_theme();
+                }
+            }
             desk::Event::ResetPower => {
                 self.power.borrow_mut().reset(Utc::now());
                 self.show_values();
@@ -448,7 +456,6 @@ impl App {
 
         entries.extend([
             Entry::Menu(texts.get("Widget_Desktop").into(), widgets),
-            Entry::new(texts.get("Tray_Menu_Benchmark"), Command::Benchmark),
             Entry::new(texts.get("Tray_Menu_Settings"), Command::Settings),
             Entry::Separator,
             Entry::new(texts.get("Tray_Menu_Exit"), Command::Exit),
@@ -481,11 +488,13 @@ impl App {
                 }
                 self.save();
                 self.apply_to_desk();
+                if let Some(window) = &*self.settings_window.borrow() {
+                    window.show_click_through(self.settings.borrow().widget_click_through);
+                }
             }
             // SAFETY: ends the message loop of this thread.
             Command::Exit => unsafe { PostQuitMessage(0) },
-            // These windows are not written yet.
-            Command::Benchmark | Command::Settings => {}
+            Command::Settings => self.show_settings(),
         }
     }
 
@@ -495,7 +504,7 @@ impl App {
         }
     }
 
-    fn apply_to_desk(&self) {
+    pub fn apply_to_desk(&self) {
         if let Some(desk) = self.desk.get()
             && let Err(e) = desk.apply_settings()
         {
@@ -503,7 +512,7 @@ impl App {
         }
     }
 
-    fn apply_hotkey(&self) {
+    pub fn apply_hotkey(&self) {
         let wanted = Hotkey::parse(&self.settings.borrow().widget_hotkey);
         let is_free = self.hotkey.get().is_some_and(|hotkey| hotkey.borrow_mut().set(wanted));
         if let (Some(wanted), false) = (wanted, is_free) {
@@ -513,7 +522,7 @@ impl App {
         }
     }
 
-    fn apply_log(&self) {
+    pub fn apply_log(&self) {
         let window = self.window.get().map(Window::handle);
         let settings = self.settings.borrow();
         // SAFETY: a timer of this window.
@@ -611,9 +620,12 @@ impl App {
     }
 
     /// What the check for updates needs.
-    fn go_on(self: &Rc<Self>, next: Next) {
+    pub fn go_on(self: &Rc<Self>, next: Next) {
         if next.save_settings {
             self.save();
+        }
+        if let (Some(found), Some(window)) = (next.tell, &*self.settings_window.borrow()) {
+            window.show_update_result(found);
         }
         if next.show_window {
             self.show_update();
@@ -633,6 +645,6 @@ impl App {
     }
 }
 
-fn needs_driver(reading: &Reading) -> bool {
+pub fn needs_driver(reading: &Reading) -> bool {
     matches!(reading.cpu_status, CpuStatus::DriverMissing | CpuStatus::ElevationRequired)
 }

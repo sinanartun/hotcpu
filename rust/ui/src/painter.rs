@@ -77,6 +77,8 @@ impl Painter {
         // SAFETY: BeginPaint and EndPaint are paired.
         unsafe {
             let dc = BeginPaint(window, &mut paint);
+            // Windows for languages that start on the right are mirrored, but not their pictures.
+            SetLayout(dc, DC_LAYOUT(0));
             let result = GetClientRect(window, &mut area).and_then(|()| self.draw(dc, area, draw));
             let _ = EndPaint(window, &paint);
             result

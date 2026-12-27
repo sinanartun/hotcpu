@@ -9,6 +9,7 @@ use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Dwm::{DWMWA_USE_IMMERSIVE_DARK_MODE, DwmSetWindowAttribute};
 use windows::Win32::Graphics::Gdi::*;
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
+use windows::Win32::System::SystemInformation::GetTickCount64;
 use windows::Win32::UI::Controls::*;
 use windows::Win32::UI::HiDpi::{AdjustWindowRectExForDpi, GetDpiForWindow};
 use windows::Win32::UI::Input::KeyboardAndMouse::{GetFocus, SetFocus, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent};
@@ -221,7 +222,9 @@ pub fn handles(message: &MSG) -> bool {
         let window = GetAncestor(message.hwnd, GA_ROOT);
         let mut name = [0u16; 32];
         let length = GetClassNameW(window, &mut name) as usize;
-        name[..length] == *CLASS.as_wide() && IsDialogMessageW(window, message).as_bool()
+        let name = &name[..length];
+        let is_ours = *name == *CLASS.as_wide() || *name == *crate::settings::CLASS.as_wide();
+        is_ours && IsDialogMessageW(window, message).as_bool()
     }
 }
 
@@ -322,9 +325,14 @@ impl State {
                     let marquee = if part.is_none() { PBS_MARQUEE } else { 0 };
                     let bar = area(left, y, width, self.px(16));
                     let bar = add(PROGRESS_CLASSW, "", regular, marquee, 0, theme.text, bar);
-                    match part {
-                        Some(part) => send(bar, PBM_SETPOS, (part * 100.0) as usize, 0),
-                        None => send(bar, PBM_SETMARQUEE, 1, 30),
+                    let colors = colorref(theme.accent).0 as usize | (colorref(theme.selection).0 as usize) << 32;
+                    // SAFETY: the procedure removes itself with the bar, and the timer ends with it.
+                    unsafe {
+                        let _ = SetWindowSubclass(bar, Some(paint_bar), BAR, colors);
+                        match part {
+                            Some(part) => send(bar, PBM_SETPOS, (part * 100.0) as usize, 0),
+                            None => _ = SetTimer(Some(bar), BAR, 30, None),
+                        }
                     }
                     y += self.px(16 + 10);
                 }
@@ -575,7 +583,7 @@ fn window_text(window: HWND) -> Vec<u16> {
 ///
 /// # Safety
 /// The window must be valid.
-unsafe fn set_icon(window: HWND) {
+pub(crate) unsafe fn set_icon(window: HWND) {
     // SAFETY: icons that are loaded as shared are not freed.
     unsafe {
         let Ok(program) = GetModuleHandleW(None) else { return };
@@ -650,5 +658,57 @@ unsafe extern "system" fn hover(
             _ => {}
         }
         DefSubclassProc(button, message, w, l)
+    }
+}
+
+const BAR: usize = 2;
+
+/// Progress in the colors of HotCPU: those of Windows are green on white. `colors` are the one of the
+/// bar and, 32 bits higher, the one behind it.
+unsafe extern "system" fn paint_bar(bar: HWND, message: u32, w: WPARAM, l: LPARAM, _: usize, colors: usize) -> LRESULT {
+    const ROUND: u64 = 1800;
+    // SAFETY: only calls about this bar, with its own messages; what is created is released.
+    unsafe {
+        let redraw = || _ = InvalidateRect(Some(bar), None, false);
+        match message {
+            WM_ERASEBKGND => return LRESULT(1),
+            WM_TIMER if w.0 == BAR => {
+                redraw();
+                return LRESULT(0);
+            }
+            WM_PAINT => {
+                let (mut paint, mut area) = (PAINTSTRUCT::default(), RECT::default());
+                let _ = GetClientRect(bar, &mut area);
+                let is_endless = GetWindowLongPtrW(bar, GWL_STYLE) as u32 & PBS_MARQUEE != 0;
+                let (start, end) = if is_endless {
+                    // A piece that runs through again and again.
+                    let piece = area.right / 4;
+                    let way = i64::from(area.right + piece) * (GetTickCount64() % ROUND) as i64 / ROUND as i64;
+                    (way as i32 - piece, way as i32)
+                } else {
+                    (0, area.right * SendMessageW(bar, PBM_GETPOS, None, None).0 as i32 / 100)
+                };
+                let (start, end) = (start.clamp(0, area.right), end.clamp(0, area.right));
+                let dc = BeginPaint(bar, &mut paint);
+                for (left, right, color) in
+                    [(0, start, colors >> 32), (start, end, colors & 0xffff_ffff), (end, area.right, colors >> 32)]
+                {
+                    let brush = CreateSolidBrush(COLORREF(color as u32));
+                    FillRect(dc, &RECT { left, right, ..area }, brush);
+                    let _ = DeleteObject(brush.into());
+                }
+                let _ = EndPaint(bar, &paint);
+                return LRESULT(0);
+            }
+            WM_NCDESTROY => {
+                let _ = RemoveWindowSubclass(bar, Some(paint_bar), BAR);
+            }
+            _ => {}
+        }
+        let result = DefSubclassProc(bar, message, w, l);
+        if message == PBM_SETPOS {
+            redraw();
+        }
+        result
     }
 }

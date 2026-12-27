@@ -166,8 +166,8 @@ target\release\examples\icon_sheet.exe rust-icons.png
 ```
 
 The program itself. `--trial` keeps settings and logs in that folder and lets it run next to the
-installed HotCPU. Settings and the benchmark have no windows yet: their menu
-entries do nothing.
+installed HotCPU, and leaves the start with Windows as it is. The benchmark is not written yet, so
+the menu and Settings do not have it.
 
 ```powershell
 cargo build --release -p hotcpu -p hotcpu-sensors
@@ -184,6 +184,11 @@ On purpose different from the C# program:
 - All widgets have the same menu button and the same background in dark themes.
 - Values that are missing look the same in every style: "--%", "-- GHz", "-- W".
 - Text that is too long ends with "…" everywhere, and before the menu button.
+- Settings consists of controls of Windows, so the keyboard and screen readers work in all of it: Tab
+  also reaches the pages, the themes and the widget styles. The list of fonts jumps to the first
+  letters that are typed instead of getting shorter.
+- Sensors that are chosen for the icons or the log stay chosen when they are missing at the moment
+  that Settings is saved.
 - Texts are about 3% narrower: GDI+ adds a little space between all letters.
 
 ## Stage 0 trials

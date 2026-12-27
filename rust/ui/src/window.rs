@@ -25,6 +25,28 @@ impl Window {
         ex_style: WINDOW_EX_STYLE,
         bounds: (i32, i32, i32, i32),
     ) -> Result<Self> {
+        Self::create(class, handler, style, ex_style, bounds, None)
+    }
+
+    /// A part of another window, which has to be destroyed later than this one.
+    pub fn child(
+        parent: HWND,
+        class: PCWSTR,
+        handler: Rc<dyn Handler>,
+        style: WINDOW_STYLE,
+        ex_style: WINDOW_EX_STYLE,
+    ) -> Result<Self> {
+        Self::create(class, handler, WS_CHILD | style, ex_style, (0, 0, 0, 0), Some(parent))
+    }
+
+    fn create(
+        class: PCWSTR,
+        handler: Rc<dyn Handler>,
+        style: WINDOW_STYLE,
+        ex_style: WINDOW_EX_STYLE,
+        bounds: (i32, i32, i32, i32),
+        parent: Option<HWND>,
+    ) -> Result<Self> {
         let (x, y, width, height) = bounds;
         // SAFETY: the handler is handed over as a pointer that `procedure` frees together with the
         // window. When the window is not even started to be created, it is freed nowhere, which only
@@ -35,6 +57,7 @@ impl Window {
                 cbSize: size_of::<WNDCLASSEXW>() as u32,
                 lpfnWndProc: Some(procedure),
                 hInstance: instance,
+                hCursor: LoadCursorW(None, IDC_ARROW).unwrap_or_default(),
                 lpszClassName: class,
                 ..Default::default()
             };
@@ -51,7 +74,7 @@ impl Window {
                 y,
                 width,
                 height,
-                None,
+                parent,
                 None,
                 Some(instance),
                 Some(handler.cast()),

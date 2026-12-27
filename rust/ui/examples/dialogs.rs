@@ -67,11 +67,10 @@ fn main() {
         let mut message = MSG::default();
         // SAFETY: an ordinary message loop; the timer ends the window without buttons.
         unsafe {
-            if !has_buttons {
-                SetTimer(None, 0, 4000, None);
-            }
+            // Windows has timers without a window too, so its number counts.
+            let end = if has_buttons { None } else { Some(SetTimer(None, 0, 4000, None)) };
             while GetMessageW(&mut message, None, 0, 0).0 > 0 {
-                if message.message == WM_TIMER && message.hwnd.is_invalid() {
+                if message.message == WM_TIMER && Some(message.wParam.0) == end {
                     break;
                 }
                 if !dialog::handles(&message) {
