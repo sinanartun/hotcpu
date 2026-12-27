@@ -81,8 +81,15 @@ dependencies = [
 name = "hotcpu-trial"
 version = "0.1.0"
 dependencies = [
- "hotcpu-core",
  "serde_json",
+ "windows",
+]
+
+[[package]]
+name = "hotcpu-ui"
+version = "0.1.0"
+dependencies = [
+ "hotcpu-core",
  "windows",
  "windows-core",
  "windows-numerics",

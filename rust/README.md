@@ -7,7 +7,8 @@ is the one that ships. PawnIO stays as the driver.
 | --- | --- | --- |
 | `sensors` | The process that reads the hardware. Ported from LibreHardwareMonitor 0.9.6 and, for the memory modules, RAMSPDToolkit 1.4.2 and, for the disks, DiskInfoToolkit 1.1.2 | MPL-2.0; `modules/` has PawnIO's signed modules, LGPL-2.1 |
 | `core` | What HotCPU does behind its windows: settings, texts, alerts, logs, costs, error reports, driver setup, updates and the readings of the sensor processes | MIT |
-| `trial` | Stage 0 trials: drawing a widget, reading settings as an updated package | MIT |
+| `trial` | Stage 0 trial: reading settings as an updated package | MIT |
+| `ui` | Windows and widgets, drawn with Direct2D and DirectWrite | MIT |
 | `compare` | C# program that holds the Rust parts against today's app | MIT |
 
 ## Stage 1: graphics cards
@@ -130,6 +131,33 @@ On purpose different from the C# program:
 Still in C#, and coming with the windows in stage 5: the scores and hardware details of the
 benchmark.
 
+## Stage 5: ui
+
+`core/src/layout.rs` and `core/src/theme.rs` are compared together with the rest of the core. The
+widgets are compared by eye: both programs draw all of them in all styles with the same values, in
+the same places of one large picture.
+
+```powershell
+dotnet build compare -c Release
+cargo build --release -p hotcpu-ui --examples
+$compare = "compare\bin\Release\net10.0-windows10.0.19041.0\win-x64\HotCPU.RustCompare.exe"
+
+# Theme, language and size in percent. The first one prints the DPI to give to the second one.
+& $compare widgets csharp.png Dark tr-TR 150
+target\release\examples\widget_sheet.exe rust.png Dark tr-TR 150 96
+```
+
+Both also run on Linux with Wine 9 (`dotnet publish -r win-x64 --self-contained true`), with other
+fonts. Wine draws colors that fade out much too bright; Windows does not.
+
+On purpose different from the C# program:
+
+- The color of a dial starts and ends at its edge. GDI+ starts it again there, so a thin line in the
+  wrong color showed on the outside.
+- All widgets have the same menu button and the same background in dark themes.
+- Values that are missing look the same in every style: "--%", "-- GHz", "-- W".
+- Text that is too long ends with "…" everywhere.
+
 ## Stage 0 trials
 
 Run these from this folder on Windows. The first one needs PawnIO and a terminal that runs as
@@ -143,11 +171,6 @@ $compare = "compare\bin\Release\net10.0-windows10.0.19041.0\win-x64\HotCPU.RustC
 # 1. CPU temperature and power, next to LibreHardwareMonitor's (Administrator)
 & $compare sensors target\release\hotcpu-sensors.exe cpu
 
-# 2. The memory widget in 29 languages, by both programs, and a search for missing letters
-& $compare widgets csharp.png
-target\release\hotcpu-trial.exe widgets rust.png
-target\release\hotcpu-trial.exe glyphs
-
-# 3. An update from a C# package to a Rust package
+# 2. An update from a C# package to a Rust package
 .\trial-package.ps1
 ```

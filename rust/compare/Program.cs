@@ -35,14 +35,14 @@ internal static class Program
                 foreach (var device in HidSharp.DeviceList.Local.GetHidDevices())
                     Console.WriteLine(new LibreHardwareMonitor.Hardware.Identifier(device));
                 return 0;
-            case ["widgets", var file]:
-                WidgetSheet.Save(file);
+            case ["widgets", var file, var theme, var language, var percent]:
+                WidgetSheet.Save(file, theme, language, int.Parse(percent));
                 return 0;
             case []: // Started from the Start menu, as the package that gets updated.
                 SaveTrialSettings();
                 return 0;
             default:
-                Console.Error.WriteLine("sensors <hotcpu-sensors.exe> <motherboard, cpu, memory, gpu, controllers, storage, network, psu, battery> | service | core <same_as_csharp.exe> | usb | baseline <file.json> | widgets <file.png>");
+                Console.Error.WriteLine("sensors <hotcpu-sensors.exe> <motherboard, cpu, memory, gpu, controllers, storage, network, psu, battery> | service | core <same_as_csharp.exe> | usb | baseline <file.json> | widgets <file.png> <theme> <language> <percent>");
                 return 1;
         }
     }
