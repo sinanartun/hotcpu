@@ -1128,7 +1128,7 @@ HotCPU legt je score, piektemperatuur en CPU-vermogen automatisch vast.</value>
     <value>Er is een probleem opgetreden in HotCPU</value>
   </data>
   <data name="ErrorReport_Text" xml:space="preserve">
-    <value>Mag HotCPU dit soort fouten voortaan automatisch naar de ontwikkelaar sturen? Een rapport bevat de fouttekst, de plek in het programma en de versies van HotCPU, Windows en .NET. Bestandspaden en je gebruikersnaam worden eerst verwijderd. Je kunt dit altijd wijzigen in Instellingen.</value>
+    <value>Mag HotCPU dit soort fouten voortaan automatisch naar de ontwikkelaar sturen? Een rapport bevat de fouttekst, de plek in het programma en de versies van HotCPU en Windows. Bestandspaden en je gebruikersnaam worden eerst verwijderd. Je kunt dit altijd wijzigen in Instellingen.</value>
   </data>
   <data name="ErrorReport_Allow" xml:space="preserve">
     <value>Automatisch verzenden</value>

@@ -1128,7 +1128,7 @@ HotCPU itarekodi alama, halijoto ya juu zaidi na nguvu ya CPU yenyewe.</value>
     <value>HotCPU imepata tatizo</value>
   </data>
   <data name="ErrorReport_Text" xml:space="preserve">
-    <value>Je, HotCPU inaweza kuanzia sasa kutuma hitilafu kama hii kiotomatiki kwa msanidi wake? Ripoti ina maandishi ya hitilafu, mahali ilipotokea ndani ya programu, na matoleo ya HotCPU, Windows na .NET. Njia za faili na jina lako la mtumiaji huondolewa kwanza. Unaweza kubadilisha hili wakati wowote kwenye Mipangilio.</value>
+    <value>Je, HotCPU inaweza kuanzia sasa kutuma hitilafu kama hii kiotomatiki kwa msanidi wake? Ripoti ina maandishi ya hitilafu, mahali ilipotokea ndani ya programu, na matoleo ya HotCPU na Windows. Njia za faili na jina lako la mtumiaji huondolewa kwanza. Unaweza kubadilisha hili wakati wowote kwenye Mipangilio.</value>
   </data>
   <data name="ErrorReport_Allow" xml:space="preserve">
     <value>Tuma kiotomatiki</value>

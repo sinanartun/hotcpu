@@ -1128,7 +1128,7 @@ HotCPU will automatically record your score, peak temperature, and CPU power.</v
     <value>HotCPU ran into a problem</value>
   </data>
   <data name="ErrorReport_Text" xml:space="preserve">
-    <value>May HotCPU automatically send errors like this to its developer from now on? A report contains the error text, where in the program it happened, and the versions of HotCPU, Windows and .NET. File paths and your user name are removed first. You can change this in Settings at any time.</value>
+    <value>May HotCPU automatically send errors like this to its developer from now on? A report contains the error text, where in the program it happened, and the versions of HotCPU and Windows. File paths and your user name are removed first. You can change this in Settings at any time.</value>
   </data>
   <data name="ErrorReport_Allow" xml:space="preserve">
     <value>Send automatically</value>

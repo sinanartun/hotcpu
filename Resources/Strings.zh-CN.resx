@@ -1128,7 +1128,7 @@ HotCPU 会自动记录分数、最高温度和 CPU 功耗。</value>
     <value>HotCPU 遇到了问题</value>
   </data>
   <data name="ErrorReport_Text" xml:space="preserve">
-    <value>今后是否允许 HotCPU 自动将此类错误发送给开发者？报告包含错误文本、错误在程序中发生的位置，以及 HotCPU、Windows 和 .NET 的版本。发送前会删除文件路径和您的用户名。您可以随时在设置中更改。</value>
+    <value>今后是否允许 HotCPU 自动将此类错误发送给开发者？报告包含错误文本、错误在程序中发生的位置，以及 HotCPU 和 Windows 的版本。发送前会删除文件路径和您的用户名。您可以随时在设置中更改。</value>
   </data>
   <data name="ErrorReport_Allow" xml:space="preserve">
     <value>自动发送</value>

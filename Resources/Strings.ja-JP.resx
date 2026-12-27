@@ -1128,7 +1128,7 @@ Windows を再起動すると、CPU 温度が自動的に表示されます。</
     <value>HotCPU で問題が発生しました</value>
   </data>
   <data name="ErrorReport_Text" xml:space="preserve">
-    <value>今後、このようなエラーを開発者に自動送信してもよろしいですか？レポートには、エラーの内容、プログラム内の発生箇所、HotCPU・Windows・.NET のバージョンが含まれます。ファイルのパスとユーザー名は送信前に削除されます。この設定はいつでも変更できます。</value>
+    <value>今後、このようなエラーを開発者に自動送信してもよろしいですか？レポートには、エラーの内容、プログラム内の発生箇所、HotCPU・Windows のバージョンが含まれます。ファイルのパスとユーザー名は送信前に削除されます。この設定はいつでも変更できます。</value>
   </data>
   <data name="ErrorReport_Allow" xml:space="preserve">
     <value>自動送信する</value>

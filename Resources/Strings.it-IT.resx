@@ -1128,7 +1128,7 @@ HotCPU registrerà automaticamente punteggio, temperatura massima e potenza dell
     <value>HotCPU ha riscontrato un problema</value>
   </data>
   <data name="ErrorReport_Text" xml:space="preserve">
-    <value>D'ora in poi HotCPU può inviare automaticamente errori come questo allo sviluppatore? Un rapporto contiene il testo dell'errore, il punto del programma in cui si è verificato e le versioni di HotCPU, Windows e .NET. I percorsi dei file e il nome utente vengono prima rimossi. Puoi cambiare questa scelta in qualsiasi momento nelle Impostazioni.</value>
+    <value>D'ora in poi HotCPU può inviare automaticamente errori come questo allo sviluppatore? Un rapporto contiene il testo dell'errore, il punto del programma in cui si è verificato e le versioni di HotCPU e Windows. I percorsi dei file e il nome utente vengono prima rimossi. Puoi cambiare questa scelta in qualsiasi momento nelle Impostazioni.</value>
   </data>
   <data name="ErrorReport_Allow" xml:space="preserve">
     <value>Invia automaticamente</value>

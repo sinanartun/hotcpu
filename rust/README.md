@@ -191,6 +191,13 @@ On purpose different from the C# program:
   Saving the name on the leaderboard does not save a theme that is only being tried.
 - Texts are about 3% narrower: GDI+ adds a little space between all letters.
 
+## Stage 6: package
+
+`package.ps1` builds everything and packs it for the Store, without Visual Studio and .NET. With
+`-Trial` it registers the same files as an app of its own, "HotCPU (Rust trial)", with its own
+settings. The version is the one in `app/Cargo.toml`. Sensor reports as text, which
+`HotCPU.exe --report-sensors` wrote, come from `hotcpu-sensors.exe`.
+
 ## Stage 0 trials
 
 Run these from this folder on Windows. The first one needs PawnIO and a terminal that runs as

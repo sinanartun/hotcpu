@@ -1128,7 +1128,7 @@ HotCPU automaticky uloží skóre, nejvyšší teplotu a výkon CPU.</value>
     <value>V HotCPU došlo k problému</value>
   </data>
   <data name="ErrorReport_Text" xml:space="preserve">
-    <value>Smí HotCPU odteď takové chyby automaticky odesílat vývojáři? Hlášení obsahuje text chyby, místo v programu a verze HotCPU, Windows a .NET. Cesty k souborům a vaše uživatelské jméno se předem odstraní. V Nastavení to můžete kdykoli změnit.</value>
+    <value>Smí HotCPU odteď takové chyby automaticky odesílat vývojáři? Hlášení obsahuje text chyby, místo v programu a verze HotCPU a Windows. Cesty k souborům a vaše uživatelské jméno se předem odstraní. V Nastavení to můžete kdykoli změnit.</value>
   </data>
   <data name="ErrorReport_Allow" xml:space="preserve">
     <value>Odesílat automaticky</value>
