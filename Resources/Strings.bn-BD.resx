@@ -608,6 +608,9 @@ Windows পুনরায় চালু করার পর CPU তাপম�
   <data name="Common_Copied" xml:space="preserve">
     <value>হয়েছে!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>কপি ব্যর্থ। আবার চেষ্টা করুন।</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>ফোল্ডার</value>
   </data>

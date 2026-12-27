@@ -9,6 +9,7 @@ pub mod benchmark;
 pub mod disks;
 pub mod driver;
 pub mod errors;
+pub mod files;
 pub mod folders;
 pub mod hotkey;
 #[cfg(windows)]

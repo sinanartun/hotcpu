@@ -608,6 +608,9 @@ Halijoto ya CPU itaonekana yenyewe baada ya kuwasha Windows upya.</value>
   <data name="Common_Copied" xml:space="preserve">
     <value>Imenakiliwa!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Kunakili kumeshindwa. Jaribu tena.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>Folda</value>
   </data>

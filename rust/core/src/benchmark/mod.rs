@@ -15,6 +15,7 @@ use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
+use crate::files;
 use crate::log::{self, Problem};
 use crate::number::Culture;
 use crate::reading::Reading;
@@ -270,6 +271,9 @@ pub struct Files(pub PathBuf);
 /// The history is changed by the window and by the thread that waits for results.
 static HISTORY: Mutex<()> = Mutex::new(());
 
+/// How long to wait for a file that another program is using. Settings shows the history, so not long.
+const PATIENCE: Duration = Duration::from_secs(1);
+
 impl Files {
     /// Written by the benchmark after each run.
     pub fn result(&self) -> PathBuf {
@@ -314,21 +318,24 @@ impl Files {
     /// The last runs, newest first. With the last result, also when the benchmark was started without
     /// HotCPU.
     pub fn history(&self) -> Vec<Run> {
-        match load::<Score>(&self.result()) {
+        match load::<Score>(&self.result()).ok().flatten() {
             Some(result) => self.add(Run { result, thermals: None }),
-            None => self.saved(),
+            None => self.saved().unwrap_or_default(),
         }
     }
 
-    fn saved(&self) -> Vec<Run> {
-        let mut runs: Vec<Run> = load(&self.history_file()).unwrap_or_default();
+    /// Fails when there may be runs that cannot be read now.
+    fn saved(&self) -> Result<Vec<Run>, Problem> {
+        let mut runs: Vec<Run> = load(&self.history_file())?.unwrap_or_default();
         runs.truncate(MAX_RUNS);
-        runs
+        Ok(runs)
     }
 
     fn add(&self, run: Run) -> Vec<Run> {
         let _one_at_a_time = HISTORY.lock().unwrap_or_else(PoisonError::into_inner);
-        let mut runs = self.saved();
+        // Without the earlier runs nothing is written: they would be lost. The last result is added
+        // with the next look.
+        let Ok(mut runs) = self.saved() else { return vec![run] };
         let before = runs.clone();
         let is_same = |other: &Run| {
             text::same(&other.result.finished_at_utc, &run.result.finished_at_utc)
@@ -370,16 +377,23 @@ pub fn best(history: &[Run]) -> Option<&Run> {
     same.reduce(|best, run| if run.result.score > best.result.score { run } else { best })
 }
 
-fn load<T: serde::de::DeserializeOwned>(path: &Path) -> Option<T> {
-    let text = std::fs::read_to_string(path).ok()?;
+/// Nothing when the file is missing or damaged. Fails when it is there but cannot be read.
+fn load<T: serde::de::DeserializeOwned>(path: &Path) -> Result<Option<T>, Problem> {
+    let bytes = files::read(path, PATIENCE).map_err(|e| {
+        let problem = Problem::from(e);
+        log::error("Benchmark", &format!("Opening {} failed", path.display()), &problem);
+        problem
+    })?;
+    let bytes = bytes.unwrap_or_default();
+    let text = String::from_utf8_lossy(&bytes);
     let text = text.trim_start_matches('\u{FEFF}');
     if text::is_blank(text) {
-        return None;
+        return Ok(None);
     }
     let problem = |e: serde_json::Error| {
         log::error("Benchmark", &format!("Reading {} failed", path.display()), &e.into());
     };
-    serde_json::from_str(text).map_err(problem).ok()
+    Ok(serde_json::from_str(text).map_err(problem).ok())
 }
 
 /// Puts the finished file in place of the old one, so that nobody reads half a file.
@@ -435,12 +449,12 @@ mod tests {
             "durationSecs": 30.0, "samples": 364800000, "physicalCores": 16, "logicalProcessors": 32,
             "cpuName": "AMD Ryzen 9 9950X3D", "displayName": null, "fromTheFuture": 1}"#;
         std::fs::write(folder.file("benchmark-last-result.json"), json).unwrap();
-        let score = load::<Score>(&folder.file("benchmark-last-result.json")).unwrap();
+        let score = load::<Score>(&folder.file("benchmark-last-result.json")).unwrap().unwrap();
         assert_eq!((score.score, score.physical_cores, score.samples), (145.92, 16, 364_800_000));
         assert_eq!(score.tier(&Texts::new("en-US")), "Workstation Class");
         assert!(score.is_ranked());
         std::fs::write(folder.file("bad.json"), "{").unwrap();
-        assert_eq!(load::<Score>(&folder.file("bad.json")), None);
+        assert_eq!(load::<Score>(&folder.file("bad.json")).unwrap(), None);
     }
 
     #[test]
@@ -462,6 +476,30 @@ mod tests {
         {
             assert!(saved.contains(name), "{name}");
         }
+    }
+
+    #[test]
+    fn a_history_that_cannot_be_read_is_not_written_over() {
+        let folder = TempFolder::new();
+        let files = Files(folder.file("HotCPU"));
+        // A folder in place of the file: it is there and cannot be read, on every system.
+        std::fs::create_dir_all(files.history_file()).unwrap();
+        let new = run(RANKED_KIND, 140.0, "2026-12-10T10:00:00Z");
+        assert_eq!(files.add(new.clone()), [new]);
+        assert_eq!(std::fs::read_dir(&files.0).unwrap().count(), 1);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn earlier_runs_survive_while_another_program_uses_the_history() {
+        let folder = TempFolder::new();
+        let files = Files(folder.file("HotCPU"));
+        let [first, second] = ["2026-12-10T10:00:00Z", "2026-12-11T10:00:00Z"].map(|at| run(RANKED_KIND, 140.0, at));
+        files.add(first.clone());
+        let held = crate::files::hold(&files.history_file());
+        assert_eq!(files.add(second.clone()).len(), 1);
+        drop(held);
+        assert_eq!(files.add(second.clone()), [second, first]);
     }
 
     #[test]

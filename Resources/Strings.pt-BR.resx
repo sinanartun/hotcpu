@@ -608,6 +608,9 @@ As temperaturas da CPU aparecerão automaticamente depois que você reiniciar o 
   <data name="Common_Copied" xml:space="preserve">
     <value>Copiado!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Falha ao copiar. Tente novamente.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>Pasta</value>
   </data>

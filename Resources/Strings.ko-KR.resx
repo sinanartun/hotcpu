@@ -608,6 +608,9 @@ Windows를 다시 시작하면 CPU 온도가 자동으로 표시됩니다.</valu
   <data name="Common_Copied" xml:space="preserve">
     <value>복사됨!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>복사 실패. 다시 시도하세요.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>폴더</value>
   </data>

@@ -608,6 +608,9 @@
   <data name="Common_Copied" xml:space="preserve">
     <value>已复制！</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>复制失败，请重试。</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>文件夹</value>
   </data>

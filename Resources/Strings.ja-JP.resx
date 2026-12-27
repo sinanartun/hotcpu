@@ -608,6 +608,9 @@ Windows を再起動すると、CPU 温度が自動的に表示されます。</
   <data name="Common_Copied" xml:space="preserve">
     <value>完了!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>コピーに失敗しました。もう一度お試しください。</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>開く</value>
   </data>

@@ -7,7 +7,9 @@
 use windows::Win32::Devices::Communication::{
     COMMTIMEOUTS, DCB, GetCommState, NOPARITY, ONESTOPBIT, SetCommState, SetCommTimeouts,
 };
-use windows::Win32::Foundation::{CloseHandle, GENERIC_READ, GENERIC_WRITE, HANDLE};
+use windows::Win32::Foundation::{
+    CloseHandle, ERROR_ACCESS_DENIED, ERROR_SHARING_VIOLATION, GENERIC_READ, GENERIC_WRITE, HANDLE,
+};
 use windows::Win32::Storage::FileSystem::{
     CreateFileW, FILE_ATTRIBUTE_NORMAL, FILE_SHARE_NONE, OPEN_EXISTING, ReadFile, WriteFile,
 };
@@ -16,7 +18,7 @@ use windows::Win32::System::Registry::{
 };
 use windows::core::{HSTRING, PWSTR, w};
 
-use super::heatmaster::Serial;
+use super::heatmaster::{NotOpen, Serial};
 
 /// The ports of all devices with the USB chip of the Heatmaster, connected or not.
 pub fn ports() -> Vec<String> {
@@ -72,31 +74,38 @@ fn port_names(path: &str) -> Vec<String> {
 pub struct Port(HANDLE);
 
 impl Port {
-    /// None also when another program uses it.
-    pub fn open(name: &str) -> Option<Self> {
+    pub fn open(name: &str) -> Result<Self, NotOpen> {
         let path = HSTRING::from(format!(r"\\.\{name}"));
         let access = (GENERIC_READ | GENERIC_WRITE).0;
         // SAFETY: the path lives until after the call; the handle is closed by Drop.
         let port =
             unsafe { CreateFileW(&path, access, FILE_SHARE_NONE, None, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, None) };
-        let port = Self(port.ok()?);
+        let port = Self(port.map_err(|e| {
+            let in_use = [ERROR_ACCESS_DENIED, ERROR_SHARING_VIOLATION].map(|code| code.to_hresult());
+            if in_use.contains(&e.code()) { NotOpen::InUse } else { NotOpen::Unusable }
+        })?);
+        port.prepare().ok_or(NotOpen::Unusable)?;
+        Ok(port)
+    }
+
+    fn prepare(&self) -> Option<()> {
         let mut settings = DCB { DCBlength: size_of::<DCB>() as u32, ..Default::default() };
         // Reading returns at once with what is there. Writing gives up after half a second.
         let times =
             COMMTIMEOUTS { ReadIntervalTimeout: u32::MAX, WriteTotalTimeoutConstant: 500, ..Default::default() };
         // SAFETY: the structures outlive the calls.
         unsafe {
-            GetCommState(port.0, &mut settings).ok()?;
+            GetCommState(self.0, &mut settings).ok()?;
             settings.BaudRate = 38_400;
             settings.ByteSize = 8;
             settings.Parity = NOPARITY;
             settings.StopBits = ONESTOPBIT;
             // Binary, without any handshake: some boards with this chip restart with the control lines.
             settings._bitfield = 1;
-            SetCommState(port.0, &settings).ok()?;
-            SetCommTimeouts(port.0, &times).ok()?;
+            SetCommState(self.0, &settings).ok()?;
+            SetCommTimeouts(self.0, &times).ok()?;
         }
-        Some(port)
+        Some(())
     }
 }
 

@@ -14,6 +14,50 @@ pub trait Serial {
     fn write(&self, data: &[u8]) -> Option<()>;
 }
 
+/// Why a port cannot be used.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NotOpen {
+    /// By another program, or by the sensor process of the HotCPU before this one, which can take
+    /// some seconds to end.
+    InUse,
+    /// Such as one that is not connected.
+    Unusable,
+}
+
+/// Ports that were in use at the start. They are only tried again for a short time: whoever keeps one
+/// for longer is another program, whose device should not get our questions later.
+pub struct Waiting {
+    ports: Vec<String>,
+    next: Instant,
+    end: Instant,
+}
+
+impl Waiting {
+    const PAUSE: Duration = Duration::from_secs(5);
+    const LONGEST: Duration = Duration::from_secs(30);
+
+    pub fn new(ports: Vec<String>, now: Instant) -> Self {
+        Self { ports, next: now, end: now + Self::LONGEST }
+    }
+
+    /// Opens the ports that are free now.
+    pub fn open<S>(&mut self, now: Instant, open: impl Fn(&str) -> Result<S, NotOpen>) -> Vec<(String, S)> {
+        if self.ports.is_empty() || now < self.next {
+            return Vec::new();
+        }
+        self.next = now + Self::PAUSE;
+        let mut opened = Vec::new();
+        for name in std::mem::take(&mut self.ports) {
+            match open(&name) {
+                Ok(port) => opened.push((name, port)),
+                Err(NotOpen::InUse) if self.next <= self.end => self.ports.push(name),
+                Err(_) => {}
+            }
+        }
+        opened
+    }
+}
+
 pub struct Heatmaster<S> {
     port: S,
     sensors: SensorList,
@@ -244,6 +288,30 @@ mod tests {
         assert_eq!(lines[1], "/heatmaster/com3/control/33 Name = 20.00");
         assert_eq!(lines[4], "/heatmaster/com3/temperature/49 Name = 29.00");
         assert_eq!(lines[6], "/heatmaster/com3/control/81 Name = 0.00");
+    }
+
+    #[test]
+    fn a_port_in_use_is_tried_again_for_a_short_time() {
+        let start = Instant::now();
+        let mut waiting = Waiting::new(vec!["COM3".into(), "COM4".into(), "COM5".into()], start);
+        let mut at = |seconds, free: &str| {
+            let tried = RefCell::new(Vec::new());
+            let opened = waiting.open(start + Duration::from_secs(seconds), |name| {
+                tried.borrow_mut().push(name.to_owned());
+                match name {
+                    "COM5" => Err(NotOpen::Unusable),
+                    _ if name == free => Ok(()),
+                    _ => Err(NotOpen::InUse),
+                }
+            });
+            let opened: Vec<_> = opened.into_iter().map(|(name, ())| name).collect();
+            (tried.into_inner().join(" "), opened.join(" "))
+        };
+        assert_eq!(at(0, ""), ("COM3 COM4 COM5".into(), "".into()));
+        assert_eq!(at(2, "COM3"), ("".into(), "".into()));
+        assert_eq!(at(5, "COM3"), ("COM3 COM4".into(), "COM3".into()));
+        assert_eq!(at(29, ""), ("COM4".into(), "".into()));
+        assert_eq!(at(60, "COM4"), ("".into(), "".into()));
     }
 
     #[test]

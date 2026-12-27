@@ -8,7 +8,7 @@ use hotcpu_core::driver::setup::Relaunch;
 use hotcpu_core::driver::{self, NO_ELEVATE, SetupMode, Start};
 use hotcpu_core::errors::{self, About, Reporter};
 use hotcpu_core::log::{self, Problem};
-use hotcpu_core::settings::{self, Settings};
+use hotcpu_core::settings::{self, Settings, SettingsFile};
 use hotcpu_core::texts::Texts;
 use hotcpu_core::time::Utc;
 use hotcpu_core::{folders, startup};
@@ -59,7 +59,7 @@ pub fn run() {
     };
 
     log::start(places.local.join("hotcpu-debug.log"));
-    let mut settings = Settings::load(&settings_file, &settings::region());
+    let (settings_file, mut settings) = SettingsFile::open(settings_file, &settings::region());
     if !places.is_trial {
         let history = places.local.join("error-reports.json");
         errors::start(Reporter::new(&settings, about(), history, errors::send, Utc::now));
@@ -111,7 +111,7 @@ fn run_messages() {
 
 /// PawnIO runs but only lets administrators in: asks for the rights before anything is shown. Says
 /// whether another copy takes over.
-fn elevate(start: Start, settings: &mut Settings, settings_file: &std::path::Path) -> bool {
+fn elevate(start: Start, settings: &mut Settings, settings_file: &SettingsFile) -> bool {
     let is_administrator = driver::is_administrator();
     if !start.should_elevate(settings, is_administrator, driver::state(), startup::is_started_by_windows()) {
         return false;
@@ -122,7 +122,7 @@ fn elevate(start: Start, settings: &mut Settings, settings_file: &std::path::Pat
         Relaunch::Refused => {
             // Not again at every start.
             settings.auto_elevate_at_startup = false;
-            settings.save(settings_file);
+            settings_file.save(settings);
             false
         }
         Relaunch::Failed => false,

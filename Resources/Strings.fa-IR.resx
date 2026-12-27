@@ -608,6 +608,9 @@ Task Manager ← Startup apps را باز کنید و HotCPU را فعال کن�
   <data name="Common_Copied" xml:space="preserve">
     <value>کپی شد!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>کپی ناموفق بود. دوباره امتحان کنید.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>پوشه</value>
   </data>

@@ -608,6 +608,9 @@ De CPU-temperaturen verschijnen automatisch nadat je Windows opnieuw hebt gestar
   <data name="Common_Copied" xml:space="preserve">
     <value>Gekopieerd!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Kopiëren mislukt. Probeer het opnieuw.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>Map</value>
   </data>

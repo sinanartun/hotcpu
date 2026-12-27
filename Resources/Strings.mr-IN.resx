@@ -608,6 +608,9 @@ Windows रीस्टार्ट केल्यानंतर CPU ताप
   <data name="Common_Copied" xml:space="preserve">
     <value>झाले!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>कॉपी अयशस्वी. पुन्हा प्रयत्न करा.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>फोल्डर</value>
   </data>

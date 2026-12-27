@@ -608,6 +608,9 @@ Windows पुनः आरंभ होने के बाद CPU तापम
   <data name="Common_Copied" xml:space="preserve">
     <value>हो गया!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>कॉपी विफल। फिर से कोशिश करें।</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>फ़ोल्डर</value>
   </data>

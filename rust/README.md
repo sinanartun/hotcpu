@@ -104,6 +104,8 @@ miniport way for old NVIDIA and Marvell controllers. Such a disk is missing or h
   again after ten minutes. There is no list of libraries that crashed HotCPU itself, because none runs
   inside it.
 - Until a processor was read its name is "CPU", not the one from Windows' list of devices.
+- Settings and a benchmark history that another program is using at the moment are tried again for a
+  short time and, when they still cannot be read, not written over (`core/src/files.rs`).
 - Empty entries in the lists of the settings are dropped. An unreadable `LastUpdateCheckUtc` only
   loses its own value, not the whole file.
 - The JSON log has "°" as it is and `null` for a value that is not a number.

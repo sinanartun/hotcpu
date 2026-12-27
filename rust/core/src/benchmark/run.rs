@@ -99,8 +99,10 @@ impl Results {
         if self.last.is_some_and(|last| written <= last) {
             return None;
         }
+        // A file that cannot be read now is looked at again.
+        let result: Option<Score> = load(&self.files.result()).ok()?;
         self.last = Some(written);
-        let result: Score = load(&self.files.result())?;
+        let result = result?;
         let run = Run { thermals: recorder.during(&result), result };
         let peak = |value: fn(&super::Thermals) -> f64| run.thermals.as_ref().map(value).filter(|&value| value > 0.0);
         let thermals = Measured {

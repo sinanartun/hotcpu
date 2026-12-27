@@ -608,6 +608,9 @@ CPU-temperaturerna visas automatiskt när du har startat om Windows.</value>
   <data name="Common_Copied" xml:space="preserve">
     <value>Kopierat!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Kopieringen misslyckades. Försök igen.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>Mapp</value>
   </data>

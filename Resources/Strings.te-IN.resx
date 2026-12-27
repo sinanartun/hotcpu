@@ -608,6 +608,9 @@ Windows పునఃప్రారంభించిన తర్వాత CPU 
   <data name="Common_Copied" xml:space="preserve">
     <value>అయింది!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>కాపీ విఫలమైంది. మళ్లీ ప్రయత్నించండి.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>ఫోల్డర్</value>
   </data>

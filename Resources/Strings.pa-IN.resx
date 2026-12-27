@@ -608,6 +608,9 @@ Windows ਮੁੜ ਚਾਲੂ ਕਰਨ ਤੋਂ ਬਾਅਦ CPU ਤਾਪਮ
   <data name="Common_Copied" xml:space="preserve">
     <value>ਹੋ ਗਿਆ!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>ਕਾਪੀ ਅਸਫਲ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>ਫੋਲਡਰ</value>
   </data>

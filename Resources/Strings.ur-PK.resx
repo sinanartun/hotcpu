@@ -608,6 +608,9 @@ Windows دوبارہ شروع ہونے کے بعد CPU کا درجہ حرارت 
   <data name="Common_Copied" xml:space="preserve">
     <value>ہو گیا!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>کاپی ناکام۔ دوبارہ کوشش کریں۔</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>فولڈر</value>
   </data>

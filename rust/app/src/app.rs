@@ -22,7 +22,7 @@ use hotcpu_core::monitors;
 use hotcpu_core::power::PowerTracker;
 use hotcpu_core::reading::{CpuStatus, Reading};
 use hotcpu_core::sensor_log::SensorLog;
-use hotcpu_core::settings::Settings;
+use hotcpu_core::settings::{Settings, SettingsFile};
 use hotcpu_core::startup;
 use hotcpu_core::texts::Texts;
 use hotcpu_core::theme::{self, Theme};
@@ -66,7 +66,7 @@ enum Command {
 
 pub struct App {
     pub settings: Rc<RefCell<Settings>>,
-    settings_file: PathBuf,
+    settings_file: SettingsFile,
     pub texts: RefCell<Rc<Texts>>,
     pub painter: Rc<Painter>,
     // Set once by `start`.
@@ -129,7 +129,7 @@ impl App {
     /// `local` is the folder for logs and results.
     pub fn start(
         settings: Settings,
-        settings_file: PathBuf,
+        settings_file: SettingsFile,
         local: PathBuf,
         texts: Rc<Texts>,
         setup: SetupMode,
@@ -376,7 +376,7 @@ impl App {
     }
 
     pub fn save(&self) {
-        self.settings.borrow_mut().save(&self.settings_file);
+        self.settings_file.save(&mut self.settings.borrow_mut());
     }
 
     fn on_desk(self: &Rc<Self>, event: desk::Event) {

@@ -608,6 +608,9 @@ Nhiệt độ CPU sẽ tự xuất hiện sau khi bạn khởi động lại Win
   <data name="Common_Copied" xml:space="preserve">
     <value>Đã chép!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Sao chép thất bại. Hãy thử lại.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>Mở</value>
   </data>

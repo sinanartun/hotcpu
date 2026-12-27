@@ -3,6 +3,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::{Rc, Weak};
 use std::sync::{Arc, Mutex, PoisonError};
+use std::time::Duration;
 
 use hotcpu_core::benchmark::hardware::{self, Hardware};
 use hotcpu_core::benchmark::leaderboard::{self, Machine, PAGE, Place, SITE};
@@ -364,7 +365,8 @@ impl BenchmarkPage {
         let Some(run) = runs.first() else { return };
         let summary = run.summary(&self.view.look.texts, shell.settings.borrow().unit());
         if let Err(e) = copy_text(shell.window.get(), &summary) {
-            return report("Copying the result failed", e);
+            report("Copying the result failed", e);
+            return self.set_outcome(shell.look.text("Bench_CopyFailed").into(), Tone::Bad);
         }
         self.buttons[3].set_text(shell.look.text("Common_Copied"));
         // SAFETY: a timer of our own window.
@@ -510,12 +512,26 @@ fn open_folder(shell: &Shell) {
     }
 }
 
+/// Only one program can have it open, and those that watch it often do for a moment.
+fn open_clipboard(window: HWND) -> Result<()> {
+    const TRIES: usize = 10;
+    for _ in 1..TRIES {
+        // SAFETY: no preconditions. The caller closes it.
+        if unsafe { OpenClipboard(Some(window)) }.is_ok() {
+            return Ok(());
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+    // SAFETY: as above.
+    unsafe { OpenClipboard(Some(window)) }
+}
+
 fn copy_text(window: HWND, text: &str) -> Result<()> {
     const CF_UNICODETEXT: u32 = 13;
     let text: Vec<u16> = text.encode_utf16().chain([0]).collect();
     // SAFETY: the memory is as long as the text, and belongs to Windows once it is on the clipboard.
     unsafe {
-        OpenClipboard(Some(window))?;
+        open_clipboard(window)?;
         let copied = (|| {
             EmptyClipboard()?;
             let memory = GlobalAlloc(GMEM_MOVEABLE, size_of_val(text.as_slice()))?;

@@ -4,7 +4,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 /// A folder that goes away with the test.
-pub struct TempFolder(PathBuf);
+pub struct TempFolder(pub PathBuf);
 
 impl TempFolder {
     pub fn new() -> Self {

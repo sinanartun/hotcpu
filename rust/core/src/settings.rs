@@ -2,8 +2,8 @@
 //! names, defaults and repairs have to stay the same.
 
 use std::collections::{BTreeMap, HashSet};
-use std::io;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::Value;
@@ -14,7 +14,7 @@ use crate::temperature::{Limits, Unit};
 use crate::text::{cut, fold, is_blank};
 use crate::time::Utc;
 use crate::widgets::{Slot, Style};
-use crate::{folders, sensor_log};
+use crate::{files, folders, sensor_log};
 
 pub const ALERT_SECONDS: (i32, i32) = (5, 600);
 /// Range of the widget size in Settings (percent).
@@ -282,6 +282,48 @@ impl Default for Settings {
     }
 }
 
+/// Where the settings of the running program are kept.
+pub struct SettingsFile {
+    path: PathBuf,
+    /// The user's settings are in the file, but it could not be read.
+    is_unread: bool,
+}
+
+impl SettingsFile {
+    /// How long a start waits for a file that another program is using.
+    const PATIENCE: Duration = Duration::from_secs(3);
+
+    /// Never fails: without a file that can be used, the settings are those of a first start.
+    pub fn open(path: PathBuf, region: &str) -> (Self, Settings) {
+        Self::open_within(Self::PATIENCE, path, region)
+    }
+
+    fn open_within(patience: Duration, path: PathBuf, region: &str) -> (Self, Settings) {
+        let bytes = files::read(&path, patience);
+        let is_unread = bytes.is_err();
+        let read = bytes.map_err(log::Problem::from).and_then(|bytes| Settings::parse(&bytes.unwrap_or_default()));
+        let read = read.unwrap_or_else(|problem| {
+            let message = format!("Loading settings from {} failed; using defaults", path.display());
+            log::error("Settings", &message, &problem);
+            None
+        });
+        let mut settings = read.unwrap_or_else(|| Settings::for_first_start(region));
+        settings.repair();
+        (Self { path, is_unread }, settings)
+    }
+
+    /// Does nothing until the next start when the file could not be read: the defaults would replace
+    /// everything that the user has set.
+    pub fn save(&self, settings: &mut Settings) {
+        if self.is_unread {
+            settings.repair();
+            log::warn("Settings", "Not saved, to keep the settings that could not be read at the start");
+        } else {
+            settings.save(&self.path);
+        }
+    }
+}
+
 impl Settings {
     /// For a first start. GPUs normally run hotter than CPUs.
     pub fn for_first_start(region: &str) -> Self {
@@ -292,25 +334,11 @@ impl Settings {
 
     /// Never fails: a missing or damaged file gives the settings of a first start.
     pub fn load(path: &Path, region: &str) -> Self {
-        let read = Self::read(path).unwrap_or_else(|problem| {
-            log::error(
-                "Settings",
-                &format!("Loading settings from {} failed; using defaults", path.display()),
-                &problem,
-            );
-            None
-        });
-        let mut settings = read.unwrap_or_else(|| Self::for_first_start(region));
-        settings.repair();
-        settings
+        SettingsFile::open(path.into(), region).1
     }
 
-    fn read(path: &Path) -> Result<Option<Self>, log::Problem> {
-        let bytes = match std::fs::read(path) {
-            Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
-            other => other?,
-        };
-        let json = decode(&bytes);
+    fn parse(bytes: &[u8]) -> Result<Option<Self>, log::Problem> {
+        let json = decode(bytes);
         if is_blank(&json) {
             return Ok(None);
         }
@@ -690,6 +718,40 @@ mod tests {
         settings.save(&path);
         assert_eq!(Settings::load(&path, "TR"), settings);
         assert_eq!(std::fs::read_dir(path.parent().unwrap()).unwrap().count(), 1);
+    }
+
+    #[test]
+    fn settings_that_could_not_be_read_are_not_written_over() {
+        let folder = TempFolder::new();
+        // A folder in place of the file: it is there and cannot be read, on every system.
+        let path = folder.file("settings.json");
+        std::fs::create_dir(&path).unwrap();
+        let (file, mut settings) = SettingsFile::open_within(Duration::ZERO, path.clone(), "TR");
+        assert_eq!(settings.widget_style, "Bento");
+        file.save(&mut settings);
+        assert_eq!(std::fs::read_dir(&folder.0).unwrap().count(), 1);
+
+        // A damaged file has nothing left to keep.
+        std::fs::remove_dir(&path).unwrap();
+        std::fs::write(&path, "{ damaged").unwrap();
+        let (file, mut settings) = SettingsFile::open(path.clone(), "TR");
+        settings.widget_style = "Gauge".into();
+        file.save(&mut settings);
+        assert_eq!(Settings::load(&path, "TR").widget_style, "Gauge");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn settings_survive_a_start_while_another_program_uses_the_file() {
+        let folder = TempFolder::new();
+        let path = folder.file("settings.json");
+        std::fs::write(&path, r#"{"WidgetStyle":"Gauge"}"#).unwrap();
+        let held = files::hold(&path);
+        let (file, mut settings) = SettingsFile::open_within(Duration::from_millis(100), path.clone(), "TR");
+        assert_eq!(settings.widget_style, "Bento");
+        drop(held);
+        file.save(&mut settings);
+        assert_eq!(Settings::load(&path, "TR").widget_style, "Gauge");
     }
 
     #[test]

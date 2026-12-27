@@ -608,6 +608,9 @@
   <data name="Common_Copied" xml:space="preserve">
     <value>تم النسخ!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>فشل النسخ. حاول مرة أخرى.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>المجلد</value>
   </data>

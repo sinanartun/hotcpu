@@ -138,7 +138,7 @@ mod windows {
     use std::sync::{Arc, Condvar, Mutex, MutexGuard};
     use std::time::{Duration, Instant};
 
-    use super::heatmaster::Heatmaster;
+    use super::heatmaster::{Heatmaster, Waiting};
     use super::hid::{Found, Hid};
     use super::serial::{self, Port};
     use super::*;
@@ -153,6 +153,7 @@ mod windows {
 
     pub struct Controllers {
         heatmasters: Vec<Heatmaster<Port>>,
+        waiting: Waiting,
         devices: Devices,
     }
 
@@ -172,16 +173,22 @@ mod windows {
                 let layout = controller(device.vendor, device.product, &device.path, id, &device.open()?)?;
                 Some((device, layout))
             };
-            Self {
-                heatmasters: serial::ports()
-                    .iter()
-                    .filter_map(|name| Heatmaster::open(Port::open(name)?, name))
-                    .collect(),
+            let mut this = Self {
+                heatmasters: Vec::new(),
+                waiting: Waiting::new(serial::ports(), Instant::now()),
                 devices: Devices::start(found.into_iter().filter_map(layout)),
-            }
+            };
+            this.find_heatmasters();
+            this
+        }
+
+        fn find_heatmasters(&mut self) {
+            let opened = self.waiting.open(Instant::now(), Port::open);
+            self.heatmasters.extend(opened.into_iter().filter_map(|(name, port)| Heatmaster::open(port, &name)));
         }
 
         pub fn read(&mut self) -> Vec<Hardware> {
+            self.find_heatmasters();
             self.heatmasters.iter_mut().for_each(Heatmaster::update);
             let old = self.heatmasters.iter().map(|device| device.sensors().hardware("❄️", "Cooler"));
             old.chain(self.devices.read()).filter(|hardware| !hardware.sensors.is_empty()).collect()

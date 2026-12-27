@@ -608,6 +608,9 @@ Le temperature della CPU appariranno automaticamente dopo il riavvio di Windows.
   <data name="Common_Copied" xml:space="preserve">
     <value>Copiato!</value>
   </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Copia non riuscita. Riprova.</value>
+  </data>
   <data name="Common_Folder" xml:space="preserve">
     <value>Cartella</value>
   </data>
