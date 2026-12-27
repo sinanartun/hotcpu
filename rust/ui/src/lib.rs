@@ -3,6 +3,7 @@
 
 pub mod canvas;
 pub mod desk;
+pub mod dialog;
 pub mod hotkey;
 pub mod menu;
 pub mod painter;

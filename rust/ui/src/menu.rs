@@ -219,7 +219,7 @@ fn build<T>(entries: Vec<Entry<T>>, rows: &mut Vec<Box<Row>>, actions: &mut Vec<
     Ok(handle)
 }
 
-fn colorref(c: Color) -> COLORREF {
+pub(crate) fn colorref(c: Color) -> COLORREF {
     COLORREF(u32::from(c.r) | u32::from(c.g) << 8 | u32::from(c.b) << 16)
 }
 

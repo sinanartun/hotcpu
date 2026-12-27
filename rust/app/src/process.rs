@@ -12,6 +12,8 @@ use windows::core::{HSTRING, PCWSTR, w};
 
 /// The new copy waits for the old one to close.
 pub const RESTARTED: &str = "--restarted";
+/// Followed by a folder: everything is kept there, and HotCPU can run next to the installed one.
+pub const TRIAL: &str = "--trial";
 
 /// While it lives, no other HotCPU starts.
 pub struct OnlyOne(HANDLE);
@@ -105,4 +107,28 @@ pub fn relaunch(arguments: &str, as_administrator: bool) -> Relaunch {
             Relaunch::Failed
         }
     }
+}
+
+/// Opens a page in the browser, or the Store.
+pub fn open(address: &str) {
+    let address = HSTRING::from(address);
+    let mut info = SHELLEXECUTEINFOW {
+        cbSize: size_of::<SHELLEXECUTEINFOW>() as u32,
+        fMask: SEE_MASK_FLAG_NO_UI,
+        lpVerb: w!("open"),
+        lpFile: PCWSTR(address.as_ptr()),
+        nShow: SW_SHOWNORMAL.0,
+        ..Default::default()
+    };
+    // SAFETY: the text lives for the length of the call.
+    if let Err(e) = unsafe { ShellExecuteExW(&mut info) } {
+        log::error("App", "Opening a page failed", &Problem::from(e));
+    }
+}
+
+/// For starting again with the same files: see `--trial`.
+pub fn trial_arguments() -> String {
+    let args: Vec<String> = std::env::args().collect();
+    let folder = args.iter().position(|a| a == TRIAL).and_then(|i| args.get(i + 1));
+    folder.map(|folder| format!(" {TRIAL} \"{folder}\"")).unwrap_or_default()
 }

@@ -12,6 +12,7 @@ use hotcpu_core::settings::{self, Settings};
 use hotcpu_core::texts::Texts;
 use hotcpu_core::time::Utc;
 use hotcpu_core::{folders, startup};
+use hotcpu_ui::dialog;
 use windows::Wdk::System::SystemServices::RtlGetVersion;
 use windows::Win32::Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName, LOCALE_ALLOW_NEUTRAL_NAMES};
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
@@ -20,12 +21,10 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{HSTRING, h};
 
 use crate::app::App;
-use crate::process::{self, OnlyOne, RESTARTED};
+use crate::process::{self, OnlyOne, RESTARTED, TRIAL};
 
 /// The same as in the C# program: the two never run together.
 const ONLY_ONE: &str = r"Local\HotCPU_SingleInstance_Mutex";
-/// Followed by a folder: everything is kept there, and HotCPU can run next to the installed one.
-const TRIAL: &str = "--trial";
 
 /// Where HotCPU keeps its files.
 struct Places {
@@ -74,7 +73,8 @@ pub fn run() {
     let _ = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) };
     let texts = Rc::new(texts_for(&settings));
     log::info("App", &format!("HotCPU {} started", version()));
-    match App::start(settings, settings_file, Rc::clone(&texts)) {
+    let setup = start.setup_mode(driver::is_administrator());
+    match App::start(settings, settings_file, Rc::clone(&texts), setup) {
         Ok(app) => {
             run_messages();
             app.close();
@@ -97,8 +97,10 @@ fn run_messages() {
     // SAFETY: an ordinary message loop.
     unsafe {
         while GetMessageW(&mut message, None, 0, 0).0 > 0 {
-            let _ = TranslateMessage(&message);
-            DispatchMessageW(&message);
+            if !dialog::handles(&message) {
+                let _ = TranslateMessage(&message);
+                DispatchMessageW(&message);
+            }
         }
     }
 }
@@ -111,7 +113,7 @@ fn elevate(start: Start, settings: &mut Settings, settings_file: &std::path::Pat
         return false;
     }
     log::info("App", "PawnIO needs Administrator rights; asking for them");
-    match process::relaunch(&format!("{RESTARTED} {NO_ELEVATE}"), true) {
+    match process::relaunch(&format!("{RESTARTED} {NO_ELEVATE}{}", process::trial_arguments()), true) {
         Relaunch::Started => true,
         Relaunch::Refused => {
             // Not again at every start.
