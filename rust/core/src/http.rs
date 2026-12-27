@@ -3,6 +3,7 @@
 
 use std::ffi::c_void;
 use std::ptr::null_mut;
+use std::sync::{Mutex, PoisonError};
 
 use windows::Win32::Networking::WinHttp::*;
 use windows::core::{Error, HSTRING, PCWSTR, w};
@@ -15,6 +16,10 @@ const NAME: PCWSTR = w!("HotCPU/1.0 (+https://github.com/)");
 const TIMEOUT_MS: i32 = 12_000;
 
 struct Handle(*mut c_void);
+
+// SAFETY: WinHTTP's handles can be used from any thread.
+unsafe impl Sync for Handle {}
+unsafe impl Send for Handle {}
 
 impl Handle {
     fn new(handle: *mut c_void) -> Result<Self, Problem> {
@@ -35,7 +40,24 @@ pub struct Answer {
     // In the order in which they have to be closed.
     request: Handle,
     _connection: Handle,
-    _session: Handle,
+}
+
+/// One for the whole program: every session that sent something leaves an event behind in Windows,
+/// even when it is closed.
+fn session() -> Result<&'static Handle, Problem> {
+    static SESSION: Mutex<Option<&'static Handle>> = Mutex::new(None);
+    let mut shared = SESSION.lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some(session) = *shared {
+        return Ok(session);
+    }
+    // SAFETY: the name is a constant, and the session is never closed once it is shared.
+    let session = unsafe {
+        let session =
+            Handle::new(WinHttpOpen(NAME, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, PCWSTR::null(), PCWSTR::null(), 0))?;
+        WinHttpSetTimeouts(session.0, TIMEOUT_MS, TIMEOUT_MS, TIMEOUT_MS, TIMEOUT_MS)?;
+        session
+    };
+    Ok(shared.insert(Box::leak(Box::new(session))))
 }
 
 /// Follows redirects. An answer other than "OK" is an error.
@@ -64,10 +86,7 @@ fn ask(url: &str, method: PCWSTR, headers: &str, body: &[u8]) -> Result<Answer, 
     // SAFETY: the texts and the body live until the answer is there, and the handles are closed by
     // their owners.
     unsafe {
-        let session =
-            Handle::new(WinHttpOpen(NAME, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, PCWSTR::null(), PCWSTR::null(), 0))?;
-        WinHttpSetTimeouts(session.0, TIMEOUT_MS, TIMEOUT_MS, TIMEOUT_MS, TIMEOUT_MS)?;
-        let connection = Handle::new(WinHttpConnect(session.0, &host, 443, 0))?;
+        let connection = Handle::new(WinHttpConnect(session()?.0, &host, 443, 0))?;
         let request = Handle::new(WinHttpOpenRequest(
             connection.0,
             method,
@@ -77,6 +96,9 @@ fn ask(url: &str, method: PCWSTR, headers: &str, body: &[u8]) -> Result<Answer, 
             std::ptr::null(),
             WINHTTP_FLAG_SECURE,
         ))?;
+        // The session is shared, but nothing is remembered from one question to the next.
+        let without = WINHTTP_DISABLE_COOKIES.to_ne_bytes();
+        WinHttpSetOption(Some(request.0), WINHTTP_OPTION_DISABLE_FEATURE, Some(&without))?;
         let length = body.len() as u32;
         WinHttpSendRequest(
             request.0,
@@ -90,7 +112,7 @@ fn ask(url: &str, method: PCWSTR, headers: &str, body: &[u8]) -> Result<Answer, 
         let number = |header| header_text(&request, header).and_then(|t| t.parse::<u64>().ok());
         let status = number(WINHTTP_QUERY_STATUS_CODE).unwrap_or(0) as u32;
         let length = number(WINHTTP_QUERY_CONTENT_LENGTH);
-        Ok(Answer { status, length, request, _connection: connection, _session: session })
+        Ok(Answer { status, length, request, _connection: connection })
     }
 }
 

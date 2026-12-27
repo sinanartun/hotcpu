@@ -329,10 +329,9 @@ impl Control {
 
     /// What an empty input shows, and how much can be typed.
     pub fn set_hint(&self, hint: &str, max_length: usize) {
-        // Windows' own is too dark on dark themes, so ours is drawn over it. Screen readers use it.
-        let hint = HSTRING::from(hint);
-        self.send(EM_SETCUEBANNER, 1, hint.as_ptr() as isize);
-        *self.hint.borrow_mut() = hint;
+        // Windows' own is too dark on dark themes.
+        *self.hint.borrow_mut() = HSTRING::from(hint);
+        self.redraw();
         self.send(EM_LIMITTEXT, max_length, 0);
     }
 
@@ -501,7 +500,13 @@ impl Control {
             Kind::Combo { .. } if code == CBN_SELCHANGE => self.changed(),
             // Its frame depends on whether the list is open.
             Kind::Combo { .. } if code == CBN_DROPDOWN || code == CBN_CLOSEUP => self.redraw(),
-            Kind::Text if code == EN_CHANGE => self.changed(),
+            Kind::Text if code == EN_CHANGE => {
+                // The input draws what is typed at once, without the message for painting.
+                if !self.hint.borrow().is_empty() {
+                    self.redraw();
+                }
+                self.changed();
+            }
             Kind::Number(_) if code == EN_KILLFOCUS => self.finish_number(),
             _ => {}
         }
