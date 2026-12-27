@@ -224,7 +224,7 @@ impl SettingsWindow {
             drop(shell.look.change(theme, dpi as i32));
             SetWindowTextW(handle, &HSTRING::from(title))?;
             dialog::set_icon(handle);
-            shell.color_title();
+            color_title(shell.window.get(), shell.look.theme());
             shell.build()?;
 
             // Small screens at 150% have less room than the window wants; the pages scroll.
@@ -386,7 +386,7 @@ impl Shell {
     fn apply_theme(&self) {
         let theme = Theme::find(&self.settings.borrow().theme_mode, theme::windows_is_light());
         self.change_look(theme, (self.look.scale() * 96.0).round() as i32);
-        self.color_title();
+        color_title(self.window.get(), self.look.theme());
     }
 
     fn change_look(&self, theme: &'static Theme, dpi: i32) {
@@ -395,22 +395,6 @@ impl Shell {
             [&parts.sidebar, &parts.bottom].into_iter().chain(&parts.pages).for_each(|page| page.refresh());
         }
         drop(old);
-    }
-
-    /// Before Windows 11 only light or dark.
-    fn color_title(&self) {
-        let theme = self.look.theme();
-        let face = theme.gradient.map_or(theme.navigation, |(start, _)| start);
-        let is_dark = BOOL::from(theme.is_dark);
-        let values = [
-            (DWMWA_USE_IMMERSIVE_DARK_MODE, is_dark.0 as u32),
-            (DWMWA_CAPTION_COLOR, colorref(face).0),
-            (DWMWA_TEXT_COLOR, colorref(theme.text).0),
-        ];
-        for (name, value) in values {
-            // SAFETY: the value lives for the length of the call; unknown names are refused.
-            let _ = unsafe { DwmSetWindowAttribute(self.window.get(), name, (&raw const value).cast(), 4) };
-        }
     }
 
     fn post(&self, message: u32) {
@@ -582,6 +566,21 @@ impl Shell {
                 let _ = PostMessageW(Some(focus), BM_CLICK, WPARAM(0), LPARAM(0));
             }
         }
+    }
+}
+
+/// Before Windows 11 only light or dark.
+fn color_title(window: HWND, theme: &Theme) {
+    let face = theme.gradient.map_or(theme.navigation, |(start, _)| start);
+    let is_dark = BOOL::from(theme.is_dark);
+    let values = [
+        (DWMWA_USE_IMMERSIVE_DARK_MODE, is_dark.0 as u32),
+        (DWMWA_CAPTION_COLOR, colorref(face).0),
+        (DWMWA_TEXT_COLOR, colorref(theme.text).0),
+    ];
+    for (name, value) in values {
+        // SAFETY: the value lives for the length of the call; unknown names are refused.
+        let _ = unsafe { DwmSetWindowAttribute(window, name, (&raw const value).cast(), 4) };
     }
 }
 

@@ -611,9 +611,12 @@ impl Canvas {
     }
 }
 
+/// Before a text that reads from left to right although it has Arabic letters.
+pub const LEFT_TO_RIGHT: char = '\u{200E}';
+
 /// Whether it has letters of Arabic, Persian or Urdu.
 fn reads_from_right(text: &str) -> bool {
-    text.chars().any(|c| c.is_alphabetic() && matches!(c, '\u{600}'..='\u{6FF}'))
+    !text.starts_with(LEFT_TO_RIGHT) && text.chars().any(|c| c.is_alphabetic() && matches!(c, '\u{600}'..='\u{6FF}'))
 }
 
 fn d2d(color: Color) -> D2D1_COLOR_F {

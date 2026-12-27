@@ -214,6 +214,7 @@ pub struct Control {
     stretch: Cell<Stretch>,
     backdrop: Backdrop,
     is_hot: Cell<bool>,
+    hint: RefCell<HSTRING>,
     on_change: RefCell<Option<Rc<dyn Fn()>>>,
 }
 
@@ -255,6 +256,7 @@ impl Control {
             stretch: Cell::new(Stretch::None),
             backdrop,
             is_hot: Cell::new(false),
+            hint: RefCell::default(),
             on_change: RefCell::default(),
         });
         // SAFETY: the parent is ours. The control gets a share of the object, which it gives back
@@ -327,8 +329,34 @@ impl Control {
 
     /// What an empty input shows, and how much can be typed.
     pub fn set_hint(&self, hint: &str, max_length: usize) {
-        self.send(EM_SETCUEBANNER, 1, HSTRING::from(hint).as_ptr() as isize);
+        // Windows' own is too dark on dark themes, so ours is drawn over it. Screen readers use it.
+        let hint = HSTRING::from(hint);
+        self.send(EM_SETCUEBANNER, 1, hint.as_ptr() as isize);
+        *self.hint.borrow_mut() = hint;
         self.send(EM_LIMITTEXT, max_length, 0);
+    }
+
+    /// After Windows painted the empty input.
+    fn paint_hint(&self) {
+        let theme = self.look.theme();
+        let mut text = self.hint.borrow().to_vec();
+        let mut area = RECT::default();
+        self.send(EM_GETRECT, 0, &raw mut area as isize);
+        let reading = if self.look.is_right_to_left() { DT_RTLREADING } else { DRAW_TEXT_FORMAT(0) };
+        // SAFETY: our own window, and everything that is taken here is given back here.
+        unsafe {
+            let window = self.handle();
+            let _ = HideCaret(Some(window));
+            let dc = GetDC(Some(window));
+            let before = SelectObject(dc, HGDIOBJ(self.send(WM_GETFONT, 0, 0) as *mut _));
+            SetTextColor(dc, colorref(theme.dim_text));
+            SetBkMode(dc, TRANSPARENT);
+            FillRect(dc, &area, self.look.tools.borrow().surface);
+            DrawTextW(dc, &mut text, &mut area, DT_LEFT | DT_SINGLELINE | DT_NOPREFIX | reading);
+            SelectObject(dc, before);
+            ReleaseDC(Some(window), dc);
+            let _ = ShowCaret(Some(window));
+        }
     }
 
     pub fn set_tone(&self, new: Tone) {
@@ -515,6 +543,12 @@ impl Control {
                     unsafe { SetCursor(Some(hand)) };
                     return Some(LRESULT(1));
                 }
+            }
+            // SAFETY: a plain question, and the message goes on unchanged.
+            WM_PAINT if !self.hint.borrow().is_empty() && unsafe { GetWindowTextLengthW(window) } == 0 => {
+                let done = unsafe { DefSubclassProc(window, message, w, l) };
+                self.paint_hint();
+                return Some(done);
             }
             WM_ERASEBKGND if !self.is_native() => return Some(LRESULT(1)),
             WM_PAINT if !self.is_native() => {

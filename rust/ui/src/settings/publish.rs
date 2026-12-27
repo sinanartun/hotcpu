@@ -7,12 +7,11 @@ use hotcpu_core::benchmark::hardware::Hardware;
 use hotcpu_core::benchmark::leaderboard::SITE;
 use hotcpu_core::layout::Point;
 use windows::Win32::Foundation::*;
-use windows::Win32::Graphics::Dwm::{DWMWA_USE_IMMERSIVE_DARK_MODE, DwmSetWindowAttribute};
 use windows::Win32::UI::Controls::EM_SETSEL;
 use windows::Win32::UI::HiDpi::{AdjustWindowRectExForDpi, GetDpiForWindow};
 use windows::Win32::UI::Input::KeyboardAndMouse::{EnableWindow, GetFocus, SetFocus};
 use windows::Win32::UI::WindowsAndMessaging::*;
-use windows::core::{BOOL, HSTRING, PCWSTR, Result, w};
+use windows::core::{HSTRING, PCWSTR, Result, w};
 
 use crate::canvas::Rect;
 use crate::controls::{BOLD, Backdrop, Border, Control, FONT, Look, Page, Role, Tone};
@@ -94,8 +93,7 @@ impl PublishDialog {
         let handle = window.handle();
         // SAFETY: the window is ours and the value lives for the length of the call.
         unsafe {
-            let is_dark = BOOL::from(look.theme().is_dark);
-            let _ = DwmSetWindowAttribute(handle, DWMWA_USE_IMMERSIVE_DARK_MODE, (&raw const is_dark).cast(), 4);
+            super::color_title(handle, look.theme());
             SetWindowTextW(handle, &HSTRING::from(look.text("Bench_Publish")))?;
             dialog::set_icon(handle);
             drop(state.look.change(look.theme(), GetDpiForWindow(handle) as i32));

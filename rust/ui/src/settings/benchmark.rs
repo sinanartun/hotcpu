@@ -20,7 +20,7 @@ use windows::core::{HSTRING, Result};
 
 use super::publish::{Choice, PublishDialog};
 use super::{ANSWERED, Builder, COPIED_TIMER, Shell, report};
-use crate::canvas::{Align, Canvas, Font, Rect};
+use crate::canvas::{Align, Canvas, Font, LEFT_TO_RIGHT, Rect};
 use crate::controls::{BOLD, Control, FONT, Look, Page, Role, Stretch, Tone, with};
 
 const X: f32 = 20.0;
@@ -655,6 +655,7 @@ impl View {
             _ => format!("{}T", score.logical_processors),
         };
         let line = [score.cpu_name.clone(), cores, self.seconds(score), self.samples(score)].join("  ·  ");
+        let line = format!("{LEFT_TO_RIGHT}{line}");
         let align = if self.look.is_right_to_left() { Align::Right } else { Align::Left };
         let room = Rect::new(PAD, rows.cpu, area.w - 2.0 * PAD, rows.pills - rows.cpu - 6.0);
         c.text_in(&line, FONT, theme.text, room, align);
