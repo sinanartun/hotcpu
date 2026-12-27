@@ -484,7 +484,7 @@ namespace HotCPU
             var style = DesktopWidgetForm.ParseStyle(_settings.WidgetStyle);
             if (style != DesktopWidgetStyle.Bento)
             {
-                float powerPct = _displayPowerBar ?? (float)Math.Clamp(_snapshot.CurrentWallWatts / 600.0 * 100.0, 0, 100);
+                float powerPct = Math.Clamp((_displayPowerBar ?? (float)_snapshot.CurrentWallWatts) / 600f * 100f, 0f, 100f);
                 double totalPc = Math.Max(1.0, _snapshot.CurrentWallWatts);
                 float gpuSharePct = (float)Math.Clamp((_snapshot.GpuWatts / totalPc) * 100.0, 0, 100);
                 string cur = _snapshot.CurrencySymbol;
