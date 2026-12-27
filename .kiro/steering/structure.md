@@ -2,62 +2,23 @@
 
 ```
 HotCPU/
-├── Program.cs                  # Entry point, single-instance mutex, TrayApplicationContext
-├── AppSettings.cs              # Settings model with JSON persistence to %AppData%/HotCPU/
-├── TemperatureService.cs       # Core sensor polling (LibreHardwareMonitor, NvAPI, WMI, PerfCounters)
-│                                 Also defines data records: SensorTemp, HardwareTemps, TemperatureReading, TemperatureLevel
-├── TrayIconManager.cs          # System tray NotifyIcon lifecycle, multi-sensor icon support
-├── TrayIconGenerator.cs        # Dynamic icon rendering (GDI+, multi-size ICO, DPI-aware)
-├── HoverInfoForm.cs            # Borderless tooltip form with sparkline charts (GDI+ custom paint)
-├── SettingsForm.cs             # Settings dialog (WinForms)
-├── SplashForm.cs               # 1-second splash screen on startup
-├── LoggerService.cs            # Timed sensor data logging (CSV/JSON/TXT) with schema rotation
-├── StartupManager.cs           # Start-with-Windows (MSIX StartupTask or Registry)
-├── BenchmarkManager.cs         # Launches companion Rust benchmark executable
-├── AssemblyInfo.cs             # InternalsVisibleTo for test project
-│
-├── Helpers/
-│   ├── StringHelper.cs         # Hardware/sensor name cleanup (trademark removal, title casing)
-│   └── ThemeHelper.cs          # Light/dark theme detection and color palette
-│
-├── Localization/
-│   └── LocalizationService.cs  # ResourceManager wrapper for i18n
-│
-├── Resources/
-│   ├── Strings.resx            # Default (English) strings
-│   └── Strings.{locale}.resx  # Translated strings (29 languages, including English)
-│
-├── Images/                     # App icons, store logos, screenshots
-├── Properties/                 # Publish profiles
-│
-├── HotCPU.Tests/               # xUnit test project
-│   ├── AppSettingsTests.cs
-│   ├── StringHelperTests.cs
-│   └── TemperatureReadingTests.cs
-│
-├── HotCPU.Package/             # MSIX/WAP packaging project for Microsoft Store
-│
-├── benchmark/                  # Rust companion benchmark tool (egui)
-│   └── src/
-│       ├── main.rs
-│       ├── ranking.rs
-│       ├── renderer.rs
-│       └── scene.rs
-│
-├── website/                    # Static product website (Vite)
-│
-├── HotCPU.sln                 # Solution file
-├── HotCPU.csproj              # Main project file
-├── global.json                # .NET SDK version pin
-├── publish.ps1                # Standalone publish script
-└── publish_store.ps1          # MSIX Store publish script
+├── rust/                # The program, see rust/README.md
+│   ├── app/             # HotCPU.exe: start, tray, timers, puts the parts together
+│   ├── core/            # Settings, texts, alerts, logs, costs, updates, driver setup, sensor readings
+│   ├── ui/              # Windows and widgets (Win32, Direct2D, DirectWrite)
+│   ├── sensors/         # hotcpu-sensors.exe, reads the hardware (MPL-2.0)
+│   ├── licenses/        # License texts that some libraries do not bring
+│   └── package.ps1      # Builds the Store package
+├── benchmark/           # hotcpu-benchmark.exe (egui)
+├── Resources/           # Texts in 29 languages (.resx), built into both programs
+├── Images/              # App icons, store logos, screenshots
+├── HotCPU.Package/      # Manifest and pictures of the package
+├── leaderboard-worker/  # Leaderboard and error reports (Cloudflare Worker)
+├── store/               # Store texts, screenshots, trailers
+└── website/             # Static product website (Vite)
 ```
 
 ## Architecture Notes
-- No dependency injection container — services are wired manually in `TrayApplicationContext`
-- `TemperatureService` owns the polling timer and raises `TemperatureChanged` events
-- `TrayIconManager` subscribes to temperature events and manages one or more `NotifyIcon` instances
-- Data model uses C# records: `SensorTemp` → `HardwareTemps` → `TemperatureReading`
-- All UI rendering (tray icons, hover tooltip) is custom GDI+ — no third-party UI framework
-- Settings are serialized as JSON via `System.Text.Json` to `%AppData%/HotCPU/settings.json`
-- Internal types are exposed to tests via `[InternalsVisibleTo("HotCPU.Tests")]`
+- HotCPU.exe starts hotcpu-sensors.exe twice (graphics cards, everything else) and asks with a line on stdin; the answer is one line of JSON
+- Settings are JSON in `%AppData%/HotCPU/settings.json`. Field names and sensor identifiers must stay, because existing files use them
+- `core` has no windows and is tested on Linux too

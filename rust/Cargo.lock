@@ -100,7 +100,7 @@ checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
 
 [[package]]
 name = "hotcpu"
-version = "1.15.0"
+version = "1.16.0"
 dependencies = [
  "embed-resource",
  "hotcpu-core",
@@ -125,14 +125,6 @@ version = "0.1.0"
 dependencies = [
  "regex-lite",
  "serde",
- "serde_json",
- "windows",
-]
-
-[[package]]
-name = "hotcpu-trial"
-version = "0.1.0"
-dependencies = [
  "serde_json",
  "windows",
 ]

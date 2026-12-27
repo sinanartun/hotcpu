@@ -11,8 +11,7 @@ cargo build --release
 
 Binary: `target/release/hotcpu-benchmark.exe`
 
-HotCPU copies this into its output folder as `benchmark/hotcpu-benchmark.exe` when present.
-`publish.ps1` and `publish_store.ps1` build it first and stop if that fails.
+The package has it as `benchmark/hotcpu-benchmark.exe`; `..\rust\package.ps1` builds it.
 
 ## Run
 

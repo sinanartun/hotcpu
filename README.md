@@ -4,14 +4,14 @@
   <img src="Images/AppIcon.png" alt="HotCPU and CPU Temperature Monitor" width="128" height="128" />
 </p>
 
-**HotCPU** is a lightweight, system-tray-based utility designed to monitor and display real-time temperature data for your computer's hardware. Built with .NET 10 and Windows Forms, it provides a non-intrusive way to keep track of your system's thermal performance.
+**HotCPU** is a lightweight, system-tray-based utility designed to monitor and display real-time temperature data for your computer's hardware. Written in Rust, it provides a non-intrusive way to keep track of your system's thermal performance.
 
 ## 🚀 Features
 
 *   **System Tray Integration**: Runs quietly in the background, accessible via the system tray.
 *   **Comprehensive Monitoring**: Tracks temperatures for:
     *   **CPU** (Package, Cores, CCDs)
-    *   **GPU** (NVIDIA via NvAPI & others via LibreHardwareMonitor)
+    *   **GPU** (NVIDIA, AMD and Intel)
     *   **Motherboard** & VRMs
     *   **Storage** (NVMe, SSD, HDD)
     *   **Network**, **Memory**, **PSU**, and **Batteries**
@@ -20,14 +20,14 @@
 *   **Desktop Widgets**: CPU, GPU, session cost, RAM, network and disk, in 15 styles. They can let clicks through, and a shortcut hides or shows them all.
 *   **Settings Backup**: Save your settings to a file and load them on another PC.
 *   **Detailed Insights**: Hover over or click the tray icon for a detailed summary of all sensors.
-*   **Modern Tech Stack**: Utilizes [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) and [NvAPIWrapper](https://github.com/falahati/NvAPIWrapper) for accurate hardware readings.
+*   **Small and light**: A few MB of native code, without a runtime to install. The sensor code is ported from [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor).
 
 ## 🛠️ Getting Started
 
 ### Prerequisites
 
 *   Windows 10/11
-*   .NET 10 Runtime (if running the portable version)
+*   To build it: [Rust](https://rustup.rs) with the Visual C++ build tools
 
 ### Installation
 
@@ -38,13 +38,13 @@
     ```
 
 2.  **Build the project:**
-    You can use Visual Studio 2022 or the .NET CLI:
     ```bash
-    dotnet build -c Release
+    cd rust
+    cargo build --release -p hotcpu -p hotcpu-sensors
     ```
 
 3.  **Run:**
-    Locate the executable in `bin/Release/net10.0-windows10.0.19041.0/win-x64/` and run `hotcpu.exe`.
+    Run `rust/target/release/HotCPU.exe`. For the benchmark, also run `cargo build --release` in the folder `benchmark`. More is in [rust/README.md](rust/README.md).
 
 > **Note:** Administrator privileges may be required to access certain hardware sensors.
 
@@ -70,15 +70,15 @@ decline it stops asking; you can still use **Restart as Administrator** from the
 
 ## 🧩 Technologies Used
 
-*   **Language**: C# 12
-*   **Framework**: .NET 10.0 (Windows Forms)
+*   **Language**: Rust
+*   **Windows and widgets**: Win32, Direct2D and DirectWrite
 *   **Hardware Access**:
-    *   `LibreHardwareMonitorLib`
+    *   Sensor code ported from LibreHardwareMonitor, in a process of its own
     *   PawnIO driver (optional, for AMD Ryzen / Intel CPU temperature)
 
 ## 📄 License
 
-HotCPU's source code is licensed under the [MIT License](LICENSE). Third-party music for Microsoft Store trailers has [separate licensing terms](store/trailer/licenses/README.md).
+HotCPU's source code is licensed under the [MIT License](LICENSE). The sensor process in `rust/sensors` is under the [Mozilla Public License 2.0](rust/sensors/LICENSE). Third-party music for Microsoft Store trailers has [separate licensing terms](store/trailer/licenses/README.md).
 
 ---
 

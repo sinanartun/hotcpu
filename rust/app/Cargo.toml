@@ -2,7 +2,7 @@
 name = "hotcpu"
 description = "Shows the temperatures of a PC next to the clock and on the desktop"
 license = "MIT"
-version = "1.15.0"
+version = "1.16.0"
 edition.workspace = true
 publish.workspace = true
 

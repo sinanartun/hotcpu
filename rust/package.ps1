@@ -1,4 +1,4 @@
-# Builds HotCPU without the C# program and packs it for the Store.
+# Builds HotCPU and packs it for the Store.
 #
 #   .\package.ps1            target\package\HotCPU_<version>_x64.msixupload, for Partner Center
 #   .\package.ps1 -Trial     registers it on this PC as an app of its own, "HotCPU (Rust trial)",
@@ -11,7 +11,8 @@ param([switch]$Trial)
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot
 $work = "$PSScriptRoot\target\package"
-$layout = "$work\layout"
+# Windows runs the trial app from its folder, so the package for the Store needs another one.
+$layout = if ($Trial) { "$work\trial" } else { "$work\layout" }
 
 function Invoke-Tool([string]$Program, [string[]]$Arguments) {
     & $Program @Arguments
@@ -102,14 +103,8 @@ $licenses | Set-Content "$layout\HotCPU\licenses.txt" -Encoding utf8
 
 $manifest = [xml](Get-Content "$root\HotCPU.Package\Package.appxmanifest" -Raw -Encoding utf8)
 $manifest.Package.Identity.Version = $version
-$manifest.Package.Identity.SetAttribute("ProcessorArchitecture", "x64")
-$manifest.Package.Resources.Resource.Language = "en-US"
-# Windows 10 1809, as in the packages of the C# program.
-$manifest.Package.Dependencies.TargetDeviceFamily.MinVersion = "10.0.17763.0"
-$application = $manifest.Package.Applications.Application
-$application.Executable = "HotCPU\HotCPU.exe"
-$application.EntryPoint = "Windows.FullTrustApplication"
 if ($Trial) {
+    $application = $manifest.Package.Applications.Application
     $manifest.Package.Identity.Name = "HotCPU.RustTrial"
     $manifest.Package.Identity.Publisher = "CN=HotCPU Trial"
     $manifest.Package.Properties.DisplayName = "HotCPU (Rust trial)"

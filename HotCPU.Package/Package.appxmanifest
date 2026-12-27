@@ -11,7 +11,8 @@
   <Identity
     Name="47566synan.hotcpu"
     Publisher="CN=23A51628-79CC-43CA-89E6-46CBEB43305F"
-    Version="1.15.0.0" />
+    Version="1.16.0.0"
+    ProcessorArchitecture="x64" />
 
   <Properties>
     <DisplayName>hotcpu</DisplayName>
@@ -20,17 +21,17 @@
   </Properties>
 
   <Dependencies>
-    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
   </Dependencies>
 
   <Resources>
-    <Resource Language="x-generate"/>
+    <Resource Language="en-US"/>
   </Resources>
 
   <Applications>
     <Application Id="App"
-      Executable="$targetnametoken$.exe"
-      EntryPoint="$targetentrypoint$">
+      Executable="HotCPU\HotCPU.exe"
+      EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="hotcpu"
         Description="Monitor your CPU and GPU temperature from the system tray"
@@ -43,7 +44,7 @@
       <Extensions>
         <!--
           Register the startup task so Windows.ApplicationModel.StartupTask.GetAsync("HotCPUStartup")
-          can find it. TaskId here MUST match StartupManager.StartupTaskId.
+          can find it. TaskId here MUST match the one in rust/core/src/startup.rs.
           Enabled="false" means the user must opt in via Settings; we call RequestEnableAsync at runtime.
         -->
         <desktop:Extension Category="windows.startupTask" Executable="HotCPU\HotCPU.exe" EntryPoint="Windows.FullTrustApplication">
