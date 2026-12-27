@@ -7,10 +7,15 @@ if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
 }
 
 Write-Host "Building benchmark..." -ForegroundColor Cyan
-cargo build --release --locked --manifest-path "$PSScriptRoot\benchmark\Cargo.toml"
-if ($LASTEXITCODE -ne 0) {
-    throw "The benchmark build failed with exit code $LASTEXITCODE."
+# In its folder: cargo looks for .cargo\config.toml from there.
+Push-Location "$PSScriptRoot\benchmark"
+try {
+    cargo build --release --locked
+    if ($LASTEXITCODE -ne 0) {
+        throw "The benchmark build failed with exit code $LASTEXITCODE."
+    }
 }
+finally { Pop-Location }
 if (-not (Test-Path "$PSScriptRoot\benchmark\target\release\hotcpu-benchmark.exe")) {
     throw "benchmark\target\release\hotcpu-benchmark.exe is missing after the build (is CARGO_TARGET_DIR set?)."
 }
