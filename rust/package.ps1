@@ -105,6 +105,13 @@ $manifest = [xml](Get-Content "$root\HotCPU.Package\Package.appxmanifest" -Raw -
 $manifest.Package.Identity.Version = $version
 if ($Trial) {
     $application = $manifest.Package.Applications.Application
+    # With the same version Windows would silently keep the trial app in its old folder.
+    $installed = Get-AppxPackage HotCPU.RustTrial
+    if ($installed -and [version]$installed.Version -ge [version]$version) {
+        $old = [version]$installed.Version
+        $version = "$($old.Major).$($old.Minor).$($old.Build).$($old.Revision + 1)"
+        $manifest.Package.Identity.Version = $version
+    }
     $manifest.Package.Identity.Name = "HotCPU.RustTrial"
     $manifest.Package.Identity.Publisher = "CN=HotCPU Trial"
     $manifest.Package.Properties.DisplayName = "HotCPU (Rust trial)"
@@ -123,6 +130,8 @@ Invoke-Tool $makepri @("new", "/pr", $layout, "/cf", "$work\priconfig.xml", "/mn
 
 if ($Trial) {
     Add-AppxPackage -Register "$layout\AppxManifest.xml"
+    $folder = (Get-AppxPackage HotCPU.RustTrial).InstallLocation
+    if ($folder -ne $layout) { throw "The trial app still runs from $folder." }
     Write-Host "HotCPU (Rust trial) $version is in the Start menu. Close the installed HotCPU before you start it." -ForegroundColor Green
     return
 }
