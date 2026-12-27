@@ -235,7 +235,7 @@ impl Control {
 }
 
 /// The box of a check box, also in the rows of a list.
-pub(super) fn draw_box(c: &Canvas, place: Rect, theme: &Theme, is_checked: bool, is_hot: bool, is_enabled: bool) {
+pub(crate) fn draw_box(c: &Canvas, place: Rect, theme: &Theme, is_checked: bool, is_hot: bool, is_enabled: bool) {
     let square = place.inset(0.5, 0.5);
     let paler = |color: Color| if is_enabled { color } else { theme.background.blend(color, 0.4) };
     if is_checked {

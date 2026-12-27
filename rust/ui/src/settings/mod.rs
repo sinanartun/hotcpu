@@ -7,6 +7,7 @@ mod logging;
 mod publish;
 mod sensors;
 mod temperature;
+mod tray_scene;
 mod widgets;
 
 use std::cell::{Cell, OnceCell, RefCell};
@@ -52,6 +53,8 @@ const RIGHT_EDGE: f32 = 540.0;
 
 const TIMER: usize = 1;
 const COPIED_TIMER: usize = 2;
+/// The page of the tray icons.
+const TRAY: usize = 2;
 /// The page of the benchmark.
 const BENCHMARK: usize = 5;
 /// Sent to itself, so that a button is finished with its click when its window goes.
@@ -121,6 +124,7 @@ struct Parts {
     pages: Vec<Rc<Page>>,
     general: general::General,
     temperature: temperature::Temperature,
+    tray_scene: tray_scene::TrayScene,
     tray: sensors::SensorList,
     widgets: widgets::Widgets,
     logging: logging::Logging,
@@ -321,7 +325,12 @@ impl Shell {
         let parts = Parts {
             general: general::General::build(&builder, &pages[0])?,
             temperature: temperature::Temperature::build(&builder, &pages[1])?,
-            tray: sensors::SensorList::for_tray(&builder, &pages[2])?,
+            tray_scene: tray_scene::TrayScene::build(
+                &self.look,
+                &pages[TRAY],
+                Rect::new(10.0, 10.0, 540.0, tray_scene::HEIGHT),
+            )?,
+            tray: sensors::SensorList::for_tray(&builder, &pages[TRAY])?,
             widgets: widgets::Widgets::build(&builder, &pages[3])?,
             logging: logging::Logging::build(&builder, &pages[4])?,
             benchmark: benchmark::BenchmarkPage::build(&builder, &pages[BENCHMARK])?,
@@ -362,6 +371,7 @@ impl Shell {
         let Some(parts) = self.parts.get() else { return };
         parts.pages.iter().enumerate().for_each(|(i, page)| page.set_visible(i == at));
         parts.navigation.iter().enumerate().for_each(|(i, button)| button.set_active(i == at));
+        parts.tray_scene.set_running(self.window.get(), at == TRAY);
         if at == BENCHMARK {
             parts.benchmark.refresh(self);
         }
@@ -608,6 +618,11 @@ impl Handler for Shell {
             WM_TIMER if w.0 == COPIED_TIMER => {
                 if let Some(parts) = self.parts.get() {
                     parts.benchmark.end_copied(self);
+                }
+            }
+            WM_TIMER if w.0 == tray_scene::TIMER => {
+                if let Some(parts) = self.parts.get() {
+                    parts.tray_scene.tick(window);
                 }
             }
             ANSWERED => {

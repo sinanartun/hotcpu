@@ -11,7 +11,7 @@ use hotcpu_core::temperature::{CELSIUS, Unit};
 use hotcpu_core::texts::Texts;
 use windows::core::Result;
 
-use super::Builder;
+use super::{Builder, tray_scene};
 use crate::canvas::Rect;
 use crate::controls::{Control, Page, Stretch};
 
@@ -22,8 +22,10 @@ pub(super) struct SensorList {
 
 impl SensorList {
     pub fn for_tray(builder: &Builder, page: &Page) -> Result<Self> {
-        page.label(builder.look.text("SettingsForm_Tray_Title"), 10.0, 10.0)?;
-        Self::new(page, Rect::new(10.0, 35.0, 540.0, 200.0))
+        // Below the animation.
+        let top = 10.0 + tray_scene::HEIGHT + 12.0;
+        page.label(builder.look.text("SettingsForm_Tray_Title"), 10.0, top)?;
+        Self::new(page, Rect::new(10.0, top + 25.0, 540.0, 200.0))
     }
 
     /// Fills the rest of the page.

@@ -126,6 +126,8 @@ miniport way for old NVIDIA and Marvell controllers. Such a disk is missing or h
   letters that are typed instead of getting shorter.
 - Sensors that are chosen for the icons or the log stay chosen when they are missing at the moment
   that Settings is saved.
+- The page of the tray icons shows with a small animation what it is for. It stands still when
+  animations are off in Windows.
 - Picking a currency fills in what a household normally pays there for one kWh; the list with its
   sources is in `core/src/currency.rs`. A saved price is only changed when another currency is picked.
   Yen and yuan, and the three crowns, are entries of their own. A price may be up to 100,000, not 1,000.

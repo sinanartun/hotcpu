@@ -28,6 +28,7 @@ use crate::menu::colorref;
 use crate::painter::Painter;
 
 pub use page::{Backdrop, Border, Page, Stretch};
+pub(crate) use paint::draw_box;
 
 pub const FONT: Font = Font::regular(9.0);
 pub const BOLD: Font = Font::bold(9.0);
