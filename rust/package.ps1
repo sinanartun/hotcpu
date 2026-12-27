@@ -81,7 +81,7 @@ finally { Remove-Item Env:CARGO_PROFILE_RELEASE_DEBUG, Env:CARGO_PROFILE_RELEASE
 Build "$root\benchmark" @("--target-dir", "$work\build-benchmark")
 
 if (Test-Path $layout) {
-    if ($Trial) { Get-AppxPackage HotCPU.RustTrial | Remove-AppxPackage -PreserveApplicationData }
+    if ($Trial) { Get-AppxPackage HotCPU.RustTrial | Where-Object InstallLocation -EQ $layout | Remove-AppxPackage -PreserveApplicationData }
     Remove-Item $layout -Recurse -Force
 }
 New-Item -ItemType Directory -Force "$layout\Images", "$layout\HotCPU\sensors", "$layout\HotCPU\benchmark" | Out-Null
