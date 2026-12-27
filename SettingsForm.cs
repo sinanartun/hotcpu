@@ -331,12 +331,6 @@ namespace HotCPU
             catch { /* Pre-Windows 11 or unsupported DWM attribute */ }
         }
 
-        internal static Color GetContrastTextColor(Color bg)
-        {
-            double luminance = (0.299 * bg.R) + (0.587 * bg.G) + (0.114 * bg.B);
-            return luminance > 155 ? Color.FromArgb(20, 20, 20) : Color.White;
-        }
-
         private void InitializeComponent()
         {
             Text = S("SettingsForm_Title");
@@ -724,11 +718,8 @@ namespace HotCPU
             }
 
             // Primary Accent Save Button + Subtle Secondary Cancel Button
-            _saveButton.BackColor = theme.Accent;
-            _saveButton.ForeColor = GetContrastTextColor(theme.Accent);
             _saveButton.FlatStyle = FlatStyle.Flat;
-            _saveButton.FlatAppearance.BorderSize = 0;
-            _saveButton.FlatAppearance.MouseOverBackColor = ControlPaint.Light(theme.Accent, 0.12f);
+            Helpers.ThemeHelper.StyleAccentButton(_saveButton, theme);
 
             _cancelButton.BackColor = surfaceColor;
             _cancelButton.ForeColor = textColor;

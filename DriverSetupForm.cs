@@ -92,9 +92,7 @@ namespace HotCPU
             _link.LinkClicked += (_, _) => OpenDownloadPage();
 
             _mainButton = new Button { Margin = new Padding(Px(4), 0, Px(4), 0), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };
-            _mainButton.BackColor = theme.Accent;
-            _mainButton.ForeColor = theme.Accent.GetBrightness() > 0.55f ? Color.FromArgb(20, 20, 20) : Color.White;
-            _mainButton.FlatAppearance.BorderSize = 0;
+            ThemeHelper.StyleAccentButton(_mainButton, theme);
             _mainButton.Click += async (_, _) => await RunAsync(_setup.ProceedAsync);
 
             _closeButton = new Button { Margin = new Padding(Px(4), 0, 0, 0), FlatStyle = FlatStyle.Flat, Cursor = Cursors.Hand };

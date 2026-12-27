@@ -100,6 +100,20 @@ namespace HotCPU.Tests
         }
 
         [Fact]
+        public void AccentButton_IsReadableInEveryTheme()
+        {
+            foreach (var theme in ThemeHelper.ConcreteThemes)
+            {
+                var (fill, hover, text) = ThemeHelper.GetAccentButtonColors(theme);
+                foreach (var background in new[] { fill, hover })
+                {
+                    double ratio = ThemeHelper.GetContrastRatio(text, background);
+                    Assert.True(ratio >= 4.5, $"{theme.Id} main button contrast too low: {ratio:0.00}:1");
+                }
+            }
+        }
+
+        [Fact]
         public void GetReadableBadgeColors_AlwaysAchievesHighContrast()
         {
             var testAccents = new[]
