@@ -38,6 +38,9 @@ internal static class Program
             case ["widgets", var file, var theme, var language, var percent]:
                 WidgetSheet.Save(file, theme, language, int.Parse(percent));
                 return 0;
+            case ["fonts"]:
+                WidgetSheet.MeasureFonts();
+                return 0;
             case []: // Started from the Start menu, as the package that gets updated.
                 SaveTrialSettings();
                 return 0;

@@ -44,6 +44,26 @@ internal static class WidgetSheet
         Console.WriteLine($"Drawn at {dpi} DPI");
     }
 
+    /// <summary>Width and height of a few texts in every font of the widgets.</summary>
+    public static void MeasureFonts()
+    {
+        using var picture = new Bitmap(10, 10);
+        picture.SetResolution(96, 96);
+        using var g = Graphics.FromImage(picture);
+        g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+        g.ScaleTransform(4, 4); // Without rounding to whole pixels.
+        foreach (var (name, style) in new[] { ("Segoe UI", FontStyle.Regular), ("Segoe UI Light", FontStyle.Regular),
+            ("Segoe UI Semibold", FontStyle.Bold), ("Segoe UI", FontStyle.Bold), ("Consolas", FontStyle.Regular), ("Consolas", FontStyle.Bold) })
+        {
+            using var font = new Font(name, 12, style);
+            foreach (string text in new[] { "1", "118.4 W", "AMD Ryzen 9 9950X3D", "Kullanılabilir" })
+            {
+                var size = g.MeasureString(text, font);
+                Console.WriteLine(FormattableString.Invariant($"{name} {style} {text}: {size.Width:0.00} x {size.Height:0.00}"));
+            }
+        }
+    }
+
     private static float[] Wave(int count, float middle, float height, float speed) =>
         Enumerable.Range(0, count).Select(i => middle + height * MathF.Sin(i * speed)).ToArray();
 

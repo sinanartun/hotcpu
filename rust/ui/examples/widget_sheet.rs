@@ -1,5 +1,6 @@
 //! All widgets in all styles, with the same values and places as rust/compare/WidgetSheet.cs.
 //! Usage: widget_sheet <file.png> <theme> <language> <percent> [DPI]
+//! Without arguments: how large texts are.
 
 #[cfg(windows)]
 fn main() -> windows::core::Result<()> {
@@ -20,6 +21,7 @@ mod sheet {
     use hotcpu_core::texts::Texts;
     use hotcpu_core::theme::{Color, Theme};
     use hotcpu_core::widgets::{DeviceMetrics, Slot, Style};
+    use hotcpu_ui::canvas::Font;
     use hotcpu_ui::picture::Picture;
     use hotcpu_ui::widgets::{self, Content, Device, Look, MenuButton};
     use windows::Win32::System::Com::{COINIT_MULTITHREADED, CoInitializeEx};
@@ -30,8 +32,25 @@ mod sheet {
         (0..count).map(|i| middle + height * (i as f32 * speed).sin()).collect()
     }
 
+    /// In the order of `HotCPU.RustCompare fonts`.
+    fn measure_fonts() -> windows::core::Result<()> {
+        let picture = Picture::new(10, 10)?;
+        for font in [Font::regular, Font::light, Font::semibold, Font::bold, Font::mono, Font::mono_bold] {
+            for text in ["1", "118.4 W", "AMD Ryzen 9 9950X3D", "Kullanılabilir"] {
+                let (width, height) = picture.canvas.measure(text, font(12.0));
+                println!("{text}: {width:.2} x {height:.2}");
+            }
+        }
+        Ok(())
+    }
+
     pub fn save() -> windows::core::Result<()> {
+        // SAFETY: nothing else has started COM on this thread.
+        unsafe { CoInitializeEx(None, COINIT_MULTITHREADED).ok()? };
         let args: Vec<String> = std::env::args().collect();
+        if args.len() < 2 {
+            return measure_fonts();
+        }
         let [_, file, theme, language, percent, rest @ ..] = &args[..] else {
             panic!("widget_sheet <file.png> <theme> <language> <percent> [DPI]");
         };
@@ -116,8 +135,6 @@ mod sheet {
             Content::Disk(Some(&disk)),
         ];
 
-        // SAFETY: nothing else has started COM on this thread.
-        unsafe { CoInitializeEx(None, COINIT_MULTITHREADED).ok()? };
         let gap = (GAP * scale).floor();
         let width = (408.0 * scale).floor() + gap;
         let size = |style: Style, slot| style.base_size(slot).scaled(scale);
