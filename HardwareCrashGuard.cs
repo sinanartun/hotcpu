@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.IO.MemoryMappedFiles;
 using System.Linq;
 using System.Text;
+using System.Threading;
 
 namespace HotCPU
 {
@@ -38,6 +40,13 @@ namespace HotCPU
         private const int StageBytes = 64;
         private const string SuspectPrefix = "suspect:";
 
+        /// <summary>
+        /// How long a start waits for a stage file that is in use. After a
+        /// restart the old copy can hold it a moment longer, while its last
+        /// sensor poll ends; an antivirus scan can hold it too.
+        /// </summary>
+        private static readonly TimeSpan BusyFileWait = TimeSpan.FromSeconds(3);
+
         private readonly string _blockListPath;
         private readonly string _version;
         private readonly HashSet<string> _blocked = new(StringComparer.OrdinalIgnoreCase);
@@ -54,6 +63,11 @@ namespace HotCPU
         public IReadOnlyCollection<string> Blocked => _blocked;
 
         public HardwareCrashGuard(string directory, string version)
+            : this(directory, version, BusyFileWait)
+        {
+        }
+
+        internal HardwareCrashGuard(string directory, string version, TimeSpan busyFileWait)
         {
             _version = version;
             _blockListPath = Path.Combine(directory, "hardware-blocklist.txt");
@@ -64,22 +78,22 @@ namespace HotCPU
                 Directory.CreateDirectory(directory);
                 LoadBlockList();
 
-                CrashedStage = ReadStage(stagePath);
+                _map = OpenStageFile(stagePath, busyFileWait);
+                _view = _map.CreateViewAccessor(0, StageBytes);
+
+                CrashedStage = ReadStage(_view);
                 if (!string.IsNullOrEmpty(CrashedStage))
                 {
                     RecordCrash(CrashedStage);
                     SaveBlockList();
                 }
 
-                _map = MemoryMappedFile.CreateFromFile(
-                    stagePath, FileMode.OpenOrCreate, null, StageBytes, MemoryMappedFileAccess.ReadWrite);
-                _view = _map.CreateViewAccessor(0, StageBytes);
                 WriteStage("");
             }
             catch (Exception ex)
             {
                 // The guard is a safety net: if it cannot work (read-only
-                // folder, file locked by a second instance), run without it.
+                // folder, file still in use after the wait), run without it.
                 DebugLog.Error("CrashGuard", "Crash guard unavailable", ex);
                 _view?.Dispose();
                 _map?.Dispose();
@@ -181,10 +195,38 @@ namespace HotCPU
             }
         }
 
-        private static string? ReadStage(string path)
+        /// <summary>Opens the stage file, and tries again for a while when another process is using it.</summary>
+        private static MemoryMappedFile OpenStageFile(string path, TimeSpan busyFileWait)
         {
-            if (!File.Exists(path)) return null;
-            var bytes = File.ReadAllBytes(path);
+            var clock = Stopwatch.StartNew();
+            while (true)
+            {
+                try
+                {
+                    var map = MemoryMappedFile.CreateFromFile(
+                        path, FileMode.OpenOrCreate, null, StageBytes, MemoryMappedFileAccess.ReadWrite);
+                    if (clock.ElapsedMilliseconds >= 100)
+                        DebugLog.Info("CrashGuard", $"Stage file was in use; opened after {clock.ElapsedMilliseconds} ms");
+                    return map;
+                }
+                catch (IOException ex) when (IsInUse(ex) && clock.Elapsed < busyFileWait)
+                {
+                    Thread.Sleep(100);
+                }
+            }
+        }
+
+        private static bool IsInUse(IOException ex)
+        {
+            const int sharingViolation = unchecked((int)0x80070020);
+            const int lockViolation = unchecked((int)0x80070021);
+            return ex.HResult is sharingViolation or lockViolation;
+        }
+
+        private static string? ReadStage(MemoryMappedViewAccessor view)
+        {
+            var bytes = new byte[StageBytes];
+            view.ReadArray(0, bytes, 0, StageBytes);
             int end = Array.IndexOf(bytes, (byte)0);
             if (end < 0) end = bytes.Length;
             string stage = Encoding.ASCII.GetString(bytes, 0, end).Trim();

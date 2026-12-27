@@ -493,6 +493,27 @@ namespace HotCPU.Helpers
             return (fill, border, text);
         }
 
+        /// <summary>
+        /// The colors of a theme's main button: a calm tint of the accent under the normal text.
+        /// The bright accent itself is only the border, because text on it is hard to read.
+        /// </summary>
+        public static (Color Fill, Color Hover, Color Border, Color Text) GetMainButtonColors(AppTheme theme)
+        {
+            Color Tint(int alpha) => CompositeOver(Color.FromArgb(alpha, theme.Accent), theme.Surface);
+            return (Tint(30), Tint(48), theme.Accent, theme.Text);
+        }
+
+        /// <summary>Gives a flat button the colors of the theme's main button.</summary>
+        public static void StyleMainButton(Button button, AppTheme theme)
+        {
+            var (fill, hover, border, text) = GetMainButtonColors(theme);
+            button.BackColor = fill;
+            button.ForeColor = text;
+            button.FlatAppearance.BorderSize = 1;
+            button.FlatAppearance.BorderColor = border;
+            button.FlatAppearance.MouseOverBackColor = hover;
+        }
+
         // Read on every tray icon render, so cache it and invalidate when Windows
         // reports a personalization change.
         private static bool? _cachedSystemIsLight;

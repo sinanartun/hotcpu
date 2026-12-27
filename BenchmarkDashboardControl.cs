@@ -449,10 +449,7 @@ namespace HotCPU
             _nameWrap.Invalidate();
 
             // Primary accent Run button
-            _runButton.BackColor = theme.Accent;
-            _runButton.ForeColor = GetContrastTextColor(theme.Accent);
-            _runButton.FlatAppearance.BorderSize = 0;
-            _runButton.FlatAppearance.MouseOverBackColor = ControlPaint.Light(theme.Accent, 0.12f);
+            ThemeHelper.StyleMainButton(_runButton, theme);
 
             // Secondary buttons
             foreach (var btn in new[] { _publishButton, _leaderboardButton, _copyButton, _openFolderButton, _clearHistoryButton })
@@ -704,9 +701,7 @@ namespace HotCPU
             cancelBtn.ForeColor = theme.Text;
             cancelBtn.FlatAppearance.BorderColor = theme.Border;
             var okBtn = CreateButton(S("Bench_PublishButton"), DialogResult.OK, cancelBtn.Left - 6);
-            okBtn.BackColor = theme.Accent;
-            okBtn.ForeColor = GetContrastTextColor(theme.Accent);
-            okBtn.FlatAppearance.BorderSize = 0;
+            ThemeHelper.StyleMainButton(okBtn, theme);
             var input = box;
             okBtn.Enabled = input.Text.Trim().Length > 0;
             input.TextChanged += (_, _) => okBtn.Enabled = input.Text.Trim().Length > 0;
@@ -983,12 +978,6 @@ namespace HotCPU
             path.AddArc(rect.X, rect.Bottom - d, d, d, 90, 90);
             path.CloseFigure();
             return path;
-        }
-
-        private static Color GetContrastTextColor(Color bg)
-        {
-            double luma = (0.299 * bg.R) + (0.587 * bg.G) + (0.114 * bg.B);
-            return luma > 145 ? Color.FromArgb(20, 20, 24) : Color.White;
         }
 
         private static string FormatTimestamp(string? utcString)
