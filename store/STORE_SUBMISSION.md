@@ -77,17 +77,17 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 
 - HotCPU is rewritten in Rust: the download is about five times smaller and it uses much less memory. Your settings, widgets and logs stay as they are
 - Settings and the menus work fully with the keyboard and with screen readers
-- Fixed: the benchmark did not open on PCs without the Visual C++ runtime
-- Fixed: the bar of the cost widget was full from 100 W on
+- Picking a currency for the cost widget fills in the usual electricity price there; you can still change it
 - Buttons in all themes are calmer and easier to read
+- Fixed: the benchmark did not open on PCs without the Visual C++ runtime, the bar of the cost widget was full from 100 W on, and settings could be lost when their file was in use
 
 ## Bu sürümde yenilikler (Türkçe)
 
 - HotCPU Rust ile yeniden yazıldı: indirme boyutu yaklaşık beşte birine indi ve çok daha az bellek kullanıyor. Ayarlarınız, widget'larınız ve günlükleriniz olduğu gibi kalıyor
 - Ayarlar ve menüler artık tamamen klavyeyle ve ekran okuyucularla kullanılabiliyor
-- Düzeltildi: benchmark, Visual C++ dosyaları olmayan bilgisayarlarda açılmıyordu
-- Düzeltildi: maliyet widget'ının çubuğu 100 W'tan sonra hep dolu görünüyordu
+- Maliyet widget'ı için para birimi seçince o paranın olağan elektrik fiyatı kendiliğinden yazılıyor; değiştirebilirsiniz
 - Düğmeler bütün temalarda daha sakin ve daha okunaklı
+- Düzeltildi: benchmark, Visual C++ dosyaları olmayan bilgisayarlarda açılmıyordu, maliyet widget'ının çubuğu 100 W'tan sonra hep dolu görünüyordu ve ayar dosyası meşgulken ayarlar kaybolabiliyordu
 
 Bu iki metin 1.16 için taslaktır; onaylanınca diğer 27 dile çevrilip `rn116.py` olarak eklenecek. Şu an listelerde 1.15'in metni duruyor.
 
