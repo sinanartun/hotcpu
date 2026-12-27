@@ -1,6 +1,6 @@
 //! The currencies for the costs, each with what a normal household pays for electricity.
 
-use crate::settings::Settings;
+use crate::settings::{Settings, region};
 use crate::text::same;
 
 /// What every currency started with until 1.15.
@@ -65,12 +65,24 @@ pub const ALL: [Currency; 34] = [
 ];
 
 /// The place of the user's currency in the list. Versions until 1.15 saved only the sign; when
-/// several currencies have it, the price tells which one is meant.
+/// several currencies have it, the price tells which one is meant, or the user's region when the
+/// price was never changed.
 pub fn chosen(settings: &Settings) -> Option<usize> {
+    chosen_in(settings, region)
+}
+
+fn chosen_in(settings: &Settings, region: impl Fn() -> String) -> Option<usize> {
     let with_sign = || ALL.iter().enumerate().filter(|(_, c)| same(c.sign, &settings.currency_symbol));
     let by_code = with_sign().find(|(_, c)| settings.currency_code.as_deref().is_some_and(|code| same(c.code, code)));
     let distance = |c: &Currency| (c.rate / settings.electricity_rate_per_kwh).ln().abs();
-    by_code.or_else(|| with_sign().min_by(|(_, a), (_, b)| distance(a).total_cmp(&distance(b)))).map(|(at, _)| at)
+    // The code of a currency starts with that of its country.
+    let by_region = || {
+        let region =
+            Some(region()).filter(|r| r.len() == 2 && settings.electricity_rate_per_kwh == OLD_DEFAULT_RATE)?;
+        with_sign().find(|(_, c)| same(&c.code[..2], &region))
+    };
+    let by_price = || with_sign().min_by(|(_, a), (_, b)| distance(a).total_cmp(&distance(b)));
+    by_code.or_else(by_region).or_else(by_price).map(|(at, _)| at)
 }
 
 /// The price to offer when the user picks this currency: the usual one there, or the user's own
@@ -117,6 +129,17 @@ mod tests {
         // The code of another currency, as when settings of an older version are imported.
         assert_eq!(chosen(&saved("₺", Some("USD"), 3.0)), Some(at("TRY")));
         assert_eq!(chosen(&saved("BTC", None, 3.0)), None);
+    }
+
+    #[test]
+    fn a_shared_sign_with_the_old_price_is_told_by_the_region() {
+        let told = |sign, rate, region: &str| chosen_in(&saved(sign, None, rate), || region.into());
+        assert_eq!(told("kr", 0.15, "SE"), Some(at("SEK")));
+        assert_eq!(told("kr", 0.15, "NO"), Some(at("NOK")));
+        assert_eq!(told("¥", 0.15, "JP"), Some(at("JPY")));
+        assert_eq!(told("kr", 0.15, "TR"), Some(at("DKK")));
+        assert_eq!(told("kr", 3.4, "DK"), Some(at("SEK")));
+        assert_eq!(told("€", 0.15, "ES"), Some(at("EUR")));
     }
 
     #[test]

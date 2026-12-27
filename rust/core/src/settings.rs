@@ -621,6 +621,12 @@ pub fn region() -> String {
     String::from_utf16_lossy(&name[..usize::try_from(length - 1).unwrap_or(0)])
 }
 
+/// Unknown on the systems that only run the tests.
+#[cfg(not(windows))]
+pub fn region() -> String {
+    String::new()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
