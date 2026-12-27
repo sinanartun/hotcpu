@@ -177,9 +177,9 @@ impl Page<'_> {
     /// The load of the last minutes. New values come in on the right.
     fn chart(&self, rect: Rect) {
         let (c, theme) = (self.c, self.theme);
-        let grid = Pen::dotted(theme.dim_text.with_alpha(45), c.hairline());
+        let grid = theme.dim_text.with_alpha(45);
         for y in [rect.y, rect.y + rect.h / 2.0, rect.bottom()] {
-            c.line(&[(rect.x, y), (rect.right(), y)], grid);
+            c.dots(rect.x, rect.right(), y, grid);
         }
         let history = self.device.history;
         if history.len() < 2 {
@@ -448,9 +448,8 @@ impl Page<'_> {
         c.text(&format!("{} // {}", self.title, self.upper("Widget_Live")), MONO_BOLD, theme.text, pad + 12.0, 13.0);
         self.cut_text(self.model, MONO, theme.dim_text, pad, 33.0, width);
 
-        let color = if theme.is_dark { faint(theme, 70, 0) } else { theme.border };
-        let dotted = Pen::dotted(color, c.hairline());
-        c.line(&[(pad, 55.0), (w - pad, 55.0)], dotted);
+        let line = if theme.is_dark { faint(theme, 70, 0) } else { theme.border };
+        c.dots(pad, w - pad, 55.0, line);
         c.text(&format!("{}°", self.degrees()), BIG_HERO, theme.text, pad - 2.0, 65.0);
 
         // Four columns for the temperature and four for the load.
@@ -473,7 +472,7 @@ impl Page<'_> {
             }
         }
 
-        c.line(&[(pad, 127.0), (w - pad, 127.0)], dotted);
+        c.dots(pad, w - pad, 127.0, line);
         let column = width / 3.0;
         let values = [
             ("Widget_LoadShort", self.percent(0), theme.accent),

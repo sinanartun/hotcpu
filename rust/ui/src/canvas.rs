@@ -143,20 +143,15 @@ pub struct Pen {
     pub paint: Paint,
     pub width: f32,
     pub ends: Ends,
-    pub is_dotted: bool,
 }
 
 impl Pen {
     pub fn new(paint: impl Into<Paint>, width: f32) -> Self {
-        Self { paint: paint.into(), width, ends: Ends::Flat, is_dotted: false }
+        Self { paint: paint.into(), width, ends: Ends::Flat }
     }
 
     pub fn round(paint: impl Into<Paint>, width: f32) -> Self {
         Self { ends: Ends::Round, ..Self::new(paint, width) }
-    }
-
-    pub fn dotted(paint: impl Into<Paint>, width: f32) -> Self {
-        Self { is_dotted: true, ..Self::new(paint, width) }
     }
 }
 
@@ -170,7 +165,6 @@ pub enum Align {
 struct Strokes {
     flat: ID2D1StrokeStyle,
     round: ID2D1StrokeStyle,
-    dotted: ID2D1StrokeStyle,
 }
 
 pub struct Canvas {
@@ -187,24 +181,20 @@ pub struct Canvas {
 
 impl Canvas {
     pub fn new(factory: &ID2D1Factory, target: ID2D1RenderTarget) -> Result<Self> {
-        let stroke = |cap, dash: &[f32]| {
+        let stroke = |cap| {
             let style = D2D1_STROKE_STYLE_PROPERTIES {
                 startCap: cap,
                 endCap: cap,
                 dashCap: D2D1_CAP_STYLE_FLAT,
                 lineJoin: D2D1_LINE_JOIN_ROUND,
                 miterLimit: 10.0,
-                dashStyle: if dash.is_empty() { D2D1_DASH_STYLE_SOLID } else { D2D1_DASH_STYLE_CUSTOM },
+                dashStyle: D2D1_DASH_STYLE_SOLID,
                 dashOffset: 0.0,
             };
-            // SAFETY: both are copied during the call.
-            unsafe { factory.CreateStrokeStyle(&style, (!dash.is_empty()).then_some(dash)) }
+            // SAFETY: the style is copied during the call.
+            unsafe { factory.CreateStrokeStyle(&style, None) }
         };
-        let strokes = Strokes {
-            flat: stroke(D2D1_CAP_STYLE_FLAT, &[])?,
-            round: stroke(D2D1_CAP_STYLE_ROUND, &[])?,
-            dotted: stroke(D2D1_CAP_STYLE_FLAT, &[1.0, 1.0])?,
-        };
+        let strokes = Strokes { flat: stroke(D2D1_CAP_STYLE_FLAT)?, round: stroke(D2D1_CAP_STYLE_ROUND)? };
         // SAFETY: no preconditions.
         unsafe {
             target.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
@@ -383,6 +373,20 @@ impl Canvas {
         self.stroke(first, false, pen, |sink| unsafe { sink.AddLines(&rest) });
     }
 
+    /// A level line in which every second pixel is left out. The dashes of Direct2D can start between
+    /// two pixels, and then blur into an even line.
+    pub fn dots(&self, left: f32, right: f32, y: f32, color: Color) {
+        let Some(brush) = self.brush(Paint::Solid(color)) else { return };
+        let pixel = self.pixel();
+        let top = (y / pixel).round() * pixel;
+        for x in ((left / pixel).round() as i32..(right / pixel).round() as i32).step_by(2) {
+            let x = x as f32 * pixel;
+            let dot = D2D_RECT_F { left: x, top, right: x + pixel, bottom: top + pixel };
+            // SAFETY: as in fill.
+            unsafe { self.target.FillRectangle(&dot, &brush) };
+        }
+    }
+
     pub fn polygon(&self, points: &[(f32, f32)], paint: impl Into<Paint>) {
         let Some((first, rest)) = split(points) else { return };
         let path = self.path(first, true, |sink| {
@@ -422,7 +426,6 @@ impl Canvas {
     fn stroke(&self, start: Vector2, is_closed: bool, pen: Pen, draw: impl FnOnce(&ID2D1GeometrySink)) {
         let (Some(path), Some(brush)) = (self.path(start, is_closed, draw), self.brush(pen.paint)) else { return };
         let style = match pen.ends {
-            _ if pen.is_dotted => &self.strokes.dotted,
             Ends::Flat => &self.strokes.flat,
             Ends::Round => &self.strokes.round,
         };

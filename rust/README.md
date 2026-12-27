@@ -166,7 +166,7 @@ target\release\examples\icon_sheet.exe rust-icons.png
 ```
 
 The program itself. `--trial` keeps settings and logs in that folder and lets it run next to the
-installed HotCPU. Settings, the benchmark and the driver setup have no windows yet: their menu
+installed HotCPU. Settings and the benchmark have no windows yet: their menu
 entries do nothing.
 
 ```powershell
@@ -178,6 +178,7 @@ On purpose different from the C# program:
 
 - One kind of window for all six widgets, and menus that Windows runs, so the arrow keys, the first
   letters and screen readers work in them.
+- HotCPU starts while the opening animation runs, not after it.
 - The color of a dial starts and ends at its edge. GDI+ starts it again there, so a thin line in the
   wrong color showed on the outside.
 - All widgets have the same menu button and the same background in dark themes.

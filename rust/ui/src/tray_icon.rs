@@ -11,7 +11,7 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::Result;
 
 use crate::canvas::{Ends, Paint, Pen, Rect, UserFont};
-use crate::picture::Picture;
+use crate::picture::{self, Picture};
 
 /// Pixels with this much alpha count as drawn.
 const INK: u8 = 8;
@@ -118,13 +118,10 @@ fn draw_pepper(color: Color, size: usize) -> Result<Pixels> {
 /// As high as the icon.
 fn pepper(size: usize) -> Result<Pixels> {
     let file = include_bytes!("../images/pepper.png");
-    // SAFETY: the file outlives the stream, and every buffer has the size that is given with it.
+    // SAFETY: every buffer has the size that is given with it.
     unsafe {
         let imaging: IWICImagingFactory = CoCreateInstance(&CLSID_WICImagingFactory, None, CLSCTX_INPROC_SERVER)?;
-        let stream = imaging.CreateStream()?;
-        stream.InitializeFromMemory(file)?;
-        let decoder = imaging.CreateDecoderFromStream(&stream, std::ptr::null(), WICDecodeMetadataCacheOnDemand)?;
-        let source = WICConvertBitmapSource(&GUID_WICPixelFormat32bppPBGRA, &decoder.GetFrame(0)?)?;
+        let source = picture::open(&imaging, file)?;
         let copy = |source: &IWICBitmapSource| -> Result<Pixels> {
             let (mut width, mut height) = (0, 0);
             source.GetSize(&mut width, &mut height)?;
@@ -171,8 +168,7 @@ fn draw_warning(size: usize) -> Result<Pixels> {
     picture.canvas.paint(|c| {
         c.clear(Color::argb(0, 0, 0, 0));
         c.polygon(&triangle, Color::rgb(255, 185, 0));
-        let edge =
-            Pen { paint: Paint::Solid(Color::rgb(210, 130, 0)), width: s * 0.07, ends: Ends::Round, is_dotted: false };
+        let edge = Pen { paint: Paint::Solid(Color::rgb(210, 130, 0)), width: s * 0.07, ends: Ends::Round };
         c.line(&[triangle[0], triangle[1], triangle[2], triangle[0]], edge);
         c.line(&[(middle, s * 0.34), (middle, s * 0.65)], Pen::round(mark, (s * 0.13).max(1.6)));
         c.ellipse(Rect::circle(middle, s * 0.78, (s * 0.07).max(0.9)), mark);

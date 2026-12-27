@@ -71,3 +71,28 @@ impl Picture {
         }
     }
 }
+
+/// Opens a picture that is part of the program.
+pub(crate) fn open(imaging: &IWICImagingFactory, file: &'static [u8]) -> Result<IWICBitmapSource> {
+    // SAFETY: the file outlives the stream.
+    unsafe {
+        let stream = imaging.CreateStream()?;
+        stream.InitializeFromMemory(file)?;
+        let decoder = imaging.CreateDecoderFromStream(&stream, std::ptr::null(), WICDecodeMetadataCacheOnDemand)?;
+        WICConvertBitmapSource(&GUID_WICPixelFormat32bppPBGRA, &decoder.GetFrame(0)?)
+    }
+}
+
+/// The pixels as [`Picture::pixels`] gives them.
+pub(crate) fn read_png(file: &'static [u8]) -> Result<Vec<u8>> {
+    let (mut width, mut height) = (0, 0);
+    // SAFETY: the buffer has the size that the stride and the length say.
+    unsafe {
+        let imaging: IWICImagingFactory = CoCreateInstance(&CLSID_WICImagingFactory, None, CLSCTX_INPROC_SERVER)?;
+        let source = open(&imaging, file)?;
+        source.GetSize(&mut width, &mut height)?;
+        let mut pixels = vec![0; (width * height * 4) as usize];
+        source.CopyPixels(std::ptr::null(), width * 4, &mut pixels)?;
+        Ok(pixels)
+    }
+}

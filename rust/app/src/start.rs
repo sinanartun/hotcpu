@@ -5,14 +5,14 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use hotcpu_core::driver::setup::Relaunch;
-use hotcpu_core::driver::{self, NO_ELEVATE, Start};
+use hotcpu_core::driver::{self, NO_ELEVATE, SetupMode, Start};
 use hotcpu_core::errors::{self, About, Reporter};
 use hotcpu_core::log::{self, Problem};
 use hotcpu_core::settings::{self, Settings};
 use hotcpu_core::texts::Texts;
 use hotcpu_core::time::Utc;
 use hotcpu_core::{folders, startup};
-use hotcpu_ui::dialog;
+use hotcpu_ui::{dialog, splash};
 use windows::Wdk::System::SystemServices::RtlGetVersion;
 use windows::Win32::Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName, LOCALE_ALLOW_NEUTRAL_NAMES};
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
@@ -74,6 +74,10 @@ pub fn run() {
     let texts = Rc::new(texts_for(&settings));
     log::info("App", &format!("HotCPU {} started", version()));
     let setup = start.setup_mode(driver::is_administrator());
+    // Someone in the middle of the setup is waiting for its window.
+    if setup == SetupMode::WhenNeeded {
+        splash::start();
+    }
     match App::start(settings, settings_file, Rc::clone(&texts), setup) {
         Ok(app) => {
             run_messages();
