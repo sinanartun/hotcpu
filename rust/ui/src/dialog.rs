@@ -397,13 +397,19 @@ impl State {
         let id = item.CtlID as i32;
         let is_hot = is_hot(item.hwndItem);
         let is_pressed = item.itemState.0 & ODS_SELECTED.0 != 0;
+        let main = theme.accent_button();
         let (face, text, border) = match id {
-            ACCEPT => (theme.accent, contrast_text(theme.accent), theme.accent),
+            ACCEPT => (main.fill, main.text, main.fill),
             CLOSE => (theme.surface, theme.text, theme.border),
             _ => (theme.background, if is_hot { theme.text } else { theme.accent }, theme.background),
         };
         let shade = if is_pressed { 0.2 } else { 0.1 };
-        let face = if id != LINK && (is_hot || is_pressed) { face.blend(text, shade) } else { face };
+        let face = match id {
+            ACCEPT if is_hot && !is_pressed => main.hover,
+            LINK => face,
+            _ if is_hot || is_pressed => face.blend(text, shade),
+            _ => face,
+        };
         let font = match (&*self.tools.borrow(), id) {
             (Some(tools), LINK) => tools.underlined,
             (Some(tools), _) => tools.regular,
@@ -525,13 +531,6 @@ impl Handler for State {
         }
         Some(LRESULT(0))
     }
-}
-
-/// Black or white, whichever can be read on this color.
-fn contrast_text(background: Color) -> Color {
-    let part = |value: u8, weight: f64| f64::from(value) * weight;
-    let brightness = part(background.r, 0.299) + part(background.g, 0.587) + part(background.b, 0.114);
-    if brightness > 155.0 { Color::rgb(20, 20, 20) } else { Color::WHITE }
 }
 
 fn send(window: HWND, message: u32, w: usize, l: isize) {

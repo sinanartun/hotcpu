@@ -100,6 +100,13 @@ pub struct Badge {
     pub text: Color,
 }
 
+/// The colors of a window's main button.
+pub struct AccentButton {
+    pub fill: Color,
+    pub hover: Color,
+    pub text: Color,
+}
+
 /// Follows the light or dark setting of Windows.
 pub const AUTO: &str = "Auto";
 
@@ -129,6 +136,23 @@ impl Theme {
         let (fill, border) = if self.is_dark { (34, 120) } else { (26, 105) };
         let fill = accent.with_alpha(fill).over(surface);
         Badge { fill, border: accent.with_alpha(border).over(surface), text: accent.readable_on(fill, 5.0) }
+    }
+
+    /// The main button of a window. Bright accents get dark text. The others get white text, on a fill
+    /// that is darkened until the text can be read.
+    pub fn accent_button(&self) -> AccentButton {
+        const BLACK: Color = Color::rgb(0, 0, 0);
+        let accent = self.accent;
+        if Color::WHITE.contrast(accent) < 3.0 {
+            let hover = Color::WHITE.with_alpha(50).over(accent);
+            return AccentButton { fill: accent, hover, text: Color::rgb(20, 20, 20) };
+        }
+        let fill = (0..=255)
+            .step_by(5)
+            .map(|alpha| BLACK.with_alpha(alpha).over(accent))
+            .find(|fill| Color::WHITE.contrast(*fill) >= 4.5)
+            .unwrap_or(BLACK);
+        AccentButton { fill, hover: BLACK.with_alpha(30).over(fill), text: Color::WHITE }
     }
 
     /// The background of a widget: its top right and bottom left color.
@@ -410,6 +434,15 @@ pub static THEMES: [Theme; 11] = [
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn main_button_can_be_read_in_every_theme() {
+        for theme in &THEMES {
+            let button = theme.accent_button();
+            assert!(button.text.contrast(button.fill) >= 4.5, "{}", theme.name);
+            assert!(button.text.contrast(button.hover) >= 4.5, "{}", theme.name);
+        }
+    }
 
     #[test]
     fn auto_and_unknown_themes_follow_windows() {

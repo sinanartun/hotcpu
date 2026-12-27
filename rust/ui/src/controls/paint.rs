@@ -85,8 +85,9 @@ impl Control {
             }
             Kind::Check => self.draw_check(c, area, theme, is_hot, &from_start, start),
             Kind::Button(role) => {
+                let main = theme.accent_button();
                 let (mut face, mut text, border) = match role {
-                    Role::Main => (theme.accent, contrast_text(theme.accent), theme.accent),
+                    Role::Main => (main.fill, main.text, main.fill),
                     Role::Normal => (theme.surface, theme.text, theme.border),
                 };
                 if !self.is_enabled() {
@@ -94,7 +95,7 @@ impl Control {
                 } else if is_pressed() {
                     face = face.blend(text, 0.2);
                 } else if is_hot {
-                    face = if *role == Role::Main { face.blend(Color::WHITE, 0.12) } else { theme.selection };
+                    face = if *role == Role::Main { main.hover } else { theme.selection };
                 }
                 let half = c.pixel() / 2.0;
                 c.fill(area, 0.0, face);
