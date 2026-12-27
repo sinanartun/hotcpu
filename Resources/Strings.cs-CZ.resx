@@ -138,6 +138,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>Vyberte senzory zobrazené v oznamovací oblasti:</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Alespoň jeden senzor musí zůstat vybraný.</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Zapnout protokolování</value>
   </data>

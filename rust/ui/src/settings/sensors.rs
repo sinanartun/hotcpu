@@ -1,7 +1,7 @@
 //! The lists of all sensors, to choose some of them.
 
 use std::cell::Cell;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 use hotcpu_core::metrics::{format_bytes_per_second, format_speed};
@@ -14,7 +14,7 @@ use windows::core::Result;
 
 use super::{Builder, tray_scene};
 use crate::canvas::Rect;
-use crate::controls::{Control, Page, Stretch};
+use crate::controls::{Control, FONT, Page, Stretch, Tone};
 
 pub(super) struct SensorList {
     pub list: Rc<Control>,
@@ -27,9 +27,15 @@ impl SensorList {
     pub fn for_tray(builder: &Builder, page: &Page) -> Result<Self> {
         // Below the animation.
         let top = 10.0 + tray_scene::HEIGHT + 12.0;
-        page.label(builder.look.text("SettingsForm_Tray_Title"), 10.0, top)?;
+        let text = |key| builder.look.text(key).to_owned();
+        let (title, note) = (text("SettingsForm_Tray_Title"), text("SettingsForm_Tray_KeepOne"));
+        let line = page.paragraph(&title, FONT, Tone::Normal, Rect::new(10.0, top, 540.0, 20.0))?;
         let list = Self::new(page, Rect::new(10.0, top + 25.0, 540.0, 180.0))?;
-        list.list.keep_one_checked();
+        // The title gives way to the reason until the next click.
+        list.list.keep_one_checked(move |is_refused| {
+            line.set_text(if is_refused { &note } else { &title });
+            line.set_tone(if is_refused { Tone::Warning } else { Tone::Normal });
+        });
         Ok(Self { is_tray: true, ..list })
     }
 
@@ -51,7 +57,11 @@ impl SensorList {
                 let is_chosen = chosen.contains(&sensor.identifier);
                 (sensor.identifier.clone(), text((device, sensor)), is_chosen)
             };
-            return self.list.set_rows(first.into_iter().chain(sensors.map(row)));
+            let known: HashSet<&str> = sensors.clone().map(|(_, s)| s.identifier.as_str()).collect();
+            // Without a row nobody could uncheck them. They get their names when they are read again.
+            let is_missing = |id: &&String| *id != MAIN && !known.contains(id.as_str());
+            let missing = chosen.iter().filter(is_missing).map(|id| (id.clone(), format!("{id} (--)"), true));
+            return self.list.set_rows(first.into_iter().chain(missing).chain(sensors.map(row)));
         }
         let known: HashMap<&str, (&Device, &Sensor)> = sensors.map(|(d, s)| (s.identifier.as_str(), (d, s))).collect();
         self.list.update_rows(|id| if id == MAIN { Some(cpu()) } else { known.get(id).copied().map(text) });
@@ -62,7 +72,7 @@ impl SensorList {
         self.is_filled.set(false);
     }
 
-    /// Chosen sensors that are not in the list stay chosen: theirs may only be missing at the moment.
+    /// What was chosen elsewhere since the list was filled stays chosen.
     pub fn store(&self, chosen: &mut Vec<String>) {
         if self.is_filled.get() {
             let listed = self.list.rows();

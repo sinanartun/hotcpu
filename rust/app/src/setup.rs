@@ -8,6 +8,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use hotcpu_core::driver::install::{self, Detail, InstallResult, Outcome};
 use hotcpu_core::driver::setup::{Do, DriverSetup, Relaunch, Situation, Step};
 use hotcpu_core::driver::{self, DriverState, NO_ELEVATE, REINSTALL_DRIVER, RELEASES_PAGE, SETUP_DRIVER, SetupMode};
+use hotcpu_core::folders;
 use hotcpu_core::log::{self, Problem};
 use hotcpu_core::reading::Reading;
 use hotcpu_core::texts::Texts;
@@ -144,7 +145,7 @@ impl App {
             Do::Nothing => {}
             Do::Relaunch { reinstall } => {
                 let argument = if reinstall { REINSTALL_DRIVER } else { SETUP_DRIVER };
-                let arguments = format!("{RESTARTED} {NO_ELEVATE} {argument}{}", process::trial_arguments());
+                let arguments = format!("{RESTARTED} {NO_ELEVATE} {argument}{}", folders::trial_arguments());
                 // Waits for the approval; meanwhile the window keeps working.
                 std::thread::spawn(move || {
                     let result = process::relaunch(&arguments, true);

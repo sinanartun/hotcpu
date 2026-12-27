@@ -117,6 +117,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>选择在系统托盘显示的传感器：</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>至少要保留一个选中的传感器。</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>启用日志</value>
   </data>

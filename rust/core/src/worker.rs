@@ -11,6 +11,8 @@ use std::process::{Child, Command, Stdio};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, TryRecvError, channel};
 use std::time::{Duration, Instant};
 
+use crate::driver::NO_ELEVATE;
+use crate::folders::trial_arguments;
 use crate::log::{self, Problem};
 use crate::reading::Device;
 
@@ -80,6 +82,9 @@ impl SensorProcess {
         let program = program.to_owned();
         let command = move || {
             let mut command = Command::new(&program);
+            // It starts HotCPU again when HotCPU crashes.
+            command.args(["--revive", &std::process::id().to_string()]);
+            command.arg(format!("{NO_ELEVATE}{}", trial_arguments()));
             match part {
                 Part::Gpus => command.arg("gpu"),
                 Part::System => command.args(SYSTEM_PARTS),

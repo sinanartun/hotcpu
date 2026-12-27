@@ -1,6 +1,6 @@
 //! A long list with a check box in each row.
 
-use std::cell::{Cell, RefCell};
+use std::cell::{OnceCell, RefCell};
 
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Gdi::*;
@@ -16,7 +16,8 @@ use crate::menu::colorref;
 #[derive(Default)]
 pub(crate) struct List {
     rows: RefCell<Vec<Row>>,
-    keeps_one: Cell<bool>,
+    /// Set when one row has to stay checked. Hears whether it just kept the last one from being unchecked.
+    keeps_one: OnceCell<Box<dyn Fn(bool)>>,
 }
 
 struct Row {
@@ -192,24 +193,27 @@ impl Control {
         (0..count).for_each(|at| self.check_row(at, is_checked));
     }
 
-    /// From now on the last checked row cannot be unchecked.
-    pub fn keep_one_checked(&self) {
+    /// From now on the last checked row cannot be unchecked. `tell` hears of every box that the user
+    /// clicks, and whether it had to stay checked.
+    pub fn keep_one_checked(&self, tell: impl Fn(bool) + 'static) {
         if let Kind::List(list) = &self.kind {
-            list.keeps_one.set(true);
+            let _ = list.keeps_one.set(Box::new(tell));
         }
     }
 
     /// Whether the list has to leave a row as it is, asked before every change of one.
     pub(super) fn refuses(&self, change: &NMLISTVIEW) -> bool {
         let Kind::List(list) = &self.kind else { return false };
+        let Some(tell) = list.keeps_one.get() else { return false };
         let is_checked = |state: u32| (state & LVIS_STATEIMAGEMASK.0) >> 12 == 2;
-        list.keeps_one.get()
-            && change.uChanged.0 & LVIF_STATE.0 != 0
-            && is_checked(change.uOldState)
-            && !is_checked(change.uNewState)
-            // Without a box the change is about something else, such as the selection.
-            && change.uNewState & LVIS_STATEIMAGEMASK.0 != 0
-            && self.checked_rows().len() == 1
+        // Without a box the change is about something else, such as the selection.
+        if change.uChanged.0 & LVIF_STATE.0 == 0 || change.uNewState & LVIS_STATEIMAGEMASK.0 == 0 {
+            return false;
+        }
+        let was_checked = is_checked(change.uOldState);
+        let refuses = was_checked && !is_checked(change.uNewState) && self.checked_rows().len() == 1;
+        tell(refuses);
+        refuses
     }
 
     /// The keys of all rows.

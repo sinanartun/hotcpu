@@ -59,9 +59,11 @@ settings; Windows runs it from `target\package\trial`, so keep that folder. The 
 
 ## Sensors
 
-HotCPU starts `hotcpu-sensors.exe` twice, once for the graphics cards and once for the rest, so that a
-crash inside a driver library does not close HotCPU. It answers every line on its input with one line of
-JSON, with the parts that its arguments name, for example `"" | hotcpu-sensors.exe gpu network`:
+HotCPU starts `hotcpu-sensors.exe` twice, once for the graphics cards and once for the rest, so that
+a crash inside a driver library does not close HotCPU. When HotCPU itself crashes after more than a
+minute, for example because Windows ran out of memory, they start it again. The process answers
+every line on its input with one line of JSON, with the parts that its arguments name, for example
+`"" | hotcpu-sensors.exe gpu network`:
 
 | Part | Needs |
 | --- | --- |

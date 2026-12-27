@@ -138,6 +138,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>Pilih sensor yang ditampilkan di baki sistem:</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Setidaknya satu sensor harus tetap dipilih.</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Aktifkan pencatatan</value>
   </data>

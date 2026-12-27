@@ -12,8 +12,9 @@ use windows::core::{HSTRING, PCWSTR, w};
 
 /// The new copy waits for the old one to close.
 pub const RESTARTED: &str = "--restarted";
-/// Followed by a folder: everything is kept there, and HotCPU can run next to the installed one.
-pub const TRIAL: &str = "--trial";
+/// Followed by the code that the copy before ended with: it crashed, and the sensor process started
+/// this one (`revive.rs` there).
+pub const AFTER_CRASH: &str = "--after-crash";
 
 /// While it lives, no other HotCPU starts.
 pub struct OnlyOne(HANDLE);
@@ -124,11 +125,4 @@ pub fn open(address: &str) {
     if let Err(e) = unsafe { ShellExecuteExW(&mut info) } {
         log::error("App", "Opening a page failed", &Problem::from(e));
     }
-}
-
-/// For starting again with the same files: see `--trial`.
-pub fn trial_arguments() -> String {
-    let args: Vec<String> = std::env::args().collect();
-    let folder = args.iter().position(|a| a == TRIAL).and_then(|i| args.get(i + 1));
-    folder.map(|folder| format!(" {TRIAL} \"{folder}\"")).unwrap_or_default()
 }

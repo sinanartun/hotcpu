@@ -138,6 +138,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>Виберіть датчики для показу в системному треї:</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Має залишатися вибраним принаймні один датчик.</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Увімкнути запис журналу</value>
   </data>

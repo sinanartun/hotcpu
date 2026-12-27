@@ -138,6 +138,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>ਸਿਸਟਮ ਟ੍ਰੇ ਵਿੱਚ ਦਿਖਾਉਣ ਲਈ ਸੈਂਸਰ ਚੁਣੋ:</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸੈਂਸਰ ਚੁਣਿਆ ਰਹਿਣਾ ਚਾਹੀਦਾ ਹੈ।</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>ਲੌਗਿੰਗ ਚਾਲੂ ਕਰੋ</value>
   </data>

@@ -138,6 +138,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>選取要在系統匣中顯示的感測器：</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>至少要保留一個選取的感測器。</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>啟用記錄</value>
   </data>

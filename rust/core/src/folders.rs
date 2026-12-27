@@ -2,6 +2,16 @@
 
 use std::path::PathBuf;
 
+/// Followed by a folder: everything is kept there, and HotCPU can run next to the installed one.
+pub const TRIAL: &str = "--trial";
+
+/// For starting HotCPU again with the same files: nothing, or `TRIAL` with its folder.
+pub fn trial_arguments() -> String {
+    let args: Vec<String> = std::env::args().collect();
+    let folder = args.iter().position(|a| a == TRIAL).and_then(|i| args.get(i + 1));
+    folder.map(|folder| format!(" {TRIAL} \"{folder}\"")).unwrap_or_default()
+}
+
 /// HotCPU's folder for the settings, `%APPDATA%\HotCPU`.
 pub fn settings() -> PathBuf {
     known::roaming().join("HotCPU")

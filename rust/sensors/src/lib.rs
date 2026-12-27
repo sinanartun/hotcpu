@@ -30,6 +30,8 @@ pub mod network;
 pub mod partitions;
 #[cfg(windows)]
 pub mod pawnio;
+#[cfg_attr(not(windows), allow(dead_code))]
+pub mod revive;
 pub mod sensors;
 pub mod smart;
 pub mod spd;

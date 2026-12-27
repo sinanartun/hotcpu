@@ -4,7 +4,8 @@
 //! The sensor process. Same protocol as HotCPU's GPU worker: every line on stdin is answered
 //! with one line of JSON on stdout, and the process ends when stdin closes.
 //!
-//! The arguments say what to read, in the order of the answer: `hotcpu-sensors cpu memory`.
+//! The arguments say what to read, in the order of the answer: `hotcpu-sensors cpu memory`. Before them
+//! can stand `--revive` with the id of HotCPU's process and the arguments to start it again with.
 //! The motherboard, the processor and the memory modules need PawnIO and Administrator rights, the disks just the
 //! latter. Without them, the processor is just its load and there are no disks or motherboard.
 
@@ -16,6 +17,7 @@ fn main() -> std::process::ExitCode {
     use std::time::Duration;
 
     use hotcpu_sensors::battery::Batteries;
+    use hotcpu_sensors::revive::HotCpu;
     use hotcpu_sensors::usb::{Controllers, PowerSupplies};
     use hotcpu_sensors::{
         Hardware, cpu::Cpus, gpu::Gpus, memory::Memory, motherboard::Motherboard, network::Network, storage::Disks,
@@ -26,9 +28,17 @@ fn main() -> std::process::ExitCode {
     // SAFETY: only changes a flag of this process.
     unsafe { SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX) };
 
+    let mut parts: Vec<String> = std::env::args().skip(1).collect();
+    let mut hotcpu = None;
+    if parts.len() >= 3 && parts[0] == "--revive" {
+        hotcpu = parts[1].parse().ok().and_then(|id| HotCpu::open(id, parts[2].clone()));
+        parts.drain(..3);
+    }
+
     // stdin is read on its own thread, so the end of HotCPU is noticed even while a driver
     // call hangs.
     let (request, requests) = mpsc::channel();
+    let (done, is_done) = mpsc::channel::<()>();
     std::thread::spawn(move || {
         for line in std::io::stdin().lock().lines() {
             if line.is_err() || request.send(()).is_err() {
@@ -36,16 +46,21 @@ fn main() -> std::process::ExitCode {
             }
         }
         drop(request);
+        if let Some(hotcpu) = hotcpu {
+            hotcpu.revive_after_crash();
+        }
+        drop(done);
         std::thread::sleep(Duration::from_secs(3));
         std::process::exit(0);
     });
 
     // Opened with the first request, not before: until then nobody waits for an answer.
     if requests.recv().is_err() {
+        let _ = is_done.recv();
         return ExitCode::SUCCESS;
     }
     let mut readers: Vec<Box<dyn FnMut() -> Vec<Hardware>>> = Vec::new();
-    for part in std::env::args().skip(1) {
+    for part in parts {
         readers.push(match part.as_str() {
             "motherboard" => {
                 let mut motherboard = Motherboard::open();
@@ -99,6 +114,9 @@ fn main() -> std::process::ExitCode {
         hardware.iter_mut().for_each(|h| h.sensors.retain(|s| s.value.is_finite()));
         let json = serde_json::to_string(&hardware).expect("plain data");
         if writeln!(stdout, "{json}").and_then(|()| stdout.flush()).is_err() || requests.recv().is_err() {
+            // The devices are released before the other thread looks after HotCPU.
+            drop(readers);
+            let _ = is_done.recv();
             return ExitCode::SUCCESS;
         }
     }

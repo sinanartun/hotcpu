@@ -117,6 +117,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>Sensoren für Systemtray auswählen:</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Mindestens ein Sensor muss ausgewählt bleiben.</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Protokollierung aktivieren</value>
   </data>

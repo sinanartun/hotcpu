@@ -138,6 +138,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>Select sensors to show in system tray:</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>At least one sensor must stay selected.</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Enable logging</value>
   </data>

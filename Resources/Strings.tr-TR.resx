@@ -120,6 +120,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>Sistem tepsisinde gösterilecek sensörleri seçin:</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>En az bir sensör seçili kalmalı.</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Günlüklemeyi etkinleştir</value>
   </data>

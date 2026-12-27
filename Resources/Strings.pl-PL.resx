@@ -138,6 +138,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>Wybierz czujniki wyświetlane w zasobniku systemowym:</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Co najmniej jeden czujnik musi pozostać wybrany.</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Włącz zapis do dziennika</value>
   </data>

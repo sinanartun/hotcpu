@@ -9,11 +9,11 @@ use hotcpu_core::benchmark::run::Benchmark;
 use hotcpu_core::driver::NO_ELEVATE;
 use hotcpu_core::driver::SetupMode;
 use hotcpu_core::driver::setup::Relaunch;
-use hotcpu_core::errors;
 use hotcpu_core::hotkey::Hotkey;
 use hotcpu_core::log::{self, Problem};
 use hotcpu_core::reading::Reading;
 use hotcpu_core::time::Utc;
+use hotcpu_core::{errors, folders};
 use hotcpu_ui::settings::{Host, Options, SettingsWindow};
 use windows::Win32::UI::WindowsAndMessaging::PostQuitMessage;
 
@@ -31,7 +31,7 @@ impl App {
         let options = Options {
             version: crate::start::version(),
             offers_setup: self.reading.borrow().as_ref().is_some_and(|reading| needs_driver(reading)),
-            controls_startup: process::trial_arguments().is_empty(),
+            controls_startup: folders::trial_arguments().is_empty(),
         };
         let host = Rc::new(Program(Rc::downgrade(self)));
         let texts = Rc::clone(&self.texts.borrow());
@@ -83,7 +83,7 @@ impl Host for Program {
         // Who started it without asking for administrator rights does not get the question now either.
         let no_elevate = std::env::args().any(|argument| argument == NO_ELEVATE);
         let no_elevate = if no_elevate { format!(" {NO_ELEVATE}") } else { String::new() };
-        let arguments = format!("{RESTARTED}{no_elevate}{}", process::trial_arguments());
+        let arguments = format!("{RESTARTED}{no_elevate}{}", folders::trial_arguments());
         if process::relaunch(&arguments, false) == Relaunch::Started {
             // SAFETY: ends the message loop of this thread.
             unsafe { PostQuitMessage(0) };

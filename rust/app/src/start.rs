@@ -7,11 +7,12 @@ use std::time::Duration;
 use hotcpu_core::driver::setup::Relaunch;
 use hotcpu_core::driver::{self, NO_ELEVATE, SetupMode, Start};
 use hotcpu_core::errors::{self, About, Reporter};
+use hotcpu_core::folders::{self, TRIAL, trial_arguments};
 use hotcpu_core::log::{self, Problem};
 use hotcpu_core::settings::{self, Settings, SettingsFile};
+use hotcpu_core::startup;
 use hotcpu_core::texts::Texts;
 use hotcpu_core::time::Utc;
-use hotcpu_core::{folders, startup};
 use hotcpu_ui::{dialog, splash};
 use windows::Wdk::System::SystemServices::RtlGetVersion;
 use windows::Win32::Globalization::{GetUserDefaultUILanguage, LCIDToLocaleName, LOCALE_ALLOW_NEUTRAL_NAMES};
@@ -21,7 +22,7 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::HSTRING;
 
 use crate::app::App;
-use crate::process::{self, OnlyOne, RESTARTED, TRIAL};
+use crate::process::{self, AFTER_CRASH, OnlyOne, RESTARTED};
 
 /// The same as in the C# program: the two never run together.
 const ONLY_ONE: &str = r"Local\HotCPU_SingleInstance_Mutex";
@@ -53,6 +54,9 @@ pub fn run() {
     let wait = if has(RESTARTED) { Duration::from_secs(15) } else { Duration::ZERO };
     let name = if places.is_trial { format!("{ONLY_ONE}_Trial") } else { ONLY_ONE.into() };
     let Some(only_one) = OnlyOne::claim(&name, wait) else {
+        if has(AFTER_CRASH) {
+            return; // Both sensor processes start one, or the user was faster.
+        }
         let settings = Settings::load(&settings_file, &settings::region());
         let texts = texts_for(&settings);
         return tell(&texts, texts.get("App_AlreadyRunning"), "HotCPU", MB_ICONINFORMATION);
@@ -73,9 +77,13 @@ pub fn run() {
     let _ = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) };
     let texts = Rc::new(texts_for(&settings));
     log::info("App", &format!("HotCPU {} started", version()));
+    if let Some(at) = args.iter().position(|a| a == AFTER_CRASH) {
+        let code = args.get(at + 1).map_or("?", String::as_str);
+        log::warn("App", &format!("The copy before crashed with {code}"));
+    }
     let setup = start.setup_mode(driver::is_administrator());
     // Someone in the middle of the setup is waiting for its window.
-    if setup == SetupMode::WhenNeeded {
+    if setup == SetupMode::WhenNeeded && !has(AFTER_CRASH) {
         splash::start();
     }
     match App::start(settings, settings_file, places.local, Rc::clone(&texts), setup) {
@@ -117,7 +125,7 @@ fn elevate(start: Start, settings: &mut Settings, settings_file: &SettingsFile) 
         return false;
     }
     log::info("App", "PawnIO needs Administrator rights; asking for them");
-    match process::relaunch(&format!("{RESTARTED} {NO_ELEVATE}{}", process::trial_arguments()), true) {
+    match process::relaunch(&format!("{RESTARTED} {NO_ELEVATE}{}", trial_arguments()), true) {
         Relaunch::Started => true,
         Relaunch::Refused => {
             // Not again at every start.

@@ -117,6 +117,9 @@
   <data name="SettingsForm_Tray_Title" xml:space="preserve">
     <value>Выберите датчики для системного трея:</value>
   </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Должен быть выбран хотя бы один датчик.</value>
+  </data>
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Включить логирование</value>
   </data>
