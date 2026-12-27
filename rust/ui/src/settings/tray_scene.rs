@@ -1,5 +1,6 @@
-//! A small animation above the list of the tray icons: a sensor is ticked, and its value flies next
-//! to the clock and stays there. It has no words, so it needs no translation.
+//! A small animation above the list of the tray icons. A sensor is ticked, and its value goes where
+//! Windows puts new icons: into the pop-up behind the arrow. From there it is dragged down next to the
+//! clock, where it is always visible. It has no words, so it needs no translation.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -19,29 +20,38 @@ const FRAME_MS: u32 = 33;
 
 /// What is drawn, smaller when the page has less room.
 const WIDTH: f32 = 500.0;
-pub(super) const HEIGHT: f32 = 100.0;
+pub(super) const HEIGHT: f32 = 128.0;
 
 /// When things happen, in milliseconds.
-const TICKS: [f32; 2] = [900.0, 2900.0];
-const FLIGHT: f32 = 900.0;
-const FADE: f32 = 7900.0;
-const END: f32 = 8400.0;
-/// Both values are in the taskbar and nothing moves: the picture for users without animations.
-const STILL: f32 = 7000.0;
+const TICK: f32 = 900.0;
+/// The value reaches the arrow.
+const HIDDEN: f32 = 1900.0;
+/// The arrow is clicked.
+const OPEN: f32 = 2900.0;
+const GRAB: f32 = 4100.0;
+const DROP: f32 = 5700.0;
+const CLOSE: f32 = 6500.0;
+const FADE: f32 = 9600.0;
+const END: f32 = 10_100.0;
+/// On its way down from the open pop-up: the picture for users without animations.
+const STILL: f32 = 5000.0;
 
-/// The first two sensors are ticked. Their values change later, in the list and in the taskbar.
+/// They change at these times. Only the first sensor is ticked.
 const VALUES: [&[(f32, &str)]; 3] = [
-    &[(0.0, "64°"), (4900.0, "67°"), (5700.0, "71°"), (6500.0, "68°")],
-    &[(0.0, "38%"), (5300.0, "42%"), (6100.0, "45%")],
-    &[(0.0, "12%"), (1800.0, "9%"), (3900.0, "15%"), (5900.0, "11%")],
+    &[(0.0, "64°"), (7000.0, "67°"), (7800.0, "71°"), (8600.0, "68°")],
+    &[(0.0, "38%"), (2400.0, "42%"), (7400.0, "45%")],
+    &[(0.0, "12%"), (1700.0, "9%"), (3500.0, "15%"), (8200.0, "11%")],
 ];
 
-const LIST: Rect = Rect::new(8.0, 8.0, 186.0, 84.0);
+const LIST: Rect = Rect::new(8.0, 22.0, 186.0, 84.0);
 const ROW: f32 = 26.0;
-const SCREEN: Rect = Rect::new(268.0, 8.0, 224.0, 84.0);
+const SCREEN: Rect = Rect::new(268.0, 8.0, 224.0, 112.0);
 const TASKBAR: f32 = 32.0;
 const CLOCK: f32 = 46.0;
 const SLOT: f32 = 30.0;
+/// The hidden icons, in two rows of four.
+const POPUP: Rect = Rect::new(374.0, 22.0, 112.0, 60.0);
+const CELL: f32 = 26.0;
 const NUMBER: Font = Font::bold(10.0);
 
 pub(super) struct TrayScene {
@@ -111,11 +121,47 @@ fn value(sensor: usize, time: f32) -> &'static str {
     values.iter().rev().find(|(from, _)| time >= *from).unwrap_or(&values[0]).1
 }
 
-/// How much room the value has in the taskbar, 0 to 1. It opens before the value arrives.
-fn slot(sensor: usize, time: f32) -> f32 {
-    TICKS
-        .get(sensor)
-        .map_or(0.0, |tick| part(time, tick + FLIGHT * 0.35, FLIGHT * 0.5) * (1.0 - part(time, FADE, 400.0)))
+/// How much room the value has in the taskbar, 0 to 1. It opens when the drag starts.
+fn slot(time: f32) -> f32 {
+    part(time, GRAB, 400.0) * (1.0 - part(time, FADE, 400.0))
+}
+
+/// How far the pop-up is open, 0 to 1.
+fn popup(time: f32) -> f32 {
+    part(time, OPEN, 250.0) * (1.0 - part(time, CLOSE, 250.0))
+}
+
+/// Where the mouse is.
+fn pointer(time: f32) -> (f32, f32) {
+    let near = |(x, y): (f32, f32)| (x + 3.0, y + 4.0);
+    let row = Scene::row(0);
+    let ways = [
+        (TICK - 700.0, 550.0, (row.x + 18.0, row.y + 14.0)),
+        (HIDDEN + 100.0, 750.0, near(arrow(0.0))),
+        (OPEN + 400.0, 600.0, near(cell(0).center())),
+        (GRAB + 200.0, DROP - GRAB - 350.0, near(slot_place().center())),
+        (DROP + 300.0, 600.0, (SCREEN.x + 60.0, SCREEN.y + 60.0)),
+    ];
+    ways.into_iter().fold((LIST.x + 120.0, LIST.bottom() + 6.0), |at, (from, length, to)| {
+        let way = part(time, from, length);
+        (mix(at.0, to.0, way), mix(at.1, to.1, way))
+    })
+}
+
+/// The place in the taskbar next to the clock.
+fn slot_place() -> Rect {
+    Rect::new(SCREEN.right() - CLOCK - SLOT, SCREEN.bottom() - TASKBAR, SLOT, TASKBAR)
+}
+
+/// The arrow to the hidden icons. It makes room for the value.
+fn arrow(slot: f32) -> (f32, f32) {
+    (SCREEN.right() - CLOCK - slot * SLOT - 11.0, SCREEN.bottom() - TASKBAR / 2.0)
+}
+
+/// An icon in the pop-up.
+fn cell(at: usize) -> Rect {
+    let (column, row) = ((at % 4) as f32, (at / 4) as f32);
+    Rect::new(POPUP.x + 4.0 + CELL * column, POPUP.y + 4.0 + CELL * row, CELL, CELL)
 }
 
 struct Scene<'a> {
@@ -129,12 +175,14 @@ struct Scene<'a> {
 impl Scene<'_> {
     fn draw(&self) {
         self.draw_screen();
+        self.draw_popup();
         self.draw_list();
-        for (sensor, tick) in TICKS.into_iter().enumerate() {
-            let way = part(self.time, tick + 100.0, FLIGHT - 100.0);
-            if way > 0.0 && way < 1.0 {
-                self.draw_flight(sensor, way);
-            }
+        let way = part(self.time, TICK + 100.0, HIDDEN - TICK - 100.0);
+        if way > 0.0 && way < 1.0 {
+            self.draw_flight(way);
+        }
+        if (GRAB..DROP).contains(&self.time) {
+            self.draw_drag();
         }
         self.draw_pointer();
     }
@@ -151,13 +199,8 @@ impl Scene<'_> {
         Rect::new(LIST.x, LIST.y + 3.0 + ROW * sensor as f32, LIST.w, ROW)
     }
 
-    fn color(&self, sensor: usize) -> Color {
-        let color = if sensor == 0 { self.theme.temperature } else { self.theme.text };
-        color.readable_on(self.theme.header, 4.5)
-    }
-
     fn is_ticked(&self, sensor: usize) -> bool {
-        TICKS.get(sensor).is_some_and(|&tick| self.time >= tick && self.time < FADE)
+        sensor == 0 && (TICK..FADE).contains(&self.time)
     }
 
     fn frame(&self, rect: Rect) {
@@ -192,13 +235,6 @@ impl Scene<'_> {
         Rect::new(row.right() - 52.0, row.y, 44.0, ROW)
     }
 
-    /// The first value is next to the clock, and the second one moves in before it.
-    fn slot_place(&self, sensor: usize) -> Rect {
-        let after: f32 = (0..sensor).map(|other| slot(other, self.time) * SLOT).sum();
-        let right = SCREEN.right() - CLOCK - after;
-        Rect::new(right - SLOT, SCREEN.bottom() - TASKBAR, SLOT, TASKBAR)
-    }
-
     /// The corner of a screen with the clock.
     fn draw_screen(&self) {
         let (c, theme) = (self.c, self.theme);
@@ -223,71 +259,110 @@ impl Scene<'_> {
         let (middle, _) = clock.center();
         c.line(&[(middle, y - 5.0), (middle, y), (middle + 3.5, y + 2.0)], Pen::round(theme.text, 1.6));
 
-        let taken: f32 = (0..TICKS.len()).map(|sensor| slot(sensor, self.time) * SLOT).sum();
-        // The arrow to the hidden icons.
-        let (x, y) = (self.x(bar.right() - CLOCK - taken - 9.0), y - 1.0);
-        c.line(&[(x - 4.0, y + 2.0), (x, y - 2.0), (x + 4.0, y + 2.0)], Pen::round(theme.text, 1.4));
+        // The arrow to the hidden icons lights up when a value goes in, and points down while they show.
+        let (x, y) = arrow(slot(self.time));
+        let (x, open) = (self.x(x), popup(self.time));
+        let glow = part(self.time, HIDDEN - 150.0, 150.0) * (1.0 - part(self.time, HIDDEN + 300.0, 700.0));
+        self.glow(Rect::new(x - 10.0, y - 11.0, 20.0, 22.0), glow.max(open * 0.4));
+        let tip = mix(-2.0, 2.0, open);
+        c.line(&[(x - 4.0, y - tip), (x, y + tip), (x + 4.0, y - tip)], Pen::round(theme.text, 1.4));
 
-        for (sensor, tick) in TICKS.into_iter().enumerate() {
-            let landed = tick + FLIGHT;
-            if self.time < landed || self.time >= FADE {
-                continue;
-            }
-            let place = self.rect(self.slot_place(sensor));
-            let glow = 1.0 - part(self.time, landed + 300.0, 700.0);
-            if glow > 0.0 {
-                let face = place.inset(1.0, 5.0);
-                c.fill(face, 4.0, theme.accent.with_alpha((glow * 70.0) as u8));
-                c.outline(face, 4.0, theme.accent.with_alpha((glow * 255.0) as u8), 1.6);
-            }
-            self.number(sensor, place);
+        let place = self.rect(slot_place());
+        if (GRAB..DROP).contains(&self.time) {
+            // Where it can be dropped.
+            self.glow(place.inset(1.0, 5.0), 0.6 * slot(self.time));
+        } else if (DROP..FADE).contains(&self.time) {
+            self.glow(place.inset(1.0, 5.0), 1.0 - part(self.time, DROP + 500.0, 700.0));
+            self.number(place, theme.header);
         }
         self.frame(screen);
     }
 
-    /// Without the unit, as the real icons.
-    fn number(&self, sensor: usize, place: Rect) {
-        let text = value(sensor, self.time).trim_end_matches(['°', '%']);
-        self.c.text_in(text, NUMBER, self.color(sensor), place, Align::Center);
+    fn glow(&self, place: Rect, strength: f32) {
+        if strength > 0.0 {
+            let color = |alpha: f32| self.theme.accent.with_alpha((strength * alpha) as u8);
+            self.c.fill(place, 4.0, color(70.0));
+            self.c.outline(place, 4.0, color(255.0), 1.6);
+        }
     }
 
-    /// The value on its way, in a bow.
-    fn draw_flight(&self, sensor: usize, way: f32) {
-        let (c, theme) = (self.c, self.theme);
-        let (from, to) = (Self::value_place(sensor).center(), self.slot_place(sensor).center());
+    /// The hidden icons. They rise from behind the taskbar.
+    fn draw_popup(&self) {
+        let (c, theme, open) = (self.c, self.theme, popup(self.time));
+        if open <= 0.0 {
+            return;
+        }
+        let above = Rect::new(SCREEN.x, SCREEN.y, SCREEN.w, SCREEN.h - TASKBAR);
+        let down = (1.0 - open) * (above.bottom() - POPUP.y);
+        let moved = |rect: Rect| self.rect(Rect { y: rect.y + down, ..rect });
+        c.within(self.rect(above), |c| {
+            c.fill(moved(POPUP), 6.0, theme.surface);
+            c.outline(moved(POPUP), 6.0, theme.surface.blend(theme.text, 0.3), 1.0);
+            let quiet = theme.surface.blend(theme.text, 0.35);
+            for at in 1..7 {
+                let icon = moved(cell(at)).inset(7.0, 7.0);
+                c.fill(icon, if at % 3 == 1 { 6.0 } else { 3.0 }, quiet);
+            }
+            if self.time < GRAB {
+                let place = moved(cell(0));
+                self.glow(place.inset(1.0, 2.0), part(self.time, OPEN + 300.0, 300.0) * 0.6);
+                self.number(place, theme.surface);
+            }
+        });
+    }
+
+    /// The value of the ticked sensor without its unit, as in the real icon.
+    fn number(&self, place: Rect, background: Color) {
+        let text = value(0, self.time).trim_end_matches('°');
+        let color = self.theme.temperature.readable_on(background, 4.5);
+        self.c.text_in(text, NUMBER, color, place, Align::Center);
+    }
+
+    /// The value while it moves.
+    fn chip(&self, x: f32, y: f32) {
+        let chip = Rect::new(x - 15.0, y - 10.0, 30.0, 20.0);
+        self.c.fill(chip, 5.0, self.theme.header);
+        self.c.outline(chip, 5.0, self.theme.accent, 1.6);
+        self.number(chip, self.theme.header);
+    }
+
+    /// From the list to the arrow, in a bow.
+    fn draw_flight(&self, way: f32) {
+        let (from, to) = (Self::value_place(0).center(), arrow(0.0));
         let at = |way: f32| {
             let bow = 4.0 * way * (1.0 - way) * 16.0;
             (self.x(mix(from.0, to.0, way)), mix(from.1, to.1, way) - bow)
         };
         for behind in 1..=4 {
             let (x, y) = at((way - 0.05 * behind as f32).max(0.0));
-            c.ellipse(Rect::circle(x, y, 5.0 - behind as f32), theme.accent.with_alpha(130 - 25 * behind as u8));
+            let color = self.theme.accent.with_alpha(130 - 25 * behind as u8);
+            self.c.ellipse(Rect::circle(x, y, 5.0 - behind as f32), color);
         }
         let (x, y) = at(way);
-        let chip = Rect::new(x - 15.0, y - 10.0, 30.0, 20.0);
-        c.fill(chip, 5.0, theme.header);
-        c.outline(chip, 5.0, theme.accent, 1.6);
-        self.number(sensor, chip);
+        self.chip(x, y);
+    }
+
+    /// From the pop-up down to the taskbar, with the mouse. Dots show the way.
+    fn draw_drag(&self) {
+        let (from, to) = (cell(0).center(), slot_place().center());
+        for dot in 0..=6 {
+            let way = dot as f32 / 6.0;
+            let place = Rect::circle(self.x(mix(from.0, to.0, way)), mix(from.1, to.1, way), 1.7);
+            self.c.ellipse(place, self.theme.accent);
+        }
+        let (x, y) = pointer(self.time);
+        self.chip(self.x(x - 3.0), y - 4.0);
     }
 
     fn draw_pointer(&self) {
-        let boxes = [0, 1].map(|sensor| {
-            let row = Self::row(sensor);
-            (row.x + 18.0, row.y + 14.0)
-        });
-        let start = (LIST.x + 120.0, LIST.bottom() + 6.0);
-        let mut at = start;
-        for (tick, to) in TICKS.into_iter().zip(boxes) {
-            let way = part(self.time, tick - 750.0, 600.0);
-            at = (mix(at.0, to.0, way), mix(at.1, to.1, way));
-        }
-        let shown = part(self.time, 0.0, 250.0) * (1.0 - part(self.time, TICKS[1] + 500.0, 400.0));
+        let shown = part(self.time, 0.0, 250.0) * (1.0 - part(self.time, DROP + 500.0, 400.0));
         if shown <= 0.0 {
             return;
         }
-        let (x, y) = (self.x(at.0), at.1);
-        for tick in TICKS {
-            let way = (self.time - tick) / 400.0;
+        let (x, y) = pointer(self.time);
+        let x = self.x(x);
+        for click in [TICK, OPEN, GRAB] {
+            let way = (self.time - click) / 400.0;
             if (0.0..1.0).contains(&way) {
                 let color = self.theme.accent.with_alpha(((1.0 - way) * 220.0) as u8);
                 self.c.ring(Rect::circle(x, y, 5.0 + 11.0 * way), color, 1.6);
@@ -308,19 +383,26 @@ mod tests {
     use super::*;
 
     #[test]
-    fn values_have_room_before_they_land() {
-        for (sensor, tick) in TICKS.into_iter().enumerate() {
-            assert_eq!(slot(sensor, tick), 0.0);
-            assert_eq!(slot(sensor, tick + FLIGHT), 1.0);
-        }
-        assert_eq!(slot(2, STILL), 0.0); // Never ticked.
+    fn the_mouse_is_where_it_clicks() {
+        let is_in = |(x, y): (f32, f32), place: Rect| {
+            (place.x..place.right()).contains(&x) && (place.y..place.bottom()).contains(&y)
+        };
+        let row = Scene::row(0);
+        assert!(is_in(pointer(TICK), Rect::new(row.x + 10.0, row.y + 6.0, 14.0, 14.0)));
+        let (x, y) = arrow(0.0);
+        assert!(is_in(pointer(OPEN), Rect::circle(x, y, 8.0)));
+        assert!(is_in(pointer(GRAB), cell(0)));
+        assert!(is_in(pointer(DROP), slot_place()));
+    }
+
+    #[test]
+    fn the_value_has_room_before_it_is_dropped() {
+        assert_eq!((slot(GRAB), slot(DROP)), (0.0, 1.0));
+        assert_eq!((popup(GRAB), popup(DROP)), (1.0, 1.0));
     }
 
     #[test]
     fn the_end_leads_to_the_beginning() {
-        for sensor in 0..TICKS.len() {
-            assert_eq!(slot(sensor, END), slot(sensor, 0.0));
-            assert_eq!(slot(sensor, STILL), 1.0);
-        }
+        assert_eq!((slot(END), popup(END)), (slot(0.0), popup(0.0)));
     }
 }

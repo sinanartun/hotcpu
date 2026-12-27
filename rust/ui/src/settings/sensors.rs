@@ -25,7 +25,7 @@ impl SensorList {
         // Below the animation.
         let top = 10.0 + tray_scene::HEIGHT + 12.0;
         page.label(builder.look.text("SettingsForm_Tray_Title"), 10.0, top)?;
-        Self::new(page, Rect::new(10.0, top + 25.0, 540.0, 200.0))
+        Self::new(page, Rect::new(10.0, top + 25.0, 540.0, 180.0))
     }
 
     /// Fills the rest of the page.
