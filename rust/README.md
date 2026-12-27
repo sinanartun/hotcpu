@@ -126,6 +126,9 @@ miniport way for old NVIDIA and Marvell controllers. Such a disk is missing or h
   letters that are typed instead of getting shorter.
 - Sensors that are chosen for the icons or the log stay chosen when they are missing at the moment
   that Settings is saved.
+- The list of the tray icons starts with the CPU temperature, checked as long as nothing was chosen,
+  which was shown without being in the list. Another sensor now adds an icon instead of taking its
+  place, and the last checked row cannot be unchecked.
 - The page of the tray icons shows with a small animation what it is for, and how to drag an icon out
   of the hidden ones. It stands still when animations are off in Windows.
 - Picking a currency fills in what a household normally pays there for one kWh; the list with its

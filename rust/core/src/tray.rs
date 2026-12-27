@@ -24,6 +24,7 @@ pub struct TrayStatus {
 
 impl TrayStatus {
     /// The temperature closest to trouble among those chosen for the tray, or the CPU when none is.
+    /// A chosen CPU that needs administrator rights comes first, because it asks for something.
     pub fn of(reading: &Reading, settings: &Settings, texts: &Texts) -> Self {
         // The level comes first: 78 °C can be hot for a CPU while 80 °C is only warm for a GPU.
         let mut worst: Option<(Level, &Device, &Sensor, Limits)> = None;
@@ -41,7 +42,15 @@ impl TrayStatus {
                 }
             }
         }
-        if let Some((level, device, sensor, limits)) = worst {
+        let cpu_limits = settings.cpu_limits();
+        let cpu_level = reading.level(&cpu_limits);
+        let is_cpu_chosen = settings.tray_sensor_ids.iter().any(|id| id == MAIN);
+        let is_cpu_first = |level: Level, celsius: f32| {
+            is_cpu_chosen
+                && (reading.cpu_status == CpuStatus::ElevationRequired
+                    || reading.has_cpu_temperature() && (cpu_level, reading.temperature) >= (level, celsius))
+        };
+        if let Some((level, device, sensor, limits)) = worst.filter(|(l, _, s, _)| !is_cpu_first(*l, s.value)) {
             return Self {
                 celsius: Some(sensor.value),
                 level,
@@ -50,18 +59,17 @@ impl TrayStatus {
                 hover_text: hover_text(&device.name, sensor, false, settings, texts),
             };
         }
-        let limits = settings.cpu_limits();
         Self {
             celsius: reading.has_cpu_temperature().then_some(reading.temperature),
-            level: reading.level(&limits),
-            limits,
+            level: cpu_level,
+            limits: cpu_limits,
             needs_administrator: reading.cpu_status == CpuStatus::ElevationRequired,
             hover_text: main_hover_text(reading, settings, texts),
         }
     }
 }
 
-/// The identifier of the icon for the CPU, shown when no sensor is chosen.
+/// The identifier of the icon for the CPU, shown when it or no sensor is chosen.
 pub const MAIN: &str = "DEFAULT_CPU";
 
 /// One icon next to the clock.
@@ -309,6 +317,22 @@ mod tests {
         let status = status(76.0, CpuStatus::Available, &all);
         assert_eq!((status.celsius, status.level), (Some(76.0), Level::Hot));
         assert_eq!(status.hover_text, "Test CPU\nPackage: 76°C");
+    }
+
+    #[test]
+    fn a_chosen_cpu_counts_like_the_sensors() {
+        let both = [MAIN, "/gpu"];
+        // 76 is hot for this CPU, 78 only warm for this GPU.
+        let hot = status(76.0, CpuStatus::Available, &both);
+        assert_eq!((hot.celsius, hot.level), (Some(76.0), Level::Hot));
+        assert_eq!(hot.hover_text, "Test CPU: 76°C\nTest GPU: 78°C");
+        assert_eq!(status(50.0, CpuStatus::Available, &both).celsius, Some(78.0));
+        assert_eq!(status(0.0, CpuStatus::DriverMissing, &both).celsius, Some(78.0));
+        assert!(status(0.0, CpuStatus::ElevationRequired, &both).needs_administrator);
+        assert!(!status(0.0, CpuStatus::ElevationRequired, &["/gpu"]).needs_administrator);
+
+        let choose = |s: &mut Settings| s.tray_sensor_ids = both.map(String::from).into();
+        assert_eq!(faces(50.0, CpuStatus::Available, choose).iter().map(text_of).collect::<Vec<_>>(), ["50", "78"]);
     }
 
     #[test]

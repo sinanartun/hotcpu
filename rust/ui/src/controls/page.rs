@@ -7,7 +7,9 @@ use hotcpu_core::log::{self, Problem};
 use hotcpu_core::theme::Color;
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Gdi::*;
-use windows::Win32::UI::Controls::{DRAWITEMSTRUCT, MEASUREITEMSTRUCT, NM_CLICK, NMHDR, NMITEMACTIVATE, SetScrollInfo};
+use windows::Win32::UI::Controls::{
+    DRAWITEMSTRUCT, LVN_ITEMCHANGING, MEASUREITEMSTRUCT, NM_CLICK, NMHDR, NMITEMACTIVATE, NMLISTVIEW, SetScrollInfo,
+};
 use windows::Win32::UI::Input::KeyboardAndMouse::GetFocus;
 use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{Result, w};
@@ -557,6 +559,11 @@ impl Handler for Inside {
                     // SAFETY: lists send this longer description with a click.
                     let click = unsafe { &*(l.0 as *const NMITEMACTIVATE) };
                     control.list_clicked(click.iItem, click.ptAction);
+                }
+                if header.code == LVN_ITEMCHANGING && matches!(control.kind, Kind::List(_)) {
+                    // SAFETY: lists send this longer description before a change.
+                    let change = unsafe { &*(l.0 as *const NMLISTVIEW) };
+                    return Some(LRESULT(control.refuses(change).into()));
                 }
                 return None;
             }

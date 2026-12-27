@@ -1,6 +1,6 @@
 //! A long list with a check box in each row.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Gdi::*;
@@ -16,6 +16,7 @@ use crate::menu::colorref;
 #[derive(Default)]
 pub(crate) struct List {
     rows: RefCell<Vec<Row>>,
+    keeps_one: Cell<bool>,
 }
 
 struct Row {
@@ -189,6 +190,26 @@ impl Control {
         let Kind::List(list) = &self.kind else { return };
         let count = list.rows.borrow().len();
         (0..count).for_each(|at| self.check_row(at, is_checked));
+    }
+
+    /// From now on the last checked row cannot be unchecked.
+    pub fn keep_one_checked(&self) {
+        if let Kind::List(list) = &self.kind {
+            list.keeps_one.set(true);
+        }
+    }
+
+    /// Whether the list has to leave a row as it is, asked before every change of one.
+    pub(super) fn refuses(&self, change: &NMLISTVIEW) -> bool {
+        let Kind::List(list) = &self.kind else { return false };
+        let is_checked = |state: u32| (state & LVIS_STATEIMAGEMASK.0) >> 12 == 2;
+        list.keeps_one.get()
+            && change.uChanged.0 & LVIF_STATE.0 != 0
+            && is_checked(change.uOldState)
+            && !is_checked(change.uNewState)
+            // Without a box the change is about something else, such as the selection.
+            && change.uNewState & LVIS_STATEIMAGEMASK.0 != 0
+            && self.checked_rows().len() == 1
     }
 
     /// The keys of all rows.

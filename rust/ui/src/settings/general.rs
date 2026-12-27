@@ -10,6 +10,7 @@ use hotcpu_core::settings::Settings;
 use hotcpu_core::temperature::{CELSIUS, Level};
 use hotcpu_core::texts::LANGUAGES_IN_ORDER;
 use hotcpu_core::theme::{self, Color, Theme};
+use hotcpu_core::tray::MAIN;
 use hotcpu_core::update::{self, Found};
 use hotcpu_core::{backup, text};
 use windows::Win32::Foundation::LPARAM;
@@ -324,6 +325,7 @@ pub(super) fn draw_card_label(
 /// The value of the first sensor beside the clock, in the color of its level.
 fn sample(reading: Option<&hotcpu_core::reading::Reading>, settings: &Settings) -> (String, Color) {
     let chosen = settings.tray_sensor_ids.first();
+    let is_cpu = chosen.is_none_or(|id| id == MAIN);
     let sensors = reading.into_iter().flat_map(|r| &r.devices).flat_map(|d| d.sensors.iter().map(move |s| (d, s)));
     let found = sensors.filter(|(_, s)| s.value > 0.0).find(|(_, s)| Some(&s.identifier) == chosen);
     let (text, celsius, limits) = match found {
@@ -333,7 +335,13 @@ fn sample(reading: Option<&hotcpu_core::reading::Reading>, settings: &Settings) 
             let shown = if is_temperature { settings.unit().from_celsius(value) } else { value };
             (format!("{}", shown.round_ties_even()), value, settings.limits_for(&device.kind))
         }
-        None => ("88".into(), 0.0, settings.cpu_limits()),
+        None => match reading.filter(|r| is_cpu && r.has_cpu_temperature()) {
+            Some(reading) => {
+                let celsius = f64::from(reading.temperature);
+                (settings.unit().from_celsius(celsius).round_ties_even().to_string(), celsius, settings.cpu_limits())
+            }
+            None => ("88".into(), 0.0, settings.cpu_limits()),
+        },
     };
     let color = match limits.level(celsius) {
         Level::Critical => settings.critical_color,
