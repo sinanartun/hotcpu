@@ -1,3 +1,9 @@
-# The C runtime is part of the programs: not every PC has Microsoft's own copy of it.
+# VCRUNTIME140.dll is not part of Windows, so it goes into the program. The rest of the C runtime
+# (ucrtbase.dll) is, and stays outside: with its mathematics inside, scores were 6% higher than
+# those of the versions before, which are on the leaderboard.
 [target.x86_64-pc-windows-msvc]
-rustflags = ["-C", "target-feature=+crt-static"]
+rustflags = [
+    "-C", "target-feature=+crt-static",
+    "-C", "link-arg=/NODEFAULTLIB:libucrt.lib",
+    "-C", "link-arg=/DEFAULTLIB:ucrt.lib",
+]
