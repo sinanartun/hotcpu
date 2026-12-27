@@ -79,7 +79,7 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 - Settings and the menus work fully with the keyboard and with screen readers
 - Picking a currency for the cost widget fills in the usual electricity price there; you can still change it
 - Buttons in all themes are calmer and easier to read
-- Fixed: the benchmark did not open on PCs without the Visual C++ runtime, the bar of the cost widget was full from 100 W on, and settings could be lost when their file was in use
+- Fixed: the benchmark did not open on PCs without the Visual C++ runtime, the bar of the cost widget was full from 100 W on, the GPU widget could show the graphics inside the processor instead of the graphics card, and settings could be lost when their file was in use
 
 ## Bu sürümde yenilikler (Türkçe)
 
@@ -87,7 +87,7 @@ HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir
 - Ayarlar ve menüler artık tamamen klavyeyle ve ekran okuyucularla kullanılabiliyor
 - Maliyet widget'ı için para birimi seçince o paranın olağan elektrik fiyatı kendiliğinden yazılıyor; değiştirebilirsiniz
 - Düğmeler bütün temalarda daha sakin ve daha okunaklı
-- Düzeltildi: benchmark, Visual C++ dosyaları olmayan bilgisayarlarda açılmıyordu, maliyet widget'ının çubuğu 100 W'tan sonra hep dolu görünüyordu ve ayar dosyası meşgulken ayarlar kaybolabiliyordu
+- Düzeltildi: benchmark, Visual C++ dosyaları olmayan bilgisayarlarda açılmıyordu, maliyet widget'ının çubuğu 100 W'tan sonra hep dolu görünüyordu ekran kartı widget'ı ekran kartı yerine işlemcinin içindeki grafik birimini gösterebiliyordu ve ayar dosyası meşgulken ayarlar kaybolabiliyordu
 
 Bu iki metin 1.16 için taslaktır; onaylanınca diğer 27 dile çevrilip `rn116.py` olarak eklenecek. Şu an listelerde 1.15'in metni duruyor.
 

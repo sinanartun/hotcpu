@@ -2,6 +2,7 @@
 
 use serde::Deserialize;
 
+use crate::power::is_integrated;
 use crate::temperature::{Level, Limits, Unit};
 use crate::text;
 use crate::texts::Texts;
@@ -112,9 +113,16 @@ impl Reading {
         }
     }
 
+    /// The graphics card to show where there is room for one: a card of its own before the graphics
+    /// inside the processor, which many computers with a card have too.
+    pub fn graphics_card(&self) -> Option<&Device> {
+        let mut cards = self.devices.iter().filter(|d| d.is_gpu());
+        cards.clone().find(|d| !is_integrated(d)).or_else(|| cards.next())
+    }
+
     pub fn tooltip(&self, unit: Unit, texts: &Texts) -> String {
         let cpu = self.cpu_tooltip(unit, texts);
-        match self.devices.iter().find(|d| d.kind.contains("Gpu")).and_then(Device::max_temperature) {
+        match self.graphics_card().and_then(Device::max_temperature) {
             Some(gpu) => format!("{cpu} | GPU: {}", unit.text(gpu.into(), &texts.culture)),
             None => cpu,
         }
@@ -194,5 +202,16 @@ mod tests {
         let reading = cpu_reading(50.0, vec![gpu]);
         let tooltip = reading.tooltip(Unit::Celsius, &Texts::new("en-US"));
         assert_eq!(tooltip, "AMD Ryzen 9 9950X3D: 50°C | GPU: 70°C");
+    }
+
+    #[test]
+    fn a_card_comes_before_the_graphics_of_the_processor() {
+        let card = |name: &str, kind: &str| Device { name: name.into(), kind: kind.into(), sensors: Vec::new() };
+        let inside = card("AMD Radeon(TM) Graphics", "GpuAmd");
+        let shown = |devices| cpu_reading(50.0, devices).graphics_card().map(|d| d.name.clone());
+        let both = vec![inside.clone(), card("NVIDIA GeForce RTX 5080", "GpuNvidia")];
+        assert_eq!(shown(both).as_deref(), Some("NVIDIA GeForce RTX 5080"));
+        assert_eq!(shown(vec![inside]).as_deref(), Some("AMD Radeon(TM) Graphics"));
+        assert_eq!(shown(Vec::new()), None);
     }
 }

@@ -163,7 +163,7 @@ impl DeviceMetrics {
     }
 
     pub fn gpu(reading: &Reading) -> Self {
-        let device = reading.devices.iter().find(|d| d.is_gpu());
+        let device = reading.graphics_card();
         let sensors = Sensors(device.map_or(&[], |d| &d.sensors));
         let load = sensors.first("Load", |s| contains(&s.name, "Core")).or_else(|| sensors.first("Load", |_| true));
         let clock = sensors.first("Clock", |s| contains(&s.name, "Core") && s.value > 0.0);

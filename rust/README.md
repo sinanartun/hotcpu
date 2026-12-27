@@ -103,6 +103,8 @@ miniport way for old NVIDIA and Marvell controllers. Such a disk is missing or h
 - When the process for everything but the graphics cards fails five times in ten minutes, it is tried
   again after ten minutes. There is no list of libraries that crashed HotCPU itself, because none runs
   inside it.
+- With a graphics card and graphics inside the processor, the widget and the hint of the tray icon show
+  the card, not whichever comes first.
 - Until a processor was read its name is "CPU", not the one from Windows' list of devices.
 - Settings and a benchmark history that another program is using at the moment are tried again for a
   short time and, when they still cannot be read, not written over (`core/src/files.rs`).
