@@ -100,15 +100,15 @@ namespace HotCPU.Tests
         }
 
         [Fact]
-        public void AccentButton_IsReadableInEveryTheme()
+        public void MainButton_IsReadableInEveryTheme()
         {
             foreach (var theme in ThemeHelper.ConcreteThemes)
             {
-                var (fill, hover, text) = ThemeHelper.GetAccentButtonColors(theme);
-                foreach (var background in new[] { fill, hover })
+                var (fill, hover, _, text) = ThemeHelper.GetMainButtonColors(theme);
+                foreach (var (background, least) in new[] { (fill, 7.0), (hover, 4.5) })
                 {
                     double ratio = ThemeHelper.GetContrastRatio(text, background);
-                    Assert.True(ratio >= 4.5, $"{theme.Id} main button contrast too low: {ratio:0.00}:1");
+                    Assert.True(ratio >= least, $"{theme.Id} main button contrast too low: {ratio:0.00}:1");
                 }
             }
         }

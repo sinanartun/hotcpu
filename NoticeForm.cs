@@ -78,7 +78,7 @@ namespace HotCPU
             var text = AddText(bodyText, 10);
 
             var update = AcceptChoice = CreateButton(acceptText);
-            ThemeHelper.StyleAccentButton(update, theme);
+            ThemeHelper.StyleMainButton(update, theme);
             update.Click += (_, _) => { Accepted?.Invoke(); Close(); };
 
             var later = CreateButton(declineText);

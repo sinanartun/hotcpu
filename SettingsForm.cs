@@ -719,7 +719,7 @@ namespace HotCPU
 
             // Primary Accent Save Button + Subtle Secondary Cancel Button
             _saveButton.FlatStyle = FlatStyle.Flat;
-            Helpers.ThemeHelper.StyleAccentButton(_saveButton, theme);
+            Helpers.ThemeHelper.StyleMainButton(_saveButton, theme);
 
             _cancelButton.BackColor = surfaceColor;
             _cancelButton.ForeColor = textColor;

@@ -494,28 +494,23 @@ namespace HotCPU.Helpers
         }
 
         /// <summary>
-        /// The colors of a theme's main button. Bright accents get dark text. The others get white text,
-        /// on a fill that is darkened until the text can be read.
+        /// The colors of a theme's main button: a calm tint of the accent under the normal text.
+        /// The bright accent itself is only the border, because text on it is hard to read.
         /// </summary>
-        public static (Color Fill, Color Hover, Color Text) GetAccentButtonColors(AppTheme theme)
+        public static (Color Fill, Color Hover, Color Border, Color Text) GetMainButtonColors(AppTheme theme)
         {
-            Color accent = theme.Accent;
-            if (GetContrastRatio(Color.White, accent) < 3.0)
-                return (accent, CompositeOver(Color.FromArgb(50, Color.White), accent), Color.FromArgb(20, 20, 20));
-
-            Color fill = accent;
-            for (int alpha = 5; GetContrastRatio(Color.White, fill) < 4.5; alpha += 5)
-                fill = CompositeOver(Color.FromArgb(alpha, Color.Black), accent);
-            return (fill, CompositeOver(Color.FromArgb(30, Color.Black), fill), Color.White);
+            Color Tint(int alpha) => CompositeOver(Color.FromArgb(alpha, theme.Accent), theme.Surface);
+            return (Tint(30), Tint(48), theme.Accent, theme.Text);
         }
 
         /// <summary>Gives a flat button the colors of the theme's main button.</summary>
-        public static void StyleAccentButton(Button button, AppTheme theme)
+        public static void StyleMainButton(Button button, AppTheme theme)
         {
-            var (fill, hover, text) = GetAccentButtonColors(theme);
+            var (fill, hover, border, text) = GetMainButtonColors(theme);
             button.BackColor = fill;
             button.ForeColor = text;
-            button.FlatAppearance.BorderSize = 0;
+            button.FlatAppearance.BorderSize = 1;
+            button.FlatAppearance.BorderColor = border;
             button.FlatAppearance.MouseOverBackColor = hover;
         }
 

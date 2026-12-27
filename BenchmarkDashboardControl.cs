@@ -449,7 +449,7 @@ namespace HotCPU
             _nameWrap.Invalidate();
 
             // Primary accent Run button
-            ThemeHelper.StyleAccentButton(_runButton, theme);
+            ThemeHelper.StyleMainButton(_runButton, theme);
 
             // Secondary buttons
             foreach (var btn in new[] { _publishButton, _leaderboardButton, _copyButton, _openFolderButton, _clearHistoryButton })
@@ -701,7 +701,7 @@ namespace HotCPU
             cancelBtn.ForeColor = theme.Text;
             cancelBtn.FlatAppearance.BorderColor = theme.Border;
             var okBtn = CreateButton(S("Bench_PublishButton"), DialogResult.OK, cancelBtn.Left - 6);
-            ThemeHelper.StyleAccentButton(okBtn, theme);
+            ThemeHelper.StyleMainButton(okBtn, theme);
             var input = box;
             okBtn.Enabled = input.Text.Trim().Length > 0;
             input.TextChanged += (_, _) => okBtn.Enabled = input.Text.Trim().Length > 0;
