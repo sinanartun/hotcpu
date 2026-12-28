@@ -64,7 +64,21 @@ pub(super) struct Widget {
     press: Cell<Option<Press>>,
     is_on_button: Cell<bool>,
     bars: Cell<[Glide; 2]>,
-    is_drawing_failed: Cell<bool>,
+    retry: Cell<DrawRetry>,
+}
+
+#[derive(Clone, Copy, Default)]
+struct DrawRetry {
+    delay_ms: u32,
+    waiting: bool,
+}
+
+impl DrawRetry {
+    fn failed(&mut self, schedule: impl FnOnce(u32) -> bool) {
+        self.delay_ms = (self.delay_ms * 2).clamp(1000, 8000);
+        // If Windows refuses a timer, allow the next ordinary paint to recover.
+        self.waiting = schedule(self.delay_ms);
+    }
 }
 
 impl Widget {
@@ -78,7 +92,7 @@ impl Widget {
             press: Cell::default(),
             is_on_button: Cell::default(),
             bars: Cell::default(),
-            is_drawing_failed: Cell::default(),
+            retry: Cell::default(),
         }
     }
 
@@ -281,7 +295,7 @@ impl Widget {
     /// Lets the bars start on their way to the latest values.
     pub(super) fn follow_values(&self) {
         self.set_bars();
-        if !self.is_visible() {
+        if self.retry.get().waiting || !self.is_visible() {
             return self.finish_bars();
         }
         let is_smooth = self.desk.upgrade().is_some_and(|desk| desk.settings.borrow().enable_widget_animations);
@@ -337,6 +351,13 @@ impl Widget {
     }
 
     fn paint(&self) {
+        let mut retry = self.retry.get();
+        if retry.waiting {
+            // Acknowledge WM_PAINT without recreating Direct2D resources on every frame.
+            // SAFETY: the retry timer invalidates this entire window again.
+            let _ = unsafe { ValidateRect(Some(self.window.get()), None) };
+            return;
+        }
         let Some(desk) = self.desk.upgrade() else { return };
         let zoom = desk.settings.borrow().widget_scale();
         let scale = self.dpi_scale();
@@ -346,19 +367,24 @@ impl Widget {
         });
         match result {
             Ok(()) => {
-                if self.is_drawing_failed.replace(false) {
+                if retry.delay_ms != 0 {
+                    self.retry.set(DrawRetry::default());
                     log::info("Widget", &format!("{:?} is drawn again", self.slot));
                 }
             }
             Err(e) => {
                 // Animations draw 60 times a second: log the first failure only.
-                if !self.is_drawing_failed.replace(true) {
+                if retry.delay_ms == 0 {
                     let message = format!("Drawing the {:?} widget failed; trying again", self.slot);
                     log::error("Widget", &message, &Problem::from(e));
                 }
-                // The next reading can be a minute away.
-                // SAFETY: the timer ends with the window.
-                unsafe { SetTimer(Some(self.window.get()), RETRY, 1000, None) };
+                self.finish_bars();
+                // SAFETY: both timers belong to this window and end with it.
+                unsafe {
+                    let _ = KillTimer(Some(self.window.get()), ANIMATION);
+                    retry.failed(|ms| SetTimer(Some(self.window.get()), RETRY, ms, None) != 0);
+                }
+                self.retry.set(retry);
             }
         }
     }
@@ -634,6 +660,7 @@ impl Handler for Widget {
             WM_TIMER if w.0 == RETRY => {
                 // SAFETY: a timer of this window.
                 let _ = unsafe { KillTimer(Some(window), RETRY) };
+                self.retry.set(DrawRetry { waiting: false, ..self.retry.get() });
                 self.repaint();
             }
             WM_MOUSEACTIVATE => return Some(LRESULT(MA_NOACTIVATE as isize)),
@@ -691,4 +718,24 @@ fn show_cursor(name: PCWSTR) {
 
 fn keep_on_screen(bounds: Spot) -> Spot {
     screens::at(bounds.location()).map_or(bounds, |area| bounds.clamped(&area.working))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::DrawRetry;
+
+    #[test]
+    fn drawing_retries_back_off_but_a_missing_timer_cannot_freeze_the_widget() {
+        let mut retry = DrawRetry::default();
+        for expected in [1000, 2000, 4000, 8000, 8000] {
+            retry.failed(|ms| {
+                assert_eq!(ms, expected);
+                true
+            });
+            assert!(retry.waiting);
+            retry.waiting = false;
+        }
+        retry.failed(|_| false);
+        assert!(!retry.waiting);
+    }
 }

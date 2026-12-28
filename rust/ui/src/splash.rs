@@ -9,9 +9,9 @@ use hotcpu_core::settings::Spot as Rect;
 use hotcpu_core::theme::Color;
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Gdi::*;
-use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
+use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, CoUninitialize};
 use windows::Win32::UI::WindowsAndMessaging::*;
-use windows::core::{Result, w};
+use windows::core::{Error, Result, w};
 
 use crate::picture;
 use crate::screens;
@@ -36,9 +36,16 @@ const TEXTS: [Rect; 3] = [
 /// Runs for a second on a thread of its own, so that it moves evenly while HotCPU starts.
 pub fn start() {
     std::thread::spawn(|| {
-        if let Err(e) = run() {
-            log::error("App", "The start animation failed", &Problem::from(e));
+        // SAFETY: this dedicated thread owns all the COM objects used by run.
+        if let Err(e) = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) }.ok() {
+            log::error("App", "Starting COM for the splash failed", &Problem::from(e));
+            return;
         }
+        if let Err((stage, e)) = start_frames(run, || std::thread::sleep(std::time::Duration::from_millis(100))) {
+            log::error("App", stage, &Problem::from(e));
+        }
+        // SAFETY: all objects from both attempts have been dropped.
+        unsafe { CoUninitialize() };
     });
 }
 
@@ -49,32 +56,49 @@ struct State {
 }
 
 /// In the middle of the main screen.
-fn run() -> Result<()> {
-    // SAFETY: the first use of COM on this thread, which ends with the animation.
-    let _ = unsafe { CoInitializeEx(None, COINIT_APARTMENTTHREADED) };
+fn run() -> StartResult {
     let screen = screens::all().first().map(|screen| screen.working).unwrap_or_default();
     let (x, y) = (screen.x + (screen.width - SIZE) / 2, screen.y + (screen.height - SIZE) / 2);
-    let frames = Bitmap::new(SIZE * COLUMNS, SIZE * FRAMES / COLUMNS)?;
+    let frames = Bitmap::new(SIZE * COLUMNS, SIZE * FRAMES / COLUMNS).map_err(|e| ("Creating splash bitmap", e))?;
     // SAFETY: nobody else holds the pixels.
     let pixels = unsafe { frames.pixels() };
-    pixels.copy_from_slice(&picture::read_png(FOR_DARK)?);
-    choose_texts(pixels, &behind(x, y)?)?;
+    pixels.copy_from_slice(&picture::read_png(FOR_DARK).map_err(|e| ("Reading splash frames", e))?);
+    // The desktop may be inaccessible during sign-in. The default frames are already usable.
+    if let Err(e) = behind(x, y).and_then(|background| choose_texts(pixels, &background)) {
+        log::warn("App", &format!("Using default splash text: {e}"));
+    }
 
     let state = Rc::new(State { frames, started: Instant::now(), shown: Cell::new(-1) });
     let ex_style = WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE;
     let handler = Rc::clone(&state) as Rc<dyn Handler>;
-    let window = Window::new(w!("HotCPU.Splash"), handler, WS_POPUP, ex_style, (x, y, SIZE, SIZE))?;
-    state.show_frame(window.handle(), 0)?;
+    let window = Window::new(w!("HotCPU.Splash"), handler, WS_POPUP, ex_style, (x, y, SIZE, SIZE))
+        .map_err(|e| ("Creating splash window", e))?;
+    state.show_frame(window.handle(), 0).map_err(|e| ("Drawing first splash frame", e))?;
     let mut message = MSG::default();
     // SAFETY: the window is ours, and an ordinary message loop.
     unsafe {
         let _ = ShowWindow(window.handle(), SW_SHOWNOACTIVATE);
-        SetTimer(Some(window.handle()), TIMER, 15, None);
+        if SetTimer(Some(window.handle()), TIMER, 15, None) == 0 {
+            return Err(("Starting splash timer", Error::from_hresult(E_FAIL)));
+        }
         while GetMessageW(&mut message, None, 0, 0).0 > 0 {
             DispatchMessageW(&message);
         }
     }
     Ok(())
+}
+
+type StartResult = std::result::Result<(), (&'static str, Error)>;
+
+// Recreate the window and both GDI objects once, without blocking the main thread.
+fn start_frames(mut attempt: impl FnMut() -> StartResult, pause: impl FnOnce()) -> StartResult {
+    match attempt() {
+        Err((_, e)) if e.code() == E_HANDLE => {
+            pause();
+            attempt()
+        }
+        result => result,
+    }
 }
 
 impl State {
@@ -158,6 +182,9 @@ fn behind(x: i32, y: i32) -> Result<Vec<u8>> {
     // SAFETY: the device context of the screen is given back, and nobody else holds the pixels.
     unsafe {
         let screen = GetDC(None);
+        if screen.is_invalid() {
+            return Err(Error::from_hresult(E_HANDLE));
+        }
         let result = BitBlt(copy.dc, 0, 0, SIZE, SIZE, Some(screen), x, y, SRCCOPY);
         ReleaseDC(None, screen);
         result?;
@@ -193,7 +220,16 @@ impl Bitmap {
         unsafe {
             let bitmap = CreateDIBSection(None, &description, DIB_RGB_COLORS, &mut bits, None, 0)?;
             let dc = CreateCompatibleDC(None);
+            if dc.is_invalid() {
+                let _ = DeleteObject(bitmap.into());
+                return Err(Error::from_hresult(E_FAIL));
+            }
             let before = SelectObject(dc, bitmap.into());
+            if before.is_invalid() {
+                let _ = DeleteDC(dc);
+                let _ = DeleteObject(bitmap.into());
+                return Err(Error::from_hresult(E_HANDLE));
+            }
             Ok(Self { dc, bitmap, before, bits: bits.cast(), length: (width * height * 4) as usize })
         }
     }
@@ -221,6 +257,50 @@ impl Drop for Bitmap {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn first_frame_can_be_drawn_to_a_hidden_window() -> Result<()> {
+        let state = Rc::new(State {
+            frames: Bitmap::new(SIZE * COLUMNS, SIZE * FRAMES / COLUMNS)?,
+            started: Instant::now(),
+            shown: Cell::new(-1),
+        });
+        let window = Window::new(
+            w!("HotCPU.SplashTest"),
+            state.clone(),
+            WS_POPUP,
+            WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW,
+            (0, 0, SIZE, SIZE),
+        )?;
+        state.show_frame(window.handle(), 0)
+    }
+
+    #[test]
+    fn invalid_handle_recreates_the_splash_only_once() {
+        let mut attempts = 0;
+        let result = start_frames(
+            || {
+                attempts += 1;
+                if attempts == 1 { Err(("first frame", Error::from_hresult(E_HANDLE))) } else { Ok(()) }
+            },
+            || {},
+        );
+        assert!(result.is_ok());
+        assert_eq!(attempts, 2);
+        for (code, expected) in [(E_HANDLE, 2), (E_OUTOFMEMORY, 1)] {
+            attempts = 0;
+            let failure = start_frames(
+                || {
+                    attempts += 1;
+                    Err(("window", Error::from_hresult(code)))
+                },
+                || {},
+            )
+            .unwrap_err();
+            assert_eq!(attempts, expected);
+            assert_eq!((failure.0, failure.1.code()), ("window", code));
+        }
+    }
 
     #[test]
     fn most_of_the_background_decides() {
