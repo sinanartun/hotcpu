@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>HotCPU параметрлары</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Жалпы</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Түстер</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Сенсорлар</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Трей белгішесі</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Журналдау</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Бенчмарк</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Сақтау</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Бас тарту</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Барлығын таңдау</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Жаңарту аралығы:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0,5 секунд</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 секунд</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 секунд</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 секунд</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Жылу шегі (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Қызған шек (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Критикалық шек (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Шрифт өлшемі:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Тема:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Windows темасына сәйкес</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Ашық</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Қараңғы</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Мәтін түсі (Ашық):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Мәтін түсі (Қараңғы):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Кіші (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Орташа (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Үлкен (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Windows-пен бастау</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Трей белгішесінде температура көрсету</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Тіл:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Windows тіліне сәйкес</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Тіл өзгертулерді қолдану үшін қосымшаны қайта іске қосу керек.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>HotCPU-ны қазір қайта іске қоса ма?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Градиент түстерді қолдану</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Суық түс:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Жылы түс:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Қызған түс:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Критикалық түс:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Тілдемеде көрсетілетін сенсорларды таңдау:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Жүйелік лотокта көрсету үшін сенсорларды таңдаңыз:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Кем дегенде бір сенсор белгіленген болуы керек.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Журналдауды қосу</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Журнал жолы:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV файлдары|*.csv|JSON файлдары|*.json|Құрылымсыз мәтін|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Аралық (секунд):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Формат:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Статистика</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Орташа</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Минимум</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Максимум</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Журналға сақтау үшін сенсорларды таңдаңыз:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Қайталанған құластардан кейін сенсорлар өткізілді. Қайта көріңіз</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Кейбір сенсорлар өшірілген</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Драйвер бірнеше рет істен шықты, сондықтан HotCPU сол аппараттық құрылғыны оқуды тоқтатты. Қайта көру үшін HotCPU белгішесіне оң жақ батырманы басыңыз.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>PawnIO драйверін орнату (CPU температурасы үшін)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>PawnIO драйвері жүктелуде...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>PawnIO драйвері орнатылуда...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU тестілеуі...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Баптаулар...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Шығу</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU сенсоры қолжетімсіз</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU CPU температурасын оқи алмады. Ryzen/Intel өлшемдерін іске қосу үшін тегін PawnIO драйверін орнатыңыз.
+Орнату үшін лоток белгішесіне оң жақ батырманы басыңыз.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU қазір жұмыс істеп тұр.
+Жүйелік лотогыңызды тексеріңіз.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Администратор ретінде қайта іске қосу (CPU температурасы үшін)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Администратор құқықтары қажет</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO администраторларға ғана қол жеткізуге мүмкіндік береді (лоток белгішесіне оң жақ батырма → Администратор ретінде қайта іске қосу)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU температурасы қолжетімсіз</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Ryzen / Intel сенсорларын іске қосу үшін PawnIO орнатыңыз (лоток белгішесіне оң жақ батырма → PawnIO орнату...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Виджеттер</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Десктоп виджеттері</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU виджеты</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU виджеты</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM виджеты</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Тораптық желі виджеты</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Сессия шығыны виджеты</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Сессия шығыны</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Трей шрифті</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Температура шектері</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Жылы</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Ыстық</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Критикалық</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Виджет стилін таңдаңыз (алдын ала көру үшін басыңыз):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Шартты түрде:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Өлшемі:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Орындарды қайта орнату</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Әрқашан жоғарыда</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Орнындауын қамал</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Виджет орынын қамал</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Жұмсақ шкала және сым анимациялары</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Толық экранды қосқан бағдарламаларда/ойындарда жасыру</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Сессия шығыны параметрлері</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Баға / кВт·сағ:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Валюта:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Қосымша (Вт):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>PSU тиімділігі:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Мониторлар:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Жаңарту</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Монитор табылмады</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>27" LED монитор үшін шамамен 20-30 Вт, үлкен/HDR дисплейлер үшін 40-60 Вт.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Виджет стилі</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Виджетті жасыру</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Сессияны қайта бастау</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Сессия трафигін қайта бастау</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento картасы</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Радиалды шкала</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Екіcockpit</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Кірік матрицасы</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Аналог тілімі</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Гистограмма картасы</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Қабатталған бағандар</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Ретро нүктесі</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Швейцариялық редакциялық</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Ғылыми-фантастикалық HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Терминал</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Кенет баннер</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Вертикальный столб</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Компактная полоса</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Минимальный HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMP</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>LOAD</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREQ</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>PWR</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Нагрузка</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Частота</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Мощность</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Температура</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Скорость тактирования</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Энергопотребление пакета</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>Загрузка GPU</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Активность</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>Загрузка {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>Телеметрия {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>Аналоговый счетчик {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Живые данные</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Загрузка...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Стоимость</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Сумма</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Энергия</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Тариф</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Потребление сети · {0}% БП</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Датчик БП</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/час</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/день</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Мощность сети</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Система</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Дисплей</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Тренд мощности</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Пик {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>В использовании</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Свободно</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Всего</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Память</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Чтение...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Доступно</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Жад тренді</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Торап</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Төмен</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Жоғары</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Сессия</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Түсіру</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Жүктеу</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>{0}-сезия</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Трафик тренді</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows HotCPU-ны автоматты түрде іске қосуды тоқтатты.
+
+Тапсырма басқарушысын (Task Manager) → Бастапқы қосымшалар арқылы ашып, HotCPU-ны іске қосыңыз немесе Баптаулар → Қосымшалар → Бастапқыға кіріп іске қосыңыз.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Сіздің ұйымыңыздың саясаты Windows-пен бірге қосымшаларды іске қосуға тыйым салады.
+
+Бұл мүмкіндікті іске қосу үшін IT әкімшісімен байланысыңыз.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>«Windows-пен бірге іске қосу» опциясын іске қосу мүмкін болмады. Қайталап көріңіз немесе Баптаулар → Қосымшалар → Бастапқы арқылы қолмен орнатыңыз.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU іске қосылмады. Түйіндер {0} жеріндегі журналға жазылды.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>Бұл компьютерде PawnIO драйверінің кірісі табылды, бірақ драйвер қызметі жұмыс істемейді (тоқтатылған немесе толық емес орнату).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO орнатылды, бірақ Windows драйверді белсендіру үшін қайта жүктеуді талап етеді.
+
+Windows-ты қайта іске қосқаннан кейін CPU температурасы автоматты түрде пайда болады.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Түсірілген PawnIO орнатушысы тексеруден өтпей, тасталды.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>PawnIO орнатушысын түсіру мүмкін болмады.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PawnIO орнатушысы қателікті хабарлады.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Себебі: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Шығу коды: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Шығу коды хабарланбады</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Қайталап көруге немесе ресми парақшадан қолмен орнатуға болады.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Түсірілген файл күтілгеннен үлкен</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Релиз SHA-256 дайынын жариялаған жоқ</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Файл өлшемі сәйкес келмейді</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Орнатушы дұрыс қолтаңбамен бекітілмеген</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Орнату аяқталды, бірақ PawnIO әлі де анықталмады</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU тестілеуі</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Механизм тексерілуде…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30 секундтық көп ядролық 3D сәулелендіру · 1 нүкте = 1 Apollo компьютері.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Тестілеуді іске қосу</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Нәтижені жариялау</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Рейтинг кестесі</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Көшіру</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Көшірілді!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Көшіру сәтсіз аяқталды. Қайталап көріңіз.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Тазалау</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Бөлісу {0} платформасына анонимді құрылғы ID арқылы нәтижені жібереді.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Соңғы нәтиже ескі тестілеуден алынған, ол қазір рейтингке қосылмайды. Нәтижені жариялау үшін тестілеуді қайталаңыз.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Соңғы нәтижелер</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Рейтингтік кесте профилі</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Экрандағы атау (егер бос қалса, бірінші жүктеуде автоматты түрде сұралады)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>мысалы {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Бенчмарк ашылды</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Бенчмарк терезесі ашылған. Әрбір нәтиже жарыс аяқталған соң осында пайда болады.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Инженер дайын</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Инженер жоқ</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>{0} бенчмарк папкасында hotcpu-benchmark.exe құрылысын жасаңыз.</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Жариялануда…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>{0} машина тіркелуін тексеруде…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>{0} үшін ұпай жаңартылып жатыр…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Жариялау басталмады.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Ұпай {0}-ға жүктелуде…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>{0} ретінде жарияланды · #{1} орын · Ең жақсы {2} · Соңғы {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>{0} ретінде жарияланды · #{1} орын · Ең жақсы {2} · Соңғы {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Жүктеу сәтсіз аяқталды: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Бұл компьютерден бірінші рет жариялап жатырсыз!
+{0}-да көріну үшін пайдаланушы атыңызды енгізіңіз:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Жариялау</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Пайдаланушы аты</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Сондай-ақ, менің техникалық сипаттамаларымды жариялау</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Аналитикалық тақта</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Графикалық карта</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Монитор</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Тінтуір</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Клавиатура</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Тек модель атаулары, өлшемдер және экран режимдері жіберіледі, тіркеу нөмірлері емес. Оларды рейтингтік кестеде кез келген адам көре алады.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Әрқашан жіберілетін деректер: пайдаланушы аты, бенчмарк нәтижесі, процессор, жады көлемі, максималды температура және қуат, қосымша нұсқасы және анонимді ID.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Бенчмарк нәтижесі әзір емес</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>30 секундтық көп ядролық процессор жарысын бастау үшін «Бенчмаркті орындау» түймесін басыңыз.
+HotCPU автоматты түрде ұпайыңызды, максималды температураны және процессор қуатын жазып алады.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Ең жақсы Apollo қуаты</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Соңғы: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Максималды {0} (Орташа {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} үлгісі</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Бенчмаркты бірінші рет орындағаннан кейін тарих бұл жерде пайда болады.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon компьютерлері</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Есептеу қуаты туралы {0} Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Компакт құрылғы</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Күнделікті ноутбук</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Негізгі десктоп</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Жоғары деңгейлі десктоп</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Станциялық компьютер</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Экстремальное многоядерное</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Длительность</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Образцы</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Мощность CPU</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Бенчмарк не найден</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Программа бенчмарка HotCPU не найдена.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Не удалось запустить бенчмарк:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Гонки</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Запуск многоядерного бенчмарка ({0}с) на {1} потоках…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Завершено · {0} · сохранено</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Завершено · {0} · сохранение не удалось: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Введите имя пользователя для загрузки результата.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Загрузка результата бенчмарка…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Опубликовано в {0} · Рейтинг #{1} · Лучший {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Обновлено в {0} · Рейтинг #{1} · Лучший {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Успешно загружено.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Пайдаланушы аты</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Введите имя пользователя</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Для загрузки результата необходимо указать имя пользователя.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Загрузить (не настроено)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Загрузить результат</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>Демонстрация 3D-трассировки лучей</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Нажмите {0} ниже, чтобы начать бенчмарк CPU длительностью {1} секунды</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Запустить снова</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Старт гонки</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Мощность Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Детали запуска</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Ядра</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Пропускная способность</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}М образцов/с (всего {1}М)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D-трассировка лучей (многоядерное)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Прогресс</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Прошло времени</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>Осталось {0}с</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Отрисовано лучей</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Готов к бенчмарку</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Әрбір CPU ядросында {0}-секундық 3D сәулелік іздеу жүргізіп, Apollo Moon Computers (1969 AGC) жүйесінде CPU-ның нәтижесін есептейді.</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Процессор</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Жылдамдықтар</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Салыстырмалы масштаб</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Заманауи десктоп процессоры</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Экстремалды көппіядалы жұмыс станциясы</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M сәуле/сек</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Жаңа №1 лидер!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Подиумдық орын!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Нәтиже жаңартылды!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Нәтиже жарияланды!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Рейтинг #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Ең жақсы {0} · Соңғы {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Сіздің тестіңіз қазір {0}-да қолжетімді</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Лидерлік кестені көру</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Жабуды бастау</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Компьютеріңіз шамамен {0} Apollo Moon Computers (1969 Apollo Guidance Computers) бірлесіп жұмыс істейтін қуатқа ие.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Бұл орында өлшенетін ешқандай жұмыс аяқталған жоқ.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Бұл ПК-дан алғашқы жүктеме. Жоғарыда пайдаланушы атын енгізіңіз.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Сервер HTTP {0}: {1} жауабын қайтарды</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Температура</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Температура бірлігі:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU шектеулері</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU шектеулері</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Температура ескертуі</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>CPU немесе GPU критикалдық шектеуде тұрғанда маған хабарласыңыз</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Критикалдық шектеуде өткен секунд:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Сондай-ақ дыбыс шығару</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Тесттік ескерту жіберу</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Жоғары температура: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} критикалдық шектеуде тұрды. Суытқышты тексеріңіз немесе талап етілетін бағдарламаларды жабыңыз.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Виджеттерге тышқандың бас бармағын өткізу</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Содан кейін виджеттер тышқанды елемеуі мүмкін. Бұны мұнда немесе Десктоп Виджеттері бөліміндегі трей белгішесінің мәзірінде өшіріңіз.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Барлық виджеттерді жасыру</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Барлық виджеттерді көрсету</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Барлық виджеттерді жасыру немесе көрсетуге арналған қысқаша пернелер комбинациясы:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Терезені басып, пернелер комбинациясын басыңыз.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Тазалау</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Басқа бағдарламалар жиі осы комбинацияны қолданады. Ctrl+Alt немесе Alt+Shift және әріп немесе цифрмен, немесе Ctrl/Alt және функциялық пернемен басқаша комбинация таңдаңыз.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} сіздің пернетақтаңызға символ тереді. Басқа комбинацияны таңдаңыз.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} басқа бағдарлама қолдануда. Settings-те басқа комбинацияны таңдаңыз.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Диск Виджеты</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Көрсетілетін диск</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Автоматтық (Windows диск)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Бұл диск өз температурасын хабарламайды.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Жылдамдық</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Оқу</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Жазу</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Баптауларды резервтік көшірме</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Файлға сақтау...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Файлдан жүктеу...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Бұл файлдағы баптаулармен алмастырасыз ба? Сенсор таңдаулары, виджет орналасуы, журнал және іске қосу осы компьютердегідей қалады.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Бұл HotCPU баптауларының файлы емес немесе ол зақымданған. Ешнәрсе өзгертілмеді.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Файлды сақтау мүмкін болмады.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU баптаулары</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>CPU температурасын орнату</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU-ға CPU температурасын оқу үшін PawnIO драйвері қажет. PawnIO басқа дамытушы тарапынан жасалған. Ол болмаса, HotCPU CPU үшін "--" көрсетеді және қалған барлық функциялар жұмыс істейді.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU PawnIO-ны github.com/namazso/PawnIO.Setup сайтынан жүктеп алады, файлдың шынайы екенін тексеріп, орнатады.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows бұл рұқсатты сұрайды және HotCPU әкімші режимінде қайта ашылады. PawnIO-ны тек әкімшілер ғана пайдалана алатындықтан, кейін HotCPU-ны ашқанда да Windows рұқсат сұрайды.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Орнату</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Қазір емес</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO драйвері орнатылды, бірақ оны тек әкімшілер ғана пайдалана алады. CPU температурасын көру үшін HotCPU-ны әкімші режимінде қайта ашыңыз.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Әкімші режимінде қайта ашу</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Сіздің Windows есебіңіз әкімші емес. Егер сіз әкімшінің паролін енгізсеңіз, HotCPU сол есепте жұмыс істейді және сол есептің баптауларын қолданады.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Windows-та рұқсат күтілуде...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>CPU температурасы оқылып жатыр...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU температурасы: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Орнату аяқталды.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Сіз Windows-та рұқсат бермедіңіз, сондықтан ешнәрсе өзгертілмеді.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU әкімші режимінде қайта ашыла алмады.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO драйвері орнатылды, бірақ HotCPU CPU температурасын оқи алмай тұр.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Қайталау</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Жабуды бастау</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>PawnIO жүктеу бетін ашу</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>CPU температурасын орнату үшін басыңыз</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU жаңарту қолжетімді</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store-да HotCPU-ның жаңа нұсқасы бар. Сізде {0} нұсқасы бар.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Жаңарту</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Күніне бір рет жаңартуды тексеру</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Қазір тексеру</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Тексерілуде...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Қазір жаңа нұсқа жоқ. Сізде {0} нұсқасы бар.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store-ға қол жеткізуге болмады.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Дүкен бетін ашу</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU қателікке ұшырады</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Бұдан әрі HotCPU осындай қателерді автоматты түрде дамытушысына жіберу керек пе? Есепте қате мәтіні, бағдарламадағы оқиға орны және HotCPU мен Windows нұсқалары көрсетіледі. Алдымен файл жолдары мен пайдаланушы аты өшіріледі. Бұл параметрлерді Кестелерде кез келген уақытта өзгертуге болады.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Автоматты жіберу</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Жібермеу</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Не жіберіледі?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Қате есептерін автоматты түрде жіберу</value>
+  </data>
+</root>

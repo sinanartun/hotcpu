@@ -1,4 +1,4 @@
-//! HotCPU's texts in 29 languages. They stay in the .resx files of the C# program; the build packs
+//! HotCPU's texts in 50 languages. They stay in the .resx files of the C# program; the build packs
 //! them in.
 
 use crate::number::Culture;
@@ -7,10 +7,12 @@ include!(concat!(env!("OUT_DIR"), "/strings.rs"));
 
 /// In the order of the list in Settings.
 #[rustfmt::skip]
-pub const LANGUAGES_IN_ORDER: [&str; 29] = [
+pub const LANGUAGES_IN_ORDER: [&str; 50] = [
     "en-US", "zh-CN", "zh-TW", "es-ES", "hi-IN", "ar-SA", "bn-BD", "pt-BR", "ru-RU", "ja-JP", "pa-IN", "de-DE",
     "fr-FR", "ur-PK", "id-ID", "vi-VN", "ko-KR", "it-IT", "tr-TR", "ta-IN", "te-IN", "mr-IN", "fa-IR", "sw-KE",
     "nl-NL", "pl-PL", "uk-UA", "cs-CZ", "sv-SE",
+    "hu-HU", "fil-PH", "ro-RO", "af-ZA", "ms-MY", "el-GR", "fi-FI", "sk-SK", "hr-HR", "th-TH", "he-IL",
+    "bg-BG", "da-DK", "be-BY", "nb-NO", "sr-Latn-RS", "si-LK", "lt-LT", "sl-SI", "kk-KZ", "lv-LV",
 ];
 
 const LEFT_TO_RIGHT: char = '\u{200E}';
@@ -85,7 +87,7 @@ impl Texts {
     }
 
     pub fn is_right_to_left(&self) -> bool {
-        matches!(self.language, "ar-SA" | "fa-IR" | "ur-PK")
+        matches!(self.language, "ar-SA" | "fa-IR" | "ur-PK" | "he-IL")
     }
 }
 
@@ -101,6 +103,12 @@ fn nearest(culture: &str) -> &'static str {
     }
     let culture = culture.to_ascii_lowercase();
     let language = culture.split('-').next().unwrap_or_default();
+    match language {
+        "no" | "nn" => return "nb-NO",
+        "tl" => return "fil-PH",
+        "iw" => return "he-IL",
+        _ => {}
+    }
     if language == "zh" {
         let traditional = culture.contains("hant") || culture.ends_with("-hk") || culture.ends_with("-mo");
         return if traditional { "zh-TW" } else { "zh-CN" };
@@ -115,7 +123,7 @@ mod tests {
     #[test]
     fn every_language_has_every_text() {
         // The benchmark window is not translated into the languages it cannot draw.
-        let english_window = ["hi-IN", "bn-BD", "pa-IN", "ta-IN", "te-IN", "mr-IN"];
+        let english_window = ["hi-IN", "bn-BD", "pa-IN", "ta-IN", "te-IN", "mr-IN", "si-LK"];
         let english = Texts::new("en-US");
         assert_eq!(TRANSLATIONS.len(), LANGUAGES_IN_ORDER.len());
         for texts in Texts::all().filter(|t| t.language != "en-US") {
@@ -135,6 +143,26 @@ mod tests {
     }
 
     #[test]
+    fn translations_preserve_format_arguments() {
+        fn arguments(text: &str) -> Vec<usize> {
+            let mut indices: Vec<_> = text
+                .split('{')
+                .skip(1)
+                .filter_map(|s| s.split_once('}')?.0.parse().ok())
+                .collect();
+            indices.sort_unstable();
+            indices
+        }
+
+        let english = Texts::new("en-US");
+        for texts in Texts::all() {
+            for (key, value) in texts.iter() {
+                assert_eq!(arguments(value), arguments(english.get(key)), "{} {key}", texts.language);
+            }
+        }
+    }
+
+    #[test]
     fn regions_get_the_nearest_translation() {
         for (culture, expected) in [
             ("de-AT", "de-DE"),
@@ -145,10 +173,18 @@ mod tests {
             ("zh-Hant", "zh-TW"),
             ("zh-SG", "zh-CN"),
             ("sv-SE", "sv-SE"),
-            ("fi-FI", "en-US"),
+            ("fi-FI", "fi-FI"),
+            ("el-CY", "el-GR"),
+            ("tl-PH", "fil-PH"),
+            ("no-NO", "nb-NO"),
+            ("nn-NO", "nb-NO"),
+            ("sr-Cyrl-RS", "sr-Latn-RS"),
+            ("iw-IL", "he-IL"),
+            ("et-EE", "en-US"),
         ] {
             assert_eq!(nearest(culture), expected, "{culture}");
         }
+        assert!(Texts::new("he").is_right_to_left());
         assert_eq!(Texts::for_setting(Some(" "), "de-AT").culture.name, "de-AT");
         assert_eq!(Texts::for_setting(Some("tr-TR"), "de-AT").language, "tr-TR");
     }

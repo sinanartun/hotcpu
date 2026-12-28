@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>הגדרות HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>כללי</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>צבעים</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>חיישנים</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>סמל במגש</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>רישום</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>בדיקת ביצועים</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>שמירה</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>ביטול</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>בחירת הכל</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>פרק זמן עדכון:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0.5 שניות</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>שנייה אחת</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>שתי שניות</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 שניות</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>ערך סף חום (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>ערך סף חם (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>ערך סף קריטי (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>גודל פונט:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>נושא:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>התאמה לנושא של Windows</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>בהיר</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>כהה</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>צבע טקסט (בהיר):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>צבע טקסט (כהה):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>קטן (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>בינוני (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>גדול (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>התחלה עם Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>הצגת טמפרטורה בסמל באזור ההודעות</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>שפה:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>התאמה לשפת Windows</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>שינויים בשפה יכנסו לתוקף לאחר הפעלת מחדש של האפליקציה.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>האם ברצונך להפעיל מחדש את HotCPU כעת?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>שימוש בצבעים עם גרדיאנט</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>צבע קר:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>צבע חם:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>צבע חם מאוד:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>צבע קריטי:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>בחירת החיישנים להצגה במסך עיוור:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>בחירת חיישנים להצגה במגש המערכת:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>יש לבחור לפחות חיישן אחד.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>הפעלת יומן אירועים</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>נתיב היומן:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>קבצי CSV|*.csv|קבצי JSON|*.json|טקסט לא מסווג|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>פרק זמן (שניות):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>פורמט:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>סטטיסטיקות</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>ממוצע</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>מינימום</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>מקסימום</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>בחירת חיישנים לרישום ביומן:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>חיישנים הוסרו לאחר כשל חוזר. נסה שוב</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>חלק מהחיישנים הושבתו</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>דרייבר התקלקל, ולכן HotCPU הפסיק לקרוא את החומרה הזו. כדי לנסות שוב, לחץ לחיצה ימנית על סמל HotCPU במגש המערכת.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>התקנת דרייבר PawnIO (לחום מעבד)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>הורדת דרייבר PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>התקנת דרייבר PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>בדיקת ביצועים של מעבד...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>הגדרות...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>יציאה</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>חיישן המעבד אינו זמין</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU לא הצליח לקרוא את טמפרטורת המעבד שלך. התקן את דרייבר PawnIO החינמי כדי לאפשר קריאת נתונים של מעבדי Ryzen/Intel.
+לחץ לחיצה ימנית על סמל מגש המערכת להתקנה.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU כבר רץ.
+בדוק במגש המערכת שלך.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>הפעלה מחדש כמנהל (לחום מעבד)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  נדרשים הרשאות מנהל</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO מגביל גישה למנהלים בלבד (לחיצה ימנית במגש המערכת → הפעלה מחדש כמנהל)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  טמפרטורת המעבד אינו זמין</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>התקן את PawnIO כדי לאפשר חיישנים של Ryzen / Intel (לחיצה ימנית במגש המערכת → התקן PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>וידג'טים</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>וידג'טי שולחן עבודה</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>וידג'ט מעבד</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>וידג'ט כרטיס מסך</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>וידג'ט זיכרון</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>וידג'ט רשת</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>וידג'ט עלות סשן</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>עלות סשן</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>גופן טקסט תפריט</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>ערכי סף חום</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>חם</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>לוהט</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>קריטי</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>בחר סגנון וידג'ט (לחץ כדי לצפות בחיה):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>שקיפות:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>גודל:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>איפוס מיקומים</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>תמיד למעלה</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>נעילת מיקום</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>נעילת מיקום וידג'ט</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>אנימציות חלקות לגייג' ומסכים</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>הסתר אוטומטית בממשקי מלא / משחקים</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>הגדרות עלות סשן</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>מחיר לקו"ש:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>מטבע:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>צריכה בסיסית (וט):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>יעילות מקור מתח:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>מסכים:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>רענון</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>לא נמצאו מסכים</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>כ-20-30 וט למסך LED 27 אינץ', 40-60 וט למסכים גדולים/HDR.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>נושא</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>סגנון וידג'ט</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>הסתר וידג'ט</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>איפוס סשן</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>איפוס תעבורת סשן</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>כרטיס בנטו</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>גייג' רדיאלי</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>קוקפיט כפול</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>מטריצת טבעות</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>מחוג אנלוגי</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>כרטיס היסטוגרמה</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>עמודות מרוכבות</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>נקודות רטרואקטיביות</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>שוויסי עורכי דין</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>מערכת חזית מדע בדיוני</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>טרמינל</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>פס רחב</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>עמודה אנכית</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>פס קומפקטי</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>HUD מינימלי</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>טמפרטורה</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>טעינה</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>תדר</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>חשמל</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>טעינה</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>שעון</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>כוח</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>טמפרטורה</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>ניצולת</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>מהירות שעון</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>צריכת חבילה</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>טעינת GPU</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>פעילות</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>טעינת {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>מדיה של {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>מד אנלוגי של {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>חי</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>נטען...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>עלות</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>קיר</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>אנרגיה</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>שיעור</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>צריכת קיר מוערכת · {0}% ממקור מתח</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>חיישן מקור מתח ישיר</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/שעה</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/יום</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>כוח קיר</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>מערכת</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>תצוגה</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>מגמת כוח</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>שיא של {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>בשימוש</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>פנוי</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>סך הכל</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>זיכרון</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>קריאה...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>זמין</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>מגמת זיכרון</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>רשת</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>ירידה</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>עלייה</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>סשן</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>הורדה</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>העלאה</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>סשן {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>מגמת תעבורה</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>ווינדוס חוסם את HotCPU מלהתחיל באופן אוטומטי.
+
+פתח מנהל משימות → אפליקציות התחלה והפעל את HotCPU, או הפעל אותו בהגדרות → אפליקציות → התחלה.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>מדיניות הארגון שלך מונעת מאפליקציות להתחיל עם ווינדוס.
+
+התקשר למנהל ה-IT שלך כדי לאפשר זאת.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>לא ניתן היה להפעיל 'התחלה עם ווינדוס'. נסה שוב או הגדר ידנית בהגדרות ווינדוס → אפליקציות → התחלה.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU לא הצליח להתחיל. פרטים נכתבו לוג ב-{0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>נמצא כניסת מנהל תוכנה PawnIO במחשב זה, אך שירות המנהל אינו פעיל (עצור או התקנה לא שלמה).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO הותקן, אך ווינדוס דורש הפעלה מחדש כדי לסיים את הפעלת המנהל.
+
+טמפרטורות מעבד יופיעו באופן אוטומטי לאחר איפוס ווינדוס.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>התקנת ה PawnIO שהורדת לא עברה בדיקה והושלכה.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>לא ניתן היה להוריד את התקנת ה PawnIO.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>מנהל ההתקנה של PawnIO דיווח על שגיאה.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>סיבה: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>קוד יציאה: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>לא דווח על קוד יציאה</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>ניתן לנסות שוב או להתקין ידנית מהדף הרשמי.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>גודל ההורדה גדול ממה שנחשב לנכון</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>השחרור לא פרסם סכום SHA-256</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>אי התאמת גודל קובץ</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>מנהל ההתקנה אינו חתום באופן תקין</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>מנהל ההתקנה הסתיים, אך PawnIO עדיין לא מזוהה</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>בדיקת ביצועי מעבד</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>בדיקת מנוע…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>מעקב קרניים תלת־ממדי בכמה ליבות במשך 30 שניות · נקודה אחת שווה למחשב אפולו אחד.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>הרץ בדיקת ביצועים</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>פרסום ציון</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>לוח מובילים</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>העתקה</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>הועתק!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>העתקה נכשלה. נסה שוב.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>תיקייה</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>ניקוי</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>פרסום משתף את הציון שלך ל-{0} באמצעות זיהוי חומרה אנונימי.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>התוצאה האחרונה שלך היא מבחן ישן שאינו ממוקם עוד. הרץ את המבחן שוב כדי לפרסם.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>הרצים האחרונים</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>פרופיל טבלת הליגה</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>שם תצוגה (נשאל אוטומטית בעלייה הראשונה אם השדה ריק)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>למשל {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>פתיחת בנץ'מרק</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>חלון הבנץ'מרק פתוח. כל תוצאה מופיעה כאן כרגע שהמרוץ שלה מסתיים.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>המנוע מוכן</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>חסר את המנוע</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>יש לבנות את hotcpu-benchmark.exe בתיקיית הבדיקה ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>מתפרסם…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>בודק רישום מכונה על {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>מעדכן ציון עבור {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>הפרסום בוטל.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>מעלה ציון ל-{0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>עודכן כ-{0} · מדגם #{1} · הטוב ביותר {2} · האחרון {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>פורסם כ-{0} · מדגם #{1} · הטוב ביותר {2} · האחרון {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>העלאה נכשלה: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>הפעם הראשונה לפרסום מ-PC זה!
+נא להזין שם משתמש כדי להופיע ב-{0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>פרסום</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>שם משתמש</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>פרסם גם את פרטי הציוד שלי</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>לוח אם</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>כרטיס מסך</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>מונитор</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>עכבר</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>מקלדת</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>נשלחים רק שמות מודלים, גדלים ומצבי מסך לעולם לא מספרים סידור. כל אחד יכול לראות אותם בטבלת הליגה.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>תמיד נשלח: שם משתמש, תוצאת בנץ'מרק, מעבד, גודל זיכרון, טמפרטורת שיא והספק, גרסת אפליקציה וזיהוי אנאנימי.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>עדיין אין תוצאת בנץ'מרק</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>לחץ על הרץ בנץ'מרק כדי להתחיל מרוץ מעבד רב-שורתי של 30 שניות.
+HotCPU ירשום אוטומטית את הציון שלך, טמפרטורת שיא והספק המעבד.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>הספק Apollo הטוב ביותר</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>אחרון: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>שיא {0} (ממוצע {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} דוגמאות</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>היסטוריית הרצים תופיע כאן לאחר הבנץ'מרק הראשון שלך.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon Computers</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>על {0} Apollo Moon Computers (1969 AGC) של כוח חישוב.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>מכשיר קומפקטי</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>לפטופ יומיומי</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>מחשב שולחן מרכזי</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>מחשב שולחן גבוה-אנד</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>מחשב עבודה</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>ליבות קיצוניות</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>משך זמן</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>דוגמאות</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>כוח מעבד</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>הושלם</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>לא נמצא מבחן</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>תוכנת המבחן HotCPU לא נמצאה.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>אי-התחלת מבחן:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>מרוץ</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>מלא</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>מוכן</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>ריצת מבחן ליבות מרובות ({0} שניות) ב-{1} אשיות…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>הושלם · {0} · נשמר</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>הושלם · {0} · שמירת קובץ נכשלה: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>הזן שם משתמש לרישום התוצאה.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>מעלים תוצאות…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>פורסם ב-{0} · מדגם #{1} · הטוב ביותר {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>עודכן ב-{0} · מדגם #{1} · הטוב ביותר {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>העלאה הצליחה.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>שם משתמש</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>הזן את שם המשתמש שלך</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>נדרש שם משתמש לרישום התוצאה.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>מעלים…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>העלה (לא מוגדר)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>העלאת תוצאות</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>תצוגה 3D של קרניים</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>לחץ על {0} להחלפת מבחן CPU של {1} שניות</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>ריצה חוזרת</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>התחלת מרוץ</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>כוח אפולו</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>פרטי הריצה</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>ליבות</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>תפוקה</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M דוגמאות/שנייה ({1}M בסך הכל)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>קרניים 3D (ליבות מרובות)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>התקדמות</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>זמן עבר</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>נותרו {0} שניות</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>קרניים מעוקרות</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>מוכן למבחן</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>מבצע סיבוב קרן-אור 3D של {0} שניות בכל גרעין מעבד ומדרג את המעבד שלך ב-Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>מעבד</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>חוטים</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>סולם ייחוס</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>מעבד שולחן עבודה מודרני</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>תחנת עבודה רב-גרעינית קיצונית</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M קרניים/שניה</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>החדש מס' 1!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>סיום על הפודיום!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>הציון עודכן!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>הציון פורסם!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>מדגם #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>הטוב ביותר {0} · האחרון {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>המבחן שלך זמין כעת ב-{0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>צפה ברשימת הדרגים</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>סגור</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>למחשב שלך יש את הכוח של כ-{0} מחשבי Apollo Moon Computers (1969 Apollo Guidance Computers) הפועלים יחד.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>לא נבצע עבודה מדידה בתצוגה זו.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>העלאה ראשונה ממחשב זה. אנא הזן שם משתמש למעלה.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>השרת החזיר HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>טמפרטורה</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>יחידת טמפרטורה:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>מגבלות מעבד</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>מגבלות כרטיס מסך</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>התראה טמפרטורה</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>הודע לי כאשר המעבד או כרטיס המסך נמצאים במצב קריטי</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>שניות במגבלה הקריטית:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>גם השמע אתר</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>שלח התראה בדיקה</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>טמפרטורה גבוהה: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} נשאר במגבלה הקריטית שלו. בדוק את מערכת הקירור או סגור תוכנות דורשות.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>אפשר לחיצות לעבור דרך הווידג'טים</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>הווידג'טים אז יתעלמו מהעכבר. כבה זאת כאן או במסך התפריט של סמל מגש המערכת, תחת ווידג'טי שולחן עבודה.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>הסתר את כל הווידג'טים</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>הצג את כל הווידג'טים</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>קיצור דרך להסתר או הצגת כל הווידג'טים:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>לחץ על הארגז והקש שילוב מקשים.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>ניקוי</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>תוכנות אחרות משתמשות לעיתים קרובות בשילוב זה. בחר Ctrl+Alt או Alt+Shift עם אות או מספר, או Ctrl או Alt עם מקש פונקציה.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} מכתב תו על המקלדת שלך. בחר שילוב אחר.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} כבר נמצא בשימוש על ידי תוכנה אחרת. בחר שילוב אחר בהגדרות.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>וידג'ט דיסק</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>דיסק</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>להציג דיסק</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>אוטומטי (דיסק של Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>הדיסק הזה אינו מדווח על טמפרטורה.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>מהירות</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>קריאה</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>כתיבה</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>הגדרות גיבוי</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>שמירה לקובץ...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>טעינה מקובץ...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>להחליף את ההגדרות שלך באותן שבקובץ זה? בחירת חיישנים, מיקום אביזרים, יומן פעילות והפעלה אוטומטית יישארו כפי שהם במחשב זה.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>זהו לא קובץ הגדרות HotCPU, או שהוא פגום. לא בוצעה שום שינוי.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>לא ניתן היה לשמור את הקובץ.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>הגדרות HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>הגדרת טמפרטורת מעבד</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU זקוק לנהג PawnIO החופשי כדי לקרוא את טמפרטורת המעבד שלך. PawnIO מיוצר על ידי פיתוח אחר. ללאו, HotCPU יציג "--" עבור המעבד, וכל שאר הפונקציות ימשיכו לעבוד.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU הוריד את PawnIO מ-github.com/namazso/PawnIO.Setup, בדק שהקובץ אותנטי והתקין אותו.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows מבקש אישור ממך ו-HotCPU נפתח מחדש כמנהל מערכת. רק מנהלי מערכת יכולים להשתמש ב-PawnIO, ולכן Windows יבקש גם כשאתה פותח את HotCPU בעתיד.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>התקן</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>לא עכשיו</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>נהג ה-PawnIO התקיין, אך רק מנהלי מערכת יכולים להשתמש בו. פתח מחדש את HotCPU כמנהל מערכת כדי לראות את טמפרטורת המעבד שלך.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>פתיחה מחדש כמנהל מערכת</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>חשבון ה-Windows שלך אינו של מנהל מערכת. אם תזין סיסמת מנהל, HotCPU יפעל תחת החשבון הזה וישתמש בהגדרות החשבון הזה.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>המתן לאישורך ב-Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>קריאת טמפרטורת המעבד...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>טמפרטורת מעבד: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>ההתקמה הושלמה.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>לא נתת אישור ב-Windows, ולכן לא בוצעה שום שינוי.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>לא ניתן היה לפתח מחדש את HotCPU כמנהל מערכת.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>נהג ה-PawnIO התקיין, אך HotCPU עדיין אינו יכול לקרוא את טמפרטורת המעבד שלך.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>נסה שוב</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>סגור</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>פתיחת דף ההורדה של PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>לחץ להגדרת טמפרטורת מעבד</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>עדכון HotCPU זמין</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>גרסה חדשה יותר של HotCPU זמינה ב-Microsoft Store. יש לך את הגרסה {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>עדכן</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>בדוק עדכונים פעם ביום</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>בדוק עכשיו</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>בודק...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>אין גרסה חדשה כרגע. יש לך את הגרסה {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>לא ניתן היה להגיע לחנות של מיקרוסופט</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>פתח את דף החנות</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU נתקל בבעיה</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>האם לאפשר ל־HotCPU לשלוח מעתה דיווחים על שגיאות כאלה למפתח באופן אוטומטי? הדיווח כולל את הודעת השגיאה, המיקום בתוכנה שבו התרחשה ואת גרסאות HotCPU ו־Windows. נתיבי הקבצים ושם המשתמש יוסרו לפני השליחה. ניתן לשנות זאת בכל עת בהגדרות.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>שלח באופן אוטומטי</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>אל תשלח</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>מה נשלח?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>שלח דו"חות שגיאה באופן אוטומטי</value>
+  </data>
+</root>

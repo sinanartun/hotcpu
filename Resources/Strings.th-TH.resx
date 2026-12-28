@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>ตั้งค่า HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>ทั่วไป</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>สี</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>เซ็นเซอร์</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>ไอคอนถาด</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>บันทึกการเขียน</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>เปรียบเทียบประสิทธิภาพ</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>เลือกทั้งหมด</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>ช่วงเวลาอัปเดต:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0.5 วินาที</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 วินาที</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 วินาที</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 วินาที</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>อุณหภูมิเริ่มต้น (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>อุณหภูมิสูง (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>อุณหภูมิวิกฤต (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>ขนาดฟอนต์:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>โหมดธีม:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>ใช้ธีมของ Windows</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>ใส</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>มืด</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>สีข้อความ (โหมดใส):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>สีข้อความ (โหมดมืด):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>เล็ก (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>ปานกลาง (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>ใหญ่ (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>เริ่มต้นกับ Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>แสดงอุณหภูมิบนไอคอนถาด</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>ภาษา:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>ใช้ภาษาของ Windows</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>การเปลี่ยนภาษาจะมีผลหลังจากเริ่มใช้งานแอปพลิเคชันอีกครั้ง</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>ต้องการให้เริ่ม HotCPU ใหม่ตอนนี้หรือไม่?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>ใช้สีไล่ระดับ</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>สีเย็น:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>สีส้ม:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>สีร้อน:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>สีวิกฤต:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>เลือกเซ็นเซอร์ที่จะแสดงในคำอธิบายประกอบ:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>เลือกเซนเซอร์ที่จะแสดงในถาดระบบ:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>ต้องเลือกเซนเซอร์อย่างน้อยหนึ่งตัวไว้เสมอ</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>เปิดการบันทึกข้อมูล</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>เส้นทางบันทึก:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>ไฟล์ CSV|*.csv|ไฟล์ JSON|*.json|ข้อความไม่มีโครงสร้าง|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>ช่วงเวลา (วินาที):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>รูปแบบ:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>สถิติ</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>ค่าเฉลี่ย</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>น้อยสุด</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>มากสุด</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>เลือกเซนเซอร์ที่จะบันทึกข้อมูล:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>เซนเซอร์ถูกข้ามหลังจากเกิดข้อผิดพลาดซ้ำๆ ลองอีกครั้ง</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>มีเซนเซอร์บางตัวถูกปิดใช้งาน</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>ไดรเวอร์เกิดข้อผิดพลาดอย่างต่อเนื่อง ดังนั้น HotCPU จึงหยุดอ่านฮาร์ดแวร์นั้น หากต้องการลองอีกครั้ง ให้คลิกขวาที่ไอคอน HotCPU</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>ติดตั้งไดรเวอร์ PawnIO (สำหรับอุณหภูมิ CPU)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>กำลังดาวน์โหลดไดรเวอร์ PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>กำลังติดตั้งไดรเวอร์ PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>ทดสอบประสิทธิภาพ CPU...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>ตั้งค่า...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>ออกจากระบบ</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>ไม่พบเซนเซอร์ CPU</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU ไม่สามารถอ่านอุณหภูมิ CPU ของคุณได้ ติดตั้งไดรเวอร์ PawnIO แบบฟรีเพื่อเปิดใช้งานการอ่านสำหรับ Ryzen/Intel
+คลิกขวาที่ไอคอนในถาดระบบเพื่อติดตั้ง</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU กำลังทำงานอยู่แล้ว
+ตรวจสอบในถาดระบบของคุณ</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>เริ่มต้นใหม่ในฐานะผู้ดูแลระบบ (สำหรับอุณหภูมิ CPU)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  จำเป็นต้องมีสิทธิ์ผู้ดูแลระบบ</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO จำกัดการเข้าถึงสำหรับผู้ดูแลระบบ (คลิกขวาที่ถาด → เริ่มต้นใหม่ในฐานะผู้ดูแลระบบ)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  ไม่พบข้อมูลอุณหภูมิ CPU</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>ติดตั้ง PawnIO เพื่อเปิดใช้งานเซนเซอร์ Ryzen / Intel (คลิกขวาที่ถาด → ติดตั้ง PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>ตัวidgets</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>ตัวidgets บนเดสก์ท็อป</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>ตัวidget CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>ตัวidget GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>ตัวidget RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>ตัวidget เครือข่าย</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>ตัวidget ค่าใช้จ่ายเซสชัน</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>ค่าใช้จ่ายเซสชัน</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>ฟอนต์ข้อความแถบแจ้งเตือน</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>ขีดจำกัดอุณหภูมิ</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>ร้อน</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>ร้อนจัด</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>วิกฤต</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>เลือกสไตล์วิดเจ็ต (คลิกเพื่อดูตัวอย่างแบบเรียลไทม์):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>ความโปร่งใส:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>ขนาด:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>รีเซ็ตตำแหน่ง</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>อยู่ด้านบนเสมอ</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>ล็อกตำแหน่ง</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>ล็อกตำแหน่งวิดเจ็ต</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>แอนิเมชันเกจและแถบที่นุ่มนวล</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>ซ่อนอัตโนมัติในแอป/เกมแบบเต็มหน้าจอ</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>ตั้งค่าต้นทุนเซสชัน</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>อัตรา / กิโลวัตต์-ชั่วโมง:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>สกุลเงิน:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>ค่าใช้จ่ายเพิ่มเติม (วัตต์):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>ประสิทธิภาพ PSU:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>จอภาพ:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>อัปเดตใหม่</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>ไม่พบจอภาพ</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 วัตต์สำหรับจอ LED ขนาด 27 นิ้ว, 40-60 วัตต์สำหรับจอขนาดใหญ่/HDR</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>โหมดธีม</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>สไตล์วิดเจ็ต</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>ซ่อนวิดเจ็ต</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>รีเซ็ตเซสชัน</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>รีเซ็ตการใช้งานเครือข่ายในเซสชัน</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>การ์ด Bento</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>เกจแบบวงกลม</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>ฐานข้อมูลคู่</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>เมทริกซ์วงแหวน</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>เข็มอนาล็อก</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>การ์ดฮิสโตแกรม</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>แถบซ้อนกัน</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>จุดเรโทร</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>สไตล์บรรณาธิการสวิส</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>HUD ไซไฟ</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>เทอร์มินัล</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>แถวแบนกว้าง</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>เสาแนวตั้ง</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>แถบกะทัดรัด</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>HUD ขั้นต่ำ</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>อุณหภูมิ</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>โหลด</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>ความถี่</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>กำลังไฟฟ้า</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>โหลด</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>ความเร็วนาฬิกา</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>กำลังไฟฟ้า</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>อุณหภูมิ</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>การใช้งาน</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>ความเร็วนาฬิกา</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>กำลังไฟฟ้าแพ็กเกจ</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>โหลด GPU</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>กิจกรรม</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>โหลด {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>ข้อมูลการติดตาม {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>มิเตอร์อนาล็อก {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>แบบเรียลไทม์</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>กำลังโหลด...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>ค่าใช้จ่าย</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>กำแพง</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>พลังงาน</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>อัตรา</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>การดึงกำลังจาก PSU ประมาณ {0}%</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>เซนเซอร์ PSU โดยตรง</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/ชม.</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/วัน</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>กำลังไฟฟ้าระบบ</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>ระบบ</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>จอแสดงผล</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>แนวโน้มการใช้พลังงาน</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>สูงสุด {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>กำลังใช้งาน</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>ว่าง</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>ทั้งหมด</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>หน่วยความจำ</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>กำลังอ่าน...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>มีอยู่</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>แนวโน้มหน่วยความจำ</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>เครือข่าย</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>ลง</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>ขึ้น</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>การใช้งาน</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>ดาวน์โหลด</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>อัปโหลด</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>การใช้งาน {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>แนวโน้มการรับส่งข้อมูล</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows กำลังบล็อกไม่ให้ HotCPU เริ่มต้นอัตโนมัติ
+
+เปิด Task Manager → แอปเริ่มต้น แล้วเปิดใช้งาน HotCPU หรือเปิดใน Settings → แอป → เริ่มต้น</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>นโยบายขององค์กรของคุณป้องกันไม่ให้แอปเริ่มต้นพร้อม Windows
+
+ติดต่อผู้ดูแลระบบ IT เพื่อเปิดใช้งาน</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>ไม่สามารถเปิด 'เริ่มต้นพร้อม Windows' ได้ โปรดลองอีกครั้งหรือตั้งค่าเองจาก Windows Settings → แอป → เริ่มต้น</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU เริ่มต้นไม่สำเร็จ รายละเอียดถูกบันทึกในไฟล์ log ที่ {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>พบรายการไดรเวอร์ PawnIO ในเครื่องนี้ แต่บริการไดรเวอร์ไม่ได้ทำงาน (หยุดทำงานหรือติดตั้งไม่สมบูรณ์)</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO ติดตั้งแล้ว แต่ Windows ต้องการรีสตาร์ทเพื่อเสร็จสิ้นการเปิดใช้งานไดรเวอร์
+
+อุณหภูมิ CPU จะปรากฏอัตโนมัติหลังคุณรีสตาร์ท Windows</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>ตัวติดตั้ง PawnIO ที่ดาวน์โหลดมาตรวจสอบไม่ผ่านและถูกปฏิเสธ</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>ดาวน์โหลดตัวติดตั้ง PawnIO ไม่สำเร็จ</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>ตัวติดตั้ง PawnIO รายงานข้อผิดพลาด</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>เหตุผล: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>รหัสออก: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>ไม่มีรหัสออกที่รายงาน</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>คุณสามารถลองอีกครั้งหรือติดตั้งเองจากหน้าเว็บหลัก</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>ขนาดไฟล์ดาวน์โหลดใหญ่กว่าที่คาด</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>การเผยแพร่ไม่ได้ประกาศค่า SHA-256</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>ขนาดไฟล์ไม่ตรงกัน</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>ตัวติดตั้งไม่ได้ลงนามอย่างถูกต้อง</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>ตัวติดตั้งเสร็จสิ้นแล้ว แต่ PawnIO ยังตรวจไม่พบ</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>เปรียบเทียบประสิทธิภาพ CPU</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>กำลังตรวจสอบเครื่องยนต์…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>การทดสอบหลายคอร์ 3D เรย์เทรซ 30 วินาที · 1 คะแนน = 1 Apollo Computer</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>รันทดสอบประสิทธิภาพ</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>เผยแพร่คะแนน</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>ตารางอันดับ</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>คัดลอก</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>คัดลอกแล้ว!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>การคัดลอกจากไม่สำเร็จ โปรดลองอีกครั้ง</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>โฟลเดอร์</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>ล้างค่า</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>การแบ่งปันจะส่งคะแนนของคุณไปยัง {0} โดยใช้ฮาร์ดแวร์ ID แบบไม่ระบุตัวตน</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>ผลลัพธ์ล่าสุดของคุณมาจากแบบทดสอบประสิทธิภาพรุ่นเก่าที่ไม่มีการจัดอันดับแล้ว รันทดสอบประสิทธิภาพอีกครั้งเพื่อเผยแพร่</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>รายการล่าสุด</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>โปรไฟล์อันดับสูงสุด</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>ชื่อแสดง (จะถามอัตโนมัติเมื่ออัปโหลดครั้งแรกหากเว้นว่างไว้)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>เช่น {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>เปิดการทดสอบประสิทธิภาพ</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>หน้าต่างการทดสอบประสิทธิภาพเปิดอยู่ ผลลัพธ์แต่ละรายการจะปรากฏทันทีที่การแข่งขันเสร็จสิ้น</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>เครื่องมือพร้อมใช้งาน</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>ขาดเครื่องมือ</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>สร้าง hotcpu-benchmark.exe ในโฟลเดอร์การทดสอบ ({0})</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>กำลังเผยแพร่…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>ตรวจสอบการลงทะเบียนเครื่องบน {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>อัปเดตคะแนนสำหรับ {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>ยกเลิกการเผยแพร่</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>กำลังอัปโหลดคะแนนไปยัง {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>อัปเดตเป็น {0} · อันดับ #{1} · ดีที่สุด {2} · ล่าสุด {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>เผยแพร่เป็น {0} · อันดับ #{1} · ดีที่สุด {2} · ล่าสุด {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>อัปโหลดล้มเหลว: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>กำลังเผยแพร่ครั้งแรกจากเครื่องนี้!
+กรอกชื่อผู้ใช้เพื่อปรากฏบน {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>เผยแพร่</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>ชื่อผู้ใช้</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>เผยแพร่รายละเอียดฮาร์ดแวร์ของฉันด้วย</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>เมนบอร์ด</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>การ์ดจอ</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>จอภาพ</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>เมาส์</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>คีย์บอร์ด</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>ส่งเฉพาะชื่อรุ่น ขนาด และโหมดหน้าจอเท่านั้น ไม่ส่งหมายเลขซีเรียล ใครๆ ก็เห็นได้บนอันดับสูงสุด</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>ส่งเสมอ: ชื่อผู้ใช้ ผลการทดสอบประสิทธิภาพ โปรเซสเซอร์ ขนาดหน่วยความจำ อุณหภูมิสูงสุดและกำลังไฟฟ้า เวอร์ชันแอป และ ID แบบไม่ระบุตัวตน</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>ยังไม่มีผลการทดสอบประสิทธิภาพ</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>คลิก "เริ่มการทดสอบประสิทธิภาพ" เพื่อเริ่มการแข่งขันโปรเซสเซอร์หลายเธรด 30 วินาที
+HotCPU จะบันทึกคะแนนของคุณ อุณหภูมิสูงสุด และกำลังไฟฟ้าของ CPU อัตโนมัติ</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>กำลังไฟ Apollo ที่ดีที่สุด</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>ล่าสุด: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>สูงสุด {0} (เฉลี่ย {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>ตัวอย่าง {0}</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>ประวัติการทดสอบจะปรากฏที่นี่หลังจากการทดสอบครั้งแรกของคุณ</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon Computers</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>เกี่ยวกับ {0} Apollo Moon Computers (AGC ปี 1969) ด้านกำลังประมวลผล</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>อุปกรณ์ขนาดกะทัดรัด</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>โน้ตบุ๊กทั่วไป</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>เครื่องเดสก์ท็อปมาตรฐาน</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>เครื่องเดสก์ท็อประดับสูง</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>เครื่องทำงานระดับสถานีงาน</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>หลายคอร์สุดขั้ว</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>ระยะเวลา</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>ตัวอย่าง</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>กำลัง CPU</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>เสร็จสิ้น</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>ไม่พบการทดสอบมาตรฐาน</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>ไม่พบโปรแกรมทดสอบมาตรฐาน HotCPU</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>เริ่มการทดสอบมาตรฐานไม่ได้:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>การแข่งขัน</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>เสร็จสมบูรณ์</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>พร้อมใช้งาน</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>กำลังทดสอบหลายคอร์ ({0} วินาที) บน {1} ไทด์…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>เสร็จสิ้น · {0} · บันทึกแล้ว</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>เสร็จสิ้น · {0} · บันทึกไม่ได้: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>กรอกชื่อผู้ใช้เพื่ออัปโหลดผลลัพธ์นี้</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>กำลังอัปโหลดผลการทดสอบมาตรฐาน…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>เผยแพร่เมื่อ {0} · อันดับ #{1} · ดีที่สุด {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>อัปเดตเมื่อ {0} · อันดับ #{1} · ดีที่สุด {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>อัปโหลดสำเร็จแล้ว</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>ชื่อผู้ใช้</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>กรอกชื่อผู้ใช้ของคุณ</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>ต้องระบุชื่อผู้ใช้เพื่ออัปโหลดผลลัพธ์</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>กำลังอัปโหลด…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>อัปโหลด (ไม่ได้กำหนดค่า)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>อัปโหลดผลลัพธ์</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>การแสดงตัวอย่างการติดตามรังสี 3D</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>กด {0} ด้านล่างเพื่อเริ่มทดสอบ CPU นาน {1} วินาที</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>รันอีกครั้ง</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>เริ่มการแข่งขัน</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>กำลัง Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>รายละเอียดการทำงาน</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>คอร์</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>อัตรา</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M/วินาที (รวม {1}M)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>เรย์เทรซ 3D (หลายคอร์)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>ความคืบหน้า</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>เวลา</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>เหลือ {0} วินาที</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>รังสีที่ติดตามแล้ว</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>พร้อมทดสอบมาตรฐาน</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>ทดสอบทุกคอร์ด้วยเรย์เทรซ 3D นาน {0} วินาที เทียบคะแนนกับ Apollo AGC (1969)</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>โปรเซสเซอร์</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>จำนวนเธรด</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>ระดับอ้างอิง</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>CPU สำหรับเดสก์ท็อปสมัยใหม่</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>เครื่องทำงานหลายคอร์ประสิทธิภาพสูง</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M รังสี/วินาที</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>ผู้นำอันดับ 1 ใหม่!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>จบในแถวบนสุด!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>คะแนนได้รับการอัปเดตแล้ว!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>คะแนนถูกเผยแพร่แล้ว!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>อันดับ #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>ดีที่สุด {0} · ล่าสุด {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>เปรียบเทียบของคุณพร้อมใช้งานบน {0} แล้ว</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>ดูตารางคะแนน</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>พลังเทียบเท่าคอมพิวเตอร์ Apollo (1969) {0} เครื่อง</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>การทดสอบครั้งนี้ไม่มีงานที่เสร็จสมบูรณ์และวัดผลได้</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>อัปโหลดครั้งแรก โปรดใส่ชื่อผู้ใช้</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ส่งกลับ HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>อุณหภูมิ</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>หน่วยอุณหภูมิ:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>จำกัด CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>จำกัด GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>แจ้งเตือนอุณหภูมิสูง</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>แจ้งเตือนเมื่อ CPU หรือ GPU ทำงานที่ขีดจำกัดวิกฤต</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>วินาทีที่ทำงานที่ขีดจำกัดวิกฤต:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>เปิดเสียงแจ้งเตือนด้วย</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>ส่งการทดสอบแจ้งเตือน</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>อุณหภูมิสูง: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} ทำงานที่ขีดจำกัดวิกฤต ตรวจสอบระบบระบายความร้อนหรือปิดโปรแกรมที่ใช้ทรัพยากรสูง</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>ให้คลิกผ่านวิดเจ็ต</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>วิดเจ็ตจะเพิกเฉยต่อเมาส์ เปิด/ปิดได้ที่นี้ หรือในเมนูไอคอนถาดงาน ภายใต้ Desktop Widgets</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>ซ่อนวิดเจ็ตทั้งหมด</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>แสดงวิดเจ็ตทั้งหมด</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>ลัดสำหรับซ่อนหรือแสดงวิดเจ็ตทั้งหมด:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>คลิกที่กล่องแล้วกดคีย์ลัด</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>ล้างค่า</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>โปรแกรมอื่นมักใช้คีย์ลัดนี้ เลือก Ctrl+Alt หรือ Alt+Shift พร้อมตัวอักษร/ตัวเลข หรือ Ctrl/Alt พร้อมปุ่มฟังก์ชัน</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} พิมพ์อักขระบนแป้นพิมพ์ของคุณ เลือกคีย์ลัดอื่น</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} ถูกใช้งานโดยโปรแกรมอื่นแล้ว เลือกคีย์ลัดอื่นในการตั้งค่า</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>วิดเจ็ตไดสก์</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>ดิสก์</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>แสดงดิสก์</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>อัตโนมัติ (ดิสก์ของ Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>ดิสก์นี้ไม่รายงานอุณหภูมิ</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>ความเร็ว</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>อ่าน</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>เขียน</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>ตั้งค่าสำรอง</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>บันทึกเป็นไฟล์...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>โหลดจากไฟล์...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>จะแทนที่การตั้งค่าของคุณด้วยในไฟล์นี้หรือไม่? ตัวเลือกเซนเซอร์ ตำแหน่งวิดเจ็ต การบันทึก และการทำงานตอนเริ่มต้นจะคงเหมือนเดิมบนพีซีนี้</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>ไม่ใช่ไฟล์ตั้งค่า HotCPU หรือเสียหาย ไม่มีการเปลี่ยนแปลงใดๆ</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>บันทึกไฟล์ไม่ได้</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>ตั้งค่า HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>ตั้งค่าอุณหภูมิ CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU ต้องการไดรเวอร์ PawnIO ที่ติดตั้งแล้วเพื่ออ่านอุณหภูมิ CPU PawnIO สร้างโดยนักพัฒนาอื่น หากไม่มี HotCPU จะแสดง "--" สำหรับ CPU และส่วนอื่นๆ ทำงานได้ตามปกติ</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU ดาวน์โหลด PawnIO จาก github.com/namazso/PawnIO.Setup ตรวจสอบความถูกต้องของไฟล์และติดตั้ง</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows ขอการอนุมัติของคุณและ HotCPU เปิดใหม่ในฐานะผู้ดูแลระบบ เฉพาะผู้ดูแลระบบจึงใช้ PawnIO ได้ ดังนั้น Windows จะขออีกครั้งเมื่อเปิด HotCPU ในภายหลัง</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>ติดตั้ง</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>ไม่ตอนนี้</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>ไดรเวอร์ PawnIO ติดตั้งแล้ว แต่เฉพาะผู้ดูแลระบบจึงใช้ได้ เปิด HotCPU ใหม่ในฐานะผู้ดูแลระบบเพื่อดูอุณหภูมิ CPU</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>เปิดใหม่ในฐานะผู้ดูแลระบบ</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>บัญชี Windows ของคุณไม่ใช่ผู้ดูแลระบบ หากกรอกรหัสผ่านของผู้ดูแลระบบ HotCPU จะทำงานภายใต้บัญชีนั้นและใช้การตั้งค่าของบัญชีนั้น</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>รอการอนุมัติจาก Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>กำลังอ่านอุณหภูมิ CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>อุณหภูมิ CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>ติดตั้งเสร็จสิ้นแล้ว</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>คุณไม่ได้อนุมัติใน Windows ดังนั้นจึงไม่มีการเปลี่ยนแปลงใดๆ</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU เปิดใหม่ในฐานะผู้ดูแลระบบไม่ได้</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>ไดรเวอร์ PawnIO ติดตั้งแล้ว แต่ HotCPU ยังอ่านอุณหภูมิ CPU ของคุณไม่ได้</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>ลองอีกครั้ง</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>เปิดหน้าดาวน์โหลด PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>คลิกเพื่อตั้งค่าอุณหภูมิ CPU</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>มีอัปเดต HotCPU ใหม่</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>มีเวอร์ชันใหม่กว่าของ HotCPU ใน Microsoft Store คุณมีเวอร์ชัน {0}</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>อัปเดต</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>ตรวจสอบการอัปเดตวันละครั้ง</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>ตรวจสอบตอนนี้</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>กำลังตรวจสอบ...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>ไม่มีเวอร์ชันใหม่ในขณะนี้ คุณมีเวอร์ชัน {0}</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>ไม่สามารถติดต่อ Microsoft Store ได้</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>เปิดหน้า Store</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU พบปัญหา</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>ต้องการให้ HotCPU ส่งรายงานข้อผิดพลาดเช่นนี้ไปยังนักพัฒนาโดยอัตโนมัติในอนาคตหรือไม่ รายงานจะประกอบด้วยข้อความข้อผิดพลาด ตำแหน่งที่เกิดในโปรแกรม และเวอร์ชันของ HotCPU กับ Windows โดยจะลบเส้นทางไฟล์และชื่อผู้ใช้ของคุณออกก่อน คุณสามารถเปลี่ยนการตั้งค่านี้ได้ตลอดเวลา</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>ส่งอัตโนมัติ</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>ไม่ส่ง</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>ส่งอะไรไปบ้าง</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>ส่งรายงานข้อผิดพลาดอัตโนมัติ</value>
+  </data>
+</root>

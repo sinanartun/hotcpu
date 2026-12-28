@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>HotCPU iestatījumi</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Vispārīgi</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Krāsas</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Sensori</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Sistēmas teknes ikona</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Reģistrēšana</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Saglabāt</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Atcelt</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Izvēlēties visu</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Atjaunošanas intervāls:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0,5 sekundes</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 sekunde</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 sekundes</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 sekundes</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Siltuma slieksnis (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Karstuma slieksnis (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Kritiskuma slieksnis (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Fonta izmērs:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Tēma:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Sakārtot pēc Windows tēmas</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Gaismains</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Tumšs</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Teksta krāsa (gaismainam režīmam):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Teksta krāsa (tumšam režīmam):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Mazs (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Vidējs (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Lielisks (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Sākt ar Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Rādīt temperatūru uz ikonas sistēmas joslā</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Valoda:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Sakārtot pēc Windows valodas</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Valodas izmaiņas stāsies spēkā pēc programmas pārrakstīšanas.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Vai vēlaties tagat pārrakstīt HotCPU?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Izmantot gradienta krāsas</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Atdzist krāsa:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Siltuma krāsa:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Karstuma krāsa:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Kritiskuma krāsa:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Izvēlēties sensorus, ko rādīt piezīmē:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Izvēlieties sensorus, ko rādīt sistēmas tray:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Vismaz vienam sensoram jāpaliek izvēlētam.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Ieslēgt žurnālošanu</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Žurnāla ceļš:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV faili|*.csv|JSON faili|*.json|Nestruktūrēts teksts|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Intervāls (sekundes):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Formāts:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Statistika</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Vidējais</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Minimālais</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Maksimālais</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Izvēlieties sensorus, ko žurnālēt:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Sensori izlaisti pēc atkārtotiem crashiem. Mēģināt vēlreiz</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Daži sensori ir izslēgti</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Draiveris atkārtoti avarēja, tāpēc HotCPU pārtrauca lasīt šo ierīci. Lai mēģinātu vēlreiz, noklikšķiniet ar labo peles pogu uz HotCPU ikonas.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Instalēt PawnIO draiveri (CPU temperatūrai)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Notiek PawnIO draivera lejupielāde...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Notiek PawnIO draivera instalēšana...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU benchmarks...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Iestatījumi...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Iziet</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU sensors nav pieejams</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU nespēja izlasīt jūsu CPU temperatūru. Instalējiet bezmaksas PawnIO draiveri, lai iespējinātu Ryzen/Intel lasīšanu.
+Noklikšķiniet ar labo pogu uz tray ikonas, lai to instalētu.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU jau darbojas.
+Pārbaudiet sistēmas tray.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Pārstartēt kā Administratoram (CPU temperatūrai)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Nepieciešamas Administratora tiesības</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO ierobežo piekļuvi Administratoriem (noklikšķiniet uz tray ar labo pogu → Pārstartēt kā Administratoram)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU temperatūra nav pieejama</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Instalējiet PawnIO, lai iespējinātu Ryzen / Intel sensorus (noklikšķiniet uz tray ar labo pogu → Instalēt PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Widgeti</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Darbvirsmas widgeti</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU widgets</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU widgets</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM widgets</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Tīkla widgets</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Sesijas izmaksas widgets</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Sesijas izmaksas</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Fonta uzrādes rīkjoslā</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Temperatūras sliekšņi</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Vērts</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Karsts</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Kritisks</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Izvēlēties widgeta stilu (klikšķis, lai redzētu priekšskatījumu):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Caurspīdīgums:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Izmērs:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Atjaunot pozīcijas</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Vienmēr virs pārējiem</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Aizslēgt pozīciju</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Aizslēgt widgeta pozīciju</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Gludi mērījumu un joslas animācijas</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Automātiski slēpt pilnekrāna lietotnēs / spēlēs</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Sesijas izmaksas iestatījumi</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Cena / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Valūta:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Pārslodze (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Barošanas bloka efektivitāte:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Monitori:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Atjaunot</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Detektēti nav monitoru</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20–30 W 27" LED monitoram, 40–60 W lieliem/HDR displejiem.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Tēma</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Widgeta stils</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Slēpt widgetu</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Atjaunot sesiju</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Atjaunot sesijas saturu</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento karte</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Radiālais mērītājs</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Divkāršais kokpits</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Gredzena matrica</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Analogais rādītājs</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Histogrammas karte</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Kopsavilkuma joslas</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Retro punkts</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Šveices žurnālistika</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Futuristisks HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminālis</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Plašais baners</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Vertikāls stūris</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Kompakta josla</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Minimālais HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMPERATŪRA</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>APLAIDE</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREKVENCE</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>JĀMĒGA</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Aplaide</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Taktfrekvence</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Enerģija</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Temperatūra</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Izmantošana</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Taktfrekvence</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Paketes jauda</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU slodze</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Darbība</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>{0} slodze</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0} telemetrija</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0} analogais mērītājs</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Tiešraidē</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Lādējas...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Izcenojums</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Sienas</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Enerģija</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Ātrums</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Aptuvenā sienas jauda · {0}% barošanas bloks</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Tiešais barošanas bloka sensors</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/h</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/diena</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Sistēmas jauda</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Sistēma</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Ekrāns</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Jaudas tendence</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Augstākais {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Izmantots</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Brīvs</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Kopā</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Atmiņa</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Lasīšana...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Pieejams</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Atmiņas tendence</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Tīkls</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Lejup</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Augšup</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Sesija</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Lejupielāde</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Augšupielāde</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Sesija {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Trafika tendence</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows bloķē HotCPU automātisku startēšanu.
+
+Atveriet Uzdevumu pārvaldnieku → Starta programmas un ieslēdziet HotCPU, vai ieslēdziet to iestatījumos: Iestatījumi → Programmas → Starta programmas.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Jūsu organizācijas politika neļauj programmām startēt kopā ar Windows.
+
+Sazinieties ar IT administratoru, lai to iespējotu.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Neizdevās ieslēgt „Startēt kopā ar Windows". Mēģiniet vēlreiz vai iestatiet manuāli no Windows iestatījumiem: Programmas → Starta programmas.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU neizdevās startēt. Sīkums tika uzglabāts žurnālā {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>Šajā datorā atrasts PawnIO draivera ieraksts, bet draivera pakalpojums nav darbībā (apstājies vai nepilnīga instalācija).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO tika instalēts, taču Windows prasa restartu, lai pabeigtu draivera aktivizēšanu.
+
+CPU temperatūras parādīsies automātiski pēc Windows restartēšanas.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Lejupielādētā PawnIO instalētāja verifikācija neizdevās un tā tika noraidīta.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Neizdevās lejupielādēt PawnIO instalētāju.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PawnIO instalētājs ziņoja par kļūdu.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Iemesls: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Izslēgšanas kods: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Neziņots izslēgšanas kods</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Varat mēģināt vēlreiz vai instalēt manuāli no oficiālās lapas.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Lejupielādētais datums ir lielāks par paredzamo</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Izlaišana nepublicēja SHA-256 summu</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Datuma izmēra neatbilstība</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Instalētājs nav pareizi parakstīts</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Instalētājs pabeidza, taču PawnIO joprojām netiek konstatēts</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU Benchmark</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Pārbauda dzinēju…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30 sekunžu daudz kodu 3D staru pēdas · 1 punkts = 1 Apollo Computer.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Palaist Benchmark</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Publicēt rezultātu</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Līderu tabula</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopēt</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Nokopēts!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Kopēšana neizdevās. Mēģiniet vēlreiz.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Mapte</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Notīrīt</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Dalīšanās publicēs jūsu rezultātu {0}, izmantojot anonīmu aparatūras ID.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Jūsu jaunākais rezultāts ir no vecāka benchmarka, kas vairs netiek vērtēts. Palaiciet benchmarku vēlreiz, lai to publicētu.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Nesenākie rezultāti</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Līderu tabulas profils</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Parādītais nosaukums (automātiski pieprasīts pirmajā augšupielādē, ja laukums ir tukšs)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>piem. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Benchmarka atvēršana</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Benchmarka logā ir atvērts. Katrs rezultāts parādās šeit tiklīdz pabeigta sacensība.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Dzinējs gatavs</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Trūkst dzinēja</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Izveidojiet failu hotcpu-benchmark.exe benchmarka mapē ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Publicēšana…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Pārbauda mašīnas reģistrāciju uz {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Atjauno rezultātu {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Publicēšana atcelta.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Augšupielādē rezultātu uz {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Atjaunots kā {0} · Rangā #{1} · Labākais {2} · Pēdējais {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Publicēts kā {0} · Rangā #{1} · Labākais {2} · Pēdējais {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Augšupielāde neizdevās: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Pirmo reizi publicējam no šī datora!
+Ievadiet lietotājvārdu, lai parādītos uz {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Publicēt</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Lietotājvārds</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Arī publicēt manu ierīces detaļas</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Dēlplāte</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Grafiskā karte</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Monitoris</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Pele</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Klaviatūra</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Nosūtīti tikai modeļu nosaukumi, izmēri un ekrāna režīmi, nekad sērijas numuri. Tos var redzēt visi līderu tabulā.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Vienmēr nosūtīts: lietotājvārds, benchmarka rezultāts, procesors, atmiņas tilpums, maksimālā temperatūra un jauda, programmas versija un anonīms ID.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Benchmarka rezultāts vēl nav</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Noklikšķiniet uz "Izveidot benchmarku", lai sāktu 30 sekunžu daudzgriezu CPU sacensību.
+HotCPU automātiski ierakstīs jūsu rezultātu, maksimālo temperatūru un CPU jaudu.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Labākais Apollo jaudas rādītājs</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Pēdējais: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Maksimums {0} (vidēji {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} paraugi</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Benchmarka vēsture parādīsies šeit pēc pirmā benchmarka.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon datoru kompānija</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Par {0} Apollo Moon Computers (1969 AGC) aprēķinājuma jaudas.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Kompakta ierīce</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Ikdienas dators</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Galvenais darba stends</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Augstklases darba stends</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Darba stacija</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Ekstrēma daudzkodolu jauda</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Laiks</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Paraugi</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU jauda</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Pabeigts</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Neatrodams benchmarks</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Netika atrasts HotCPU benchmarka programma</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Neizdevās uzsākt benchmarku:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Sacensības</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Pabeigts</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Gatavs</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Notiek daudzkodolu benchmarka izpilde ({0}s) {1} kodolus…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Pabeigts · {0} · saglabāts</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Pabeigts · {0} · neizdevās saglabāt: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Ievadiet lietotājvārdu rezultāta augšupielādei.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Augšupielādē…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Publicēts {0} · Rangā #{1} · Labākais {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Atjaunots {0} · Rangā #{1} · Labākais {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Augšupielāde veiksmīga.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Lietotājvārds</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Ievadiet savu lietotājvārdu</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Lai augšupielādētu rezultātu, ir jāievada lietotājvārds.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Augšupielāde…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Augšupielāde (nokonfigurēta)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Augšupielādēt rezultātu</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D staru pavadzīmes demonstrācija</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Nospiediet {0} zemāk, lai sāktu {1}-sekunžu CPU benchmarku</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Izpildīt vēlreiz</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Sākt sacensības</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Apollo jauda</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Detālas informācijas par izpildi</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Kodoli</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Pārstrādes ātrums</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M paraugi/s ({1}M kopā)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D staru pavadzīme (daudzkodolu)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Gaita</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Pagājušais laiks</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>Atlikuši {0}s</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Pavadīti stari</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Gatavs benchmarkam</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Izpilda {0}-sekunžu 3D staru pēkļošanu uz katru CPU kodolu un novērtē jūsu CPU Apollo Moon Computers (1969 AGC) programmā.</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Procesors</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Kodoli</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Atskaites mērogs</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Mūsdienu darba stacijas processors</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Ekstremāli daudzkodolu darba stacija</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M staru/s</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Jauns #1 līderis!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Podija finišs!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Rezultāts atjaunināts!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Rezultāts publicēts!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Rangā #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Labākais {0} · Pēdējais {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Jūsu benchmarks tagad pieejams vietnē {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Skatīt līderu tabulu</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Aizvērt</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Jūsu datoram ir aptuveni {0} Apollo Moon Computers (1969 gada Apollo vadības datori) kopā strādājoša jauda.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Šajā izpildījumā netika veikta mērāma darba apjoma pabeigšana.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Pirmais augšupielāde no šī PC. Lūdzu, ievadiet lietotājvārdu iepriekš.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Serveris atgriezis HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Temperatūra</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Temperatūras vienība:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU ierobežojumi</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU ierobežojumi</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Temperatūras brīdinājums</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Man paziņot, ja CPU vai GPU paliek kritiskā līmenī</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Sekundes pie kritiskā ierobežojuma:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Arī atskaņot skaņu</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Nosūtīt testa brīdinājumu</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Augsta temperatūra: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} paliek pie sava kritiskā ierobežojuma. Pārbaudiet dzesēšanu vai aizveriet prasīgus programmatūras produktus.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Lai klikšķi izietu cauri widgetiem</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Widgeti ignorēs peles kursoru. Ieslēdziet šo opciju šeit vai ierīces ikonas izvēlnē zem "Darbvirsmas widgetiem".</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Slēpt visus widgetus</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Rādīt visus widgetus</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Īss ceļš, lai slēptu vai rādītu visus widgetus:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Noklikšķiniet uz laukuma un nospiediet taustiņu kombināciju.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Notīrīt</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Citi programmatūras produkti bieži izmanto šo kombināciju. Izvēlieties Ctrl+Alt vai Alt+Shift ar burtu vai ciparu, vai Ctrl vai Alt ar funkcijas taustiņu.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} ievada rakstzīmi jūsu tastatūrā. Izvēlieties citu kombināciju.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} jau tiek izmantots citam programmatūras produktam. Izvēlieties citu kombināciju Iestatījumos.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Diska widgets</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disks</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Parādīt disku</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automātiski (Windows disks)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Šis disks neredzējas temperatūru.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Ātrums</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Lasīšana</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Rakstīšana</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Iestatījumu rezervkopijs</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Saglabāt failā...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Ielādēt no faila...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Aizvietot iestatījumus ar tiem no šī faila? Sensoru izvēle, widget pozīcijas, žurnālošana un startēšana paliek nemainītas uz šī PC.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Tas nav HotCPU iestatījumu fails vai tas ir bojāts. Nekas netika mainīts.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Fails nevarēja tikt saglabāts.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU iestatījumi</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Iestatīt CPU temperatūru</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU nepieciešams bezmaksas PawnIO draiveris, lai izlasītu jūsu CPU temperatūru. PawnIO ir izstrādājis cits attīstītājs. Bez tā HotCPU par CPU rāda "--", un viss pārējais turpina darboties.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU lejupielādē PawnIO no github.com/namazso/PawnIO.Setup, pārbauda faila autentiskumu un to instalē.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows lūdz jūsu apstiprinājumu, un HotCPU atveras kā administrators. Tikai administratori var izmantot PawnIO, tāpēc Windows arī prasīs apstiprinājumu, kad vēlāk atvērsiet HotCPU.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Instalēt</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Tagad ne</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO draiveris ir instalēts, taču to var izmantot tikai administratori. Atveriet HotCPU kā administrators, lai redzētu jūsu CPU temperatūru.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Atvērt kā administrators</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Jūsu Windows konts nav administrators. Ja ievadīsiet administratora paroli, HotCPU darbosies zem tā konta un izmantos šī konta iestatījumus.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Gaidām jūsu apstiprinājumu Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Lasu CPU temperatūru...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU temperatūra: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Iestatīšana pabeigta.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Jūs neesat snieguši apstiprinājumu Windows, tāpēc nekas netika mainīts.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU nevarēja atvērties kā administrators.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO draiveris ir instalēts, taču HotCPU joprojām nevar izlasīt jūsu CPU temperatūru.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Mēģināt vēlreiz</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Aizvērt</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Atvērt PawnIO lejupielādes lapu</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Noklikšķiniet, lai iestatītu CPU temperatūru</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Pieejams HotCPU atjauninājums</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store ir jaunāka HotCPU versija. Jums ir versija {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Atjaunot</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Pārbaudīt atjauninājumus reizi dienā</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Pārbaudīt tagad</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Pārbauda...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Pašlaik nav jaunas versijas. Jums ir versija {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Nevar tikt pie Microsoft Store.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Atvērt veikala lapu</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU ir radījis problēmu</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Vai no šī brīža HotCPU automātiski nosūtīs kļūdas ziņojumus tā izstrādātājam? Ziņojumā ietverts kļūdas teksts, vieta programmā un versijas HotCPU un Windows. Pirmkārt tiek noņemti failu ceļi un lietotāja vārds. Tas var tikt mainīts jebkurā laikā Iestatījumos.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Nosūtīt automātiski</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Nesūtīt</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Kas tiek nosūtīts?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Automātiski nosūtīt kļūdas ziņojumus</value>
+  </data>
+</root>

@@ -1,11 +1,11 @@
-# HotCPU 1.16.1 (paket 1.16.1.0) – Microsoft Store gönderimi
+# HotCPU 1.16.2 (paket 1.16.2.0) – Microsoft Store gönderimi
 
-Yükleme dosyası: `rust\target\package\HotCPU_1.16.1.0_x64.msixupload` (yaklaşık 12 MB)
+Yükleme dosyası: `rust\target\package\HotCPU_1.16.2.0_x64.msixupload` (yaklaşık 12 MB)
 Yeniden derlemek için: `rust\package.ps1` (benchmark'ı da derler; Rust ve Windows SDK kurulu olmalıdır)
-Uygulama sürümü 1.16.1, paket sürümü 1.16.1.0. Paket sürümü `rust/app/Cargo.toml` dosyasından gelir. Yeni sürümlerde hem uygulamanın hem benchmark’ın Cargo.toml ve Cargo.lock dosyalarını güncelleyin. Sensör kodu değişirse `rust/package.ps1` içindeki kaynak bağlantısını da o kodu içeren herkese açık GitHub commit’ine güncelleyin.
+Uygulama sürümü 1.16.2, paket sürümü 1.16.2.0. Paket sürümü `rust/app/Cargo.toml` dosyasından gelir. Yeni sürümlerde hem uygulamanın hem benchmark’ın Cargo.toml ve Cargo.lock dosyalarını güncelleyin. Sensör kodu değişirse `rust/package.ps1` içindeki kaynak bağlantısını da o kodu içeren herkese açık GitHub commit’ine güncelleyin.
 
 Paket kimliği, Partner Center'da zaten ayrılmış olan uygulamayla eşleşiyor:
-`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.16.1.0`.
+`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.16.2.0`.
 Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına gerek yoktur.
 
 ---
@@ -14,8 +14,8 @@ Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına g
 
 1. https://partner.microsoft.com/dashboard/apps-and-games/overview adresine girin ve **hotcpu** uygulamasını açın.
 2. **Start update** (Güncellemeyi başlat) ile yeni bir gönderim açın.
-3. **Packages** bölümüne `HotCPU_1.16.1.0_x64.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
-4. **Store listings** bölümünde yalnızca sürüm notlarını güncelleyin. İki İngilizce kayıt için aşağıdaki metni, diğer 28 dil için `store/listings/store-listings.json` dosyasındaki releaseNotes alanını kullanın.
+3. **Packages** bölümüne `HotCPU_1.16.2.0_x64.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
+4. **Store listings** için açıklamaları, özellikleri ve sürüm notlarını güncelleyin. İki İngilizce kayıt için aşağıdaki metni, diğer 49 dil için `store/listings/store-listings.json` dosyasını kullanın. Görseller `store/screenshots-1.16.2`, fragmanlar `store/trailer/1.16.2` altında.
 5. **Properties** bölümünde **Privacy policy URL** alanının dolu olduğunu kontrol edin (aşağıya bakın; Win32 uygulamalarında zorunludur).
 6. **Submission options** > **Notes for certification** alanına aşağıdaki sertifikasyon notunu yapıştırın.
 7. **Submit to the Store** ile gönderin. Sertifikasyon genellikle 1 ila 3 iş günü sürer.
@@ -41,7 +41,7 @@ Features
 - Optional public leaderboard: a score is uploaded only when you choose to publish it, with or without your hardware details
 - Light and dark theme that follows Windows
 - Start with Windows (optional)
-- Available in 29 languages
+- Available in 50 languages
 
 HotCPU is written in Rust. It checks the Microsoft Store for updates once a day unless you turn off automatic checks. You can also check manually. HotCPU downloads the optional PawnIO driver only with your permission. You decide whether to publish a benchmark score and which optional hardware details to include.
 
@@ -57,13 +57,11 @@ Türkçe açıklama için `store/listings/store-listings.json` dosyasındaki `tr
 
 ## What's new in this version (English)
 
-- HotCPU now retries the startup animation if Windows returns an invalid handle.
-- If a widget cannot draw, it pauses animations and waits longer between retries to reduce load when memory is low.
+- HotCPU now supports 50 languages. Choose your language in Settings or use the Windows language.
 
 ## Bu sürümde yenilikler (Türkçe)
 
-- Windows geçersiz bir tanıtıcı döndürürse HotCPU açılış animasyonunu yeniden dener.
-- Bir widget çizilemezse animasyonu duraklatır ve yeniden denemeler arasındaki süreyi uzatır. Böylece bellek azaldığında sistem yükü azalır.
+- HotCPU artık 50 dili destekliyor. Ayarlar’dan dilinizi seçebilir veya Windows dilini kullanabilirsiniz.
 
 ---
 

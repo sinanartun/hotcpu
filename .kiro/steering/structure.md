@@ -10,7 +10,7 @@ HotCPU/
 │   ├── licenses/        # License texts that some libraries do not bring
 │   └── package.ps1      # Builds the Store package
 ├── benchmark/           # hotcpu-benchmark.exe (egui)
-├── Resources/           # Texts in 29 languages (.resx), built into both programs
+├── Resources/           # Texts in 50 languages (.resx), built into both programs
 ├── Images/              # App icons, store logos, screenshots
 ├── HotCPU.Package/      # Manifest and pictures of the package
 ├── leaderboard-worker/  # Leaderboard and error reports (Cloudflare Worker)

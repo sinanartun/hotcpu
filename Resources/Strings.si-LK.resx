@@ -1,0 +1,995 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>HotCPU සැකසුම්</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>සාමාන්‍ය</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>වර්ණ</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>සංවේදක</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>තැටි නිරූපකය</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>ලොග් කිරීම</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>කාර්යසාධන පරීක්ෂණය</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>සුරකින්න</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>අවලංගු කරන්න</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>සියල්ල තෝරා ගන්න</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>යාවත්කාලීන කිරීමේ ආරම්භක වේලාව:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0.5 තත්පර</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 තත්පර</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 තත්පර</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 තත්පර</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>සීතල මායිම (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>උණුසුම් මායිම (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>අභියෝගාත්මක මායිම (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>අකුරු ප්‍රමාණය:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>විෂය:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Windows විෂය සමඟ ගැලපෙන්න</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>ආලෝකය</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>අඳුරු</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>ලේඛන වර්ණය (ආලෝකය):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>ලේඛන වර්ණය (අඳුරු):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>කුඩා (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>මධ්‍යම (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>විශාල (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Windows සමඟ ආරම්භ කරන්න</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>තිරයේ අයිකනයේ උෂ්ණත්වය පෙන්වන්න</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>භාෂාව:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Windows භාෂාව සමඟ ගැලපෙන්න</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>යෙදුම නැවත ආරම්භ කිරීමෙන් පසු භාෂා වෙනස්කම් බලපායි.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>HotCPU දැන් නැවත ආරම්භ කරන්නේද?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>අනුක්‍රමික වර්ණ භාවිතා කරන්න</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>සීතල වර්ණය:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>උණුසුම් වර්ණය:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>උණුසුම් වර්ණය:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>අභියෝගාත්මක වර්ණය:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>පෙළපතේ දීප්තිමත් කිරීමට පෙන්වන සංඛ්‍යාත තෝරන්න:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>පද්ධති තැටියේ පෙන්වීමට සංඛ්‍යාත තෝරන්න:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>අවම වශයෙන් එක් සංඛ්‍යාතයක් තෝරාගත යුතුය.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>ලොග් කිරීම සක්‍රිය කරන්න</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>ලොග් මාර්ගය:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV ගොනු|*.csv|JSON ගොනු|*.json|විකට්ටු නොමැති පෙළ|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>අන්තරාලය (තත්පර):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>ආකෘතිය:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>සංඛ්‍යාන</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>සාමාන්‍ය</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>අවම</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>උපරිම</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>ලොග් කිරීමට සංඛ්‍යාත තෝරන්න:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>නැවත නැවත බිඳ වැටීම් පසු සංඛ්‍යාත අහමුවේ. නැවත උත්සාහ කරන්න</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>කිහිපයක් සංඛ්‍යාත විනාශ කර ඇත</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>එක් ධාවකයක් නැවත නැවත බිඳ වැටුණි, එබැවින් HotCPU ඒ හාඩ්වෙයාරය කියවීම නතස් කළේය. නැවත උත්සාහ කිරීම සඳහා HotCPU අයිකනය මත දකුණු බොත්තම එබන්න.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>PawnIO ධාවකය ස්ථාපනය කරන්න (CPU උෂ්ණත්වය සඳහා)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>PawnIO ධාවකය බාගත වෙමින් පවතී...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>PawnIO ධාවකය ස්ථාපනය කරමින් පවතී...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU පරීක්ෂණය...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>සැකසුම්...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>නික්මීම</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU සංඛ්‍යාතය අලෙවියේ නැත</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU ඔබේ CPU උෂ්ණත්වය කියවා ගත නොහැක. Ryzen/Intel කියවීම් සක්‍රිය කිරීමට නොමිලේ PawnIO ධාවකය ස්ථාපනය කරන්න.
+එය ස්ථාපනය කිරීම සඳහා තැටි අයිකනය මත දකුණු බොත්තම එබන්න.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU දැනටමත් ක්‍රියාත්මක වේ.
+ඔබේ පද්ධති තැටිය පරීක්ෂා කරන්න.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>පරිපාලකයෙකු ලෙස නැවත ආරම්භ කරන්න (CPU උෂ්ණත්වය සඳහා)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  පරිපාලක අයිතිවාසිකම් අවශ්‍ය වේ</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO පරිපාලකයින්ට පමණක් ප්‍රවේශය සීමා කරයි (තැටිය මත දකුණු බොත්තම → පරිපාලකයෙකු ලෙස නැවත ආරම්භ කරන්න)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU උෂ්ණත්වය අලෙවියේ නැත</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Ryzen / Intel සංඛ්‍යාත සක්‍රිය කිරීමට PawnIO ස්ථාපනය කරන්න (තැටිය මත දකුණු බොත්තම → PawnIO ස්ථාපනය කරන්න...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>විජට්‌ස්</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>වගුව විජට්‌ස්</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU විජට්</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU විජට්</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM විජට්</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>ජාලකරණ විජට්</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>සැසියේ පිරිවැය විජට්</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>සැසියේ පිරිවැය</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>ට්‍රේ අකුරු ප්‍රමාණය</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>උෂ්ණත්ව සීමාවන්</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>තාපජ</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>උණුසුම්</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>අභියෝගාත්මක</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>විඩ්ජට් ශෛලියක් තෝරන්න (ජීවිතය පෙරදසුන සඳහා ක්ලික් කරන්න):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>අපාරිස්‍ය:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>ප්‍රමාණය:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>ස්ථාන නැවත සකසන්න</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>සැමවිට ඉහළින් තබන්න</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>ස්ථානය අගුළු දමන්න</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>විඩ්ජට් ස්ථානය අගුළු දමන්න</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>මනමය මීටර් &amp; පොලිය ඇනිමේෂන්</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>පූර්ණ තිර යෙදුම් / ක්‍රීඩාවලදී ස්වයංක්‍රීයව අභිමුඛ නොකිරීම</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>සැසියේ වියදම් සැකසුම්</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>රේට් / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>මුදල් ඒකකය:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>අධිකරණ (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>PSU කාර්යක්ෂමතාව:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>මොනිටර්:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>නැවත පහසු කරන්න</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>මොනිටර් කිසිවක් හඳුනාගෙන නැත</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>27" LED මොනිටරයකට ~20-30 W, විශාල / HDR තිර සඳහා 40-60 W.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>ප්‍රතිමාව</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>විඩ්ජට් ශෛලිය</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>විඩ්ජට් අභිමුඛ නොකිරීම</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>සැසිය නැවත සකසන්න</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>සැසියේ තාපය නැවත සකසන්න</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>බෙන්ටෝ කාඩ්</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>රේඩියල් මීටර්</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>ද්විත්ව කොක්පිට්</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>රින්ග් මැට්‍රික්ස්</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>ඇනලොග් නිදහු</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>හිස්ටෝග්‍රෑම් කාඩ්</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>ස්ථූපික පොලිය</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>රීට්‍රෝ ඩොට්</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>ශ්වයිසර් එඩිටෝරියල්</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>විද්‍යාත්මක-අභ්‍යන්තර HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>තර්මිනල්</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>පළල බැනර්</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>සිරස් තීරය</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>කුඩා ටිප්</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>අවම HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>උෂ්ණත්වය</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>පොරවාදය</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>සංඛ්‍යාතය</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>බලශක්ති</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>පොරවාදය</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>ක්ලොක් වේගය</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>බලශක්ති</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>උෂ්ණත්වය</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>භාවිතය</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>ක්ලොක් වේගය</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>පැකේජ බලශක්ති</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU පොරවාදය</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>ක්‍රියාකාරීත්වය</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>{0} පොරවාදය</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0} දුරකථන දත්ත</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0} ඇනලෝග මිනුම්පටි</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>සජීවී</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>ලෝඩ් වෙමින්...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>වියදම</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>බිත්ති</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>ශක්තිය</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>අනුපාතය</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>ඇස්තමේන්තුගත බිත්ති ආකර්ෂණය · {0}% PSU</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>සෘජු PSU සංඥාදායකය</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/පැය</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/දිනය</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>බිත්ති බලශක්ති</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>පද්ධතිය</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>තිරය</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>බලශක්ති වටිනාකම්</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>උපරිම {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>භාවිතා වෙමින්</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>නොවැඩි</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>සම්පූර්ණ</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>මතකය</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>කියවමින්...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>ලබා ගත හැකි</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>මතක ප්‍රවණය</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>ජාලය</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>පහළට</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>ඉහළට</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>සැසිය</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>බාගත කිරීම</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>උඩුගත කිරීම</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>සැසිය {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>තොරතුරු ප්‍රවාහ ප්‍රවණය</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows හි HotCPU එක ස්වයංක්‍රීයව ආරම්භ කිරීම වළක්වයි.
+
+Task Manager → Startup apps වෙත ගොස් HotCPU එක සක්‍රිය කරන්න, හෝ Settings → Apps → Startup හි එය සක්‍රිය කරන්න.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>ඔබේ සංවිධානයේ ප්‍රතිපත්තිය නිසා Windows සමඟ යෙදුම් ආරම්භ කිරීම වළක්වා ඇත.
+
+එය සක්‍රිය කරන ලෙස ඔබේ IT පරිපාලකවරයාට සම්බන්ධ වන්න.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>'Start with Windows' සක්‍රිය කිරීමට නොහැකි විය. නැවත උත්සාහ කරන්න හෝ Windows Settings → Apps → Startup හි එය අත්මෙහෙයුම් මගින් සකසන්න.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU එක ආරම්භ කිරීමට අසමත් විය. විස්තර {0} හි ඇති ලොග් ගොනුවට ලියා තිබේ.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>මෙම පරිගණකයේ PawnIO නියාමක පිවිසුමක් සොයාගන්නා අතර, නියාමක සේවාය ක්‍රියාත්මක නොවේ (අත්හැර දමන ලද හෝ අසම්පූර්ණ ඉන්ස්ටෝල්).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO එක ඉන්ස්ටෝල් කර ඇතත්, Windows හි නියාමක සක්‍රිය කිරීම අවසන් කිරීමට නැවත ආරම්භ කිරීම අවශ්‍ය වේ.
+
+Windows එක නැවත ආරම්භ කළ පසු CPU උෂ්ණත්වයන් ස්වයංක්‍රීයව පෙනී යනු ඇත.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>බාගත කරන ලද PawnIO ඉන්ස්ටෝලරය තහවුරු කිරීමට අසමත් වූ අතර එය ප්‍රතික්ෂේප කරන ලදී.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>PawnIO ඉන්ස්ටෝලරය බාගත කිරීමට නොහැකි විය.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PawnIO ඉන්ස්ටෝලරය දෝෂයක් ප්‍රකාශ කළේය.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>හේතුව: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>අවසන් කේතය: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>අවසන් කේතයක් වාර්තා නොකෙරේ</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>ඔබ නැවත උත්සාහ කළ හැකි හෝ නිල පිටුවෙන් එය අත්මෙහෙයුම් මගින් ඉන්ස්ටෝල් කළ හැක.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>බාගත කිරීමට අපේක්ෂිත ප්‍රමාණයට වඩා විශාලයි</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>නිකුත් කිරීම SHA-256 ඩිජෙස්ට් එකක් නිකුත් නොකළේය</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>ගොනු ප්‍රමාණ අසමතුලිතය</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>ඉන්ස්ටෝලරය සහතික කර ඇති නිවැරදි ලෙස නොවේ</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>ඉන්ස්ටෝල් කිරීම අවසන් වුවද, PawnIO එක තවමත් හඳුනාගත නොහැක</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU පරීක්ෂණය</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>මෙවලම පරීක්ෂා කරයි…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30-තත්පර බහු-හේතු 3D රේ-ට්‍රේස් · 1 ලකුණ = 1 Apollo Computer.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>පරීක්ෂණය ධාවනය කරන්න</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>ලකුණු ප්‍රකාශ කරන්න</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>මෙහෙයුම් පුවරුව</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>පිටපත් කිරීම</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>පිටපත් කරන ලදී!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>පිටපත් කිරීමට අසමත් විය. නැවත උත්සාහ කරන්න.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>ශ්‍රේණිය</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>හිස් කරන්න</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>ප්‍රකාශ කරන විට නිර්නාමික දෘඩාංග හැඳුනුමක් මඟින් ඔබේ ලකුණු {0} වෙත යවනු ලැබේ.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>ඔබේ අවසාති ප්‍රතිඵලය වැඩිපුරටත් සංකීර්ණ නොවන පරීක්ෂණයකින් ලබාගෙන ඇති අතර එය වර්තමාන ශ්‍රේණියට යටත් නොවේ. නිකුත් කිරීම සඳහා නැවත පරීක්ෂණය ධාවනය කරන්න.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>අදාළ ප්‍රතිඵල</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>ශ්‍රේණිගත කිරීමේ පැතිකඩ</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>ප්‍රදර්ශන නම (පළමු උත්සාහයේදී හිස් නම් ස්වයංක්‍රීයව අසනු ඇත)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>උදා. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>බෙන්ච්මාර්ක් විවෘත කිරීම</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>බෙන්ච්මාර්ක් කවුළුව විවෘතයි. එක් එක් තරඟය නිම වූ පසු මෙහි ප්‍රතිඵල පෙනී යයි.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>ඉන්ජිනේරු සූදානම්</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>ඉන්ජිනේරු නොමැත</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>බෙන්ච්මාර්ක් ෆෝල්ඩරයේ ({0}) හි hotcpu-benchmark.exe ගොනුව ගොඩනගන්න.</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>ප්‍රකාශනය කිරීම…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>{0} මත යන්ත්‍ර ලියාපදිංචිය පරීක්ෂා කරයි…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>{0} සඳහා ලකුණු අලුත් කරයි…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>ප්‍රකාශ කිරීම අවලංගු කරන ලදී.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>{0} වෙත ලකුණු උඩුගත කිරීම…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>{0} ලෙස ප්‍රකාශිතයි · #{1} ශ්‍රේණිය · හොඳම {2} · අවසාන {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>{0} ලෙස ප්‍රකාශිතයි · #{1} ශ්‍රේණිය · හොඳම {2} · අවසාන {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>උඩුගත කිරීමට අසමත් විය: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>මෙම පීසී සිට පළමු වරට ප්‍රකාශනය කරයි!
+{0} හි පෙනී යන නම් පදනමක් ඇතුළත් කරන්න:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>ප්‍රකාශනය කිරීම</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>පරිශීලක නම</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>මගේ අභ්‍යන්තර උපකරණ විස්තර ද ප්‍රකාශ කරන්න</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>මව්බෝඩ්</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>ග්‍රැෆික්ස් කාඩ්පත</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>මොනිටරය</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>මවුස්</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>කීබෝඩ්</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>පමණක් ආකෘති නම්, ප්‍රමාණ සහ තිර වැන්දු ලෙස යවනු ලැබේ, කිසිදු අංකයක් නොමැත. ඕනෑම කෙනෙකුට ලීඩරබෝඩ් හි දැකිය හැක.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>සැමවිටම යවනු ලබන්නේ: පරිශීලක නම, බෙන්ච්මාර්ක් ප්‍රතිඵලය, ප්‍රොසෙසරය, මතක ප්‍රමාණය, උපරිම උෂ්ණත්වය සහ බලය, යෙදුම් අනුවාදය සහ නිර්භීත හැඳුනුම්පතයි.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>තවමත් බෙන්ච්මාර්ක් ප්‍රතිඵලයක් නොමැත</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>30-තත්පර බහු-ඒකක CPU තරඟයක් ආරම්භ කිරීමට Run Benchmark මත ක්ලික් කරන්න.
+HotCPU ස්වයංක්‍රීයව ඔබේ ලකුණු, උපරිම උෂ්ණත්වය සහ CPU බලය වාර්තා කරයි.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>හොඳම Apollo බලය</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>අවසාන: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>උපරිම {0} (සාමාන්‍ය {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} නියැදු</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>ඔබේ පළමු බෙන්ච්මාර්ක් පසුව මෙහි රූන හැවිල්ල පෙනී යයි.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon පරිගණක</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>ගණනය කිරීමේ බලය (1969 AGC) සඳහා {0} Apollo Moon පරිගණක ගැන.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>සංක්ෂිප්ත උපකරණය</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>දෛනික ලැප්ටොප්</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>මූලික වේදිකා පරිගණකය</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>ඉහළ-අන්තිම වේදිකා පරිගණකය</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>වැඩසටහනේ පන්තිය</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>ඉහළම බහු-කේන්ද්‍රීය</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>කාලය</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>නිදර්ශන</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU බලය</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>සම්පූර්ණ විය</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>පරීක්ෂණයක් සොයාගත නොහැක</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>HotCPU පරීක්ෂණ මෘදුකාංගය සොයාගත නොහැක.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>පරීක්ෂණය ආරම්භ කිරීමට අසමත් විය:
+{0}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>උෂ්ණත්වය</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>උෂ්ණත්ව ඒකකය:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU සීමාවන්</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU සීමාවන්</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>උෂ්ණත්ව අනතුරු ඇඟවීම</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>CPU හෝ GPU තීරණාත්මක මට්ටමේ පැවතිය විට මට දැනුම් දෙන්න</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>තීරණාත්මක සීමාවේ තත්පර ගණන:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>උදෑසන ශබ්දයක් නිකුත් කරන්න</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>පරීක්ෂණ අනතුරු ඇඟවීමක් යැවීම</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>ඉහළ උෂ්ණත්වය: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} තීරණාත්මක සීමාවේ පැවතියි. සිසිලන ක්‍රම හෝ ඉල්ලුම් සහිත මෘදුකාංග වසන්න.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>විජට් (Widgets) හරහා ක්ලික් කිරීම් ගමන් කරවන්න</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>පසුව විජට් මවස් ඉක්මවා යයි. මෙය අවසන් කිරීමට මෙහි හෝ Desktop Widgets යටතේ ත්‍රේෂ්ප සලකුණු මෙනුවෙන් මෙය නිවැරදි කරන්න.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>සියලු විජට් වසන්න</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>සියලු විජට් පෙන්වන්න</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>සියලු විජට් වසා හෝ පෙන්වීම සඳහා කෙටි මාර්ගය:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>බොක්ස් එක ක්ලික් කරන ලදී යතුරු පුවරුවේ යතුරු සංයෝජනයක් ඔබන්න.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>හිස් කරන්න</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>අනෙක් මෘදුකාංග බොහෝ විට මෙම සංයෝජනය භාවිතා කරයි. Ctrl+Alt හෝ Alt+Shift යනුවෙන් අකුරක් හෝ අංකයක් සමඟ තෝරන්න, හෝ Ctrl හෝ Alt සමඟ ශ්‍රී ලංකා යතුරක් තෝරන්න.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} ඔබේ යතුරු පුවරුවේ අකුරක් ඇතුළත් කරයි. වෙනත් සංයෝජනයක් තෝරන්න.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} දැනට වෙනත් මෘදුකාංගයක් විසින් භාවිතා කරයි. Settings හි වෙනත් සංයෝජනයක් තෝරන්න.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>තන්තු විජට්</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>තැටිය</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>පෙන්වන තැටිය</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>ස්වයංක්‍රීය (Windows තැටිය)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>මෙම තැටිය උෂ්ණත්වය වාර්තා නොකරයි.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>වේගය</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>කියවීම</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>ලිවීම</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>සැකසුම් පිටපත් කිරීම</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>ගොනුවකට සුරකින්න...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>ගොනුවකින් ආරෝපණය කරන්න...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>මෙම ගොනුවේ සැකසුම් මගින් ඔබේ සැකසුම් ප්‍රතිස්ථාපනය කිරීමට අවශ්‍යද? සංඛ්‍යාත තෝරාගැනීම්, විජට් පිහිටුම්, ලොග් කිරීම සහ ආරම්භක ක්‍රියාවලිය මෙම පරිගණකයේ පවතින පරිදිම රඳා පවතී.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>මෙය HotCPU සැකසුම් ගොනුවක් නොවේ හෝ එය විනාශ වී ඇත. කිසිවක් වෙනස් නොවී ඇත.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>ගොනුව සුරකිය නොහැකි විය.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU සැකසුම්</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>CPU උෂ්ණත්වය සකසන්න</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU ඔබේ CPU උෂ්ණත්වය කියවීමට PawnIO නොමිලේ පාලකයක් අවශ්‍ය වේ. PawnIO යනු තවත් විකාශකයෙකු විසින් සාදන ලද දේකි. එය නොමැතිව HotCPU CPU සඳහා "--" පෙන්වන අතර ඉතිරිය සියල්ල සාමාන්‍යයෙන් ක්‍රියාත්මක වේ.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU PawnIO github.com/namazso/PawnIO.Setup හිදී බාගත කරයි, ගොනුව සැබෑ බව පරීක්ෂා කර එය ඉන්ස්ටෝල් කරයි.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows ඔබේ අනුමැතිය ඉල්ලා සිටින අතර HotCPU නැවත පරිපාලකයෙකු ලෙස විවෘත වේ. PawnIO භාවිතා කළ හැක්කේ පරිපාලකයින් පමණක් බැවින්, ඔබ පසුව HotCPU විවෘත කරන විට Windows ද එසේම ඉල්ලනු ඇත.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>ඉන්ස්ටෝල් කරන්න</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>දැන් නොකරන්න</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO පාලකය ඉන්ස්ටෝල් වී ඇතත්, එය භාවිතා කළ හැක්කේ පරිපාලකයින් පමණක් ය. ඔබේ CPU උෂ්ණත්වය දැකීමට HotCPU නැවත පරිපාලකයෙකු ලෙස විවෘත කරන්න.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>පරිපාලකයෙකු ලෙස නැවත විවෘත කරන්න</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>ඔබේ Windows ගිණුමක් පරිපාලක ගිණුමක් නොවේ. පරිපාලකයෙකුගේ මුද්‍රාව ඇතුළත් කළහොත්, HotCPU එම ගිණුම යටතේ ක්‍රියාත්මක වන අතර එම ගිණුමේ සැකසුම් භාවිතා කරයි.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Windows හි ඔබේ අනුමැතිය බලා සිටී...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>CPU උෂ්ණත්වය කියවමින්...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU උෂ්ණත්වය: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>සකසන ලද පහසුකම් අවසන් විය.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>ඔබ Windows හි අනුමැතියක් ලබා නොදුන්න බැවින්, කිසිවක් වෙනස් නොවීය.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU පරිපාලකයෙකු ලෙස නැවත විවෘත කළ නොහැකි විය.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO පාලකය ඉන්ස්ටෝල් වී ඇතත්, HotCPU තවමත් ඔබේ CPU උෂ්ණත්වය කියා ගත නොහැක.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>නැවත උත්සාහ කරන්න</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>වසන්න</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>PawnIO බාගත පිටුව විවෘත කරන්න</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>CPU උෂ්ණත්වය සකසන ලෙස ක්ලික් කරන්න</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU යාවත්කාලීන කිරීමක් obtainable වේ</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Microsoft Store හි HotCPU හි නව පරිච්ඡේදයක් ඇත. ඔබ සතුව {0} පරිච්ඡේදය ඇත.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>යාවත්කාලීන කරන්න</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>දිනකට වරක් යාවත්කාලීන සඳහා පරීක්ෂා කරන්න</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>දැන් පරීක්ෂා කරන්න</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>පරීක්ෂා කරමින්...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>දැන් නව පරිච්ඡේදයක් නොමැත. ඔබ සතුව {0} පරිච්ඡේදය ඇත.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store එකට සම්බන්ධ විය නොහැක.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>ආයතන පිටුව විවෘත කරන්න</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU හි ගැටලුවක් ඇති විය</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>මෙවැනි දෝෂ පිළිබඳ වාර්තා ඉදිරියේදී ස්වයංක්‍රීයව සංවර්ධකයාට යැවීමට HotCPU වෙත අවසර දෙන්නද? වාර්තාවේ දෝෂ පණිවිඩය, වැඩසටහනේ දෝෂය ඇති වූ ස්ථානය සහ HotCPU හා Windows අනුවාද ඇතුළත් වේ. ගොනු මාර්ග සහ ඔබේ පරිශීලක නම යැවීමට පෙර ඉවත් කෙරේ. ඕනෑම වේලාවක සැකසුම් තුළින් මෙය වෙනස් කළ හැක.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>ස්වයංක්‍රීයව යවන්න</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>යවන්න එපා</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>කුමක් යවනු ලබයිද?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>දෝෂ වාර්තා ස්වයංක්‍රීයව යවන්න</value>
+  </data>
+</root>

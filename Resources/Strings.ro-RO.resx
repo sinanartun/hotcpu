@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>Setări HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Culori</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Senzori</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Pictogramă</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Jurnalizare</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Salvare</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Anulare</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Selectează tot</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Interval de actualizare:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0,5 secunde</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 secundă</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 secunde</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 secunde</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Temperatura pragului cald (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Temperatura pragului fierbinte (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Temperatura pragului critic (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Mărimea fontului:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Temă:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Potrivește tema Windows</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Luminos</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Întunecat</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Culoarea textului (Luminos):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Culoarea textului (Întunecat):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Mic (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Mediu (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Mare (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Începe cu Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Arată temperatura pe iconița din panou</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Limbă:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Potrivește limba Windows</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Schimbările de limbaj vor intra în vigoare după repornirea aplicației.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Doriți să reporniți HotCPU acum?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Folosește culori cu gradient</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Culoarea rece:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Culoarea caldă:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Culoarea fierbinte:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Culoarea critică:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Selectați senzorii de afișat în tooltip:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Selectați senzorii de afișat în panoul de sistem:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Trebuie să rămână selectat cel puțin un senzor.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Activați jurnalizarea</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Calea fișierului jurnal:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>Fișiere CSV|*.csv|Fișiere JSON|*.json|Text nestructurat|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Interval (secunde):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Format:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Statistici</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Medie</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Selectați senzorii de jurnalizat:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Senzori ignorați după eșecuri repetate. Încercați din nou</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Unele senzori au fost dezactivate</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Un driver a continuat să se blocheze, deci HotCPU a oprit citirea acelui hardware. Pentru a încerca din nou, faceți click dreapta pe iconița HotCPU.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Instalați driverul PawnIO (pentru temperatura CPU)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Se descarcă driverul PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Se instalează driverul PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>Benchmark CPU...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Setări...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Ieșire</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>Senzorul CPU nu este disponibil</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU nu poate citi temperatura CPU. Instalați driverul gratuit PawnIO pentru a activa citirile Ryzen/Intel.
+Faceți click dreapta pe iconița din panou pentru a-l instala.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU rulează deja.
+Verificați panoul de sistem.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Reporniți ca Administrator (pentru temperatura CPU)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Sunt necesare drepturi de Administrator</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO limitează accesul la Administratori (click dreapta pe panou → Reporniți ca Administrator)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  Temperatura CPU indisponibilă</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Instalați PawnIO pentru a activa senzorii Ryzen / Intel (click dreapta pe panou → Instalați PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Widget-uri</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Widget-uri Desktop</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>Widget CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>Widget GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>Widget RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Widget Rețea</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Widget Cost Sesiune</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Cost Sesiune</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Font Text Bară</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Limite Temperatură</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Cald</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Încălzire</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Critic</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Alegeți un Stil Widget (clic pentru previzualizare live):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Opacitate:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Mărime:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Resetare Poziții</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Mereu în Față</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Blochează Poziția</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Blochează Poziția Widget</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Animații fluide pentru manometru și bare</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Ascundere automată în aplicații/jocuri pe ecran complet</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Setări Cost Sesiune</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Tarif / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Valută:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Consum Auxiliar (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Eficiență PSU:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Monitoare:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Actualizare</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Nicio monitoră detectată</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W pentru un monitor LED de 27", 40-60 W pentru ecrane mari/HDR.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Temă</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Stil Widget</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Ascunde Widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Resetare Sesiune</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Resetare Trafic Sesiune</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Card Bento</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Manometru Radial</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Dublu Cockpit</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Matrice Inel</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Acul Analog</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Card Istogram</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Bare Stivuite</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Punct Retro</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Editorial Swiss</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>HUD Sci-Fi</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Banner Larg</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Coloană verticală</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Bandă compactă</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>HUD minim</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMP</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>Încărcare</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREQ</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>PWR</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Încărcare</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Clock</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Putere</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Temperatură</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Utilizare</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Viteză clock</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Putere pachet</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>Încărcare GPU</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Activitate</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>Încărcare {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>Telemetrie {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>Metru analogic {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Se încarcă...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Perete</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Energie</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Rată</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Consum perete est. · {0}% PSU</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Senzor direct PSU</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/oră</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/zi</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Putere perete</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Ecran</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Tendință putere</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Vârf {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>În uz</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Liber</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Memorie</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Citire...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Disponibil</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Tendință memorie</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Rețea</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Descărcare</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Încărcare</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Sesiune</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Descărcare</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Încărcare</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Sesiunea {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Tendință trafic</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows blochează pornirea automată a HotCPU.
+
+Deschideți Managerul de sarcini → Aplicații pornire și activați HotCPU, sau activați-l în Setări → Aplicații → Pornire.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Politica organizației dumneavoastră împiedică aplicațiile să pornească cu Windows.
+
+Contactați administratorul IT pentru a activa această opțiune.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Nu s-a putut activa 'Pornire cu Windows'. Încercați din nou sau setați manual din Setări Windows → Aplicații → Pornire.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU nu s-a putut porni. Detalii au fost scrise în jurnalul {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>A fost găsită o intrare de driver PawnIO pe acest PC, dar serviciul driver nu rulează (oprit sau instalare incompletă).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO a fost instalat, dar Windows necesită un restart pentru a finaliza activarea driverului.
+
+Temperaturile CPU vor apărea automat după repornirea Windows.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Instalatorul PawnIO descărcat nu a trecut verificarea și a fost respins.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Nu s-a putut descărca instalatorul PawnIO.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>Instalatorul PawnIO a raportat o eroare.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Motiv: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Cod de ieșire: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Niciun cod de ieșire nu a fost raportat</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Puteți încerca din nou sau instala manual de pe pagina oficială.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Mărimea descărcării este mai mare decât se aștepta</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Eliberarea nu a publicat un digest SHA-256</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Discrepanță mărime fișier</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Instalatorul nu este semnat corect</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Instalatorul s-a încheiat, dar PawnIO nu este încă detectat</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Benchmark CPU</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Verificare motor…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Multi-core 3D ray-trace de 30 secunde · 1 punct = 1 calculator Apollo.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Rulează benchmark</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Publicează scor</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Tabel clasament</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Copiază</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Copiat!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Copierea a eșuat. Încercați din nou.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Șterge</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Partajarea publică scorul către {0} folosind un ID hardware anonim.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Rezultatul dumneavoastră cel mai recent provine dintr-un benchmark vechi care nu mai este clasat. Rulează benchmark-ul din nou pentru a publica.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Rulări recente</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Profil clasament</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Nume afișat (cerut automat la prima încărcare dacă este lăsat gol)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>de ex. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Lansare benchmark</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Fereastra benchmark este deschisă. Fiecare rezultat apare aici imediat ce cursa sa încheie.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Motor gata</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Motor lipsă</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Construiți hotcpu-benchmark.exe în folderul de benchmark ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Publicare…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Verificare înregistrare mașină pe {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Actualizare scor pentru {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Publicare anulată.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Încărcare scor către {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Actualizat ca {0} · Rang #{1} · Cel mai bun {2} · Ultimul {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Publicat ca {0} · Rang #{1} · Cel mai bun {2} · Ultimul {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Încărcare eșuată: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Prima dată când publicați de pe acest PC!
+Introduceți un nume de utilizator pentru a apărea pe {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Publicare</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Nume utilizator</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Publicați și detaliile hardware</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Placă mamă</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Card grafic</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Mouse</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Tastatură</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Sunt trimise doar numele modelelor, dimensiunile și modurile de ecran, niciodată seriile. Oricine le poate vedea pe clasament.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Întotdeauna trimis: nume utilizator, rezultat benchmark, procesor, dimensiune memorie, temperatură maximă și putere, versiune aplicație și ID anonim.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Niciun rezultat benchmark încă</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Apăsați Rulare benchmark pentru a începe o cursă CPU multi-threaded de 30 de secunde.
+HotCPU va înregistra automat scorul, temperatura maximă și puterea CPU.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Cel mai bun Apollo Power</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Ultim: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Vârf {0} (Medie {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} probe</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Istoric rulări va apărea aici după primul benchmark.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon Computers</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Despre {0} Apollo Moon Computers (1969 AGC) de putere de calcul.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Dispozitiv compact</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Laptop uzual</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Desktop mainstream</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Desktop high-end</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Stație de lucru</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Multi-nucleu extrem</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Durată</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Eșantioane</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Putere CPU</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Terminat</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Benchmark-ul nu a fost găsit</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Programul HotCPU pentru benchmark-uri nu a fost găsit.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Nu s-a putut porni benchmark-ul:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Maraton</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Complet</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Gata</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Se execută benchmark-ul multi-nucleu ({0}s) pe {1} fire de execuție…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Terminat · {0} · salvat</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Terminat · {0} · eșec la salvare: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Introduceți un nume de utilizator pentru a încărca acest rezultat.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Se încarcă benchmark-ul…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Publicat pe {0} · Rând #{1} · Cel mai bun {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Actualizat pe {0} · Rând #{1} · Cel mai bun {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Încărcare reușită.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Nume utilizator</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Introduceți numele de utilizator</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Este necesar un nume de utilizator pentru a încărca rezultatul.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Se încarcă…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Încărcare (necunoscut)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Încarcă rezultatul</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>Showcase Ray-Trace 3D</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Apăsați {0} de mai jos pentru a începe benchmark-ul CPU de {1} secunde</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Rulează din nou</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Porniți maratonul</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Putere Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Detalii execuție</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Nucleuri</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Trecere</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M eșantioane/s ({1}M total)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>Ray-Trace 3D (Multi-nucleu)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Progres</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Scurs</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>{0}s rămase</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Raze urmate</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Gata pentru benchmark</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Execută o urmărire 3D cu raze de {0} secunde pe fiecare thread CPU și notează-ți CPU-ul în Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Procesor</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Scală de referință</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>CPU desktop modern</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Stație de lucru multi-nucleu extremă</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M raze/s</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Nou lider nr. 1!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Final pe podium!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Scor actualizat!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Scor publicat!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Rang #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Cel mai bun {0} · Ultimul {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Benchmark-ul tău este acum live pe {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Vezi clasamentul</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Calculatorul tău are puterea a aproximativ {0} Apollo Moon Computers (1969 Apollo Guidance Computers) lucrând împreună.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Nu s-a finalizat nicio muncă măsurabilă în această rulare.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Primul upload de la acest PC. Te rugăm să introduci un nume de utilizator mai sus.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Serverul a returnat HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Temperatură</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Unitatea de temperatură:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Limite CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Limite GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Alertă de temperatură</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Notifică-mă când CPU-ul sau GPU-ul rămâne critic</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Secunde la limita critică:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>De asemenea, redă un sunet</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Trimite o alertă de test</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Temperatură ridicată: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} a rămas la limita sa critică. Verifică răcirea sau închide programele solicitante.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Lasă clicurile să treacă prin widget-uri</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Widget-urile ignoră apoi mouse-ul. Dezactivează această opțiune aici sau în meniul pictogramei din tava, sub Widget-uri Desktop.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Ascunde toate widget-urile</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Arată toate widget-urile</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Tasta scurtă pentru a ascunde sau arăta toate widget-urile:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Apasă pe casetă și introduce o combinație de taste.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Șterge</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Alte programe folosesc adesea această combinație. Alege Ctrl+Alt sau Alt+Shift cu o literă sau un număr, sau Ctrl sau Alt cu o tastă funcțională.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} scrie un caracter pe tastatura ta. Alege altă combinație.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} este deja folosit de alt program. Alege altă combinație în Setări.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Widget Disc</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disc</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Disc de afișat</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automatic (disc Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Acest disc nu raportează temperatura.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Viteză</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Citire</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Scriere</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Setări rezervare</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Salvare într-un fișier...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Încărcare dintr-un fișier...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Înlocuiesc setările cu cele din acest fișier? Alegerea senzorilor, poziția widget-urilor, jurnalizarea și pornirea automată rămân neschimbate pe acest PC.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Acesta nu este un fișier de setări HotCPU sau este deteriorat. Nu s-au făcut modificări.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Fișierul nu poate fi salvat.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Setări HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Configurare temperatură CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU are nevoie de driverul PawnIO gratuit pentru a citi temperatura CPU-ului. PawnIO este dezvoltat de un alt programator. Fără el, HotCPU afișează "--" pentru CPU, iar restul funcționează normal.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU descarcă PawnIO de pe github.com/namazso/PawnIO.Setup, verifică autenticitatea fișierului și îl instalează.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows cere aprobarea dumneavoastră și HotCPU se redeschide ca administrator. Doar administratorii pot folosi PawnIO, deci Windows va solicita din nou aprobarea când veți deschide HotCPU ulterior.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Instalează</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Nu acum</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Driverul PawnIO este instalat, dar doar administratorii îl pot folosi. Redeschideți HotCPU ca administrator pentru a vedea temperatura CPU-ului.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Redeschidere ca administrator</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Contul Windows nu este un cont de administrator. Dacă introduceți parola unui administrator, HotCPU va rula sub acel cont și va folosi setările sale.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Se așteaptă aprobarea dumneavoastră în Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Citirea temperaturii CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Temperatura CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Configurarea este finalizată.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Nu ați acordat aprobarea în Windows, deci nu s-au făcut modificări.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU nu poate fi redeschis ca administrator.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Driverul PawnIO este instalat, dar HotCPU tot nu poate citi temperatura CPU-ului.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Încercați din nou</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Închide</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Deschideți pagina de descărcare PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Faceți clic pentru configurarea temperaturii CPU</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Disponibilă actualizare HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>O versiune mai nouă a HotCPU este disponibilă în Microsoft Store. Aveți versiunea {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Actualizare</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Verifică actualizările o dată pe zi</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Verifică acum</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Se verifică...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Nu există o versiune nouă momentan. Aveți versiunea {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Nu s-a putut conecta la Microsoft Store.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Deschideți pagina din Store</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU a întâmpinat o problemă</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Ar trebui ca HotCPU să trimită automat erorile de acest tip către dezvoltator? Raportul conține textul erorii, locația în program unde s-a produs și versiunile lui HotCPU și Windows. Calele de acces la fișiere și numele utilizatorului sunt eliminate înainte. Această setare poate fi modificată oricând în Setări.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Trimite automat</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Nu trimite</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Ce se trimite?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Trimite rapoarte de eroare automat</value>
+  </data>
+</root>

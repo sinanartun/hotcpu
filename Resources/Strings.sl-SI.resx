@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>Nastavitve HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Splošno</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Barve</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Senzorji</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Ikona v pladnju</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Dnevnik</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Merjenje</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Shrani</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Prekliči</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Izberi vse</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Interval osveževanja:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0,5 sekunde</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 sekunda</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 sekundi</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 sekund</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Meja za ogrevanje (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Meja za vročino (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Kritična meja (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Velikost pisave:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Tema:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Ujemi temo Windows</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Svetla</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Temna</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Barva besedila (svetla tema):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Barva besedila (temna tema):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Majhna (10 px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Srednja (12 px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Velika (14 px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Zaženi z Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Prikaži temperaturo na ikoni v sistemski vrstici</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Jezik:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Ujemi jezik Windows</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Spremembe jezika se uporabijo po ponovnem zagonu aplikacije.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Ali želite HotCPU zdaj ponovno zagnati?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Uporabi gradientne barve</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Barva za hladno:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Barva za toplejše:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Barva za vroče:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Kritična barva:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Izberite senzorje, ki jih je treba prikazati v opombi:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Izberite senzorje za prikaz v sistemski plati:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Najmanj en senzor mora ostati izbran.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Omogočite beleženje</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Pot do datoteke:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV datoteke|*.csv|JSON datoteke|*.json|Neurejen besedilo|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Interval (sekunde):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Oblika:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Statistika</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Povprečje</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Maksimum</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Izberite senzorje za beleženje:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Senzorji preskočeni po večkratnih odpovedih. Poskusite znova</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Nekateri senzorji so bili izklopljeni</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Gonilnik je stalno odpovedoval, zato HotCPU preneha brati to strojno opremo. Za ponoven poskus kliknite desni gumb miške na ikono HotCPU.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Namestite gonilnik PawnIO (za temperaturo CPU)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Prenos gonilnika PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Namestitev gonilnika PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>Benchmark CPU...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Nastavitve...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Izhod</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>Senzor CPU ni na voljo</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU ne more prebrati temperature vašega CPU. Za omogočanje branja za Ryzen/Intel namestite brezplačni gonilnik PawnIO.
+Kliknite desni gumb miške na ikono v sistemski plati, da ga namestite.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU je že zagnan.
+Preglejte sistemsko ploščo.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Ponovno zaženite kot upravitelj (za temperaturo CPU)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Zahtevana so pravice upravitelja</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO omejuje dostop na upravljavce (kliknite desni gumb plošče → Ponovno zaženite kot upravitelj)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  Temperatura CPU ni na voljo</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Namestite PawnIO za omogočanje senzorjev Ryzen / Intel (kliknite desni gumb plošče → Namestite PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Vtičji</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Namizni vtičji</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>Vtičnik CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>Vtičnik GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>Vtičnik RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Vtičnik omrežja</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Vtičnik stroška seje</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Strošek seje</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Pisava v zaslonici</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Omejitev temperature</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Toplo</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Vroče</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Kritično</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Izberite slog widgeta (kliknite za predogled):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Prezračnost:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Velikost:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Ponastavi položaje</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Vedno na vrhu</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Zakleni položaj</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Zakleni položaj widgeta</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Gladke animacije merilnika in palic</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Samodejno skrij v celozaslonskih aplikacijah / igrah</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Nastavitve stroškov seje</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Cena / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Valuta:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Priporavnost (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Efektivnost napajalnika:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Monitorji:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Osveži</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Ni zaznanih monitorjev</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W za 27" LED monitor, 40-60 W za velike / HDR zaslone.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Slog widgeta</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Skrij widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Ponastavi sejo</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Ponastavi promet seje</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Kartica Bento</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Radialni merilec</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Dvojni kokpit</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Matrika obročev</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Analogna kazalca</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Kartika histograma</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Stisnjene palice</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Retro točka</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Švicarski uredniški slog</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Znanstvena fantastika HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Široka baner</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Vertikalni stebriček</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Kompaktna traka</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Minimalen HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMP</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>NALAGANJE</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREKVENCA</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>PWR</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Obremenitev</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Urnik</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Moč</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Temperatura</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Izkoristek</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Hitrost urnika</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Paketna moč</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU obremenitev</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Aktivnost</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>Obremenitev {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>Telemetrija {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>Analogni merilec {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Živo</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Nalaganje...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Strošek</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Zid</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Energija</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Stopnja</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Ocenjena poraba zidu · {0}% napajalnika</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Neposredni senzor napajalnika</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/ur</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/dan</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Moč zidu</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Zaslon</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Trend moči</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Vrh {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Uporabljen</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Prosto</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Skupaj</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Spomin</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Branje...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Dostopno</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Trend pomnilnika</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Omrežje</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Navzdol</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Navzgor</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Seja</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Prenos</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Pošiljanje</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Seja {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Trend prometa</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows onemogoča samostojno zagon HotCPU.
+
+Odpri Upravitelj opravil → Zagon aplikacij in omogoči HotCPU, ali pa ga omogoči v Nastavitve → Aplikacije → Zagon.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Politika vaše organizacije preprečuje zagon aplikacij skupaj s Windowsom.
+
+Obiščite svojega IT administratorja za omogočitev te funkcije.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Omogočanje 'Zagon skupaj s Windowsom' ni uspelo. Poskusite znova ali nastavite ročno v Nastavitve Windowsa → Aplikacije → Zagon.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU se ni mogel zagnati. Podrobnosti so bile zapisane v dnevnik v {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>Na tem računalniku je bil najden vnos gonilnika PawnIO, vendar storitev gonilnika ne teče (ustavljena ali nepopolna namestitev).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO je bil nameščen, vendar Windows zahteva ponovni zagon za dokončanje aktivacije gonilnika.
+
+Temperature procesorja se bodo pojavile samodejno po ponovnem zagonu Windowsa.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Prenos namestitvenega datoteke PawnIO ni prešel verifikacije in je bil zavrnjen.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Prenos namestitvene datoteke PawnIO ni uspel.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>Namestitev PawnIO poroča o napaki.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Razlog: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Izhodni koda: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Ni poročanega izhodnega kode</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Poskusite znova ali namestite ročno s uradne strani.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Prenos je večji, kot se pričakuje</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Izdaja ni objavila SHA-256 preverjanja</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Neustrezna velikost datoteke</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Namestitev ni veljavno podpisana</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Namestitev je bila zaključena, vendar PawnIO še vedno ni zaznan</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Preskus procesorja</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Preverjanje motorja…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30-sekundni večjedrni 3D sledenje žarkov · 1 točka = 1 računalnik Apollo.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Zagon preskusa</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Objavi rezultat</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Lestvica najboljših</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Kopirano!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Kopiranje ni uspelo. Poskusite znova.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Mapo</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Počisti</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Deljenje deli vaš rezultat z {0} s pomočjo anonimne identifikacije strojne opreme.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Vaš zadnji rezultat izhaja iz starejšega preskusa, ki ga ni več mogoče rangirati. Zagnite preskus znova za objavo.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Nedavni teki</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Profil lestvice</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Ime prikaza (vprašano samodejno ob prvi naložbi, če je prazno)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>npr. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Oprema za merjenje odprta</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Okno za merjenje je odprto. Vsak rezultat se tukaj takoj pojavi, ko konča tekmovalni tečaj.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Motor pripravljen</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Manjka motor</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Zgradite hotcpu-benchmark.exe v mapi za merjenje ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Objavljamo…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Preverjanje registracije stroja na {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Posodabljanje rezultata za {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Objava preklicana.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Nalaganje rezultata na {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Posodobljeno kot {0} · Rang #{1} · Najboljše {2} · Zadnje {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Objavljeno kot {0} · Rang #{1} · Najboljše {2} · Zadnje {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Nalaganje ni uspelo: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Prvična objava s tega računalnika!
+Vnesite uporabniško ime za prikaz na {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Objavi</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Uporabniško ime</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Prav tako objavite podrobnosti o stroju</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Matična plošča</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Grafična kartica</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Miška</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Tipkovnica</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Poslajo se samo imena modelov, velikosti in načini zasloka, nikoli serijske številke. Vsi jih lahko vidijo na lestvici.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Vedno poslano: uporabniško ime, rezultat merjenja, procesor, velikost pomnilnika, vrhunska temperatura in moč, različica aplikacije ter anonimna ID.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Še ni rezultata merjenja</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Kliknite Zagon merjenja za zagon 30-sekundnega večvlakovnega tekmovanja CPU.
+HotCPU bo samodejno zabeležil vaš rezultat, vrhunsko temperaturo in moč CPU.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Najboljša moč Apollo</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Zadnje: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Vrh {0} (Povprečno {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} vzorcev</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Zgodovina tekov se bo pojavila tukaj po vašem prvem merjenju.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon Computers</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>O {0} Apollo Moon Computers (1969 AGC) računalniške moči.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Kompaktna naprava</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Vsakdanji nosilec</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Glavna namizna računalnica</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Namizna računalnica najvišjega razreda</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Delovna postaja</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Ekstremno večjedrno</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Trajanje</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Vzorci</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Moč procesorja</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Končano</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Preskus ni najden</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Program za preskus HotCPU ni najden.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Zagon preskusa je spodletel:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Tek</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Končano</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Pripravljen</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Izvajanje večjedrnega preskusa ({0}s) prek {1} nitij…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Končano · {0} · shranjeno</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Končano · {0} · shranjevanje spodletelo: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Vnesite uporabniško ime za nalaganje rezultata.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Nalaganje rezultata preskusa…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Objavljeno dne {0} · Rang #{1} · Najboljši {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Posodobljeno dne {0} · Rang #{1} · Najboljši {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Uspešno naloženo.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Uporabniško ime</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Vnesite uporabniško ime</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Za nalaganje rezultata je potrebno uporabniško ime.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Nalaganje…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Nalaganje (nastavljeno ni)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Naloži rezultat</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D sledenje žarkov – prikaz</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Pritisnite {0} spodaj za zagon preskusa procesorja trajanja {1}s</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Ponovno izvajanje</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Začni tek</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Moč Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Podrobnosti o teku</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Jedra</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Prehodnost</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M vzorcev/s ({1}M skupaj)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D sledenje žarkov (večjedrno)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Napredek</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Minuti</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>Ostalo {0}s</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Sledjenih žarkov</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Pripravljen za preskus</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Izvaja 3D sledenje žarkov za {0} sekund na vsako jedro CPU in oceni vaš procesor v Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Procesor</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Nitki</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Referenčna lestvica</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Moderen namizni procesor</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Ekstremno večjedrno delovno mesto</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M žarkov/s</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Novi #1 vodilni!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Podijsko končanje!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Ocena posodobljena!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Ocena objavljena!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Rang #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Najboljši {0} · Zadnji {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Vaša meritev je zdaj na voljo na {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Pregled lestvice</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Zapri</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Vaš računalnik ima moč približno {0} Apollo Moon Computers (računalniki za usmerjanje Apolla 1969), ki delujejo skupaj.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>V tem teku ni bilo opravljenega merljivega dela.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Prva nalaganja s tega računalnika. Vnesite uporabniško ime zgoraj.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Strežnik je vrnil HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Temperatura</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Enota temperature:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Omejitve CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Omejitve GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Opozorilo o temperaturi</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Obvesti me, ko CPU ali GPU ostanejo v kritičnem stanju</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Sekundov na kritični limiti:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Prav tako predvajaj zvok</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Pošlji testno opozorilo</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Visoka temperatura: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} je ostal na svoji kritični limiti. Preverite hlajenje ali zaprite zahtevne programe.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Omogoči klikove skozi vtičnike</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Vtičniki nato ignorirajo miško. To izklopite tukaj ali v meniju ikone v srajci pod Namizni vtičniki.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Skrij vse vtičnike</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Pokaži vse vtičnike</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Preklop za skritje ali prikaz vseh vtičnikov:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Kliknite na polje in pritisnite kombinacijo tipk.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Počisti</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Drugi programi pogosto uporabljajo to kombinacijo. Izberite Ctrl+Alt ali Alt+Shift z črko ali številko, ali Ctrl ali Alt s funkcionalno tipko.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} vpiše znak na vašem tipkovnici. Izberite drugo kombinacijo.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} je že uporabljen od drugega programa. Izberite drugo kombinacijo v Nastavitvah.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Vtičnik za disk</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Disk za prikaz</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Samodejno (Windows disk)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Ta disk ne poroča o temperaturi.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Hitrost</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Branje</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Pisanje</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Nastavitve varnostne kopije</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Shrani v datoteko...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Naloži iz datoteke...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Zamenjati nastavitve s tistimi v tej datoteki? Izbira senzorjev, položaji widgetov, beleženje in zagon ostanejo takšni kot na tem računalniku.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>To ni datoteka nastavitev HotCPU ali je poškodovana. Ničesar ni bilo spremenjeno.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Datoteke ni bilo mogoče shraniti.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Nastavitve HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Nastavi temperaturo CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU potrebuje prosti gonilnik PawnIO za branje temperature CPU. PawnIO je izdelal drug razvijalec. Brez njega HotCPU prikaže "--" za CPU, ostalo pa deluje kot prej.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU prenese PawnIO z github.com/namazso/PawnIO.Setup, preveri resničnost datoteke in ga namesti.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows vpraša po vašem odobritvi in HotCPU se ponovno odpre kot upravitelj. Samo upravljavci lahko uporabljajo PawnIO, zato vas bo Windows vprašal tudi pri naslednjem odpiranju HotCPU.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Namesti</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Kasneje</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Gonilnik PawnIO je nameščen, a ga lahko uporabljajo le upravljavci. Ponovno odprite HotCPU kot upravitelj, da vidite temperaturo CPU.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Ponovno odpremo kot upravitelj</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Vaš Windows račun ni upraviteljski. Če vnesete geslo upravitelja, bo HotCPU deloval pod tem računom in uporabljal nastavitve tega računa.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Čakanje na vašo odobritev v Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Branje temperature CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Temperatura CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Nastavitev je končana.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>V Windows niste podali odobritve, zato ni bilo ničesar spremenjenega.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU ni bilo mogoče ponovno odpreti kot upravitelj.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Gonilnik PawnIO je nameščen, a HotCPU še vedno ne more brati temperature CPU.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Poskusi znova</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Zapri</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Odprite stran za prenos PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Kliknite za nastavitev temperature CPU</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Na voljo je posodobitev HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>V Microsoft Store je na voljo novejša verzija HotCPU. Imate verzijo {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Posodobi</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Preverite posodobitve enkrat na dan</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Preveri zdaj</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Preverjanje...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Trenutno ni nove verzije. Imate verzijo {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store ni dosežen.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Odprite stran v trgovini</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU je naletel na težavo</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Ali naj HotCPU od zdaj napake, kot je ta, pošilja samodejno razvijalcu? Poročilo vsebuje besedilo napake, kraj nastanka v programu ter različici HotCPU in Windowsa. Preden se pošljejo, so odstranjene poti do datotek in vaše uporabniško ime. To lahko kadarkoli spremenite v Nastavitvah.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Pošlji samodejno</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Ne pošiljaj</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Kaj se pošilja?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Samodejno pošiljanje poročil o napakah</value>
+  </data>
+</root>

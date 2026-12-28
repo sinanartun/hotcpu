@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>Nastavenia HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Všeobecné</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Farby</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Senzory</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Ikona v lište</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Záznamy</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Uložiť</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Zrušiť</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Vybrať všetko</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Interval obnovy:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0,5 sekundy</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 sekunda</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 sekundy</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 sekúnd</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Teplotná hranica (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Horiaca hranica (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Kritická hranica (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Veľkosť písma:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Téma:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Zobraziť tému Windows</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Svetlá</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Tmavá</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Farba textu (Svetlá):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Farba textu (Tmavá):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Malé (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Stredné (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Veľké (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Spustiť s Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Zobraziť teplotu na ikone v lište</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Jazyk:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Zobraziť jazyk Windows</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Zmeny jazyka nadobúdajú účinnosť po reštarte aplikácie.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Chcete teraz reštartovať HotCPU?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Použiť gradientné farby</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Chladná farba:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Teplá farba:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Horiaca farba:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Kritická farba:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Vyberte senzory na zobrazenie v tooltipi:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Vyberte senzory na zobrazenie v systémovom lište:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Musí zostať vybraný aspoň jeden senzor.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Povolenie zapisovania do súboru</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Cesta k logu:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV súbory|*.csv|JSON súbory|*.json|Neštruktúrovaný text|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Interval (sekundy):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Formát:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Štatistiky</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Priemer</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Vyberte senzory na zapisovanie do súboru:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Senzory ignorované po opakovaných zlyhaniach. Skúste znova</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Niektoré senzory boli vypnuté</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Ovládač sa neustále zrútil, preto HotCPU prestal čítať toto hardvérové zariadenie. Na pokus o znovuzapätie kliknite pravým tlačidlom myši na ikonu HotCPU.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Inštalácia ovládača PawnIO (pre teplotu CPU)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Sťahovanie ovládača PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Inštalácia ovládača PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>Benchmark CPU...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Nastavenia...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Ukončiť</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>Senzor CPU nie je dostupný</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU nemôže čítať teplotu vášho CPU. Nainštalujte bezplatný ovládač PawnIO na povolenie čítania pre Ryzen/Intel.
+Kliknite pravým tlačidlom myši na ikonu v lište na inštaláciu.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU je už bežiaci.
+Skontrolujte systémovú lištu.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Reštart ako Administrátor (pre teplotu CPU)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Vyžadujú sa práva administrátora</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>Ovládač PawnIO obmedzuje prístup na administrátorov (kliknite pravým tlačidlom myši na lištu → Reštart ako Administrátor)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  Teplota CPU nie je dostupná</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Nainštalujte PawnIO na povolenie senzorov Ryzen / Intel (kliknite pravým tlačidlom myši na lištu → Inštalácia PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Widgety</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Plošné widgety</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>Widget CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>Widget GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>Widget RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Sieťový widget</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Widget nákladu relácie</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Náklad relácie</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Font písma panelu úloh</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Práh teploty</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Teplé</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Horúce</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Kritické</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Vyberte štýl widgetu (kliknite na živý náhľad):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Priehľadnosť:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Veľkosť:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Obnoviť polohy</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Vždy najvyššie</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Uzamknúť polohu</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Uzamknúť polohu widgetu</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Plynulé animácie meradla a lišt</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Automatické skrytie v plnoekranových aplikáciách / hrách</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Nastavenia nákladov relácie</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Miera / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Mena:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Záťaž (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Efektivita napájacej jednotky:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Monitory:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Obnoviť</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Nebol nájdený žiadny monitor</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W pre 27" LED monitor, 40-60 W pre veľké / HDR displeje.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Štýl widgetu</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Skryť widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Obnoviť reláciu</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Obnoviť prevádzku relácie</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento karta</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Radové meradlo</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Dvojitá kokpitová doska</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Matica prstencov</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Analogová ihla</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Histogramová karta</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Stavané stĺpce</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Retro bodky</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Švajčiarske editorstvo</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Sci-Fi HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminál</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Široký baner</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Vertikálny stĺp</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Kompaktná lišta</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Minimálne HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMP</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>LOAD</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREQ</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>PWR</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Zaťaženie</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Hodnota hodiniek</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Výkon</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Teplota</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Využitie</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Frekvencia</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Celkový výkon balíka</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU zaťaženie</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Aktivita</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>Zaťaženie {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>Telemetria {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>Analogový meter {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Naživo</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Načítavanie...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Náklady</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Zdrojová stena</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Energia</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Miera</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Odhadovaný príkon zdi · {0}% zdroja</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Priamy senzor zdroja</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/hod</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/deň</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Výkon zdi</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Systém</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Zobrazenie</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Trend výkonu</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Špička {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Využívané</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Voľné</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Celkom</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Pamäť</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Čítanie...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Dostupné</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Trend pamäte</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Sieť</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Zníženie</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Nárast</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Sedenie</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Sťahovanie</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Odosielanie</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Sedenie {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Trend prenosu dát</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows blokuje automatický štart HotCPU.
+
+Otvorte Správcu úloh → Štartovacie aplikácie a povolte HotCPU, alebo ju povolte v Nastavenia → Aplikácie → Štartovanie.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Politika vašej organizácie neumožňuje spúšťanie aplikácií s Windows.
+
+Kontaktujte svojho IT administrátora na povolenie tejto funkcie.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Nepodarilo sa povoliť „Štart s Windows". Skúste to znova alebo nastavte to manuálne v Nastavenia Windows → Aplikácie → Štartovanie.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU sa nepodarilo spustiť. Podrobnosti boli zapísané do logu v {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>Na tomto PC bol nájdený záznam o ovládači PawnIO, ale služba ovládača nie je bežiacia (zastavená alebo neúplná inštalácia).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO bola nainštalovaná, ale Windows vyžaduje reštart na dokončenie aktivácie ovládača.
+
+Teploty CPU sa zobrazia automaticky po reštarte Windows.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Inštalátor PawnIO zlyhal pri overovaní a bol odmietnutý.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Nepodarilo sa stiahnuť inštalátor PawnIO.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>Inštalátor PawnIO hlási chybu.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Dôvod: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Výstupný kód: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Nevypísaný výstupný kód</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Môžete skúsiť znova alebo inštalovať ho manuálne z oficiálnej stránky.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Sťahovanie je väčšie, než sa očakávalo</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Verzia nevydala SHA-256 súčet</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Nesúlad veľkosti súboru</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Inštalátor nie je platne podpísaný</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Inštalácia skončila, ale PawnIO sa stále nedá detegovať</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Benchmark CPU</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Kontrola motora…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Viadrový 3D ray-trace na 30 sekúnd · 1 bod = 1 počítač Apollo.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Spustiť benchmark</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Zverejniť skóre</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Tabuľka lídrov</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopírovať</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Skopírované!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Kopírovanie zlyhalo. Skúste to znova.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Priečinok</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Vyčistiť</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Zdieľanie zverejní vaše skóre na {0} pomocou anonymného hardvérového ID.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Vaš najnovší výsledok pochádza zo staršieho benchmarku, ktorý už nie je hodnotený. Spustite benchmark znova na zverejnenie.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Nedávne behy</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Profil lídra</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Meno zobrazenia (automaticky sa požiada pri prvom nahraní, ak je ponechané prázdne)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>napr. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Otvoriť benchmark</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Okno benchmarku je otvorené. Každý výsledok sa tu zobrazí hneď po dokončení behu.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Motor pripravený</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Chýba motor</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Skompilujte hotcpu-benchmark.exe v priečinku benchmarku ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Publikovanie…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Kontrola registrácie stroja na {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Aktualizácia skóre pre {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Publikácia zrušená.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Nahranie skóre na {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Aktualizované ako {0} · Rang #{1} · Najlepšie {2} · Posledné {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Zverejnené ako {0} · Rang #{1} · Najlepšie {2} · Posledné {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Nahranie zlyhalo: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Prvýkrát publikujete zo tohto PC!
+Zadajte používateľské meno pre zobrazenie na {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Publikovať</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Používateľské meno</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Taktiež zverejniť moje detaily hardvéru</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Matičná doska</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Grafická karta</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Myš</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Klávesnica</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Odošlú sa len názvy modelov, veľkosti a režimy obrazovky, nikdy nie sériové čísla. Každý ich môže vidieť na rebríčku.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Vždy odosielané: používateľské meno, výsledok benchmarku, procesor, veľkosť pamäte, maximálna teplota a výkon, verzia aplikácie a anonymné ID.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Zatiaľ žiadny výsledok benchmarku</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Kliknite na Spustiť benchmark na spustenie 30-sekundového viajadrového CPU behu.
+HotCPU automaticky zaznamená vaše skóre, maximálnu teplotu a výkon CPU.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Najlepší Apollo výkon</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Posledné: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Maximálne {0} (Priemer {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} vzoriek</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>História behov sa tu objaví po vašom prvom benchmarku.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon Počítače</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>O {0} Apollo Moon Computers (1969 AGC) výpočtového výkonu.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Kompaktné zariadenie</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Každodenný notebook</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Hlavná pracovná stanica</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>High-End pracovná stanica</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Pracovná stanica</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Extrémne viacjadrové</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Trvanie</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Vzorky</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Výkon CPU</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Dokončené</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Benchmark nenájdený</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Program HotCPU pre benchmark sa nenašiel.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Zlyhalo spustenie benchmarku:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Závod</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Dokončené</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Pripravené</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Spúšťanie viacjadrového benchmarku ({0}s) cez {1} vlákna…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Dokončené · {0} · uložené</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Dokončené · {0} · zlyhalo uloženie: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Zadajte používateľské meno pre nahranie výsledku.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Nahravanie výsledku benchmarku…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Zverejnené dňa {0} · Rang #{1} · Najlepšie {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Aktualizované dňa {0} · Rang #{1} · Najlepšie {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Úspešne nahrané.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Používateľské meno</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Zadajte svoje používateľské meno</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Na nahranie výsledku je potrebné zadať používateľské meno.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Nahravanie…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Nahrať (nenastavené)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Nahrať výsledok</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D Ray-Trace ukážka</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Stlačte {0} nižšie na spustenie CPU benchmarku trvajúceho {1} sekúnd</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Spustiť znova</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Spustiť závod</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Výkon Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Podrobnosti behu</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Jadrá</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Prechodový výkon</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M vzoriek/s ({1}M celkom)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D Ray-Trace (viacjadrové)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Pokrok</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Uplynulý čas</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>Zostáva {0}s</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Vygenerované lúče</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Pripravené na benchmark</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Spustí sa na každom vlákne CPU 3D stopy po lúči trvajúca {0} sekúnd a vypočíta sa skóre pre váš procesor v Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Procesor</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Jadrá</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Referenčná škála</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Moderný desktopový procesor</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Extrémne viajadrové pracovné stanovište</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M lúch/s</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Nový líder č. 1!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Podiumové umiestnenie!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Bod aktualizovaný!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Hodnoty publikované!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Rang #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Najlepšie {0} · Posledné {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Vaša benchmarková skúška je teraz dostupná na {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Zobraziť rebríček</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Zatvoriť</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Váš počítač má výkon približne {0} Apollo Moon Computers (1969 Apollo Guidance Computers) pracujúcich spoločne.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>V tomto behu nebola vykonaná žiadna merateľná práca.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Prvý odoslanie z tohto PC. Zadajte prosím používateľské meno vyššie.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Server vrátil HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Teplota</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Jednotka teploty:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Omešovanie CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Omešovanie GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Upozornenie na teplotu</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Notifikujte ma, keď je CPU alebo GPU v kritickom stave</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Sekúnd pri kritickom limite:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Tiež prehrať zvuk</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Odoslať testovacie upozornenie</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Vysoká teplota: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} je v kritickom limite. Skontrolujte chladenie alebo ukončite náročné programy.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Povoľte kliknutia prechádzať widgetmi</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Widgety ignorujú myš. Toto vypnite tu alebo v ponuke ikony v tray pod Desktop Widgets.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Skryť všetky widgety</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Zobraziť všetky widgety</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Krátky spúšťač na skrytie alebo zobrazenie všetkých widgetov:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Kliknite do políčka a stlačte kombináciu klávesov.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Vyčistiť</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Iné programy často používajú túto kombináciu. Vyberte Ctrl+Alt alebo Alt+Shift s písmenom alebo číslom, alebo Ctrl/Alt s funkčnou klávesou.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} zadáva znak na vašej klávesnici. Vyberte inú kombináciu.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} je už využívané iným programom. Vyberte inú kombináciu v Nastaveniach.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Diskový widget</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Disk na zobrazenie</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automatické (Windows disk)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Tento disk neposkytuje informácie o teplote.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Rýchlosť</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Čítanie</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Zápis</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Nastavenia zálohovať</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Uložiť do súboru...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Načítať zo súboru...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Nahrať vaše nastavenia tými z tohto súboru? Voľby senzorov, pozície widgetov, zapisovanie a spúšťanie zostanú zachované na tomto PC.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Toto nie je súbor nastavení HotCPU alebo je poškodený. Niečo sa nezmenilo.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Súbor sa nedalo uložiť.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Nastavenia HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Nastaviť teplotu CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU potrebuje voľný ovládač PawnIO na čítanie teploty vášho CPU. PawnIO vytvoril iný vývojár. Bez neho HotCPU zobrazí pre CPU "--" a všetko ostatné bude fungovať normálne.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU stiahne PawnIO z github.com/namazso/PawnIO.Setup, overí, či súbor je autentický, a nainštaluje ho.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows požiada o váš súhlas a HotCPU sa otvorí ako administrátor. Používať PawnIO môžu len administrátori, preto vás Windows opýta aj pri ďalšom otvorení HotCPU.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Inštalovať</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Neskôr</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Ovládač PawnIO je nainštalovaný, ale používať ho môžu len administrátori. Pre zobrazenie teploty CPU otvorte HotCPU ako administrátor.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Otvoriť ako administrátor</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Váš Windows účet nie je administrátor. Ak zadujete heslo administrátora, HotCPU sa spustí pod týmto účtom a použije nastavenia tohto účtu.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Čakanie na váš súhlas v systéme Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Čítanie teploty CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Teplota CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Nastavenie je dokončené.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>V systéme Windows ste nesúhlasili, takže sa nič nezmenilo.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU sa nedalo znovu otvoriť ako administrátor.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Ovládač PawnIO je nainštalovaný, ale HotCPU stále nemôže čítať teplotu vášho CPU.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Skúsiť znova</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Zatvoriť</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Otvoriť stránku siahnutia PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Kliknite na nastavenie teploty CPU</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>K dispozícii je aktualizácia HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Novšia verzia HotCPU je v Microsoft Store. Máte verziu {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Aktualizovať</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Kontrolovať aktualizácie raz denne</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Skontrolovať teraz</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Kontrola...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Práve teraz nie je k dispozícii novšia verzia. Máte verziu {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Obchod Microsoft nie je dostupný.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Otvoriť stránku v obchode</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU narazil na problém</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Chcel by sa HotCPU odteraz automaticky posielať chybové hlásenia vývojárovi? Správa obsahuje text chyby, miesto jej výskytu a verzie HotCPU aj Windows. Cesty k súborom a vaše meno používateľa sú najprv odstránené. Nastavenie si môžete zmeniť kedykoľvek v Nastaveniach.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Poslať automaticky</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Neposlať</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Čo sa posiela?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Automaticky posielať hlásenia o chybách</value>
+  </data>
+</root>

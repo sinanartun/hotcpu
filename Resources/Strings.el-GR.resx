@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>Ρυθμίσεις HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Γενικά</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Χρώματα</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Αισθητήρες</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Εικονίδιο</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Καταγραφή</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Ακύρωση</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Επιλογή Όλων</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Διάστημα ανανέωσης:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0,5 δευτερόλεπτα</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 δευτερόλεπτο</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 δευτερόλεπτα</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 δευτερόλεπτα</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Όριο Θερμοκρασίας (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Όριο Ζέστης (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Όριο Κρίσιμης Θερμοκρασίας (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Μέγεθος Γραμματοσειράς:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Θεματική:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Συμφωνία με το Windows</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Φωτεινή</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Σκοτεινή</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Χρώμα κειμένου (Φωτεινό):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Χρώμα κειμένου (Σκοτεινό):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Μικρό (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Μέσο (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Μεγάλο (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Έναρξη με το Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Εμφάνιση θερμοκρασίας στο εικονίδιο του Tray</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Γλώσσα:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Συμφωνία με τη γλώσσα του Windows</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Οι αλλαγές γλώσσας θα εφαρμοστούν μετά την επανεκκίνηση της εφαρμογής.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Θέλετε να επανεκκινήσετε το HotCPU τώρα;</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Χρήση χρωμάτων κλιμάκωσης</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Ψυχρό χρώμα:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Ζεστό χρώμα:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Χρώμα ζέστης:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Χρώμα κρίσιμης κατάστασης:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Επιλογή αισθητήρων για εμφάνιση στην συμβουλή εργαλείου:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Επιλογή αισθητήρων για την περιοχή ειδοποιήσεων:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Πρέπει να παραμείνει επιλεγμένος τουλάχιστον ένας αισθητήρας.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Ενεργοποίηση καταγραφής</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Οδός καταγραφής:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>Αρχεία CSV|*.csv|Αρχεία JSON|*.json|Μη δομημένο κείμενο|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Διαστήμα (δευτερόλεπτα):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Μορφή:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Στατιστικά</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Μέσος όρος</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Ελάχιστο</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Μέγιστο</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Επιλογή αισθητήρων για καταγραφή:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Απορρίφθηκαν αισθητήρες μετά από επαναλαμβανόμενες αποτυχίες. Δοκιμάστε ξανά</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Κάποιοι αισθητήρες απενεργοποιήθηκαν</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Ένας οδηγός συνεχίζει να αποτυγχάνει, οπότε το HotCPU σταμάτησε την ανάγνωση αυτού του υλικού. Για να δοκιμάσετε ξανά, κάντε δεξί κλικ στο εικονίδιο του HotCPU.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Εγκατάσταση οδηγού PawnIO (για θερμοκρασία CPU)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Κατέβασμα οδηγού PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Εγκατάσταση οδηγού PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>Benchmark CPU...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Ρυθμίσεις...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Έξοδος</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>Ο αισθητήρας CPU δεν είναι διαθέσιμος</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>Το HotCPU δεν μπόρεσε να διαβάσει τη θερμοκρασία του CPU. Εγκαταστήστε τον δωρεάν οδηγό PawnIO για να ενεργοποιήσετε μετρήσεις Ryzen/Intel.
+Κάντε δεξί κλικ στο εικονίδιο της περιοχής ειδοποιήσεων για να τον εγκαταστήσετε.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>Το HotCPU τρέχει ήδη.
+Ελέγξτε την περιοχή ειδοποιήσεων.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Επανεκκίνηση ως Διοικητής (για θερμοκρασία CPU)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Απαιτούνται δικαιώματα διαχειριστή</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>Ο PawnIO περιορίζει την πρόσβαση στους Διοικητές (δεξί κλικ στην περιοχή ειδοποιήσεων → Επανεκκίνηση ως Διοικητής)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  Η θερμοκρασία του CPU δεν είναι διαθέσιμη</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Εγκατάσταση PawnIO για ενεργοποίηση αισθητήρων Ryzen / Intel (δεξί κλικ στην περιοχή ειδοποιήσεων → Εγκατάσταση PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Γραμματοσειρές</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Γραμματοσειρές Επιφάνειας Εργασίας</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>Γραμματοσειρά CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>Γραμματοσειρά GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>Γραμματοσειρά RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Γραμματοσειρά Δικτύου</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Γραμματοσειρά Κόστους Σессии</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Κόστος Σессии</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Γραμματοσειρά Κειμένου Πλαίσιο Εργασιών</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Οριακές Θερμοκρασίες</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Ζεστό</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Καυτό</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Κριτικό</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Επιλογή Στυλ Γραμμάτιου (πατήστε για ζωντανή προεπισκόπηση):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Διαφάνεια:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Μέγεθος:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Επαναφορά Θέσεων</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Πάντα στο Πρώτο Πλάνο</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Κλείδωμα Θέσης</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Κλείδωμα Θέσης Γραμματίου</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Λείανη αναπαραγωγή κινούμενων γραμμών &amp; μετρητή</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Αυτόματη απόκρυψη σε πλήρως οθονοποιημένες εφαρμογές / παιχνίδια</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Ρυθμίσεις Κόστους Σειράς</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Τάση / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Νομισματική Μονάδα:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Βαθμολογία (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Απόδοση PSU:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Οθόνες:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Ενημέρωση</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Δεν ανιχνεύθηκαν οθόνες</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W για LED 27", 40-60 W για μεγάλες/HDR οθόνες.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Θέμα</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Στυλ Γραμματίου</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Απόκρυψη Γραμματίου</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Επαναφορά Σειράς</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Επαναφορά Κίνησης Σειράς</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Κάρτα Bento</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Ακτινικός Μετρητής</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Διπλό Πόδι</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Μάτρυδα Κύκλου</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Αναλογική Βελόνα</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Κάρτα Ιστογράμματος</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Συσσωρευμένες Ράβδοι</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Ρετρό Σημεία</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Εγκυκλοπαιδική Ελβετία</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Sci-Fi HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Τερματικό</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Πλαίσιο</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Κάθετος Πυλώνας</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Συμπαγής Λωρίδα</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Ελαχιστοποίηση HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>ΘΕΡΜΟΚΡΑΣΙΑ</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>ΦΟΡΤΙΟ</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>ΣΥΧΝΟΤΗΤΑ</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>ΙΣΧΥΣ</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Φόρτιο</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Ρολόι</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Ενέργεια</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Θερμοκρασία</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Εκμετάλλευση</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Ταχύτητα Ρολογιού</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Ισχύς Πακέτου</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>Φόρτιο GPU</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Δραστηριότητα</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>Φόρτιο {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>Τηλεμετρία {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>Αναλογικό Μέτρο {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Ζωντανό</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Φόρτωση...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Κόστος</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Τοίχος</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Ενέργεια</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Ρυθμός</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Εκτιμ. Κατανάλωση Τοίχου · {0}% Τροφοδοτικό</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Αισθητήρας Τροφοδοτικού</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/ώρα</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/ημέρα</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Ισχύς Τοίχου</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Σύστημα</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Οθόνη</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Τάση Ενέργειας</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Ακμή {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Σε Χρήση</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Ελεύθερο</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Συνολικό</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Μνήμη</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Ανάγνωση...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Διαθέσιμο</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Τάση Μνήμης</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Δίκτυο</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Κατάβαση</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Αναβάθμιση</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Λήψη</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Αποστολή</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Σύνδεση {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Τάση Κίνησης</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Το Windows εμποδίζει την αυτόματη εκκίνηση του HotCPU.
+
+Ανοίξτε τον Διαχειριστή Εργασιών → Εφαρμογές Εκκίνησης και ενεργοποιήστε το HotCPU, ή ενεργοποιήστε το στις Ρυθμίσεις → Εφαρμογές → Εκκίνηση.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Η πολιτική του οργανισμού σας εμποδίζει τις εφαρμογές να ξεκινούν με το Windows.
+
+Επικοινωνήστε με τον διαχειριστή IT για ενεργοποίηση.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ενεργοποίηση της «Εκκίνηση με το Windows». Προσπαθήστε ξανά ή ρυθμίστε το χειροκίνητα από τις Ρυθμίσεις του Windows → Εφαρμογές → Εκκίνηση.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>Το HotCPU απέτυχε να ξεκινήσει. Οι λεπτομέρειες καταγράφηκαν στο αρχείο ημερολογίου στο {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>Βρέθηκε μια εγγραφή οδηγού PawnIO σε αυτόν τον υπολογιστή, αλλά η υπηρεσία του οδηγού δεν λειτουργεί (σταματημένη ή ατελής εγκατάσταση).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>Το PawnIO εγκαταστάθηκε, αλλά το Windows απαιτεί επανεκκίνηση για να ολοκληρωθεί η ενεργοποίηση του οδηγού.
+
+Οι θερμοκρασίες CPU θα εμφανιστούν αυτόματα μετά την επανεκκίνηση του Windows.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Η λήψη του εγκαταστατικού αρχείου PawnIO απέτυχε τον έλεγχο και απορρίφθηκε.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η λήψη του εγκαταστατικού αρχείου PawnIO.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>Το εγκαταστατικό αρχείο PawnIO ανέφερε σφάλμα.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Αιτία: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Κωδικός εξόδου: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Δεν αναφέρθηκε κωδικός εξόδου</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Μπορείτε να ξαναπροσπαθήσετε ή να το εγκαταστήσετε χειροκίνητα από την επίσημη σελίδα.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Το αρχείο λήψης είναι μεγαλύτερο από ό,τι αναμενόταν</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Η έκδοση δεν δημοσίευσε έναν αλγόριθμο SHA-256</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Ασυμφωνία μεγέθους αρχείου</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Το εγκαταστατικό αρχείο δεν έχει έγκυρη ψηφιακή υπογραφή</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Το εγκαταστατικό αρχείο ολοκληρώθηκε, αλλά το PawnIO δεν ανιχνεύεται ακόμα</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Benchmark CPU</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Έλεγχος μηχανής…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Πολυπύρηνικο 3D ray-trace 30 δευτερολέπτων · 1 σημείο = 1 υπολογιστής Apollo.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Εκτέλεση Benchmark</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Δημοσίευση Αποτελέσματος</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Πίνακας Κατατάξεων</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Αντιγραφή</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Αντιγράφηκε!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Η αντιγραφή απέτυχε. Προσπαθήστε ξανά.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Φάκελος</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Το κοινόχρηστο αποτέλεσμα μοιράζεται το σκορ σας στο {0} χρησιμοποιώντας ένα ανώνυμο αναγνωριστικό υλικού.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Η τελευταία σας απόδοση προέρχεται από παλαιότερο benchmark που δεν κατατάσσεται πλέον. Εκτελέστε ξανά το benchmark για δημοσίευση.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Τελευταίες Εκτελέσεις</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Προφίλ Πίνακα Ηγεσίας</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Όνομα Εμφάνισης (ρωτάται αυτόματα στην πρώτη αναρρίχηση αν είναι κενό)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>π.χ. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Ανοίγμα Μετρήσεων</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Το παράθυρο μετρήσεων είναι ανοιχτό. Κάθε αποτέλεσμα εμφανίζεται εδώ μόλις ολοκληρωθεί το αντίστοιχο αγώνισμα.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Μηχανική Έτοιμη</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Λείπει η Μηχανική</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Δημιουργήστε το hotcpu-benchmark.exe στον φάκελο μετρήσεων ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Αναρρίχηση…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Ελέγχεται η εγγραφή μηχανής στο {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Ενημέρωση βαθμολογίας για το {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Ακυρώθηκε η αναρρίχηση.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Ανέβασμα βαθμολογίας στο {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Αναρρήθηκε ως {0} · Θέση #{1} · Καλύτερο {2} · Τελευταίο {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Ενημερώθηκε ως {0} · Θέση #{1} · Καλύτερο {2} · Τελευταίο {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Απέτυχε το ανέβασμα: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Πρώτη φορά αναρρίχηση από αυτόν τον υπολογιστή!
+Δώστε ένα όνομα χρήστη για να εμφανιστείτε στο {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Αναρρίχηση</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Όνομα Χρήστη</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Αναρρίξτε επίσης τις λεπτομέρειες της υλικής σας συσκευής</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Μητρική Πλακέτα</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Κάρτα Γραφικών</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Οθόνη</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Ποντίκι</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Πληκτρολόγιο</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Αποστέλλονται μόνο ονοματικά μοντέλα, μεγέθη και τρόποι λειτουργίας οθόνης, ποτέ σειριακά νούμερα. Όλοι μπορούν να τα δουν στον πίνακα ηγεσίας.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Πάντα αποστέλλεται: όνομα χρήστη, αποτέλεσμα μετρήσεων, επεξεργαστής, μέγεθος μνήμης, κορυφαία θερμοκρασία και ισχύς, έκδοση εφαρμογής και ανώνυμο ID.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Δεν Υπάρχει Ακόμα Αποτέλεσμα Μετρήσεων</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Πατήστε Εκτέλεση Μετρήσεων για να ξεκινήσετε έναν 30-λεπτο πολυνηθερικό αγώνα επεξεργαστή.
+Το HotCPU θα καταγράψει αυτόματα το βαθμολόγημά σας, την κορυφαία θερμοκρασία και την ισχύ του επεξεργαστή.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Καλύτερη Ισχύς Apollo</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Τελευταίο: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Κορυφή {0} (Μέσο {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} δείγματα</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Το ιστορικό εκτελέσεων θα εμφανιστεί εδώ μετά την πρώτη σας μέτρηση.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Υπολογιστές Apollo Moon</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Περί του {0} Apollo Moon Computers (1969 AGC) ισχύος υπολογισμού.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Συμπαγής Συσκευή</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Ημερήσιος Λαπτοπός</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Κανονιστικός Εργασιακός Υπολογιστής</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Υψηλής Απόδοσης Εργασιακός Υπολογιστής</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Εργαστατική Κλάση</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Υπερβολικός Πολυπύρηος</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Διάρκεια</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Δειγματοληψίες</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Ισχύς CPU</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Ολοκληρώθηκε</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Δεν βρέθηκε το Benchmark</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Το πρόγραμμα benchmark HotCPU δεν βρέθηκε.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Αποτυχία εκκίνησης benchmark:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Δράση</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Ολοκλήρωση</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Ετοιμο</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Εκτέλεση πολυπυρικού benchmark ({0}s) σε {1} νήματα…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Ολοκληρώθηκε · {0} · αποθηκεύτηκε</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Ολοκληρώθηκε · {0} · αποθήκευση απέτυχε: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Εισάξτε όνομα χρήστη για αναρτώμενο αποτέλεσμα.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Αναρτώμενο…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Δημοσιεύτηκε στις {0} · Θέση #{1} · Καλύτερο {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Ενημερώθηκε στις {0} · Θέση #{1} · Καλύτερο {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Επιτυχής αναρτώμενο.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Όνομα Χρήστη</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Εισάξτε το όνομα χρήστη σας</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Απαιτείται όνομα χρήστη για ανάρτηση αποτελέσματος.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Αναρτώμενο…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Ανάρτηση (δεν έχει ρυθμιστεί)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Ανάρτηση Αποτελέσματος</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>Εμφάνιση 3D Ray-Trace</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Πατήστε το {0} παρακάτω για εκκίνηση benchmark CPU {1} δευτερολέπτων</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Δοκιμή Πάλι</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Έναρξη Δράσης</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Ισχύς Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Λεπτομέρειες Εκτέλεσης</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Πύρηνοι</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Απόδοση</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M δείγματα/δ (σύνολο {1}M)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D Ray-Trace (Πολυπύρηος)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Πρόοδος</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Διανέμει</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>Απομένουν {0}s</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Ακτινοβολίες που ακτινοβολήθηκαν</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Ετοιμο για Benchmark</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Εκτελεί ακτινοβολία 3D διάρκειας {0} δευτερολέπτων σε κάθε κεντρική μονάδα επεξεργασίας και βαθμολογεί την κεντρική μονάδα επεξεργασίας σας στο Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Κεντρική Μονάδα Επεξεργασίας</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Θέσεις</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Κλίμακα Αναφοράς</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Σύγχρονη επιτραπέζια κεντρική μονάδα επεξεργασίας</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Εξαιρετική πολυπυρηνική σταθμό εργασίας</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M ακτίνες/δευ</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Νέος #1 Ηγέτης!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Τελικό αποτέλεσμα στο Πόδι!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Βαθμολογία Ενημερώθηκε!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Βαθμολογία Δημοσιεύτηκε!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Θέση #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Καλύτερο {0} · Τελευταίο {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Η δοκιμή σας είναι πλέον διαθέσιμη στο {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Προβολή Πίνακα Ηγεσίας</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Ο υπολογιστής σας έχει την ισχύ περίπου {0} Apollo Moon Computers (1969 Apollo Guidance Computers) που λειτουργούν μαζί.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Δεν ολοκληρώθηκε μετρήσιμη εργασία σε αυτή τη δοκιμή.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Πρώτη αναφόρτωση από αυτόν τον υπολογιστή. Παρακαλούμε εισάγετε ένα όνομα χρήστη παραπάνω.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Ο διακομιστής επέστρεψε HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Θερμοκρασία</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Μονάδα θερμοκρασίας:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Περιορισμοί Κεντρικής Μονάδας Επεξεργασίας</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Περιορισμοί Γραφικών Επεξεργαστών</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Προειδοποίηση Θερμοκρασίας</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Ενημερώστε με όταν η κεντρική μονάδα επεξεργασίας ή ο γραφικός επεξεργαστής παραμένουν σε κρίσιμη κατάσταση</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Δευτερόλεπτα στον κρίσιμο όριο:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Παίξτε επίσης έναν ήχο</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Αποστολή δοκιμαστικής ειδοποίησης</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Υψηλή θερμοκρασία: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>Το {0} παραμένει στο κρίσιμο όριο. Ελέγξτε την ψύξη ή κλείστε απαιτητικά προγράμματα.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Επιτρέψτε στα κλικ να περνούν από τα widgets</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Τα widgets αγνοούν πλέον το ποντίκι. Απενεργοποιήστε το εδώ ή στο μενού του εικονιδίου της συρτάδας, κάτω από Widgets Επιφάνειας Εργασίας.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Απόκρυψη όλων των widgets</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Προβολή όλων των widgets</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Πληκτρολόγιο για απόκρυψη ή προβολή όλων των widgets:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Κάντε κλικ στο πλαίσιο και πατήστε έναν συνδυασμό πλήκτρων.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Άλλα προγράμματα χρησιμοποιούν συχνά αυτόν τον συνδυασμό. Επιλέξτε Ctrl+Alt ή Alt+Shift με ένα γράμμα ή αριθμό, ή Ctrl ή Alt με ένα λειτουργικό πλήκτρο.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>Το {0} πληκτρολογεί ένα χαρακτήρα στο πληκτρολόγιό σας. Επιλέξτε έναν άλλο συνδυασμό.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Το {0} χρησιμοποιείται ήδη από άλλο πρόγραμμα. Επιλέξτε έναν άλλο συνδυασμό στις Ρυθμίσεις.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Widget Δίσκου</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Δίσκος</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Εμφάνιση δίσκου</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Αυτόματο (Windows disk)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Ο συγκεκριμένος δίσκος δεν αναφέρει τη θερμοκρασία του.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Ταχύτητα</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Ανάγνωση</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Συγγραφή</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Έκδοση ρυθμίσεων</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Αποθήκευση σε αρχείο...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Φόρτωση από αρχείο...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Να αντικατασταθούν οι ρυθμίσεις σας με αυτές του αρχείου; Οι επιλογές αισθητήρων, οι θέσεις των widgets, η καταγραφή και η εκκίνηση παραμένουν όπως είναι σε αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Αυτό δεν είναι αρχείο ρυθμίσεων HotCPU ή έχει φθαρεί. Κανένα στοιχείο δεν άλλαξε.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Το αρχείο δεν μπορούσε να αποθηκευτεί.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Ρυθμίσεις HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Ρύθμιση θερμοκρασίας CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>Το HotCPU χρειάζεται τον δωρεάν οδηγό PawnIO για την ανάγνωση της θερμοκρασίας του CPU. Ο PawnIO δημιουργείται από έναν άλλο προγραμματιστή. Χωρίς αυτόν, το HotCPU εμφανίζει "--" για το CPU και όλα τα άλλα λειτουργούν κανονικά.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>Το HotCPU κατεβάζει τον PawnIO από github.com/namazso/PawnIO.Setup, ελέγχει ότι το αρχείο είναι αυθεντικό και τον εγκαθιστά.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Το Windows ζητά την έγκρισή σας και το HotCPU επανεκκινείται ως διαχειριστής. Μόνο οι διαχειριστές μπορούν να χρησιμοποιήσουν τον PawnIO, οπότε το Windows θα ζητήσει επίσης έγκριση όταν ανοίγετε το HotCPU αργότερα.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Εγκατάσταση</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Όχι τώρα</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Ο οδηγός PawnIO έχει εγκατασταθεί, αλλά μόνο οι διαχειριστές μπορούν να τον χρησιμοποιήσουν. Επαναανοίξτε το HotCPU ως διαχειριστής για να δείτε τη θερμοκρασία του CPU.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Επαναάνοιγμα ως διαχειριστής</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Το λογαριασμό Windows σας δεν είναι διαχειριστής. Αν εισάγετε τον κωδικό πρόσβασης ενός διαχειριστή, το HotCPU εκτελείται υπό αυτόν τον λογαριασμό και χρησιμοποιεί τις ρυθμίσεις αυτού του λογαριασμού.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Περιμένουμε την έγκρισή σας στο Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Ανάγνωση θερμοκρασίας CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Θερμοκρασία CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Η εγκατάσταση ολοκληρώθηκε.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Δεν δώσατε έγκριση στο Windows, οπότε δεν έγινε καμία αλλαγή.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>Το HotCPU δεν μπορούσε να επανεκκινηθεί ως διαχειριστής.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Ο οδηγός PawnIO έχει εγκατασταθεί, αλλά το HotCPU εξακολουθεί να μην μπορεί να διαβάσει τη θερμοκρασία του CPU.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Δοκιμή ξανά</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Άνοιγμα σελίδας λήψης PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Κλικ για ρύθμιση θερμοκρασίας CPU</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Διαθέσιμη ενημέρωση HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Διατίθεται νεότερη έκδοση του HotCPU στο Microsoft Store. Έχετε την έκδοση {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Ενημέρωση</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Έλεγχος για ενημερώσεις μία φορά την ημέρα</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Έλεγχος τώρα</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Έλεγχος...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Δεν υπάρχει νέα έκδοση αυτή τη στιγμή. Έχετε την έκδοση {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η επικοινωνία με το Microsoft Store.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Άνοιγμα της σελίδας του Store</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>Το HotCPU αντιμετώπισε ένα πρόβλημα</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Να στέλνει το HotCPU αυτόματα λάθη όπως αυτό στον προγραμματιστή του από τώρα; Η αναφορά περιλαμβάνει το κείμενο του σφάλματος, τη θέση που συνέβη στο πρόγραμμα και τις εκδόσεις του HotCPU και των Windows. Οι διαδρομές αρχείων και το όνομα χρήστη αφαιρούνται πρώτα. Μπορείτε να αλλάξετε αυτό στις Ρυθμίσεις οποιαδήποτε στιγμή.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Αποστολή αυτόματα</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Μην στέλνετε</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Τι αποστέλλεται;</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Αυτόματη αποστολή αναφορών σφαλμάτων</value>
+  </data>
+</root>

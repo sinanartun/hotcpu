@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>Налады HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Агульнае</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Колеры</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Сенсары</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Іконка ў трэі</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Рэгістраванне</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Тэставанне</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Захаваць</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Скасаваць</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Выбраць усе</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Інтэрвал абнаўлення:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0,5 секунды</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 секунда</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 секунды</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 секунд</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Прымяровы парог (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Гарачы парог (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Крытычны парог (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Памер шрыфту:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Тэма:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Супадаваць з тэмай Windows</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Цёмная</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Колер тэксту (светлая):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Колер тэксту (цёмная):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Маленькі (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Сярэдні (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Вялікі (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Пачаць з Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Паказваць тэмпературу на іконцы ў трэі</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Мова:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Супадаваць з мовай Windows</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Змены мовы ўступаюць у сілу пасля перазапуску праграмы.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Ці хочаце вы перазапусціць HotCPU зараз?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Выкарыстоўваць градыентныя колеры</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Халодны колер:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Цёплы колер:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Гарачы колер:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Крытычны колер:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Выбраць сенсары для паказу ў падказцы:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Выберыце датчыкі для адлюстравання ў сістэмавай скрынцы:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Прынамсі адзін датчык павінен застацца выбраным.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Уключыць лагаванне</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Шлях да лагаў:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV-файлы|*.csv|JSON-файлы|*.json|Неструктураваны тэкст|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Інтэрвал (секунды):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Формат:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Статыстыка</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Сярэдняе</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Мінімальнае</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Максімальнае</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Выберыце датчыкі для лагавання:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Датчыкі прапушчаны пасля паўтаральных збойў. Паспрабуйце яшчэ раз</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Некаторыя датчыкі былі выключаны</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Праграмнае забеспячэнне перастала працаваць, таму HotCPU спыніла чытанне гэтага абсталявання. Каб паспрабаваць яшчэ раз, націсніце правай кнопкай мышы на іконку HotCPU.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Усталюйце драйвер PawnIO (для тэмпературы CPU)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Загрузка драйвера PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Усталяванне драйвера PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>Бенчмарк CPU...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Налады...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Выйсці</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>Датчык CPU недаступны</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU не можа прачытаць тэмпературу вашага CPU. Усталюйце бясплатны драйвер PawnIO, каб уключыць чытанне для Ryzen/Intel.
+Націсніце правай кнопкай мышы на іконку ў скрынцы, каб усталяваць яго.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU ўжо запушчаны.
+Праверце сістэмавую скрынку.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Перазапусціць ад Адміністратара (для тэмпературы CPU)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Патрабуецца правы адміністратара</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO абмяжоўвае доступ для Адміністратараў (націсніце правай кнопкай мышы на скрынку → Перазапусціць ад Адміністратара)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  Тэмпература CPU недаступная</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Усталюйце PawnIO, каб уключыць датчыкі Ryzen / Intel (націсніце правай кнопкай мышы на скрынку → Усталяваць PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Віджэты</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Дэсктопныя віджэты</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>Віджэт CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>Віджэт GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>Віджэт RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Віджэт сеткі</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Віджэт выдаткаў сесіі</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Выдаткі сесіі</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Шрыфт тэксту ў трэі</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Падыходзячыя тэмпературы</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Цёплае</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Гарачае</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Крытычнае</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Выберыце стыль віджэта (націсніце для прэв'ю):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Празрыстасць:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Памер:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Скінуць пазіцыі</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Заўсёды зверху</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Заблокаваць пазіцыю</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Заблокаваць пазіцыю віджэта</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Плавныя анімацыі шкал і бароў</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Аўтаматычнае схаванне ў поўнаэкранных прыкладаннях / гульнях</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Налады выдаткаў сесіі</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Купа / кВт·г:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Валюта:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Падтрымка (Вт):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Эфектыўнасць БП:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Маніторы:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Абноўленне</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Маніторы не знойдзены</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 Вт для 27" LED манітара, 40-60 Вт для вялікіх / HDR дысплеяў.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Тэма</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Стыль віджэта</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Схаваць віджэт</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Скінуць сесію</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Скінуць трафік сесіі</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Картка Bento</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>радыяльная шкала</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Двойны кабіна</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Матрыца кольцаў</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Аналагавая стрэлка</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Гістаграма-картка</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Складзеныя бары</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Рэтрасветка кропкамі</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Швейцарская рэдакцыя</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Sci-Fi HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Тэрмінал</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Пашыраная банерная палоса</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Вертыкальная калонка</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Кампактная палоска</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Мінімальны HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>Тэмпература</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>Нагрузка</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>Частата</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>Магутнасць</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Нагрузка</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Ходзячая частата</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Энергія</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Тэмпература</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Выкарыстанне</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Ходзячая частата</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Пакетная магутнасць</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>Нагрузка GPU</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Дзейнасць</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>{0} Нагрузка</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0} Тэлеметрыя</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0} Аналагавы лічбонік</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Жывы</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Загрузка...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Каштоўнасць</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Сцяна</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Энергія</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Хуткасць</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Ацэн. спажыванне сцяны · {0}% БП</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Прамы датчык БП</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/гадзіну</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/дзень</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Магутнасць сцяны</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Сістэма</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Дысплей</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Тэндэнцыя магутнасці</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Пак {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Выкарыстоўваецца</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Свабодна</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Агулам</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Памяць</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Чытанне...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Даступна</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Тэндэнцыя памяці</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Сетка</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Уніз</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Вверх</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Сесія</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Адпраўка</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Сесія {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Тэндэнцыя трафіку</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows забараніць HotCPU запусціцца аўтаматычна.
+
+Адкрыць Працаводнік задач → Прыкладанні пуску і ўключыць HotCPU, або ўключыць яго ў Наладах → Прыкладанні → Пуск.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Палітыка вашай арганізацыі забараняе запуск прыкладанняў разам з Windows.
+
+Звяжыцеся з адміністратарам IT, каб уключыць гэта.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Нельга ўключыць «Запуск разам з Windows». Спробуйце яшчэ раз або ўстанавіце гэта ручной спосаб з Наладаў Windows → Прыкладанні → Пуск.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU не паспяхова запусцілася. Дэталі запісаны ў лаг у {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>На гэтым ПК знайдзены ўваход PawnIO, але служба кіравання не працуе (спынена або няпоўная інсталяцыя).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO усталяваны, але Windows патрабуе перазапуску для завяршэння актывацыі драйвера.
+
+Тэмпературы ЦП з'явяцца аўтаматычна пасля перазапуску Windows.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Праверка сцягнутага ўсталявальніка PawnIO не паспяхова і ён быў адхілены.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Нельга сцягнуць усталявальнік PawnIO.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>Усталявальнік PawnIO паведаміў пра памылку.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Прычына: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Код выхаду: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Код выхаду не паведамляецца</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Вы можаце паспрабаваць яшчэ раз або ўсталяваць яго ручной спосаб з афіцыйнай старонкі.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Памер сцягнутага файла больш чым чакалася</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Рэліз не апублікаваў SHA-256 даведнік</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Нясупадзенне памеру файла</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Усталявальнік не падпісаны карэктна</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Усталяванне завяршылася, але PawnIO яшчэ не дэтэктуецца</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Бенчмарк ЦП</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Праверка рухавіка…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30-секундны мультыкартавы 3D рэйтрэйсінг · 1 пункт = 1 камп'ютар Apollo.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Запусціць бенчмарк</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Апублікаваць вынік</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Лідарская дошка</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Скапіраваць</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Скасавана!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Копіяванне не паспяхова. Спробуйце яшчэ раз.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Тэчка</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Ачысціць</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Падзяленне вынікаў даступна для {0} з дапамогай ананімнага ID апаратуры.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Ваш апошні вынік атрыманы з старэйшага бенчмарку, які больш не ранжуецца. Запусціце бенчмарк яшчэ раз для апублікавання.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Нядавнія запускі</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Профіль табліцы лідараў</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Нік (аўтаматычна прапануецца пры першым публікаванні, калі поле пустое)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>напрыклад {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Адкрыць бенчмарк</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Акно бенчмарку адкрыта. Кожны вынік з'яўляецца тут імгненна пасля заканчэння гонкі.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Двільнік гатовы</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Адсутнічае двільнік</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Збудаваць hotcpu-benchmark.exe ў папцы бенчмарку ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Публікацыя…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Праверка рэгістрацыі машыны на {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Абноўленне ацэнкі для {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Публікацыя адменена.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Загрузка ацэнкі на {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Абнашана як {0} · Рэйтынг #{1} · Лепшы {2} · Апошні {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Публікавана як {0} · Рэйтынг #{1} · Лепшы {2} · Апошні {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Загрузка не ўдалась: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Першы раз публікуем з гэтага ПК!
+Увядзіце нік, каб з'явіцца на {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Публікаваць</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Нік</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Таксама публікаваць падрабязнасці абсталявання</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Матерынская плата</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Відакарт</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Манітор</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Мышка</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Клавіятура</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Адпраўляюцца толькі назвы мадэляў, памеры і рэжымы экрана, ніколі серыйныя нумары. Іх можна ўбачыць на табліцы лідараў.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Заўсёды адпраўляецца: нік, вынік бенчмарку, працэсар, аб'ём памяці, максімальная тэмпература і магутнасць, версія праграмы і анонімны ID.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Выніку бенчмарку яшчэ няма</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Клікніце Запусціць бенчмарк, каб пачаць 30-секундную мультыпартую гонку ЦП.
+HotCPU аўтаматычна запіша вашу ацэнку, максімальную тэмпературу і магутнасць ЦП.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Лепшая магутнасць Apollo</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Апошні: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Максімум {0} (Сярэдняя {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} узораў</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Гісторыя запускоў з'явіцца тут пасля першага бенчмарку.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Камп'ютары Apollo Moon</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Пра {0} камп'ютарнай магутнасці Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Кампактны прылад</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Звычайны ноўтбук</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Асноўны дэсктоп</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Высокапрафесійны дэсктоп</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Станцыя працоўная</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Экстрэмальны мультыядзерны</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Час</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Зразумелыя ўзоры</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Магутнасць ЦП</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Гатова</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Тэст не знойдзены</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Праграма тэставання HotCPU не знойдзена.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Не ўдалося пачаць тэст:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Гонка</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Поўнасцю выканана</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Гатова</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Выконваецца мультыядзерны тэст ({0}с) праз {1} ниткі…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Поўнасцю выканана · {0} · захаплено</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Поўнасцю выканана · {0} · не ўдалося захапіць: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Увядзіце карыстальніцкае імя для публікавання гэтага выніку.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Публікацыя выніку тэсту…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Апублікавана {0} · Рэйтынг #{1} · Лідар {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Абнаўлена {0} · Рэйтынг #{1} · Лідар {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Удала захаплено.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Нік</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Увядзіце сваё карыстальніцкае імя</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Каб апублікаваць вынік, неабходна ўвесці карыстальніцкае імя.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Загрузка (не канфігуравана)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Захапіць вынік</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>Дэманстрацыя 3D-прамянёвага сканавання</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Націсніце {0} ніжэй, каб пачаць тэст ЦП на {1} секунд</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Запусціць зноў</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Пачаць гонку</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Магутнасць Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Дэталі запуску</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Ядры</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Прапуск здольнасць</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}М узораў/с ({1}М усяго)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D-прамянёвае сканаванне (мультыядзерны)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Практыкаванне</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Прайшло часу</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>Засталося {0}с</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Прамень прасканаваны</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Гатова да тэставання</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Запускае 3D-сачыненне прамяняў на {0} секунд на кожным ядры CPU і ацэньвае ваш CPU ў Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Працэсар</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Патокаў</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Рэфарэнсная маштабнасць</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Сучасны працэсар для дэсктопа</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Экстрэмальны мультыядзерны рабочы стан</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M прамянёў/с</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Новы лідар № 1!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Фініш на подыуме!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Ацэнка абнаўлена!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Ацэнка апублікавана!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Рэйтынг #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Лепшыя {0} · За апошнія {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Ваша бенчмарк цяпер даступны на {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Прагляд табліцы лідараў</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Закрыць</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Ваш камп'ютар мае магутнасць прыкладна {0} Apollo Moon Computers (1969 Apollo Guidance Computers), якія працуюць разам.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>У гэтым запуску не было выканана ніводнай вымяральнай работы.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Першы загруз з гэтага ПК. Калі ласка, увядзіце імёнавае назву вышэй.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Сервер вярнуў HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Тэмпература</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Адзінка тэмпературы:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Абмежаванні CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Абмежаванні GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Папярэджанне пра тэмпературу</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Паведамляйце мне, калі CPU або GPU застаюцца крытычнымі</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Секунды на крытычным абмежаванні:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Таксама гукавы сігнал</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Адправіць тэставае паведамленне</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Высокая тэмпература: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} застаецца на крытычным абмежаванні. Праверце ахаладжэнне або зачыніце патрабавальныя праграмы.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Дазваляць клікам праходзіць праз віджэты</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Віджэты ігнаруюць мыш. Выключыце гэта тут або ў меню значка на панэлі апавяданняў, у раздзеле "Віджэты дэсктопа".</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Схаваць усе віджэты</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Паказаць усе віджэты</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Кароткі шлях для схавання або паказу ўсіх віджэтаў:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Клікніце па полі і націсніце камбінацыю клавіш.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Ачысціць</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Іншыя праграмі часта выкарыстоўваюць гэтую камбінацыю. Выберыце Ctrl+Alt або Alt+Shift з літарай ці лічбай, або Ctrl/Alt з функцыянальнай клавішай.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} набірае сімвал на вашай клавіятуры. Выберыце іншую камбінацыю.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} ужо выкарыстоўваецца іншай праграмай. Выберыце іншую камбінацыю ў Наладах.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Віджэт дыска</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Дыск</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Паказаць дыск</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Аўтаматычна (дыск Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Гэты дыск не паведамляе пра сваю тэмпературу.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Хуткасць</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Чытанне</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Запіс</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Настройкі рэзервавання</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Захаваць у файл...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Загрузіць з файла...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Замесціць вашыя налады тымі, што ў гэтым файле? Выбар датчыкаў, пазіцыі віджэтаў, логіраванне і запуск застаюцца такімі, як на гэтым ПК.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Гэта не файл налад HotCPU або ён пашкоджаны. Нічога не змянялася.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Файл немагчыма было захаваць.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Налады HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Канфігурацыя тэмпературы ЦП</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU патрабуе драйвер PawnIO для чытання тэмпературы ЦП. PawnIO створаны іншым разработчыкам. Без яго HotCPU паказвае "--" для ЦП, і ўсё астатняе працуе нармальна.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU сцягвае PawnIO з github.com/namazso/PawnIO.Setup, праверыць аўтэнтычнасць файла і ўсталёўвае яго.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows просіць вашага зацвярджэння, і HotCPU адкрываецца з правамі адміністратара. Толькі адміністратары могуць выкарыстоўваць PawnIO, таму Windows таксама будзе пытацца пры наступным адкрыцці HotCPU.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Усталяваць</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Не цяпер</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Драйвер PawnIO усталяваны, але выкарыстоўваць яго могуць толькі адміністратары. Адкрыйце HotCPU з правамі адміністратара, каб убачыць тэмпературу ЦП.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Адкрыць як адміністратар</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Ваш рахунок Windows не з'яўляецца рахункам адміністратара. Калі вы ўвядзеце пароль адміністратара, HotCPU будзе працаваць пад гэтым рахункам і выкарыстоўваць яго налады.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Чаканне зацвярджэння ў Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Чытанне тэмпературы ЦП...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Тэмпература ЦП: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Усталёўка завершана.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Вы не дазволілі ў Windows, таму нічога не змянялася.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU немагчыма было адкрыць як адміністратара.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Драйвер PawnIO усталяваны, але HotCPU яшчэ не можа чытаць тэмпературу ЦП.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Спробуйце зноў</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Закрыць</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Адкрыць старонку загрузкі PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Клікніце для канфігурацыі тэмпературы ЦП</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Даступная абнаўленне HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Наяўны больш новая версія HotCPU ў Microsoft Store. У вас версія {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Абнавіць</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Праверыць абнаўленні раз на дзень</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Праверыць цяпер</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Праверка...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Наяўны новай версіі ў дадзены момант няма. У вас версія {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Магазін Microsoft Store не атрымліваецца</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Адкрыць старонку ў магазіне</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU сутыкнуўся з памылкай</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Ці павінны HotCPU адпраўляць такія памылкі развіццю з гэтага часу? Актывацыя змяшчае тэкст памылкі, месца яе ў праграме і версіі HotCPU і Windows. Перад адпраўленнем выдаляюцца шляхі да файлаў і ваша імёна карыстальніка. Гэта можна змяніць у Наладах у любы час.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Адправіць аўтаматычна</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Не адпраўляць</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Што адпраўляецца?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Аўтаматычна адпраўляць справаздачы пра памылкі</value>
+  </data>
+</root>

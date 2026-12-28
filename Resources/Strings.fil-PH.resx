@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>Mga Setting ng HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Pangkalahatan</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Mga kulay</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Mga Sensor</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Ikon sa Tray</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Pag-log</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>I-save</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Kanselahin</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Pilian Lahat</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Intervalyo ng Pag-refresh:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0.5 segundo</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 segundo</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 segundo</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 segundo</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Kahabaang Threshold (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Mainit na Threshold (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Kritikal na Threshold (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Sukat ng Font:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Tema:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Magtugma sa tema ng Windows</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Maaliwalas</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Madilim</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Kulay ng teksto (Maaliwalas):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Kulay ng teksto (Madilim):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Maliit (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Gitna (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Malaki (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Simulan sa Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Ipakita ang temperatura sa ikon sa tray</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Wika:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Magtugma sa wika ng Windows</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Magsisimula muling ang paggamit matapos itong i-restart.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Gusto mo bang ma-restart ngayon ang HotCPU?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Gumamit ng gradient na kulay</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Kulay ng malamig:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Kulay ng mainit:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Kulay ng init:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Kulay ng kritikal:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Piliin ang mga sensor na ipapakita sa tooltip:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Piliin ang mga sensor na ipapakita sa system tray:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Dapat mayroong pinakamababa ng isang napiling sensor.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Pag-enable ng pag-record ng log</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Landas ng log:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>Mga File CSV|*.csv|Mga File JSON|*.json|Mga Teksto Walang Estruktura|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Intervalyo (segundo):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Pormat:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Estadistika</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Avg</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Piliin ang mga sensor na irecord:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Tinanggal ang mga sensor matapos ang paulit-ulit na pag-crash. Subukan ulit</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Ipinagpatalsik ang ilang sensor</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Naging-crash ang driver, kaya huminto ang HotCPU sa pagbasa ng hardware na iyon. Para subukan ulit, mag-right-click sa icon ng HotCPU.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>I-install ang PawnIO driver (para sa temperatura ng CPU)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>In-download ang PawnIO driver...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>In-install ang PawnIO driver...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>Benchmark ng CPU...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Mga Setting...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Lumabas</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>Hindi available ang sensor ng CPU</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>Hindi maibasa ng HotCPU ang temperatura ng iyong CPU. I-install ang libreng PawnIO driver upang makapagbasa ng Ryzen/Intel.
+Mag-right-click sa icon sa system tray para i-install ito.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>Naka-run na ang HotCPU.
+Tingnan ang iyong system tray.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>I-restart bilang Administrator (para sa temperatura ng CPU)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Kailangan ang karapatan ng Administrator</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>Pinapahiram ng PawnIO ang access lamang sa mga Administrator (mag-right-click sa tray → I-restart bilang Administrator)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  Hindi available ang temperatura ng CPU</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>I-install ang PawnIO upang makapag-enable ng mga sensor Ryzen / Intel (mag-right-click sa tray → I-install PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Widgets</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Mga Widget ng Desktop</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>Widget ng CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>Widget ng GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>Widget ng RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Widget ng Network</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Widget ng Session Cost</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Session Cost</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Font ng Teksto sa Tray</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>mga Kahusayan sa Temperatura</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Mainit</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Mainit na Masyadong</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Kritikal</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Pumili ng Estilo ng Widget (pindutin para makita ang live preview):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Opacity:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Sukat:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>I-reset ang Posisyon</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Laging nasa Itaas</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>I-lock ang Posisyon</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>I-lock ang Posisyon ng Widget</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Maayos na animasyon sa gauge at bar</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Auto-tago sa fullscreen apps / games</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Mga Setting sa Gastos ng Sesyon</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Rate / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Pondo:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Overhead (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Ehiyensiya ng PSU:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Monitors:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>I-refresh</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Walang nakilalang monitors</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W para sa 27" LED monitor, 40-60 W para sa malalaki / HDR na display.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Estilo ng Widget</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Itago ang Widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>I-reset ang Sesyon</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>I-reset ang Traffic ng Sesyon</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento Card</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Radial Gauge</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Dual Cockpit</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Ring Matrix</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Analog Needle</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Histogram Card</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Stacked Bars</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Retro Dot</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Swiss Editorial</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Sci-Fi HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Wide Banner</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Vertical Pillar</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Compact Strip</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Minimal HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMP</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>LOAD</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREQ</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>PWR</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Clock</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Power</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Temperature</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Utilization</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Clock Speed</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Package Power</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU Load</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>{0} Load</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0} Telemetry</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0} Analog Meter</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Cost</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Wall</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Energy</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Rate</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Est. Wall Draw · {0}% PSU</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Direct PSU Sensor</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/hr</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/day</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Wall Power</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Power Trend</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Peak {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>In Use</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Free</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Memory</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Reading…</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Available</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Trend ng Memory</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Up</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Session {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Trend ng Traffic</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Nakablock ang Windows sa pag-start ng HotCPU nang awtomatik.
+
+Buksan ang Task Manager → Startup apps at i-enable ang HotCPU, o i-enable ito sa Settings → Apps → Startup.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Ang policy ng iyong organisasyon ay nagbabawal na magsimula ang mga app kasama ang Windows.
+
+Kumontak sa IT administrator mo upang i-enable ito.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Hindi ma-enable ang 'Start with Windows'. Subukan ulit o itatakda nang manual mula sa Windows Settings → Apps → Startup.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>Nafail ang pag-start ng HotCPU. Ang detalye ay inilimbag sa log sa {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>Nakahanap ang PawnIO driver entry sa PC na ito, ngunit hindi nagsisimula ang driver service (nata-stopped o hindi tapos ang install).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>Nainstall ang PawnIO, ngunit kailangan ng reboot ng Windows upang matapos ang activation ng driver.
+
+Awtomatikong lalabas ang temperatura ng CPU pagkatapos mong i-restart ang Windows.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Nafail ang verification ng nakadownload na PawnIO installer at tinanggal ito.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Hindi ma-download ang PawnIO installer.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>May error ang PawnIO installer.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Dahilan: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Exit code: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Walang inilabas na exit code</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Maaari kang subukan ulit o i-install nang manual mula sa opisyal na pahina.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Mas malaki ang download kaysa inaasahan</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Hindi ipinalabas ng release ang SHA-256 digest</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Hindi tugma ang file size</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Hindi tamang sign ang installer</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Tapos na ang installer, pero hindi pa nakikita ang PawnIO</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU Benchmark</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Sinusuri ang engine…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30-second multi-core 3D ray-trace · 1 point = 1 Apollo Computer.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>I-run ang Benchmark</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Ilabas ang Score</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Leaderboard</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Nakopya na!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Nafail ang pag-copy. Subukan ulit.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Binabahagi ng Publish ang iyong score sa {0} gamit ang anonymous hardware ID.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Ang pinakabagong resulta ay mula sa lumang benchmark na hindi na iniranking. I-run muli ang benchmark upang ma-publish.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Kamakbang na Pagsubok</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Leaderboard Profile</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Pangalan ng Display (hahayagito sa unang pag-upload kung walang ipinagkatiwala)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>hal. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Buksan ang Benchmark</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Ang benchmark window ay bukas. Lumalabas dito bawat resulta kapag tapos na ang race nito.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Handa na ang Engine</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Kulang ang Engine</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Gumawa ng hotcpu-benchmark.exe sa folder ng benchmark ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Ino-publish na...</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Sinusuri ang registration ng makina sa {0}...</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Inaabot ang score para sa {0}...</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Nansakan ang Publish.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Ino-upload ang score papunta sa {0}...</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>In-update bilang {0} · Rank #{1} · Best {2} · Last {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>In-publish bilang {0} · Rank #{1} · Best {2} · Last {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Nafail ang upload: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Una na itong pag-publish mula sa PC na ito!
+Magbigay ng username para lumabas sa {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Publish</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>I-publish din ang detalye ng hardware ko</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Motherboard</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Graphics card</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Mouse</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Keyboard</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Ang inirereklamo ay lamang mga pangalan ng modelo, laki at screen modes; hindi serial numbers. Makikita ito ng lahat sa leaderboard.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Laging inirereklamo: username, benchmark result, processor, memory size, peak temperature at power, app version at anonymous ID.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Walang Benchmark Result Pa</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>I-click ang Run Benchmark para simulan ang 30-second na multi-threaded CPU race.
+Awtomatikong i-record ng HotCPU ang score, peak temperature, at CPU power mo.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Pinakamagandang Apollo Power</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Huling: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Peak {0} (Avg {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} na samples</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Lalabas dito ang run history pagkatapos ng iyong unang benchmark.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon Computers</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Tungkol sa {0} Apollo Moon Computers (1969 AGC) ng compute power.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Compact Device</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Everyday Laptop</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Mainstream Desktop</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>High-End Desktop</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Workstation Class</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Extreme Multi-Core</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Durasyon</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Mga Sampol</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Kapangyarihan ng CPU</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Tapos na</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Hindi Nakahanap ang Benchmark</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Hindi nakahanap ang programa ng benchmark HotCPU.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Nabigo ang pagtatapos ng benchmark:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Paglalaban</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Tapos na</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Handa na</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Nagsisimula ang multi-core benchmark ({0}s) sa {1} threads…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Tapos na · {0} · inilagay na</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Tapos na · {0} · nabigo ang pag-iilagay: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Magbigay ng pangalan para itaas ang resulta.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Kinukuha ang benchmark result…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Ipinaglabas noong {0} · Rank #{1} · Pinakamabuti {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Na-update noong {0} · Rank #{1} · Pinakamabuti {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Matagumpay na inilagay.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Magbigay ng iyong pangalan</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Kailangan ang pangalan para itaas ang iyong resulta.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Kinukuha…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>I-upload (hindi nakapag-configure)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>I-upload ang Resulta</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D Ray-Trace Showcase</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Pindutin ang {0} sa ibaba para simulan ang benchmark ng CPU na {1}-second</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>I-run Muli</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Simulan ang Paglalaban</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Kapangyarihan ng Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Detalye ng Pagpapatakbo</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Cores</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M samples/s ({1}M kabuuan)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D Ray-Trace (Multi-Core)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Lumipas na oras</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>{0}s natitira</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Na-trace na ang rays</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Handa na sa Benchmark</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Nagpapatakbo ng {0}-second na 3D ray-trace sa bawat CPU thread at nagbibigay ng marka sa iyong CPU sa Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Threads</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Reference Scale</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Modern desktop CPU</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Extreme multi-core workstation</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M rays/s</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Bagong #1 Leader!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Podium Finish!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Na-update ang Marka!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Ipinubliko ang Marka!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Rank #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Pinakamaganda {0} · Huling {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Naka-live na ang iyong benchmark sa {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Tingnan ang Leaderboard</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Isara</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>May kapangyarihan ang iyong computer na katumbas ng {0} Apollo Moon Computers (1969 Apollo Guidance Computers) na nagkakaisa.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Walang napagawa na may halaga sa pagtatapos na ito.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Unang upload mula sa PC na ito. Maglagay ng username sa itaas.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Server returned HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Temperature</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Yunit ng temperatura:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU limits</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU limits</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Temperature alert</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Ibigay ang abiso kapag nasa critical ang CPU o GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Sekundong nasa critical limit:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Magtugtog din ng tunog</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Ipadala ang test alert</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Mataas na temperatura: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>Nasa critical limit ang {0}. I-check ang pagliligo o isara ang mga mahihirapang programa.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Piliin ang mga clicks na lumalabas sa mga widgets</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Hindi na sasagot ang mga mouse click sa mga widget. Isara ito dito o sa menu ng icon sa tray, ilalim ng Desktop Widgets.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Itago ang lahat ng widgets</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Ipakita ang lahat ng widgets</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Shortcut para itago o ipakita ang lahat ng widgets:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>I-click ang kahon at pindutin ang kombinasyon ng mga key.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Madalas ginagamit ito ng ibang programa. Pumili ng Ctrl+Alt o Alt+Shift kasama ng letra o numero, o Ctrl/Alt kasama ng function key.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} ay nagtatae ng karakter sa iyong keyboard. Pumili ng ibang kombinasyon.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>Ginagamit na ang {0} ng ibang programa. Pumili ng ibang kombinasyon sa Settings.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Disk Widget</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Ibigay na disk</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automatic (Windows disk)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Hindi nagre-report ang temperatura ng disk na ito.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Bilis</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Basahin</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Isulat</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Mga setting para sa backup</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>I-save sa file...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>I-load mula sa file...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Palitan ang iyong mga setting sa mga nasa file na ito? Mananatiling pareho ang pagpipili ng sensor, posisyon ng widget, logging at startup sa PC na ito.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Hindi ito HotCPU settings file o nasirang ito. Walang binago.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Hindi ma-save ang file.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU settings</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Mag-setup ng temperatura ng CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>Kailangan ng HotCPU ng libreng PawnIO driver para basahin ang temperatura ng iyong CPU. Ginawa ni isa pang developer ang PawnIO. Walang ito, ipapakita ng HotCPU ang "--" para sa CPU, at gumagana pa rin lahat ng ibang bagay.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>Dadaan ng HotCPU ang PawnIO mula sa github.com/namazso/PawnIO.Setup, susuriin kung totoo ang file at i-install ito.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Hihingi ng Windows ng iyong pahintulot at babuksan ulit ang HotCPU bilang administrator. Mga administrator lamang ang maaaring gamitin ang PawnIO, kaya hihingin din ng Windows kapag buksan mo ang HotCPU sa hinaharap.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>I-install</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Hindi ngayon</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Nainstall na ang PawnIO driver, ngunit mga administrator lamang ang maaari itong gamitin. Buksan ulit ang HotCPU bilang administrator upang makita ang temperatura ng iyong CPU.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Buksan ulit bilang administrator</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Hindi ka administrator sa Windows. Kung ilalagay mo ang password ng isang administrator, gagana ang HotCPU sa ilalim ng account na iyon at gamitin ang mga setting ng account na iyon.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Naka-hintay para sa iyong pahintulot sa Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Binabasa ang temperatura ng CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Temperatura ng CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Tapos na ang setup.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Hindi mo ibinigay ang iyong pahintulot sa Windows, kaya walang binago.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>Hindi ma-reopen ang HotCPU bilang administrator.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Nainstall na ang PawnIO driver, ngunit hindi pa rin makabasa ng temperatura ng iyong CPU ang HotCPU.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Subukan ulit</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Isara</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Buksan ang pahina ng pag-download ng PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>I-click upang mag-setup ng temperatura ng CPU</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Available na ang update ng HotCPU</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>May mas bagong bersyon ng HotCPU sa Microsoft Store. May bersyon {0} ka.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>I-update</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Suriin ang mga update araw-araw</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Suriin ngayon</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Nagsusuri...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Walang bagong bersyon ngayon. May bersyon {0} ka.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Hindi maaring makipagkonekta sa Microsoft Store.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Buksan ang pahina ng Store</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>May problema ang HotCPU</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Pwede ba naangkop na ipadala ng HotCPU ang mga error tulad nito sa developer mula ngayon? Ang ulat ay naglalaman ng teksto ng error, kung saan ito nangyari sa programa, at ang bersyon ng HotCPU at Windows. Una muna ang pagtanggal ng mga landas ng file at pangalan ng user. Maaari mong baguhin ito sa Settings kahit kailan.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Ipadala nang awtomatikong</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Huwag ipadala</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Ano ang ipapadala?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Ipadala nang awtomatikong ang mga ulat ng error</value>
+  </data>
+</root>

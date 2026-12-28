@@ -1,7 +1,7 @@
 //! Texts of the window in the language HotCPU passes with `--lang`.
 //!
 //! egui draws characters in the order it gets them and does not join Arabic letters, so
-//! Arabic, Persian and Urdu are shaped and put in visual order here, right before drawing.
+//! Arabic-script letters are joined here. Hebrew and Arabic text are put in visual order.
 
 use eframe::egui;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -43,7 +43,7 @@ pub fn language() -> &'static str {
 }
 
 pub fn is_rtl() -> bool {
-    matches!(&language()[..2], "ar" | "fa" | "ur")
+    matches!(&language()[..2], "ar" | "fa" | "ur" | "he")
 }
 
 pub fn fonts_dir() -> std::path::PathBuf {
@@ -56,6 +56,7 @@ pub fn fallback_font(lang: &str) -> Option<(&'static str, u32)> {
         "zh-CN" => Some(("msyh.ttc", 0)),
         "zh-TW" => Some(("msjh.ttc", 0)),
         "ja-JP" => Some(("YuGothR.ttc", 0)),
+        "th-TH" => Some(("tahoma.ttf", 0)),
         "ko-KR" => Some(("malgun.ttf", 0)),
         _ => None,
     }
@@ -109,8 +110,8 @@ pub fn upper(key: &str) -> String {
 /// Keep in step with `BenchmarkResult.FormatScore` in HotCPU, which shows the same scores.
 pub fn whole_number(n: u64) -> String {
     let separator = match &language()[..2] {
-        "de" | "es" | "id" | "it" | "nl" | "pt" | "tr" | "vi" => '.',
-        "cs" | "fr" | "pl" | "ru" | "sv" | "uk" => '\u{A0}',
+        "de" | "es" | "id" | "it" | "nl" | "pt" | "tr" | "vi" | "da" | "el" | "ro" | "sr" | "hr" | "sl" => '.',
+        "cs" | "fr" | "pl" | "ru" | "sv" | "uk" | "af" | "be" | "bg" | "hu" | "kk" | "lv" | "sk" | "fi" | "lt" | "nb" => '\u{A0}',
         _ => ',',
     };
     let digits = n.to_string();
@@ -129,7 +130,7 @@ pub const LRM: char = '\u{200E}';
 
 /// One line of text, ready for egui to draw.
 pub fn vis(text: &str) -> String {
-    if is_rtl() && text.chars().any(is_arabic) {
+    if is_rtl() && text.chars().any(is_rtl_script) {
         visual_order(&shape(text))
     } else {
         text.replace(LRM, "")
@@ -139,7 +140,7 @@ pub fn vis(text: &str) -> String {
 /// Text that may need several lines. Right-to-left text is broken here, because egui would
 /// break the reordered text and so put its beginning on the last line.
 pub fn wrapped(ui: &egui::Ui, text: &str, size: f32) -> String {
-    if !is_rtl() || !text.chars().any(is_arabic) {
+    if !is_rtl() || !text.chars().any(is_rtl_script) {
         return text.replace(LRM, "");
     }
     let max = ui.available_width() - 2.0;
@@ -187,8 +188,8 @@ pub fn column<R>(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui) -> R) -> R {
     ui.with_layout(egui::Layout::top_down(align), add).inner
 }
 
-fn is_arabic(c: char) -> bool {
-    matches!(c, '\u{0600}'..='\u{06FF}' | '\u{FB50}'..='\u{FDFF}' | '\u{FE70}'..='\u{FEFC}')
+fn is_rtl_script(c: char) -> bool {
+    matches!(c, '\u{0590}'..='\u{06FF}' | '\u{FB50}'..='\u{FDFF}' | '\u{FE70}'..='\u{FEFC}')
 }
 
 /// Letter, its isolated form, and how many forms follow it: 1 (never joins), 2 (joins the
@@ -272,7 +273,7 @@ fn visual_order(chars: &[char]) -> String {
     for &c in chars {
         dirs.push(if c.is_ascii_digit() || matches!(c, '۰'..='۹' | '٠'..='٩') {
             if after_latin { Dir::Ltr } else { Dir::Number }
-        } else if is_arabic(c) && c.is_alphabetic() {
+        } else if is_rtl_script(c) && c.is_alphabetic() {
             after_latin = false;
             Dir::Rtl
         } else if c.is_alphabetic() || c == LRM {
@@ -354,6 +355,12 @@ mod tests {
         assert_eq!(language(), ENGLISH);
         set("xx-XX");
         assert_eq!(language(), ENGLISH);
+    }
+
+    #[test]
+    fn hebrew_keeps_numbers_and_acronyms_in_reading_order() {
+        set_for_test("he-IL");
+        assert_eq!(vis("בדיקה CPU 30"), "CPU 30 הקידב");
     }
 
     #[test]

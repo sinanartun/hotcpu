@@ -10,7 +10,7 @@ HotCPU was written in C# until 1.15. This is the program from 1.16 on; the bench
 | `ui` | Windows and widgets, drawn with Direct2D and DirectWrite | MIT |
 | `app` | HotCPU.exe: the running program that puts the other parts together | MIT |
 
-The texts of the 29 languages are in `../Resources` and become part of the program when it is built.
+The texts of the 50 languages are in `../Resources` and become part of the program when it is built.
 
 ## Build and test
 

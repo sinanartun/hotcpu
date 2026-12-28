@@ -1653,7 +1653,7 @@ dependencies = [
 
 [[package]]
 name = "hotcpu-benchmark"
-version = "1.16.1"
+version = "1.16.2"
 dependencies = [
  "eframe",
  "egui",

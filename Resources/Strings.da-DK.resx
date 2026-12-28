@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>Indstillinger for HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Generelt</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Farver</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Sensorer</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Ikon i systemkurven</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Logning</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Benchmark</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Gem</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Vælg alle</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Opdateringsinterval:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0,5 sekunder</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 sekund</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 sekunder</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 sekunder</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Grænseværdi for varme (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Grænseværdi for høj temperatur (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Grænseværdi for kritisk temperatur (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Skriftstørrelse:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Tema:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Match Windows-tema</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Lys</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Mørk</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Tekstfarve (lys):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Tekstfarve (mørk):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Lille (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Mellemstor (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Stor (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Start med Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Vis temperatur på ikon i systemkurven</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Sprog:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Match Windows-sprog</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Sprogskift træder i kraft efter genstart af programmet.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Vil du starte om HotCPU nu?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Brug gradientfarver</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Kold farve:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Varm farve:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Høj temperatur-farve:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Kritisk farve:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Vælg sensorer til visning i værktøjslinje:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Vælg sensorer til visning i systemkurven:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Mindst én sensor skal være valgt.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Aktiver logging</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Log-sti:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV-filer|*.csv|JSON-filer|*.json|Ustruktureret tekst|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Interval (sekunder):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Format:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Statistik</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Gnsnit</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Maks</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Vælg sensorer til logging:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Sensorer udeladt efter gentagne krasjer. Prøv igen</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Nogle sensorer er blevet slået fra</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>En driver krasjede, så HotCPU stoppede med at læse dette hardware. For at prøve igen, højreklik på HotCPU-ikonet.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Installer PawnIO-driver (for CPU-temperatur)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Henter PawnIO-driver...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Installerer PawnIO-driver...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU-benchmark...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Indstillinger...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Afslut</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU-sensor ikke tilgængelig</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU kunne ikke læse din CPU-temperatur. Installer den gratis PawnIO-driver for at aktivere Ryzen/Intel-læsninger.
+Højreklik på systemkurve-ikonet for at installere det.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU kører allerede.
+Tjek din systemkurve.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Genstart som administrator (for CPU-temperatur)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Administratorrettigheder kræves</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO begrænser adgang til administratører (højreklik på kurven → Genstart som administrator)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU-temperatur ikke tilgængelig</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Installer PawnIO for at aktivere Ryzen/Intel-sensorer (højreklik på kurven → Installer PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Widgets</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Skrivebords-widgets</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU-widget</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU-widget</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM-widget</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Netværks-widget</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Sessionomkostnings-widget</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Sessionomkostning</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Skrifttype til traytekst</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Temperaturgrænser</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Varm</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Høj</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Kritisk</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Vælg en widgetstil (klik for live-forhåndsvisning):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Uigennemsigtighed:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Størrelse:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Nulstil positioner</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Alltid øverst</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Lås position</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Lås widget-position</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Bløde animationskurver for måler og søjler</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Skjul automatisk i fuldskærm/apps/spil</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Indstillinger for sessionsomkostninger</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Pris/kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Valuta:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Omkostninger (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>PSU-effektivitet:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Monitører:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Opdater</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Ingen monitører fundet</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W for en 27" LED-monitor, 40-60 W for store/HDR-skærme.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Widgetstil</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Skjul widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Nulstil session</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Nulstil sessionsdataforbrug</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento-kort</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Radialmåler</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Dobbeltcockpit</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Ringmatrix</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Analog pind</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Histogramkort</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Stackede søjler</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Retro-punkter</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Schweizisk redaktionel</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Sci-fi HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Bred banner</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Vertikal søjle</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Kompakt bånd</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Minimal HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMP</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>LOAD</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREQ</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>PWR</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Last</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Klokke</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Effekt</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Udnyttelse</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Klokkehastighed</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Pakkeeffekt</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU-last</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Aktivitet</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>{0}-last</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0}-telemetri</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0}-analog måler</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Indlæser...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Omkostning</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Væg</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Energi</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Haste</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Estimeret vægforbrug · {0}% PSU</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Direkte PSU-sensor</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/time</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/dag</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Vægseffekt</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Skærm</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Effektudvikling</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Top {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>I brug</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Ledig</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Totalt</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Minde</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Læser...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Tilgængelig</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Mindehastighedstendens</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Netværk</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Ned</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Op</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Session</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Session {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Trafik-tendens</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows blokerer HotCPU fra at starte automatisk.
+
+Åbn Opgavelederen → Startprogrammer og aktiver HotCPU, eller aktiver det i Indstillinger → Apps → Start.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Din organisations politik forhindrer apps i at starte sammen med Windows.
+
+Kontakt din IT-administrator for at aktivere dette.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Kunne ikke aktivere 'Start med Windows'. Prøv igen eller sæt det manuelt fra Windows-indstillingerne → Apps → Start.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU kunne ikke starte. Detaljer er skrevet til logfilen i {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>En PawnIO-driverindgang blev fundet på denne PC, men driver-tjenesten kører ikke (standset eller ufuldstændig installation).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO blev installeret, men Windows kræver en genstart for at afslutte aktiveringen af driveren.
+
+CPU-temperaturene vil vises automatisk efter du har genstartet Windows.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Den downloadede PawnIO-installationsprogram fil mislykkedes verifikation og blev kasseret.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Kunne ikke downloade PawnIO-installationsprogrammet.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PawnIO-installationsprogrammet rapporterede en fejl.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Årsag: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Exit-kode: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Ingen exit-kode rapporteret</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Du kan prøve igen eller installere det manuelt fra den officielle side.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Downloaden er større end forventet</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Release publicerede ikke en SHA-256-hashværdi</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Filstørrelsesmismatch</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Installationsprogrammet er ikke gyldigt underskrevet</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Installationsprogrammet afsluttedes, men PawnIO detekteres stadig ikke</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU-benchmark</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Kontrollerer motor…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30-sekunders multi-core 3D ray-trace · 1 punkt = 1 Apollo Computer.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Kør benchmark</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Publicer score</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Leaderboard</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopier</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Kopieret!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Kopiering mislykkedes. Prøv igen.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Mappe</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Ryd</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Deling af din score til {0} med en anonym hardware-ID.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Dit seneste resultat stammer fra en ældre benchmark, der ikke længere rangeres. Kør benchmarken igen for at publicere.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Seneste resultater</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Profil på rangliste</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Visningsnavn (spørges automatisk ved første upload, hvis tomt)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>f.eks. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Åbn benchmark</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Benchmarkvinduet er åbent. Hvert resultat vises her, så snart racen er færdig.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Motor klar</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Mangler motor</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Byg hotcpu-benchmark.exe i benchmark-mappen ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Udgiver…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Kontrollerer maskinregistrering på {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Opdaterer score for {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Udgivelse annulleret.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Uploader score til {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Opdateret som {0} · Rang #{1} · Bedst {2} · Sidste {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Udgivet som {0} · Rang #{1} · Bedst {2} · Sidste {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Upload mislykkedes: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Første gang, der udgives fra denne PC!
+Indtast et brugernavn for at fremstå på {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Udgiv</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Brugernavn</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Udgiv også mine hardwareoplysninger</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Moderskab</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Grafikkort</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Skærm</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Mus</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Tastatur</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Kun modelnavne, størrelser og skærmskift sendes aldrig serienumre. Alle kan se dem på ranglisten.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Altid sendt: brugernavn, benchmarkresultat, proceszor, hukommelsesstørrelse, topp temperatur og effekt, app-version og anonym ID.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Ingen Benchmark Resultat Yderligere</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Klik på Kør Benchmark for at starte en 30-sekunders fladtrådet CPU-race.
+HotCPU registrerer automatisk din score, topp temperatur og CPU-effekt.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Bedst Apollo Effekt</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Sidste: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Top {0} (Gennemsnit {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} prøver</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Kørshistorik vises her efter din første benchmark.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon Computers</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Om {0} Apollo Moon Computers (1969 AGC) af beregningskraft.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Kompakt enhed</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Hverdagsbærbar computer</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Standard desktop</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>High-End Desktop</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Workstation-klasse</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Ekstremt flerkernetet</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Varighed</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Prøver</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU-effekt</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Afsluttet</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Benchmark ikke fundet</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>HotCPU-benchmarkprogrammet blev ikke fundet.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Kunne ikke starte benchmark:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Kør</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Færdig</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Kører flerkernet benchmark ({0}s) over {1} tråde…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Afsluttet · {0} · gemt</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Afsluttet · {0} · gemning mislykkedes: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Indtast et brugernavn for at uploade resultatet.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Uploader resultat…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Udgivet den {0} · Rang #{1} · Bedste {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Opdateret den {0} · Rang #{1} · Bedste {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Upload lykkedes.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Brugernavn</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Indtast dit brugernavn</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Et brugernavn kræves for at uploade resultatet.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Uploader…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Upload (ikke konfigureret)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Upload Resultat</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D Ray-Trace Showcase</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Tryk på {0} nedenfor for at starte CPU-benchmarken på {1} sekunder</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Kør igen</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Start løb</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Apollo-effekt</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Kerne</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Gennemstrømning</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M prøver/s ({1}M i alt)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D Ray-Trace (flerkernet)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Fremgang</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Forløbet tid</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>{0}s tilbage</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Stråler traceret</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Klar til benchmark</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Kører en {0}-sekunders 3D-strålespor på hver CPU-tråd og scorer din CPU i Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Processor</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Tråde</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Referenceskala</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Moderne desktop-CPU</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Ekstremt multicore-arbejdsstation</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M stråler/s</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Ny #1-leder!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Podiumplacering!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Score opdateret!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Score offentliggjort!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Rang #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Bedste {0} · Sidste {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Din benchmark er nu live på {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Vis rangeringsliste</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Din computer har magten af cirka {0} Apollo Moon Computers (1969 Apollo Guidance Computers), der arbejder sammen.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Ingen målbart arbejde blev udført i denne kørsel.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Første upload fra denne PC. Indtast venligst et brugernavn ovenfor.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Serveren returnerede HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Temperaturenhed:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU-grænser</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU-grænser</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Temperaturadvarsel</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Underret mig, når CPU'en eller GPU'en holder sig kritisk</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Sekunder ved kritisk grænse:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Spil også en lyd</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Send en testadvarsel</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Høj temperatur: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} har holdt sig ved sin kritiske grænse. Tjek køling eller luk krævende programmer.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Lad klik passere gennem widgetterne</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Widgettnerne ignorerer derefter musen. Slå dette fra her eller i menuen for ikonet i systemkurven under Desktop Widgets.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Skjul alle widgetter</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Vis alle widgetter</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Genvej til at skjule eller vise alle widgetter:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Klik på feltet og tryk på en tastekombination.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Ryd</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Andre programmer bruger ofte denne kombination. Vælg Ctrl+Alt eller Alt+Shift med et bogstav eller tal, eller Ctrl eller Alt med en funktionstast.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} skriver et tegn på din tastatur. Vælg en anden kombination.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} er allerede brugt af et andet program. Vælg en anden kombination i Indstillinger.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Disk-widget</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Disk til visning</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automatisk (Windows-disk)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Denne disk rapporterer ikke sin temperatur.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Hastighed</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Læs</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Skriv</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Indstillinger-sikkerhedskopi</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Gem til fil...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Indlæs fra fil...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Erstatte dine indstillinger med dem i denne fil? Sensorvalg, widget-placeringer, logging og start forbliver som de er på denne PC.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Dette er ikke en HotCPU-indstillingsfil, eller den er beskadiget. Intet blev ændret.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Filen kunne ikke gemmes.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU-indstillinger</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Indstil CPU-temperatur</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU kræver den gratis PawnIO-driver til at læse din CPU-temperatur. PawnIO er lavet af en anden udvikler. Uden det viser HotCPU "--" for CPU'en, og alt andet fungerer som normalt.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU henter PawnIO fra github.com/namazso/PawnIO.Setup, tjekker at filen er autentisk og installerer den.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows beder om din godkendelse, og HotCPU genåbnes som administrator. Kun administratører kan bruge PawnIO, så Windows vil også spørge, når du åbner HotCPU senere.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Installer</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Ikke nu</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO-driveren er installeret, men kun administratører kan bruge den. Genåbn HotCPU som administrator for at se din CPU-temperatur.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Genåbn som administrator</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Din Windows-konto er ikke en administrator. Hvis du indtaster en administratørs adgangskode, kører HotCPU under denne konto og bruger denne kontos indstillinger.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Venter på din godkendelse i Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Læser CPU-temperatur...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU-temperatur: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Opsætningen er færdig.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Du gav ikke din godkendelse i Windows, så intet blev ændret.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU kunne ikke genåbnes som administrator.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO-driveren er installeret, men HotCPU kan stadig ikke læse din CPU-temperatur.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Åbn PawnIO-hentingsiden</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Klik for at indstille CPU-temperatur</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU-opdatering tilgængelig</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>En nyere version af HotCPU er i Microsoft Store. Du har version {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Opdater</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Tjek efter opdateringer én gang om dagen</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Tjek nu</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Tjekker...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Der er ingen ny version lige nu. Du har version {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Store kunne ikke nås.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Åbn side i butikken</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU stødte på et problem</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Skal HotCPU automatisk sende fejl som denne til udvikleren herfra? Rapporten indeholder fejlteksten, hvor det skete i programmet, samt versioner af HotCPU og Windows. Filbaner og dit brugernavn fjernes først. Du kan ændre dette i Indstillinger når som helst.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Send automatisk</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Send ikke</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Hvad sendes?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Send fejlrapporter automatisk</value>
+  </data>
+</root>

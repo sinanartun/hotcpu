@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>HotCPU-asetukset</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Yleiset</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Värit</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Anturit</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Ilmaisinalue</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Lokikirjaus</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Suorituskyky</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Tallenna</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Valitse kaikki</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Päivitysväli:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0,5 sekuntia</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 sekunti</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 sekuntia</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 sekuntia</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Lämpimän kynnysarvo (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Kuumenemiskynnysarvo (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Kritiikkikynnysarvo (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Kirjasinkoko:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Teema:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Vastaa Windows-teemaa</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Vaalea</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Tumma</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Tekstinväri (vaalea):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Tekstinväri (tumma):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Pieni (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Keskitasoinen (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Suuri (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Käynnistä Windowsin mukana</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Näytä lämpötila taskpalkin kuvakkeessa</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Kieli:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Vastaa Windowsin kieltä</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Kieleen liittyvät muutokset astuvat voimaan sovelluksen uudelleenkäynnistyksen jälkeen.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Haluatko käynnistää HotCPU:n nyt uudelleen?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Käytä sävytettyjä värejä</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Viileä väri:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Lämmin väri:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Kuumenemisväri:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Kritiikkiväri:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Valitse näytettävät anturit vihjeessä:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Valitse näytönalueelle näytettävät anturit:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Vähintään yhden anturin on oltava valittuna.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Ota kirjautus käyttöön</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Kirjautumispolut:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV-tiedostot|*.csv|JSON-tiedostot|*.json|Rakenteeton teksti|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Väli (sekuntia):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Muoto:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Tilastot</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Keskiarvo</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Minimi</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Maksimi</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Valitse kirjautettavat anturit:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Antureita ohitettu toistuvien kaatumisten jälkeen. Yritä uudelleen</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Jotkut anturit on sammutettu</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Ajuri kaatui, joten HotCPU lopetti luku sen laitteesta. Yritä uudelleen oikeanhihnaamalla HotCPU-kuvaketta.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Asenna PawnIO-ajuri (CPU-lämpötilalle)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Ladataan PawnIO-ajuria...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Asennetaan PawnIO-ajuria...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU-testaus...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Asetukset...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Poistu</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU-anturi ei ole käytettävissä</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU ei voinut lukea CPU:n lämpötilaa. Asenna ilmainen PawnIO-ajuri Ryzen/Intel-lukemiseksi.
+Oikeanhihnaa näytönalueen kuvaketta asentamaan se.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU on jo käynnissä.
+Tarkista järjestelmänvalvontasi.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Käynnistä uudelleen hallintaoikeuksilla (CPU-lämpötilalle)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Vaaditaan hallintaoikeuksia</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO rajoittaa pääsyn hallintoasiantuntijoihin (oikeanhihnaa kuvaketta → Käynnistä uudelleen hallintaoikeuksilla)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU-lämpötilaa ei ole saatavilla</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Asenna PawnIO saadaksesi käyttöön Ryzen / Intel-anturit (oikeanhihnaa kuvaketta → Asenna PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Pienoisohjelmat</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Työpöydän pienoisohjelmat</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU-pienoisohjelma</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU-pienoisohjelma</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM-pienoisohjelma</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Verkkoyhteys-pienoisohjelma</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Istunnon kustannus-pienoisohjelma</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Istunnon kustannus</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Ikkunan tekstin fontti</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Lämpötilan rajat</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Kuumaa</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Palavaa</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Kritiikki</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Valitse widget-tyyli (napsauta esikatseluun):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Läpinäkyvyys:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Koko:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Sijoitusten nollaus</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Yläpuolella aina</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Sijaintin lukitus</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Widget-sijainnin lukitus</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Sujuvat mittarin ja palkkien animaatiot</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Piilottaminen koko näytön sovelluksissa / peleissä</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Istunnon kustannusasetukset</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Hinta / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Valuutta:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Lisäkulutus (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Virtalähdehyötysuhde:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Näytöt:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Päivitä</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Näytöitä ei havaittu</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20–30 W 27" LED-näytölle, 40–60 W suurille / HDR-näytöille.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Teema</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Widget-tyyli</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Piilota widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Istunnon nollaus</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Istunnon liikenteen nollaus</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento-kortti</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Radiaalinen mittari</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Kaksiohjauslaite</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Renkaamatriisi</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Analoginen neula</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Histogrammikortti</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Kerrostetut palkit</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Retro-piste</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Swiss-editoriaali</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Sci-Fi-tunnisteenpinta</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminaali</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Laaja mainos</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Pylväs</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Kompakti nauha</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Minimalistinen HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>Lämpötila</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>Kuormitus</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>Taajuus</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>Teho</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Kuorma</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Kello</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Virta</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Lämpötila</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Käyttöaste</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Kellotaajuus</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Paketin teho</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU:n kuormitus</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Toiminta</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>{0} -kuorma</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0} -telemetria</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0} -analoginen mittari</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Elävä</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Ladataan...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Kustannus</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Seinä</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Energia</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Nopeus</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Arvioitu seinän ote · {0}% virtalähde</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Suora virtalähteen anturi</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/tunti</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/päivä</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Seinän teho</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Järjestelmä</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Näyttö</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Tehon trendi</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Huippu {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Käytössä</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Vapaa</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Yhteensä</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Muisti</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Lukeminen...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Saatavilla</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Muistin kehitys</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Verkko</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Alaspäin</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Ylöspäin</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Istunto</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Lataus</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Lähetys</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Istunto {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Liikenteen kehitys</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows estää HotCPU:n käynnistyksen automaattisesti.
+
+Avaa Tehtävähallinta → Käynnistyssovellukset ja aktivoi HotCPU, tai aktivoi se Asetuksista → Sovellukset → Käynnistys.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Organisaatiosi politiikka estää sovellusten käynnistyksen Windowsin kanssa.
+
+Ota yhteys IT-hallintoosi tämän mahdollistamiseksi.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>'Käynnistä Windowsin kanssa' -toimintoa ei voitu aktivoida. Yritä uudelleen tai aseta se manuaalisesti Windows-asetuksista → Sovellukset → Käynnistys.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU:n käynnistyminen epäonnistui. Tiedot on kirjoitettu logiin tiedostoon {0}.</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>Tietokoneessa löytyy PawnIO-käyttäjänohjaimen merkintä, mutta ohjaimen palvelu ei ole käynnissä (pysäytetty tai epätäydellinen asennus).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO on asennettu, mutta Windows vaatii uudelleenkäynnistyksen käyttäjänohjaimen aktivoinnin päättymiseksi.
+
+Prosessoreiden lämpötilat ilmestyvät automaattisesti Windowsin uudelleenkäynnistämisen jälkeen.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Ladataan PawnIO-asennusohjelmaa epäonnistui tarkistusprosessissa ja se hylättiin.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>PawnIO-asennusohjelman lataaminen epäonnistui.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PawnIO-asennusohjelma ilmoitti virheen.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Syy: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Poistumiskoodi: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Poistumiskoodia ei raportoitu</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Voit yrittää uudelleen tai asentaa sen manuaalisesti virallisen sivun kautta.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Lataus on suurempi kuin odotettu</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Julkaisu ei julkaisi SHA-256-tunnistetta</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Tiedostokoon epätasaavu</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Asennusohjelma ei ole kelvollisesti allekirjoitettu</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Asennusohjelma on valmistunut, mutta PawnIO:a ei edelleen havaita</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Prosessorin testaus</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Moottoria tarkistetaan…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30 sekunnin moniytiminen 3D-säteilyradan seuranta · 1 piste = 1 Apollo-tietokone.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Suorita testi</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Julkaise pisteytys</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Johtajuustaulukko</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopioi</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Kopioitu!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Kopioiminen epäonnistui. Yritä uudelleen.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Kansiolo</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Tyhjennä</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Jakaminen julkaisee pisteytyksesi {0}-palveluun käyttämällä nimetöntä laite-ID:tä.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Viimeisin tulos on vanhemmasta testistä, jota ei enää luokitella. Suorita testi uudelleen julkaisemiseksi.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Viimeisimmät ajot</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Johtajuustaulun profiili</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Näytön nimi (kysytään automaattisesti ensimmäisen latauksen yhteydessä, jos jätetään tyhjäksi)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>esim. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Benchmarkin avaus</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Benchmarkin ikkuna on auki. Jokainen tulos ilmestyy tähän heti kilpailun päättyessä.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Moottori valmis</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Moottoria puuttuu</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Rakenna hotcpu-benchmark.exe benchmark-kansioon ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Julkaistaan…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Tarkistetaan koneen rekisteröintiä kohteessa {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Päivitetään pistettä kohteelle {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Julkaisu peruutettu.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Ladataan pistettä kohteeseen {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Päivitetty nimellä {0} · Sija #{1} · Paras {2} · Viimeisin {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Julkaistu nimellä {0} · Sija #{1} · Paras {2} · Viimeisin {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Lataus epäonnistui: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Ensimmäinen julkaista tästä koneesta!
+Syötä käyttäjänimi näkyäksesi kohteessa {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Julkaisu</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Käyttäjänimi</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Julkaise myös laitetietoni</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Äitikortti</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Grafiikkakortti</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Näyttö</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Hiiri</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Näppäimistö</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Lähetetään vain mallinimet, kokoluokat ja näyttötilat, ei sarjanumeroita. Kaikki voivat nähdä ne johtajuustaululla.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Aina lähetettävät: käyttäjänimi, benchmark-tulos, prosessori, muistin koko, huippulämpötila ja teho, sovellusversio sekä anonymoitu tunnus.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Ei vielä benchmark-tulosta</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Klikkaa Suorita Benchmark aloittaaksesi 30 sekuntia kestävän moniydinpohjaisen CPU-kilpailun.
+HotCPU tallentaa automaattisesti pisteesi, huippulämpötilasi ja CPU-tehon.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Paras Apollo-teho</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Viimeisin: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Huippu {0} (keskiarvo {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} näytettä</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Ajojen historia ilmestyy tähän ensimmäisen benchmarkin jälkeen.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Moon Computers</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Tietoja kohteesta {0} Apollo Moon Computers (1969 AGC) laskentatehosta.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Kompakti laite</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Arkipäiväinen kannettava</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Perustason työpöytä</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Korkean tason työpöytä</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Työasema-luokka</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Äärimmäinen moniydöllisyys</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Aika</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Näytteet</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU-teho</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Verrattelu ei löydy</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>HotCPU-verratteluohjelmaa ei löytynyt.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Verrattelun käynnistäminen epäonnistui:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Kilpailu</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Valmiina</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Moniydöllisen verrattelun suorittaminen ({0}s) {1} lankaa pitkin…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Valmis · {0} · tallennettu</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Valmis · {0} · tallennus epäonnistui: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Syötä käyttäjänimi tulosteen lähettämistä varten.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Lähettäminen…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Julkaistu {0} · Sija #{1} · Paras {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Päivitetty {0} · Sija #{1} · Paras {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Lähetys onnistui.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Käyttäjänimi</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Syötä käyttäjänimesi</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Käyttäjänimi vaaditaan tulosteen lähettämiseen.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Lähettäminen…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Lähetä (ei määritetty)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Lähetä tulos</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D-säteilyradan esittely</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Paina alla olevaa {0} aloittaaksesi {1}-sekunnin CPU-verrattelun</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Suorita uudelleen</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Käynnistä kilpailu</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Apollo-teho</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Yksityiskohtia</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Ytimet</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Läpimeno</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M näytettä/s ({1}M yhteensä)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D-säteilyradan (moniydöllinen)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Edistyminen</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Kulunut aika</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>{0}s jäljellä</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Säteen radat piirretty</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Valmis verratteluun</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Suorittaa jokaiselle CPU-ytimelle {0}-sekunnin 3D-säteenlaskennan ja pistää CPU:n Apollo Moon Computers (1969 AGC) -kilpailussa.</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Prosessori</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Ytimet</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Viiteasteikko</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Nykyaikainen työpöytäprosessori</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Äärimmäisen moniytiminen työasema</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M säteitä/s</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Uusi #1 johtaja!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Palkkisija!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Pisteytys päivitetty!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Pisteytys julkaistu!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Sijoitus #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Paras {0} · Viimeisin {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Kilpailutustulos on nyt käytössä sivustolla {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Näytä kilpailutustulokset</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Tietokoneesi suorituskyky vastaa noin {0} Apollo Moon Computers (1969 Apollo Guidance Computers) -yksikköä, jotka toimivat yhdessä.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Suorituksessa ei tehty mitään mitattavaa työtä.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Ensimmäinen lataus tästä tietokoneesta. Syötä yllä käyttäjänimi.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Palvelin palautti HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Lämpötila</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Lämpötilayksikkö:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU-rajoitukset</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU-rajoitukset</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Lämpötilavaroitus</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Ilmoita minulle, kun CPU tai GPU pysyy kriittisessä tilassa</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Sekunteja kriittisellä rajalla:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Toista myös ääni</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Lähetä testivaroitus</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Korkea lämpötila: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} on pysynyt kriittisellä rajalla. Tarkista jäähdytys tai sulje vaativat ohjelmat.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Salli klikkausten kulkeutuminen widgettien läpi</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Widgetit jättävät hiiren huomiotta. Sammuta tämä täältä tai valikon kautta työpöytäwidgettien asetuksista.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Piilota kaikki widgetit</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Näytä kaikki widgetit</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Lyhytkesto piilotaan tai näytetään kaikkiin widgetteihin:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Klikkaa laatikkoa ja paina yhdistelmänäppäimiä.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Tyhjennä</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Muut ohjelmat käyttävät usein tätä yhdistelmää. Valitse Ctrl+Alt tai Alt+Shift kirjaimen tai numeron kanssa, tai Ctrl tai Alt toiminto-näppäimen kanssa.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} syöttää merkin näppäimistölle. Valitse toinen yhdistelmä.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} on jo käytössä toisessa ohjelmassa. Valitse toinen yhdistelmä Asetuksista.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Levyluettelo-widget</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Kova</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Näytettävä kova</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automaattinen (Windows-kova)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Tämän kovaa ei raportoida lämpötilaa.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Nopeus</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Luku</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Kirjoitus</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Asetusten varmuuskopio</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Tallenna tiedostoon...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Lataa tiedostosta...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Korvataanko asetukset tämän tiedoston asetuksilla? Sensorivalinnat, widgetin sijainnit, kirjaaminen ja käynnistyminen pysyvät samoina tässä tietokoneessa.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Tämä ei ole HotCPU-asetustiedosto tai se on viallinen. Mitään ei muutettu.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Tiedostoa ei voitu tallentaa.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU-asetukset</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>CPU:n lämpötilan asettaminen</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU tarvitsee PawnIO-käyttäjän ajurin lukeakseen CPU:n lämpötilan. PawnIO on toisen kehittäjän tekemää. Ilman sitä HotCPU näyttää "--" CPU:lle, ja kaikki muu toimii edelleen.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU lataa PawnION github.com/namazso/PawnIO.Setup -sivustolta, tarkistaa tiedoston alkuperäisyyden ja asentaa sen.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows pyytää hyväksyntääsi ja HotCPU aukeaa uudelleen hallintoasemana. Vain hallinnolliset käyttäjät voivat käyttää PawnIO:a, joten Windows pyytää myös myöhemmin, kun avaat HotCPU:n.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Asenna</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Ei nyt</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>PawnIO-ajuri on asennettu, mutta vain hallinnolliset käyttäjät voivat käyttää sitä. Avaa HotCPU uudelleen hallintoasemana nähdäksesi CPU:n lämpötilan.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Avaa uudelleen hallintoasemana</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Windows-tilinnesi ei ole hallintotili. Jos syötät hallintoaseman salasanan, HotCPU suoritetaan sen tilin alla ja käyttää sen tilin asetuksia.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Odotetaan hyväksyntääsi Windowsissa...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>CPU:n lämpötilan lukeminen...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU:n lämpötila: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Asetus on valmis.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Et antanut hyväksyntääsi Windowsissa, joten mitään ei muutettu.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU:a ei voitu avata uudelleen hallintoasemana.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>PawnIO-ajuri on asennettu, mutta HotCPU ei silti voi lukea CPU:n lämpötilaa.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Yritä uudelleen</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Avaa PawnION lataussivu</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Klikkaa CPU:n lämpötilan asettamiseen</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU-päivitys saatavilla</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Uudempi HotCPU-versio on Microsoft Storessa. Sinulla on versio {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Päivitä</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Tarkista päivitykset kerran päivässä</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Tarkista nyt</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Tarkistetaan...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Uutta versiota ei tällä hetkellä ole. Sinulla on versio {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Microsoft Storea ei voitu tavoittaa.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Avaa Store-sivu</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU:ssä tapahtui ongelma</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Haluatko, että HotCPU lähettää tämän kaltaisia virheilmoituksia kehittäjälleen tulevaisuudessa? Raportti sisältää virhetekstin, kohdan ohjelmassa ja HotCPU:n sekä Windowsin versiot. Tiedostopolut ja käyttäjänimi poistetaan ensin. Voit muuttaa tätä Asetuksista milloin tahansa.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Lähetä automaattisesti</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Älä lähetä</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Mitä lähetetään?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Lähetä virheilmoitukset automaattisesti</value>
+  </data>
+</root>

@@ -9,7 +9,7 @@ HotCPU is a lightweight Windows system tray application that monitors and displa
 - Multi-sensor tray icon support (users can pin multiple sensors to the tray)
 - Sensor data logging to CSV, JSON, or TXT files
 - Settings UI for thresholds, colors, fonts, theme (light/dark/auto), sensor visibility, and logging
-- Localization support (29 languages, texts in .resx files)
+- Localization support (50 languages, texts in .resx files)
 - Start-with-Windows support (both MSIX packaged and unpackaged registry-based)
 - Single-instance enforcement via named mutex
 - Companion Rust-based benchmark tool with egui GUI

@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>Tetapan HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Am</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Warna</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Sensor</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Ikon dulang</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Perekodan</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Ujian prestasi</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Pilih Semua</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Selang Pembaruan:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0.5 saat</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 saat</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 saat</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 saat</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Ambang Hangat (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Ambang Panas (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Ambang Kritikal (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Saiz Fon:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Tema:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Padan tema Windows</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Terang</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Warna teks (Terang):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Warna teks (Gelap):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Kecil (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Sederhana (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Besar (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Mula dengan Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Tunjuk suhu pada ikon tray</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Bahasa:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Padan bahasa Windows</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Perubahan bahasa berkuat kuasa selepas memulakan semula aplikasi.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Adakah anda ingin memulakan semula HotCPU sekarang?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Gunakan warna gradasi</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Warna sejuk:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Warna hangat:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Warna panas:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Warna kritikal:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Pilih sensor untuk ditunjukkan pada tooltip:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Pilih sensor untuk ditunjukkan di baki sistem:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Setidaknya satu sensor mesti dipilih.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Aktifkan rekod log</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Laluan log:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>Fail CSV|*.csv|Fail JSON|*.json|Teks Tidak Terstruktur|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Selang (saat):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Format:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Statistik</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Purata</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Min</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Maks</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Pilih sensor untuk direkodkan:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Sensor dilangkau selepas kegagalan berulang. Cuba lagi</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>Sesetengah sensor dimatikan</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>Pemacu gagal, jadi HotCPU berhenti membaca peranti keras tersebut. Untuk cuba lagi, klik kanan ikon HotCPU.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Pasang pemacu PawnIO (untuk suhu CPU)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>Mengunduh pemacu PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>Memasang pemacu PawnIO...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>Benchmark CPU...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Tetapan...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>Sensor CPU tidak tersedia</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU tidak dapat membaca suhu CPU anda. Pasang pemacu PawnIO percuma untuk mengaktifkan bacaan Ryzen/Intel.
+Klik kanan ikon baki untuk memasangnya.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU sedang berjalan.
+Semak baki sistem anda.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Mulakan semula sebagai Pentadbir (untuk suhu CPU)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Hak pentadbir diperlukan</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO membataskan akses kepada Pentadbir sahaja (klik kanan baki → Mulakan semula sebagai Pentadbir)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  Suhu CPU tidak tersedia</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Pasang PawnIO untuk mengaktifkan sensor Ryzen / Intel (klik kanan baki → Pasang PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Widget</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Widget Desktop</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>Widget CPU</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>Widget GPU</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>Widget RAM</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Widget Rangkaian</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Widget Kos Sesi</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Kos Sesi</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Font Teks Tray</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Ambang Suhu</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Hangat</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Panas</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Kritikal</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Pilih Gaya Widget (klik untuk pratinjau langsung):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Kelopok:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Saiz:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Tetapkan Semula Posisi</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Sentiasa di Atas</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Kunci Posisi</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Kunci Posisi Widget</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Animasi penunjuk &amp; bar yang lancar</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Sembunyi automatik dalam aplikasi / permainan skrin penuh</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Tetapan Kos Sesi</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Tarif / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Mata Wang:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Bekalan Tambahan (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>Kecekapan PSU:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Pantau:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Segarkan</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Tiada pantau yang dikesan</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W untuk monitor LED 27", 40-60 W untuk paparan besar / HDR.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Gaya Widget</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Sembunyi Widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Tetapkan Semula Sesi</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Tetapkan Semula Trafik Sesi</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Kad Bento</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Penunjuk Radial</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Kokpit Ganda</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Matriks Cincin</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Penunjuk Analog</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Kad Histogram</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Bar Bertindih</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Titik Retro</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Editorial Switzerland</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>HUD Sci-Fi</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminal</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Banner Lebar</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Tiang Menegak</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Jalur Padat</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>HUD Minimum</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMP</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>LOAD</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREQ</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>PWR</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Muatan</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Jam</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Kuasa</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Suhu</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Penggunaan</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Kelajuan Jam</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Kuasa Pakej</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>Muatan GPU</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Aktiviti</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>Muatan {0}</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>Telemetri {0}</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>Meter Analog {0}</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Langsung</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Memuatkan...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Kos</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Dinding</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Tenaga</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Kadar</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Tarikan Dinding Anggaran · {0}% PSU</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Sensor PSU Langsung</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/jam</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/hari</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Kuasa Dinding</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Sistem</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Paparan</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Tren Kuasa</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Puncak {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>Digunakan</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Bebas</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Jumlah</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Memori</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Membaca...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Tersedia</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Trend Memori</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Rangkaian</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Turun</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Naik</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Sesi</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Muat turun</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Muat naik</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Sesi {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Trend Trafik</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows menghalang HotCPU daripada bermula secara automatik.
+
+Buka Pengurus Tugas → Aplikasi permulaan dan aktifkan HotCPU, atau aktifkannya dalam Tetapan → Aplikasi → Permulaan.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Dasar organisasi anda menghalang aplikasi daripada bermula bersama Windows.
+
+Hubungi pentadbitor IT anda untuk mengaktifkan ini.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Tidak dapat mengaktifkan 'Bermula dengan Windows'. Sila cuba lagi atau tetapkannya secara manual dari Tetapan Windows → Aplikasi → Permulaan.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU gagal bermula. Butiran telah ditulis ke log dalam {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>Entri pemacu PawnIO dijumpai pada PC ini, tetapi perkhidmatan pemacu tidak sedang berjalan (berhenti atau pemasangan tidak lengkap).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO telah dipasang, tetapi Windows memerlukan pampasan semula untuk menamatkan pengaktifan pemacu.
+
+Suhu CPU akan muncul secara automatik selepas anda memulakan semula Windows.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Pemasang PawnIO yang dimuat turun gagal verifikasi dan dibuang.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Tidak dapat memuat turun pemasang PawnIO.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>PemasangPawnIO melaporkan ralat.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Sebab: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Kod keluar: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Tiada kod keluar dilaporkan</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Anda boleh mencuba semula atau memasangnya secara manual dari halaman rasmi.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Saiz fail lebih besar daripada yang dijangkakan</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Pelepasan tidak menerbitkan ringkasan SHA-256</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Ketidaksepaduan saiz fail</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Pemasang tidak ditandatangani dengan sah</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Pemasang telah tamat, tetapi PawnIO masih belum dikesan</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>Benchmark CPU</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Memeriksa enjin…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>Multi-core 3D ray-trace 30 saat · 1 mata = 1 Komputer Apollo.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Jalankan Benchmark</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Terbitkan Skor</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Papan Pemimpin</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Salin</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Disalin!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Penyalinan gagal. Sila cuba lagi.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Kosongkan</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Perkongsian skor anda kepada {0} menggunakan ID perisian yang tidak dikenali secara anonim.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Keputusan terkini anda daripada benchmark lama yang tidak lagi diklasifikasikan. Jalankan benchmark sekali lagi untuk menerbitkan.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Rekabentuk Terkini</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Profil Papan Peringkat</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Nama Paparan (ditanya secara automatik pada muat naik pertama jika dibiarkan kosong)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>cth. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Benchmark Terbuka</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Tetingkap benchmark terbuka. Setiap keputusan muncul di sini sebaik sahaja perlumbaan tamat.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Enjin Siap</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Enjin Hilang</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Bangunkan hotcpu-benchmark.exe dalam folder benchmark ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Menerbitkan…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Memeriksa pendaftaran mesin pada {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Mememasmarki skor untuk {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Penerbitan dibatalkan.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Memuat naik skor ke {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Dikemas kini sebagai {0} · Peringkat #{1} · Terbaik {2} · Terakhir {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Dipaparkan sebagai {0} · Peringkat #{1} · Terbaik {2} · Terakhir {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Muat naik gagal: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Menerbitkan pertama kali dari PC ini!
+Masukkan nama pengguna untuk muncul pada {0}:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Terbitkan</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Nama Pengguna</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Terbitkan juga butiran perisian keras saya</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Papan induk</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Kad grafik</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Pantun</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Tetikus</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Papan kekunci</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Hanya nama model, saiz dan mod skrin yang dihantar, bukan nombor siri. Siapa sahaja boleh melihatnya di papan peringkat.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Sentiasa dihantar: nama pengguna, keputusan benchmark, pemproses, saiz memori, suhu puncak dan kuasa, versi aplikasi dan ID anonim.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Tiada Keputusan Benchmark Lagi</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Klik Jalankan Benchmark untuk memulakan perlumbaan CPU berbilang teras selama 30 saat.
+HotCPU akan secara automatik merakam skor, suhu puncak, dan kuasa CPU anda.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Kuasa Apollo Terbaik</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Terakhir: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Puncak {0} (Rata-rata {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} sampel</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Sejarah larian akan muncul di sini selepas benchmark pertama anda.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Komputer Apollo Moon</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Tentang {0} Kuasa Pengiraan Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Peranti Kompak</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Laptop Sehari-hari</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Desktop Utama</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Desktop Bertaraf Tinggi</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Kelas Workstation</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Multi-Nuklear Ekstrem</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Tempoh</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Sampel</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>Kuasa CPU</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Selesai</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Benchmark Tidak Ditemui</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Program benchmark HotCPU tidak dijumpai.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Gagal memulakan benchmark:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Lumba</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Tamat</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Siap</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Menjalankan benchmark multi-nuklear ({0}s) merentasi {1} benang…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Selesai · {0} · disimpan</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Selesai · {0} · simpanan gagal: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Masukkan nama pengguna untuk memuat naik keputusan ini.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Memuat naik keputusan benchmark…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Diterbitkan pada {0} · Peringkat #{1} · Terbaik {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Diperkemas pada {0} · Peringkat #{1} · Terbaik {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Dimuat naik berjaya.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Nama Pengguna</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Masukkan nama pengguna anda</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>Nama pengguna diperlukan untuk memuat naik keputusan anda.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Memuat naik…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Muat Naik (tidak dikonfigurasi)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Muat Naik Keputusan</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>Pameran Sinaran 3D</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Tekan {0} di bawah untuk memulakan benchmark CPU selama {1}-saat</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Jalankan Semula</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Mula Lumba</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Kuasa Apollo</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Butiran Laluan</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Nuklear</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Keluaran</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M sampel/s ({1}M jumlah)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>Sinaran 3D (Multi-Nuklear)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Kemajuan</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Masa Lelapan</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>{0}s tinggal</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Sinaran dilacak</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Siap untuk Benchmark</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Menjalankan jejak sinaran 3D selama {0}-saat pada setiap benang CPU dan memberi skor CPU anda dalam Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Pemproses</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Benang</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Skala Rujukan</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>CPU desktop moden</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Stesen kerja berbilang nuklear ekstrem</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M sinaran/s</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Pemenang No. 1 Baru!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Penamat Podium!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Skor Diperkemas!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Skor Diterbitkan!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Peringkat #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Terbaik {0} · Terakhir {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Benchmark anda kini tersedia di {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Lihat Papan Pemimpin</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Komputer anda mempunyai kuasa kira-kira {0} Apollo Moon Computers (1969 Apollo Guidance Computers) yang bekerja bersama.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Tiada kerja yang boleh diukur diselesaikan dalam larian ini.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Muat naik pertama daripada PC ini. Sila masukkan nama pengguna di atas.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Pelayar mengembalikan HTTP {0}: {1}</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Suhu</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Unit suhu:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>Had CPU</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>Had GPU</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Amaran suhu</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Beri tahu saya apabila CPU atau GPU kekal pada had kritikal</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Saat pada had kritikal:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Juga mainkan bunyi</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Hantar amaran ujian</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Suhu tinggi: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} telah kekal pada had kritikalnya. Semak penyejukan atau tutup program yang menuntut.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Biarkan klik melalu widget</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Widget kemudian mengabaikan tetikus. Matkan di sini atau dalam menu ikon baki, di bawah Widget Desktop.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Sembunyikan semua widget</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Tunjukkan semua widget</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Pintasan untuk menyembunyikan atau menunjukkan semua widget:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Klik kotak dan tekan gabungan kekunci.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Kosongkan</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Program lain sering menggunakan gabungan ini. Pilih Ctrl+Alt atau Alt+Shift dengan huruf atau nombor, atau Ctrl atau Alt dengan kekunci fungsi.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} menaip karakter pada papan kekunci anda. Pilih gabungan lain.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} sudah digunakan oleh program lain. Pilih gabungan lain dalam Tetapan.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Widget Disk</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Disk</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Disk untuk paparan</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Automatik (disk Windows)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Disk ini tidak melaporkan suhu.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Kelajuan</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Baca</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Tulis</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Pemulihan tetapan</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Simpan ke fail...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Muat daripada fail...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Gantikan tetapan anda dengan yang dalam fail ini? Pilihan sensor, kedudukan widget, log dan permulaan kekal seperti pada PC ini.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Ini bukan fail tetapan HotCPU atau ia rosak. Tiada perubahan dibuat.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Fail tidak boleh disimpan.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>Tetapan HotCPU</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Tetapkan suhu CPU</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU memerlukan pemacu PawnIO percuma untuk membaca suhu CPU anda. PawnIO dicipta oleh pengembang lain. Tanpa itu, HotCPU memaparkan "--" untuk CPU, dan semua fungsi lain kekal berfungsi.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU memuat turun PawnIO dari github.com/namazso/PawnIO.Setup, menyemak bahawa fail adalah asli dan menginstalnya.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows meminta kelulusan anda dan HotCPU dibuka semula sebagai pentadbir. Hanya pentadbir yang boleh menggunakan PawnIO, jadi Windows juga akan meminta apabila anda membuka HotCPU nanti.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Pasang</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Bukan sekarang</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Pemacu PawnIO telah dipasang, tetapi hanya pentadbir yang boleh menggunakannya. Buka semula HotCPU sebagai pentadbir untuk melihat suhu CPU anda.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Buka semula sebagai pentadbir</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Akaun Windows anda bukan pentadbir. Jika anda memasukkan kata laluan pentadbir, HotCPU berjalan di bawah akaun tersebut dan menggunakan tetapan akaun itu.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Menunggu kelulusan anda di Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Membaca suhu CPU...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>Suhu CPU: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Penyediaan telah siap.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Anda tidak memberikan kelulusan di Windows, jadi tiada perubahan dibuat.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU tidak boleh dibuka semula sebagai pentadbir.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Pemacu PawnIO telah dipasang, tetapi HotCPU masih tidak dapat membaca suhu CPU anda.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Cuba lagi</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Buka halaman muat turun PawnIO</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Klik untuk tetapkan suhu CPU</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Kemas kini HotCPU tersedia</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>Versi yang lebih baru HotCPU ada di Microsoft Store. Anda mempunyai versi {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Kemas kini</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Semak kemas kini setiap hari sekali</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Semak sekarang</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Menyemak...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Tiada versi baharu pada masa ini. Anda mempunyai versi {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Tidak dapat menghubungi Microsoft Store.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Buka halaman Store</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU menghadapi masalah</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Adakah HotCPU hendak menghantar ralat seperti ini secara automatik kepada pembangunnya mulai sekarang? Laporan mengandungi teks ralat, lokasi kejadian dalam program, dan versi HotCPU serta Windows. Laluan fail dan nama pengguna akan dipadamkan terlebih dahulu. Anda boleh mengubah suai ini pada bila-bila masa di Tetapan.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Hantar secara automatik</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Jangan hantar</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Apa yang dihantar?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Hantar laporan ralat secara automatik</value>
+  </data>
+</root>

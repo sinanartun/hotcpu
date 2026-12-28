@@ -1,0 +1,1151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SettingsForm_Title" xml:space="preserve">
+    <value>Instellings van HotCPU</value>
+  </data>
+  <data name="SettingsForm_Tab_General" xml:space="preserve">
+    <value>Algemeen</value>
+  </data>
+  <data name="SettingsForm_Tab_Colors" xml:space="preserve">
+    <value>Kleure</value>
+  </data>
+  <data name="SettingsForm_Tab_Sensors" xml:space="preserve">
+    <value>Sensore</value>
+  </data>
+  <data name="SettingsForm_Tab_Tray" xml:space="preserve">
+    <value>Taakbalkikoon</value>
+  </data>
+  <data name="SettingsForm_Tab_Logging" xml:space="preserve">
+    <value>Logboek</value>
+  </data>
+  <data name="SettingsForm_Tab_Benchmark" xml:space="preserve">
+    <value>Prestasietoets</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Stoor</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Kanselleer</value>
+  </data>
+  <data name="SettingsForm_SelectAll" xml:space="preserve">
+    <value>Kies alles</value>
+  </data>
+  <data name="SettingsForm_General_RefreshInterval" xml:space="preserve">
+    <value>Ververversinterval:</value>
+  </data>
+  <data name="SettingsForm_General_SecondsValue" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsForm_General_Interval_05" xml:space="preserve">
+    <value>0,5 sekondes</value>
+  </data>
+  <data name="SettingsForm_General_Interval_1" xml:space="preserve">
+    <value>1 sekonde</value>
+  </data>
+  <data name="SettingsForm_General_Interval_2" xml:space="preserve">
+    <value>2 sekondes</value>
+  </data>
+  <data name="SettingsForm_General_Interval_5" xml:space="preserve">
+    <value>5 sekondes</value>
+  </data>
+  <data name="SettingsForm_General_WarmThreshold" xml:space="preserve">
+    <value>Warmdrempel (°C):</value>
+  </data>
+  <data name="SettingsForm_General_HotThreshold" xml:space="preserve">
+    <value>Hotdrempel (°C):</value>
+  </data>
+  <data name="SettingsForm_General_CriticalThreshold" xml:space="preserve">
+    <value>Kritieke drempel (°C):</value>
+  </data>
+  <data name="SettingsForm_General_FontSize" xml:space="preserve">
+    <value>Lettergrootte:</value>
+  </data>
+  <data name="SettingsForm_General_Theme" xml:space="preserve">
+    <value>Tema:</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Auto" xml:space="preserve">
+    <value>Pas aan Windows-tema aan</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Light" xml:space="preserve">
+    <value>Lig</value>
+  </data>
+  <data name="SettingsForm_General_Theme_Dark" xml:space="preserve">
+    <value>Donker</value>
+  </data>
+  <data name="SettingsForm_General_TextColorLight" xml:space="preserve">
+    <value>Tekstkleur (lig):</value>
+  </data>
+  <data name="SettingsForm_General_TextColorDark" xml:space="preserve">
+    <value>Tekstkleur (donker):</value>
+  </data>
+  <data name="SettingsForm_General_FontSmall" xml:space="preserve">
+    <value>Klein (10px)</value>
+  </data>
+  <data name="SettingsForm_General_FontMedium" xml:space="preserve">
+    <value>Medium (12px)</value>
+  </data>
+  <data name="SettingsForm_General_FontLarge" xml:space="preserve">
+    <value>Groot (14px)</value>
+  </data>
+  <data name="SettingsForm_General_StartWithWindows" xml:space="preserve">
+    <value>Begin met Windows</value>
+  </data>
+  <data name="SettingsForm_General_ShowTrayTemperature" xml:space="preserve">
+    <value>Toon temperatuur op taakbalk-ikon</value>
+  </data>
+  <data name="SettingsForm_General_Language" xml:space="preserve">
+    <value>Taal:</value>
+  </data>
+  <data name="SettingsForm_General_LanguageAuto" xml:space="preserve">
+    <value>Pas aan Windows-taal aan</value>
+  </data>
+  <data name="SettingsForm_General_LanguageRestart" xml:space="preserve">
+    <value>Taalveranderinge tree in werking na herstart van die toepassing.</value>
+  </data>
+  <data name="SettingsForm_General_RestartNow" xml:space="preserve">
+    <value>Wil jy HotCPU nou herstart?</value>
+  </data>
+  <data name="SettingsForm_Colors_UseGradients" xml:space="preserve">
+    <value>Gebruik gradiëntkleure</value>
+  </data>
+  <data name="SettingsForm_Colors_Cool" xml:space="preserve">
+    <value>Koel kleur:</value>
+  </data>
+  <data name="SettingsForm_Colors_Warm" xml:space="preserve">
+    <value>Warm kleur:</value>
+  </data>
+  <data name="SettingsForm_Colors_Hot" xml:space="preserve">
+    <value>Hot kleur:</value>
+  </data>
+  <data name="SettingsForm_Colors_Critical" xml:space="preserve">
+    <value>Kritieke kleur:</value>
+  </data>
+  <data name="SettingsForm_Sensors_Title" xml:space="preserve">
+    <value>Kies sensore om in die hulpplakkie te wys:</value>
+  </data>
+  <data name="SettingsForm_Tray_Title" xml:space="preserve">
+    <value>Kies sensore om in die taakbalk te wys:</value>
+  </data>
+  <data name="SettingsForm_Tray_KeepOne" xml:space="preserve">
+    <value>Ten minste een sensor moet gekies bly.</value>
+  </data>
+  <data name="SettingsForm_Logging_Enable" xml:space="preserve">
+    <value>Aktiveer logging</value>
+  </data>
+  <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
+    <value>Logpad:</value>
+  </data>
+  <data name="SettingsForm_Logging_BrowseFilter" xml:space="preserve">
+    <value>CSV-lêers|*.csv|JSON-lêers|*.json|Ongestruktureerde teks|*.txt</value>
+  </data>
+  <data name="SettingsForm_Logging_Interval" xml:space="preserve">
+    <value>Interval (sekondes):</value>
+  </data>
+  <data name="SettingsForm_Logging_Format" xml:space="preserve">
+    <value>Formaat:</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Csv" xml:space="preserve">
+    <value>CSV</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Json" xml:space="preserve">
+    <value>JSON</value>
+  </data>
+  <data name="SettingsForm_Logging_Format_Txt" xml:space="preserve">
+    <value>TXT</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats" xml:space="preserve">
+    <value>Statistiek</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Avg" xml:space="preserve">
+    <value>Gemiddeld</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Min" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="SettingsForm_Logging_Stats_Max" xml:space="preserve">
+    <value>Maksimum</value>
+  </data>
+  <data name="SettingsForm_Logging_SelectSensors" xml:space="preserve">
+    <value>Kies sensore om te log:</value>
+  </data>
+  <data name="SensorItem_Format" xml:space="preserve">
+    <value>{0} ({1}°C)</value>
+  </data>
+  <data name="Tray_Menu_RetrySensors" xml:space="preserve">
+    <value>Sensore oorgeslaan na herhaalde stukkings. Probeer weer</value>
+  </data>
+  <data name="Tray_Balloon_SkippedTitle" xml:space="preserve">
+    <value>'n Paar sensore is afgeskakel</value>
+  </data>
+  <data name="Tray_Balloon_SkippedText" xml:space="preserve">
+    <value>'n Bestuurder het voortdurend gestuk, dus HotCPU lees nie daardie hardeware meer af. Om weer te probeer, klik regterklik op die HotCPU-ikoon.</value>
+  </data>
+  <data name="Tray_Menu_InstallPawnIo" xml:space="preserve">
+    <value>Installeer PawnIO-bestuurder (vir CPU-temperatuur)...</value>
+  </data>
+  <data name="Tray_Menu_DownloadingPawnIo" xml:space="preserve">
+    <value>PawnIO-bestuurder word gedownloa...</value>
+  </data>
+  <data name="Tray_Menu_InstallingPawnIo" xml:space="preserve">
+    <value>PawnIO-bestuurder word geïnstalleer...</value>
+  </data>
+  <data name="Tray_Menu_Benchmark" xml:space="preserve">
+    <value>CPU-benodigdhede-toetsing...</value>
+  </data>
+  <data name="Tray_Menu_Settings" xml:space="preserve">
+    <value>Instellings...</value>
+  </data>
+  <data name="Tray_Menu_Exit" xml:space="preserve">
+    <value>Uitgaan</value>
+  </data>
+  <data name="Tray_Balloon_SensorTitle" xml:space="preserve">
+    <value>CPU-sensor onbeskikbaar</value>
+  </data>
+  <data name="Tray_Balloon_SensorText" xml:space="preserve">
+    <value>HotCPU kon jou CPU-temperatuur nie lees nie. Installeer die gratis PawnIO-bestuurder om Ryzen/Intel-leesings te aktiveer.
+Klik regterklik op die taakbalk-ikoon om dit te installeer.</value>
+  </data>
+  <data name="App_AlreadyRunning" xml:space="preserve">
+    <value>HotCPU is reeds aan die loop.
+Kyk in jou taakbalk.</value>
+  </data>
+  <data name="Tray_Menu_RestartAsAdmin" xml:space="preserve">
+    <value>Herlaai as Bestuurder (vir CPU-temperatuur)</value>
+  </data>
+  <data name="Hover_AdminRequired_Title" xml:space="preserve">
+    <value>⚠  Bestuurdersregte vereis</value>
+  </data>
+  <data name="Hover_AdminRequired_Hint" xml:space="preserve">
+    <value>PawnIO beperk toegang tot Bestuurders (klik regterklik op taakbalk → Herlaai as Bestuurder)</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Title" xml:space="preserve">
+    <value>⚠  CPU-temperatuur onbeskikbaar</value>
+  </data>
+  <data name="Hover_CpuUnavailable_Hint" xml:space="preserve">
+    <value>Installeer PawnIO om Ryzen/Intel-sensore te aktiveer (klik regterklik op taakbalk → Installeer PawnIO...)</value>
+  </data>
+  <data name="SettingsForm_Tab_Widgets" xml:space="preserve">
+    <value>Widgets</value>
+  </data>
+  <data name="Widget_Desktop" xml:space="preserve">
+    <value>Skryfwerk-widgets</value>
+  </data>
+  <data name="Widget_Cpu" xml:space="preserve">
+    <value>CPU-widget</value>
+  </data>
+  <data name="Widget_Gpu" xml:space="preserve">
+    <value>GPU-widget</value>
+  </data>
+  <data name="Widget_Ram" xml:space="preserve">
+    <value>RAM-widget</value>
+  </data>
+  <data name="Widget_Network" xml:space="preserve">
+    <value>Netwerk-widget</value>
+  </data>
+  <data name="Widget_Cost" xml:space="preserve">
+    <value>Sessiekoste-widget</value>
+  </data>
+  <data name="Widget_SessionCost" xml:space="preserve">
+    <value>Sessiekoste</value>
+  </data>
+  <data name="SettingsForm_General_TrayFont" xml:space="preserve">
+    <value>Lettertipe van Tray Tekst</value>
+  </data>
+  <data name="SettingsForm_Colors_Thresholds" xml:space="preserve">
+    <value>Temperatuur Drempels</value>
+  </data>
+  <data name="SettingsForm_Colors_WarmAt" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="SettingsForm_Colors_HotAt" xml:space="preserve">
+    <value>Heet</value>
+  </data>
+  <data name="SettingsForm_Colors_CriticalAt" xml:space="preserve">
+    <value>Krities</value>
+  </data>
+  <data name="SettingsForm_Widgets_ChooseStyle" xml:space="preserve">
+    <value>Kies 'n Widget-styl (klik om live voor te staan):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Opacity" xml:space="preserve">
+    <value>Deursigtigheid:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Scale" xml:space="preserve">
+    <value>Grootte:</value>
+  </data>
+  <data name="SettingsForm_Widgets_ResetPositions" xml:space="preserve">
+    <value>Posisies herstel</value>
+  </data>
+  <data name="Widget_AlwaysOnTop" xml:space="preserve">
+    <value>Altyd bo-aan</value>
+  </data>
+  <data name="Widget_LockPosition" xml:space="preserve">
+    <value>Vasil Posisie</value>
+  </data>
+  <data name="SettingsForm_Widgets_Lock" xml:space="preserve">
+    <value>Vasil Widget-posisie</value>
+  </data>
+  <data name="SettingsForm_Widgets_Animations" xml:space="preserve">
+    <value>Gaaf gauge- en balkanimasies</value>
+  </data>
+  <data name="SettingsForm_Widgets_AutoHide" xml:space="preserve">
+    <value>Outomaties verberg in volle skerm-toepassings / speletjies</value>
+  </data>
+  <data name="SettingsForm_Widgets_CostSettings" xml:space="preserve">
+    <value>Sessiekoste-instellings</value>
+  </data>
+  <data name="SettingsForm_Widgets_Rate" xml:space="preserve">
+    <value>Koers / kWh:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Currency" xml:space="preserve">
+    <value>Valuta:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Overhead" xml:space="preserve">
+    <value>Oorheffing (W):</value>
+  </data>
+  <data name="SettingsForm_Widgets_Psu" xml:space="preserve">
+    <value>PSU-effektiwiteit:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Monitors" xml:space="preserve">
+    <value>Monitors:</value>
+  </data>
+  <data name="SettingsForm_Widgets_Refresh" xml:space="preserve">
+    <value>Ververs</value>
+  </data>
+  <data name="SettingsForm_Widgets_NoMonitors" xml:space="preserve">
+    <value>Geen monitores gedetecteer nie</value>
+  </data>
+  <data name="SettingsForm_Widgets_MonitorHint" xml:space="preserve">
+    <value>~20-30 W vir 'n 27" LED-monitor, 40-60 W vir groot / HDR-skermte.</value>
+  </data>
+  <data name="Widget_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Widget_Style" xml:space="preserve">
+    <value>Widget-styl</value>
+  </data>
+  <data name="Widget_Hide" xml:space="preserve">
+    <value>Verberg Widget</value>
+  </data>
+  <data name="Widget_ResetSession" xml:space="preserve">
+    <value>Sessie herstel</value>
+  </data>
+  <data name="Widget_ResetTraffic" xml:space="preserve">
+    <value>Sessieverkeer herstel</value>
+  </data>
+  <data name="Widget_Style_Bento" xml:space="preserve">
+    <value>Bento-kartjie</value>
+  </data>
+  <data name="Widget_Style_Gauge" xml:space="preserve">
+    <value>Radiale Gauge</value>
+  </data>
+  <data name="Widget_Style_Cockpit" xml:space="preserve">
+    <value>Dubbele Kockpit</value>
+  </data>
+  <data name="Widget_Style_RingMatrix" xml:space="preserve">
+    <value>Ringmatriks</value>
+  </data>
+  <data name="Widget_Style_AnalogVu" xml:space="preserve">
+    <value>Analoge Naald</value>
+  </data>
+  <data name="Widget_Style_Histogram" xml:space="preserve">
+    <value>Histogram-kartjie</value>
+  </data>
+  <data name="Widget_Style_IStat" xml:space="preserve">
+    <value>Gestapelde Balkies</value>
+  </data>
+  <data name="Widget_Style_Nothing" xml:space="preserve">
+    <value>Retro-punt</value>
+  </data>
+  <data name="Widget_Style_Editorial" xml:space="preserve">
+    <value>Switsers Redaksioneel</value>
+  </data>
+  <data name="Widget_Style_SciFi" xml:space="preserve">
+    <value>Sci-Fi HUD</value>
+  </data>
+  <data name="Widget_Style_Terminal" xml:space="preserve">
+    <value>Terminaal</value>
+  </data>
+  <data name="Widget_Style_WideBanner" xml:space="preserve">
+    <value>Wye Bannier</value>
+  </data>
+  <data name="Widget_Style_Pillar" xml:space="preserve">
+    <value>Vertikale Pilaar</value>
+  </data>
+  <data name="Widget_Style_Compact" xml:space="preserve">
+    <value>Kompakte Streep</value>
+  </data>
+  <data name="Widget_Style_Minimal" xml:space="preserve">
+    <value>Minimaal HUD</value>
+  </data>
+  <data name="Widget_TempShort" xml:space="preserve">
+    <value>TEMP</value>
+  </data>
+  <data name="Widget_LoadShort" xml:space="preserve">
+    <value>LAAD</value>
+  </data>
+  <data name="Widget_FreqShort" xml:space="preserve">
+    <value>FREQ</value>
+  </data>
+  <data name="Widget_PowerShort" xml:space="preserve">
+    <value>Krag</value>
+  </data>
+  <data name="Widget_Load" xml:space="preserve">
+    <value>Laad</value>
+  </data>
+  <data name="Widget_Clock" xml:space="preserve">
+    <value>Horlosie</value>
+  </data>
+  <data name="Widget_Power" xml:space="preserve">
+    <value>Krag</value>
+  </data>
+  <data name="Widget_Temperature" xml:space="preserve">
+    <value>Temperatuur</value>
+  </data>
+  <data name="Widget_Utilization" xml:space="preserve">
+    <value>Benutting</value>
+  </data>
+  <data name="Widget_ClockSpeed" xml:space="preserve">
+    <value>Horlosiespoed</value>
+  </data>
+  <data name="Widget_PackagePower" xml:space="preserve">
+    <value>Pakketkrag</value>
+  </data>
+  <data name="Widget_GpuLoad" xml:space="preserve">
+    <value>GPU-laai</value>
+  </data>
+  <data name="Widget_Activity" xml:space="preserve">
+    <value>Aktiwiteit</value>
+  </data>
+  <data name="Widget_LoadPercent" xml:space="preserve">
+    <value>{0}-laai</value>
+  </data>
+  <data name="Widget_Telemetry" xml:space="preserve">
+    <value>{0}-telemetrie</value>
+  </data>
+  <data name="Widget_AnalogMeter" xml:space="preserve">
+    <value>{0}-analoomeeter</value>
+  </data>
+  <data name="Widget_Live" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Widget_Loading" xml:space="preserve">
+    <value>Word gelaa...</value>
+  </data>
+  <data name="Widget_CostShort" xml:space="preserve">
+    <value>Kos</value>
+  </data>
+  <data name="Widget_Wall" xml:space="preserve">
+    <value>Muur</value>
+  </data>
+  <data name="Widget_Energy" xml:space="preserve">
+    <value>Energie</value>
+  </data>
+  <data name="Widget_Rate" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="Widget_EstWallDraw" xml:space="preserve">
+    <value>Geskatte muurkrag · {0}% PSU</value>
+  </data>
+  <data name="Widget_DirectPsu" xml:space="preserve">
+    <value>Direkte PSU-sensor</value>
+  </data>
+  <data name="Widget_PerHour" xml:space="preserve">
+    <value>{0}/uur</value>
+  </data>
+  <data name="Widget_PerDay" xml:space="preserve">
+    <value>{0}/dag</value>
+  </data>
+  <data name="Widget_WallPower" xml:space="preserve">
+    <value>Muurkrag</value>
+  </data>
+  <data name="Widget_System" xml:space="preserve">
+    <value>Stelsel</value>
+  </data>
+  <data name="Widget_Display" xml:space="preserve">
+    <value>Skerm</value>
+  </data>
+  <data name="Widget_PowerTrend" xml:space="preserve">
+    <value>Kragtrend</value>
+  </data>
+  <data name="Widget_Peak" xml:space="preserve">
+    <value>Piekpunt {0}</value>
+  </data>
+  <data name="Widget_InUse" xml:space="preserve">
+    <value>In gebruik</value>
+  </data>
+  <data name="Widget_Free" xml:space="preserve">
+    <value>Vry</value>
+  </data>
+  <data name="Widget_Total" xml:space="preserve">
+    <value>Totaal</value>
+  </data>
+  <data name="Widget_Memory" xml:space="preserve">
+    <value>Geheue</value>
+  </data>
+  <data name="Widget_Reading" xml:space="preserve">
+    <value>Lees...</value>
+  </data>
+  <data name="Widget_Available" xml:space="preserve">
+    <value>Beskikbaar</value>
+  </data>
+  <data name="Widget_MemoryTrend" xml:space="preserve">
+    <value>Geheue-tendens</value>
+  </data>
+  <data name="Widget_NetworkShort" xml:space="preserve">
+    <value>Netwerk</value>
+  </data>
+  <data name="Widget_Down" xml:space="preserve">
+    <value>Af</value>
+  </data>
+  <data name="Widget_Up" xml:space="preserve">
+    <value>Op</value>
+  </data>
+  <data name="Widget_Session" xml:space="preserve">
+    <value>Sessie</value>
+  </data>
+  <data name="Widget_Download" xml:space="preserve">
+    <value>Laai af</value>
+  </data>
+  <data name="Widget_Upload" xml:space="preserve">
+    <value>Laai op</value>
+  </data>
+  <data name="Widget_SessionTotal" xml:space="preserve">
+    <value>Sessie {0}</value>
+  </data>
+  <data name="Widget_TrafficTrend" xml:space="preserve">
+    <value>Verkeerstendens</value>
+  </data>
+  <data name="Startup_BlockedByUser" xml:space="preserve">
+    <value>Windows blokkeer HotCPU van outomatiese opstarting.
+
+Open Taakbeheer → Opstart-toepassings en skakel HotCPU in, of skakel dit in Instellings → Toepassings → Opstart.</value>
+  </data>
+  <data name="Startup_BlockedByPolicy" xml:space="preserve">
+    <value>Jou organisasie sebeleid verhoed dat toepassings saam met Windows opstart.
+
+Neem kontak op met jou IT-beheerder om dit te skakel in.</value>
+  </data>
+  <data name="Startup_Failed" xml:space="preserve">
+    <value>Kon 'Start met Windows' nie ingeskakel word nie. Probeer weer of stel dit outomaties in van Windows Instellings → Toepassings → Opstart.</value>
+  </data>
+  <data name="App_StartFailed" xml:space="preserve">
+    <value>HotCPU het misluk om te begin. Details is geskryf na die logboek in {0}</value>
+  </data>
+  <data name="PawnIO_NotRunning" xml:space="preserve">
+    <value>'n PawnIO-stuurprogram-ingang is gevind op hierdie PC, maar die stuurprogramdiens loop nie (gestop of onvoltooide installasie).</value>
+  </data>
+  <data name="PawnIO_Reboot" xml:space="preserve">
+    <value>PawnIO is geïnstalleer, maar Windows vereis 'n herlaai om die stuurprogram te aktiveer.
+
+CPU-temperature sal outomaties verskyn nadat jy Windows herlaai het.</value>
+  </data>
+  <data name="PawnIO_VerifyFailed" xml:space="preserve">
+    <value>Die laaigemaakte PawnIO-installeerder het verifikasie misluk en is weggegooi.</value>
+  </data>
+  <data name="PawnIO_DownloadFailed" xml:space="preserve">
+    <value>Kon die PawnIO-installeerder nie laai nie.</value>
+  </data>
+  <data name="PawnIO_InstallerError" xml:space="preserve">
+    <value>Die PawnIO-installeerder het 'n fout gerapporteer.</value>
+  </data>
+  <data name="PawnIO_Reason" xml:space="preserve">
+    <value>Rede: {0}</value>
+  </data>
+  <data name="PawnIO_ExitCode" xml:space="preserve">
+    <value>Uitvoerkode: {0}</value>
+  </data>
+  <data name="PawnIO_NoExitCode" xml:space="preserve">
+    <value>Geen uitvoerkode gerapporteer nie</value>
+  </data>
+  <data name="PawnIO_Retry" xml:space="preserve">
+    <value>Jy kan dit weer probeer of outomaties installeer van die amptelike bladsy.</value>
+  </data>
+  <data name="PawnIO_TooBig" xml:space="preserve">
+    <value>Die aflaai is groter as verwag</value>
+  </data>
+  <data name="PawnIO_NoDigest" xml:space="preserve">
+    <value>Die vrystelling het 'n SHA-256-digest nie gepubliseer nie</value>
+  </data>
+  <data name="PawnIO_SizeMismatch" xml:space="preserve">
+    <value>Lysgrootte-ooreenkomsfout</value>
+  </data>
+  <data name="PawnIO_NotSigned" xml:space="preserve">
+    <value>Die installeerder is nie geldig geteken nie</value>
+  </data>
+  <data name="PawnIO_NotDetected" xml:space="preserve">
+    <value>Die installeerder het geëindig, maar PawnIO word steeds nie gedetecteer nie</value>
+  </data>
+  <data name="Bench_Title" xml:space="preserve">
+    <value>CPU-benodigingstest</value>
+  </data>
+  <data name="Bench_Checking" xml:space="preserve">
+    <value>Kontroleer motor…</value>
+  </data>
+  <data name="Bench_Subtitle" xml:space="preserve">
+    <value>30-sekonde multi-kern 3D straalvolg · 1 punt = 1 Apollo-rekenaar.</value>
+  </data>
+  <data name="Bench_Run" xml:space="preserve">
+    <value>Voer benodigingstest uit</value>
+  </data>
+  <data name="Bench_Publish" xml:space="preserve">
+    <value>Publikasie van score</value>
+  </data>
+  <data name="Bench_Leaderboard" xml:space="preserve">
+    <value>Ledeplank</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopieer</value>
+  </data>
+  <data name="Common_Copied" xml:space="preserve">
+    <value>Gekopieer!</value>
+  </data>
+  <data name="Bench_CopyFailed" xml:space="preserve">
+    <value>Kopieer misluk. Probeer weer.</value>
+  </data>
+  <data name="Common_Folder" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="Common_Clear" xml:space="preserve">
+    <value>Maak skoon</value>
+  </data>
+  <data name="Bench_PublishHint" xml:space="preserve">
+    <value>Deelings deel jou score met {0} aan using 'n anonieme hardeware-ID.</value>
+  </data>
+  <data name="Bench_RetiredHint" xml:space="preserve">
+    <value>Jou nuutste resultaat is van 'n ouer benodigingstest wat nie meer gerangskik word nie. Voer die benodigingstest weer uit om te publiseer.</value>
+  </data>
+  <data name="Bench_RecentRuns" xml:space="preserve">
+    <value>Onlangse Runs</value>
+  </data>
+  <data name="Bench_Profile" xml:space="preserve">
+    <value>Ranglysprofiel</value>
+  </data>
+  <data name="Bench_DisplayName" xml:space="preserve">
+    <value>Vertoonnaam (vra outomaties op eerste oplaai as leeg gelaat)</value>
+  </data>
+  <data name="Bench_NameExample" xml:space="preserve">
+    <value>bv. {0}</value>
+  </data>
+  <data name="Bench_Open" xml:space="preserve">
+    <value>Benchmark Oop</value>
+  </data>
+  <data name="Bench_OpenTip" xml:space="preserve">
+    <value>Die benchmarkvenster is oop. Elke resultaat verskyn hier sodra sy wedloop voltooi is.</value>
+  </data>
+  <data name="Bench_EngineReady" xml:space="preserve">
+    <value>Enjin Gereed</value>
+  </data>
+  <data name="Bench_EngineMissing" xml:space="preserve">
+    <value>Enjin Ontbreek</value>
+  </data>
+  <data name="Bench_EngineMissingTip" xml:space="preserve">
+    <value>Bou hotcpu-benchmark.exe in die benchmarkmap ({0}).</value>
+  </data>
+  <data name="Bench_Publishing" xml:space="preserve">
+    <value>Uitvoer…</value>
+  </data>
+  <data name="Bench_CheckingMachine" xml:space="preserve">
+    <value>Kontroleer masjienregistrasie op {0}…</value>
+  </data>
+  <data name="Bench_UpdatingScore" xml:space="preserve">
+    <value>Update punt vir {0}…</value>
+  </data>
+  <data name="Bench_PublishCancelled" xml:space="preserve">
+    <value>Uitvoer afgekeer.</value>
+  </data>
+  <data name="Bench_Uploading" xml:space="preserve">
+    <value>Laai punt na {0}…</value>
+  </data>
+  <data name="Bench_UpdatedAs" xml:space="preserve">
+    <value>Geupdate as {0} · Rang #{1} · Beste {2} · Laaste {3} Apollo</value>
+  </data>
+  <data name="Bench_PublishedAs" xml:space="preserve">
+    <value>Gepubliseer as {0} · Rang #{1} · Beste {2} · Laaste {3} Apollo</value>
+  </data>
+  <data name="Bench_UploadFailed" xml:space="preserve">
+    <value>Oplaai misluk: {0}</value>
+  </data>
+  <data name="Bench_FirstTime" xml:space="preserve">
+    <value>Eerste keer uitvoer van hierdie PC!
+Voer 'n gebruikersnaam in om op {0} te verskyn:</value>
+  </data>
+  <data name="Bench_PublishButton" xml:space="preserve">
+    <value>Uitvoer</value>
+  </data>
+  <data name="Bench_Username" xml:space="preserve">
+    <value>Gebruikersnaam</value>
+  </data>
+  <data name="Bench_ShareHardware" xml:space="preserve">
+    <value>Laai ook my hardewarebesonderhede uit</value>
+  </data>
+  <data name="Bench_Motherboard" xml:space="preserve">
+    <value>Moederskyf</value>
+  </data>
+  <data name="Bench_Graphics" xml:space="preserve">
+    <value>Grafiese kaart</value>
+  </data>
+  <data name="Bench_Monitor" xml:space="preserve">
+    <value>Monitor</value>
+  </data>
+  <data name="Bench_Mouse" xml:space="preserve">
+    <value>Muiskursor</value>
+  </data>
+  <data name="Bench_Keyboard" xml:space="preserve">
+    <value>Toetsbord</value>
+  </data>
+  <data name="Bench_HardwareNote" xml:space="preserve">
+    <value>Slegs modelname, groottes en skermmodus word gestuur, nooit serienommers nie. Iemand kan hulle op die ranglys sien.</value>
+  </data>
+  <data name="Bench_AlwaysSent" xml:space="preserve">
+    <value>Altyd gestuur: gebruikersnaam, benchmarkresultaat, prosessor, geheuegrootte, piektemperatuur en krag, appweergawe en 'n anonieme ID.</value>
+  </data>
+  <data name="Bench_NoResult" xml:space="preserve">
+    <value>Nog Geen Benchmarkresultaat Nie</value>
+  </data>
+  <data name="Bench_NoResultText" xml:space="preserve">
+    <value>Klik op Uitvoer Benchmark om 'n 30-sekondige meerdraadige CPU-wedloop te begin.
+HotCPU sal outomaties jou punt, piektemperatuur en CPU-krag opneem.</value>
+  </data>
+  <data name="Bench_BestPower" xml:space="preserve">
+    <value>Beste Apollo Krag</value>
+  </data>
+  <data name="Bench_Last" xml:space="preserve">
+    <value>Laaste: {0}</value>
+  </data>
+  <data name="Bench_PeakAvg" xml:space="preserve">
+    <value>Piek {0} (Gem {1})</value>
+  </data>
+  <data name="Bench_Samples" xml:space="preserve">
+    <value>{0} monsters</value>
+  </data>
+  <data name="Bench_HistoryEmpty" xml:space="preserve">
+    <value>Uitvoergeskiedenis sal hier verskyn na jou eerste benchmark.</value>
+  </data>
+  <data name="Bench_Apollo" xml:space="preserve">
+    <value>Apollo Maan Rekenaars</value>
+  </data>
+  <data name="Bench_Headline" xml:space="preserve">
+    <value>Oor {0} Apollo Maan Rekenaars (1969 AGC) van rekenskaprag.</value>
+  </data>
+  <data name="Bench_Tier1" xml:space="preserve">
+    <value>Kompakte Toestel</value>
+  </data>
+  <data name="Bench_Tier2" xml:space="preserve">
+    <value>Daglikse Laptop</value>
+  </data>
+  <data name="Bench_Tier3" xml:space="preserve">
+    <value>Hoofstroom Desktop</value>
+  </data>
+  <data name="Bench_Tier4" xml:space="preserve">
+    <value>Hoë-End Desktop</value>
+  </data>
+  <data name="Bench_Tier5" xml:space="preserve">
+    <value>Werksstasieklas</value>
+  </data>
+  <data name="Bench_Tier6" xml:space="preserve">
+    <value>Ekstreme Multi-Kern</value>
+  </data>
+  <data name="Bench_Duration" xml:space="preserve">
+    <value>Duur</value>
+  </data>
+  <data name="Bench_SampleCount" xml:space="preserve">
+    <value>Voorbeelde</value>
+  </data>
+  <data name="Bench_CpuPower" xml:space="preserve">
+    <value>CPU-krag</value>
+  </data>
+  <data name="Bench_Finished" xml:space="preserve">
+    <value>Gereedgestel</value>
+  </data>
+  <data name="Bench_NotFound_Title" xml:space="preserve">
+    <value>Benchmark nie gevind nie</value>
+  </data>
+  <data name="Bench_NotFound" xml:space="preserve">
+    <value>Die HotCPU-benewprogram is nie gevind nie.</value>
+  </data>
+  <data name="Bench_StartFailed" xml:space="preserve">
+    <value>Kon die benew nie begin nie:
+{0}</value>
+  </data>
+  <data name="BenchWin_Racing" xml:space="preserve">
+    <value>Rys</value>
+  </data>
+  <data name="BenchWin_Complete" xml:space="preserve">
+    <value>Voltooi</value>
+  </data>
+  <data name="BenchWin_Ready" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="BenchWin_Running" xml:space="preserve">
+    <value>Voer multi-kernbenew uit ({0}s) oor {1} draade…</value>
+  </data>
+  <data name="BenchWin_Saved" xml:space="preserve">
+    <value>Gereedgestel · {0} · opgeslaan</value>
+  </data>
+  <data name="BenchWin_SaveFailed" xml:space="preserve">
+    <value>Gereedgestel · {0} · opslaan misluk: {1}</value>
+  </data>
+  <data name="BenchWin_NeedName" xml:space="preserve">
+    <value>Voer 'n gebruikersnaam in om hierdie resultaat te laai.</value>
+  </data>
+  <data name="BenchWin_UploadingResult" xml:space="preserve">
+    <value>Laai tans op…</value>
+  </data>
+  <data name="BenchWin_Published" xml:space="preserve">
+    <value>Gepubliseer op {0} · Rang #{1} · Beste {2}</value>
+  </data>
+  <data name="BenchWin_Updated" xml:space="preserve">
+    <value>Opgehoog op {0} · Rang #{1} · Beste {2}</value>
+  </data>
+  <data name="BenchWin_UploadOk" xml:space="preserve">
+    <value>Suksesvol geplaas.</value>
+  </data>
+  <data name="BenchWin_Username" xml:space="preserve">
+    <value>Gebruikersnaam</value>
+  </data>
+  <data name="BenchWin_NameHint" xml:space="preserve">
+    <value>Voer jou gebruikersnaam in</value>
+  </data>
+  <data name="BenchWin_NameRequired" xml:space="preserve">
+    <value>'n Gebruikersnaam is vereis om jou resultaat te plaas.</value>
+  </data>
+  <data name="BenchWin_Uploading" xml:space="preserve">
+    <value>Plasing…</value>
+  </data>
+  <data name="BenchWin_NotConfigured" xml:space="preserve">
+    <value>Plaas (nie gekonfigureer nie)</value>
+  </data>
+  <data name="BenchWin_UploadResult" xml:space="preserve">
+    <value>Plaas Resultaat</value>
+  </data>
+  <data name="BenchWin_Showcase" xml:space="preserve">
+    <value>3D Stralingsvervolging Uitstalling</value>
+  </data>
+  <data name="BenchWin_PressStart" xml:space="preserve">
+    <value>Druk {0} hieronder om die {1}-sekonde CPU-benew te begin</value>
+  </data>
+  <data name="BenchWin_RunAgain" xml:space="preserve">
+    <value>Loop weer</value>
+  </data>
+  <data name="BenchWin_StartRace" xml:space="preserve">
+    <value>Begin Rys</value>
+  </data>
+  <data name="BenchWin_ApolloPower" xml:space="preserve">
+    <value>Apollo-krag</value>
+  </data>
+  <data name="BenchWin_RunDetails" xml:space="preserve">
+    <value>Opsomming van Details</value>
+  </data>
+  <data name="BenchWin_Cores" xml:space="preserve">
+    <value>Kerne</value>
+  </data>
+  <data name="BenchWin_Throughput" xml:space="preserve">
+    <value>Deurvoer</value>
+  </data>
+  <data name="BenchWin_Rate" xml:space="preserve">
+    <value>{0}M voorbeelde/s ({1}M totaal)</value>
+  </data>
+  <data name="BenchWin_RayTrace" xml:space="preserve">
+    <value>3D Stralingsvervolging (Multi-Kern)</value>
+  </data>
+  <data name="BenchWin_Progress" xml:space="preserve">
+    <value>Vordering</value>
+  </data>
+  <data name="BenchWin_Elapsed" xml:space="preserve">
+    <value>Verstreke tyd</value>
+  </data>
+  <data name="BenchWin_SecondsLeft" xml:space="preserve">
+    <value>{0}s oor</value>
+  </data>
+  <data name="BenchWin_RaysTraced" xml:space="preserve">
+    <value>Gevervolgde strale</value>
+  </data>
+  <data name="BenchWin_ReadyTitle" xml:space="preserve">
+    <value>Klaar vir Benew</value>
+  </data>
+  <data name="BenchWin_Idle" xml:space="preserve">
+    <value>Voer 'n {0}-sekonde 3D straalvervolging op elke CPU-draad uit en skat jou CPU se prestasie in Apollo Moon Computers (1969 AGC).</value>
+  </data>
+  <data name="BenchWin_Processor" xml:space="preserve">
+    <value>Verwerker</value>
+  </data>
+  <data name="BenchWin_Threads" xml:space="preserve">
+    <value>Drade</value>
+  </data>
+  <data name="BenchWin_Scale" xml:space="preserve">
+    <value>Verwysingskaal</value>
+  </data>
+  <data name="BenchWin_ScaleModern" xml:space="preserve">
+    <value>Moderne bureaublads-processor</value>
+  </data>
+  <data name="BenchWin_ScaleExtreme" xml:space="preserve">
+    <value>Ekstreme meerkern-werkstasie</value>
+  </data>
+  <data name="BenchWin_RaysPerSec" xml:space="preserve">
+    <value>{0}M strale/s</value>
+  </data>
+  <data name="BenchWin_Leader" xml:space="preserve">
+    <value>Nuwe #1 Leier!</value>
+  </data>
+  <data name="BenchWin_Podium" xml:space="preserve">
+    <value>Podium-eindresultaat!</value>
+  </data>
+  <data name="BenchWin_ScoreUpdated" xml:space="preserve">
+    <value>Resultaat opgedateer!</value>
+  </data>
+  <data name="BenchWin_ScorePublished" xml:space="preserve">
+    <value>Resultaat gepubliseer!</value>
+  </data>
+  <data name="BenchWin_Rank" xml:space="preserve">
+    <value>Rang #{0}</value>
+  </data>
+  <data name="BenchWin_BestLast" xml:space="preserve">
+    <value>Beste {0} · Laaste {1}</value>
+  </data>
+  <data name="BenchWin_Live" xml:space="preserve">
+    <value>Jou toetsing is nou live op {0}</value>
+  </data>
+  <data name="BenchWin_ViewLeaderboard" xml:space="preserve">
+    <value>Kyk na die ranglys</value>
+  </data>
+  <data name="BenchWin_Close" xml:space="preserve">
+    <value>Sluit</value>
+  </data>
+  <data name="BenchWin_Summary" xml:space="preserve">
+    <value>Jou rekenaar het die krag van ongeveer {0} Apollo Moon Computers (1969 Apollo Navigasie-rekenaars) wat saamwerk.</value>
+  </data>
+  <data name="BenchWin_NoWork" xml:space="preserve">
+    <value>Geen meetbare werk is in hierdie loop voltooi nie.</value>
+  </data>
+  <data name="BenchWin_FirstUpload" xml:space="preserve">
+    <value>Eerste opslae vanaf hierdie PC. Voer 'n gebruikersnaam bo-in in.</value>
+  </data>
+  <data name="BenchWin_ServerError" xml:space="preserve">
+    <value>Server het HTTP {0}: {1} teruggestuur</value>
+  </data>
+  <data name="SettingsForm_Tab_Temperature" xml:space="preserve">
+    <value>Temperatuur</value>
+  </data>
+  <data name="SettingsForm_Temp_Unit" xml:space="preserve">
+    <value>Temperatuureenheid:</value>
+  </data>
+  <data name="SettingsForm_Temp_CpuLimits" xml:space="preserve">
+    <value>CPU-limiete</value>
+  </data>
+  <data name="SettingsForm_Temp_GpuLimits" xml:space="preserve">
+    <value>GPU-limiete</value>
+  </data>
+  <data name="SettingsForm_Temp_Alert" xml:space="preserve">
+    <value>Temperatuurwaarskuwing</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertEnable" xml:space="preserve">
+    <value>Maak my op die hoogte as die CPU of GPU krities bly</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSeconds" xml:space="preserve">
+    <value>Sekondes by die kritiese limiet:</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertSound" xml:space="preserve">
+    <value>Speel ook 'n klank af</value>
+  </data>
+  <data name="SettingsForm_Temp_AlertTest" xml:space="preserve">
+    <value>Stuur 'n toetswaarskuwing</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Hoë temperatuur: {0}</value>
+  </data>
+  <data name="Alert_Text" xml:space="preserve">
+    <value>{0} het sy kritiese limiet bereik. Kontroleer die koeling of sluit veeleisende programme toe.</value>
+  </data>
+  <data name="Widget_ClickThrough" xml:space="preserve">
+    <value>Laat klikke deur die widgette gaan</value>
+  </data>
+  <data name="SettingsForm_Widgets_ClickThroughHint" xml:space="preserve">
+    <value>Die widgetne ignoreer dan die muis. Skakel dit hier af of in die tray-ikoon se menu, onder Bureaublad-widgette.</value>
+  </data>
+  <data name="Tray_Menu_HideWidgets" xml:space="preserve">
+    <value>Versteek alle widgette</value>
+  </data>
+  <data name="Tray_Menu_ShowWidgets" xml:space="preserve">
+    <value>Wys alle widgette</value>
+  </data>
+  <data name="SettingsForm_Widgets_Hotkey" xml:space="preserve">
+    <value>Kortpad om alle widgette te verberg of weer te wys:</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyPrompt" xml:space="preserve">
+    <value>Klik op die doos en druk 'n sleutelkombinasie.</value>
+  </data>
+  <data name="SettingsForm_Widgets_HotkeyClear" xml:space="preserve">
+    <value>Maak skoon</value>
+  </data>
+  <data name="Hotkey_NotAllowed" xml:space="preserve">
+    <value>Ander programme gebruik dikwels hierdie kombinasie. Kies Ctrl+Alt of Alt+Shift met 'n letter of nommer, of Ctrl of Alt met 'n funksiesleutel.</value>
+  </data>
+  <data name="Hotkey_TypesCharacter" xml:space="preserve">
+    <value>{0} tik 'n karakter op jou toetsbord. Kies 'n ander kombinasie.</value>
+  </data>
+  <data name="Hotkey_InUse" xml:space="preserve">
+    <value>{0} word reeds deur 'n ander program gebruik. Kies 'n ander kombinasie in Instellings.</value>
+  </data>
+  <data name="Widget_Disk" xml:space="preserve">
+    <value>Skakel-widget</value>
+  </data>
+  <data name="Widget_DiskShort" xml:space="preserve">
+    <value>Skieffening</value>
+  </data>
+  <data name="Widget_DiskChoice" xml:space="preserve">
+    <value>Skieffening om te wys</value>
+  </data>
+  <data name="Widget_DiskAuto" xml:space="preserve">
+    <value>Outomaties (Windows-skief)</value>
+  </data>
+  <data name="Widget_DiskNoTemp" xml:space="preserve">
+    <value>Hierdie skieffening rapporteer nie sy temperatuur nie.</value>
+  </data>
+  <data name="Widget_Speed" xml:space="preserve">
+    <value>Snelheid</value>
+  </data>
+  <data name="Widget_Read" xml:space="preserve">
+    <value>Lees</value>
+  </data>
+  <data name="Widget_Write" xml:space="preserve">
+    <value>Skryf</value>
+  </data>
+  <data name="SettingsForm_Backup_Title" xml:space="preserve">
+    <value>Instellings-agteruitkopiëring</value>
+  </data>
+  <data name="SettingsForm_Backup_Save" xml:space="preserve">
+    <value>Opslaan na 'n lêr...</value>
+  </data>
+  <data name="SettingsForm_Backup_Load" xml:space="preserve">
+    <value>Laai van 'n lêr...</value>
+  </data>
+  <data name="SettingsForm_Backup_Confirm" xml:space="preserve">
+    <value>Vervang jou instellings met dié in hierdie lêr? Sensorkeuses, widget-posisies, logging en opstarting bly soos hulle is op hierdie PC.</value>
+  </data>
+  <data name="SettingsForm_Backup_Invalid" xml:space="preserve">
+    <value>Dit is nie 'n HotCPU-instellingslêrnog is dit beskadig. Niks is verander nie.</value>
+  </data>
+  <data name="SettingsForm_Backup_SaveFailed" xml:space="preserve">
+    <value>Die lêr kon nie opgeslaan word nie.</value>
+  </data>
+  <data name="SettingsForm_Backup_Filter" xml:space="preserve">
+    <value>HotCPU-instellings</value>
+  </data>
+  <data name="Setup_Title" xml:space="preserve">
+    <value>Stel CPU-temperatuur in</value>
+  </data>
+  <data name="Setup_Offer" xml:space="preserve">
+    <value>HotCPU benodig die vrye PawnIO-stuurprogram om jou CPU-temperatuur te lees. PawnIO is deur 'n ander ontwikkelaar gemaak. Sonder dit toon HotCPU "--" vir die CPU, en alles anders werk gewoonlik.</value>
+  </data>
+  <data name="Setup_Steps" xml:space="preserve">
+    <value>HotCPU laai PawnIO van github.com/namazso/PawnIO.Setup, kontroleer of die lêr oorspronklik is en installeer dit.</value>
+  </data>
+  <data name="Setup_Approval" xml:space="preserve">
+    <value>Windows vra om jou goedkeuring en HotCPU heropen as beheerder. Slegs beheerders kan PawnIO gebruik, dus sal Windows ook vra wanneer jy later HotCPU open.</value>
+  </data>
+  <data name="Setup_Install" xml:space="preserve">
+    <value>Installeer</value>
+  </data>
+  <data name="Setup_NotNow" xml:space="preserve">
+    <value>Nie nou nie</value>
+  </data>
+  <data name="Setup_RestartText" xml:space="preserve">
+    <value>Die PawnIO-stuurprogram is geïnstalleer, maar slegs beheerders kan dit gebruik. Open HotCPU weer as beheerder om jou CPU-temperatuur te sien.</value>
+  </data>
+  <data name="Setup_RestartButton" xml:space="preserve">
+    <value>Open weer as beheerder</value>
+  </data>
+  <data name="Setup_OtherAccount" xml:space="preserve">
+    <value>Jou Windows-rekening is nie 'n beheerder nie. As jy die wagwoord van 'n beheerder invoer, loop HotCPU onder daardie rekening en gebruik dié rekening se instellings.</value>
+  </data>
+  <data name="Setup_Waiting" xml:space="preserve">
+    <value>Wag vir jou goedkeuring in Windows...</value>
+  </data>
+  <data name="Setup_Checking" xml:space="preserve">
+    <value>Lees CPU-temperatuur...</value>
+  </data>
+  <data name="Setup_Done" xml:space="preserve">
+    <value>CPU-temperatuur: {0}</value>
+  </data>
+  <data name="Setup_DoneText" xml:space="preserve">
+    <value>Die opstelling is voltooi.</value>
+  </data>
+  <data name="Setup_Refused" xml:space="preserve">
+    <value>Jy het nie jou goedkeuring in Windows gegee nie, dus is niks verander nie.</value>
+  </data>
+  <data name="Setup_RestartFailed" xml:space="preserve">
+    <value>HotCPU kon nie weer as beheerder heropen word nie.</value>
+  </data>
+  <data name="Setup_NoReading" xml:space="preserve">
+    <value>Die PawnIO-stuurprogram is geïnstalleer, maar HotCPU kan steeds nie jou CPU-temperatuur lees nie.</value>
+  </data>
+  <data name="Setup_TryAgain" xml:space="preserve">
+    <value>Probeer weer</value>
+  </data>
+  <data name="Setup_Close" xml:space="preserve">
+    <value>Sluit</value>
+  </data>
+  <data name="Setup_ManualLink" xml:space="preserve">
+    <value>Open die PawnIO-laai-pagina</value>
+  </data>
+  <data name="Setup_WidgetHint" xml:space="preserve">
+    <value>Klik om CPU-temperatuur in te stel</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>HotCPU-updatering beskikbaar</value>
+  </data>
+  <data name="Update_Text" xml:space="preserve">
+    <value>'n Nuwer weergawe van HotCPU is in die Microsoft Store. Jy het weergawe {0}.</value>
+  </data>
+  <data name="Update_Button" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="SettingsForm_General_CheckForUpdates" xml:space="preserve">
+    <value>Kontroleer vir updaterings een keer per dag</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Kontroleer nou</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Kontroleer...</value>
+  </data>
+  <data name="Update_None" xml:space="preserve">
+    <value>Daar is nie 'n nuwe weergawe op hierdie oomblik nie. Jy het weergawe {0}.</value>
+  </data>
+  <data name="Update_NoAnswer" xml:space="preserve">
+    <value>Die Microsoft Store kon nie bereik word nie.</value>
+  </data>
+  <data name="Update_OpenStore" xml:space="preserve">
+    <value>Open die Winkelblad</value>
+  </data>
+  <data name="ErrorReport_Title" xml:space="preserve">
+    <value>HotCPU het 'n probleem ondervind</value>
+  </data>
+  <data name="ErrorReport_Text" xml:space="preserve">
+    <value>Moet HotCPU vanaf nou af outomaties so'n foute na die ontwikkelaar stuur? 'n Verslag bevat die foutteks, waar dit in die program gebeur het, en die weergawes van HotCPU en Windows. Lêerpaaie en jou gebruikersnaam word eers verwyder. Jy kan dit enige tyd in Instellings verander.</value>
+  </data>
+  <data name="ErrorReport_Allow" xml:space="preserve">
+    <value>Stuur outomaties</value>
+  </data>
+  <data name="ErrorReport_Decline" xml:space="preserve">
+    <value>Moenie stuur nie</value>
+  </data>
+  <data name="ErrorReport_Details" xml:space="preserve">
+    <value>Wat word gestuur?</value>
+  </data>
+  <data name="SettingsForm_General_SendErrorReports" xml:space="preserve">
+    <value>Stuur foutverslae outomaties</value>
+  </data>
+</root>
