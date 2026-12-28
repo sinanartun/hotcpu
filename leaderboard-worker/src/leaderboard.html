@@ -6,26 +6,147 @@
 <meta property="og:url" content="https://hotcpu.github.rocks/leaderboard"/><meta property="og:image" content="https://hotcpu.github.rocks/share-leaderboard.png"/>
 <meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="HotCPU Benchmark Leaderboard"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<style>:root{--bg:#0c0f16;--panel:#131823;--card:#182030;--border:#273247;--text:#f1f5f9;--muted:#94a3b8;--amber:#ffb84d;--ember:#ff6b4a;--cyan:#38bdf8}*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;font-size:16px;background:radial-gradient(circle at top right,rgba(255,184,77,.10),transparent 36%),radial-gradient(circle at top left,rgba(56,189,248,.08),transparent 34%),var(--bg);color:var(--text);min-height:100vh}.wrap{max-width:2200px;margin:0 auto;padding:36px clamp(16px,2vw,40px) 72px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:14px}.logo{width:56px;height:56px;flex:none}h1{margin:0;font-size:30px}.sub{color:var(--muted);font-size:15px;margin-top:3px}.badge{padding:8px 14px;border-radius:4px;font-size:14px;font-weight:600;background:#162436;color:#f5f8ff;border:1px solid rgba(56,189,248,.55);text-decoration:none}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:26px}.stat-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:18px 20px}.stat-label{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}.stat-val{font-size:32px;font-weight:800;margin-top:6px;color:var(--amber)}.stat-val.cyan{color:var(--cyan)}.stat-val.white{color:var(--text)}.toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:16px}input[type=search]{flex:1;min-width:260px;max-width:480px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:5px;padding:12px 16px;font-size:15px;outline:none}input[type=search]:focus{border-color:var(--amber)}.table-card{background:var(--panel);border:1px solid var(--border);border-radius:6px;overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:1120px}th,td{padding:16px 18px;text-align:left;border-bottom:1px solid rgba(39,50,71,.7)}th{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:rgba(24,32,48,.7)}tr:last-child td{border-bottom:none}tr:hover td{background:rgba(255,184,77,.04)}.rank{font-weight:800;font-size:17px;width:78px}.rank-1{color:#fbbf24}.rank-2{color:#cbd5e1}.rank-3{color:#f59e0b}.user{font-weight:700;font-size:16px}.cpu{font-size:15px}.meta{color:var(--muted);font-size:13.5px;margin-top:3px}.score-num{font-weight:800;font-size:20px;color:var(--amber)}.bar-bg{width:160px;height:8px;border-radius:3px;background:#0d121c;margin-top:6px;overflow:hidden}.bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--ember),var(--amber))}.pill{display:inline-block;padding:4px 9px;margin:2px 5px 2px 0;border-radius:4px;font-size:13px;font-weight:600;background:#1e293b;color:#f1f5f9;border:1px solid #334155}.pills,.date,.score-num,.user+.meta{white-space:nowrap}.cpu{min-width:180px}.hw{min-width:340px;font-size:13.5px;line-height:1.45}.hw-list{display:grid;grid-template-columns:1fr;gap:5px 32px}.hw-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;overflow-wrap:anywhere}.part+.part{margin-top:3px}.part-end{white-space:nowrap}.hw-item b{color:var(--muted);font-weight:600}.hw a{color:inherit;text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:3px}.hw a:hover,.hw a:focus-visible{color:var(--amber)}.hw .spec,.cpu .spec{text-decoration:underline dotted var(--muted);text-underline-offset:3px;cursor:help}.spec:hover,.spec:focus-visible{color:var(--amber)}.spec-card{position:fixed;z-index:1001;width:min(330px,calc(100vw - 16px));padding:14px 16px;border-radius:6px;background:var(--card);border:1px solid var(--amber);box-shadow:0 12px 32px rgba(0,0,0,.55);color:var(--text);font-size:14px;font-weight:400;line-height:1.45;white-space:normal;cursor:auto}.spec-card strong{display:block;font-size:15px;margin-bottom:8px}.spec-card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}.spec-card dt{color:var(--muted)}.spec-card dd{margin:0}.spec-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:13px}.spec-links{color:var(--muted)}.spec-links a{color:inherit}.credit{margin:10px 0 0;font-size:13px}.spec-links a.buy{color:var(--amber)}.paid{color:var(--muted);font-size:13.5px;margin:0 0 10px}@media(min-width:1500px){.cpu{white-space:nowrap}}@media(min-width:2100px){.hw{width:46%}.hw-list{grid-template-columns:1fr 1fr}}.empty{padding:52px 20px;text-align:center;color:var(--muted);font-size:15px}footer{text-align:center;color:var(--muted);font-size:14px;margin-top:32px}footer a{color:inherit;margin-left:4px}
-.links{display:flex;flex-wrap:wrap;gap:10px}.badge.store{background:var(--amber);border-color:var(--amber);color:#1a1206}.badge:hover,.badge:focus-visible{border-color:var(--text)}
-h2{margin:0;font-size:22px}.list-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 12px}.list-head .sub{margin:0}
-.today{margin-bottom:34px}.today ol{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--border);border-radius:6px}
-.today li{display:grid;grid-template-columns:78px minmax(0,1fr) minmax(0,2fr) 110px;gap:4px 18px;align-items:baseline;padding:12px 18px}.today li+li{border-top:1px solid rgba(39,50,71,.7)}
-.today li>*{overflow-wrap:anywhere;margin:0}.today li .score-num{text-align:right}.today li .meta{white-space:normal}.today li.empty{display:block;padding:26px 18px}
-/* Narrow screens: every system is a card instead of a table row. */
-@media(max-width:900px){
-.today li{grid-template-columns:62px minmax(0,1fr) auto}.today li .meta{grid-area:2/2/3/4}
-.stats{grid-template-columns:1fr 1fr;gap:10px}.stat-card{padding:12px 14px}.stat-label{font-size:12px}.stat-val{font-size:24px}
-h1{font-size:24px}
-.table-card{background:none;border:0;overflow:visible}
-table{min-width:0}table,tbody{display:block}thead{display:none}
-tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:start;margin-bottom:14px;padding:16px;background:var(--panel);border:1px solid var(--border);border-radius:6px}
-tr:hover td{background:none}
-td{display:block;padding:0;border:0;min-width:0}
-td.rank{width:auto}td.user-cell{grid-area:2/1}td.score{grid-area:1/2/3/3;text-align:right}td.score .bar-bg{width:100%}
-td.cpu-cell,td.hw,td.empty{grid-column:1/-1}td.hw{min-width:0}td.empty{padding:36px 0}
-td.date{text-align:right;margin:0;align-self:center}td:has(>.none){visibility:hidden}td.hw:has(>.none){display:none}
-}</style></head><body><div class="wrap"><header><div class="brand"><img class="logo" src="/Pepper.png" alt=""/><div><h1>HotCPU Benchmark Leaderboard</h1><div class="sub">30-second multi-core 3D ray-trace · 1 point = 1 Apollo Moon Computer (1969)</div></div></div><div class="links"><a class="badge store" href="https://apps.microsoft.com/detail/9N4RGS8PMT7S" target="_blank" rel="noopener">Get HotCPU from Microsoft Store</a><a class="badge" href="/">← hotcpu.github.rocks</a></div></header><section class="stats"><div class="stat-card"><div class="stat-label">Top Apollo Power</div><div class="stat-val" id="statTop">—</div></div><div class="stat-card"><div class="stat-label">Ranked Systems</div><div class="stat-val cyan" id="statMachines">—</div></div><div class="stat-card"><div class="stat-label">Average Score</div><div class="stat-val white" id="statAvg">—</div></div><div class="stat-card"><div class="stat-label">Total Benchmark Runs</div><div class="stat-val white" id="statRuns">—</div></div></section><section class="today"><div class="list-head"><h2>Today’s winners</h2><div class="sub" id="todayText"></div></div><ol id="today"><li class="empty">Loading…</li></ol></section><div class="list-head"><h2>All-time winners</h2><div class="sub">Best score of every system</div></div><div class="toolbar"><input id="search" type="search" placeholder="Search by username or hardware (e.g. 9950X3D)..."/><div class="sub" id="statusText">Loading leaderboard…</div></div><p class="paid">Point at or tap an underlined name to see its specs. Hardware names with a solid underline and the Amazon links in the spec cards are paid links to an Amazon search. As an Amazon Associate I earn from qualifying purchases.</p><div class="table-card"><table><thead><tr><th>Rank</th><th>User</th><th>Processor</th><th>Other Hardware</th><th>Best / Last Score</th><th>Peak Temp &amp; Power</th><th>Updated</th></tr></thead><tbody id="tbody"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody></table></div><footer>Powered by HotCPU · Cloudflare Workers &amp; D1 · <a href="/privacy.html">Privacy Policy</a> <a href="#" data-cookie-settings hidden>Cookie settings</a><p class="credit">Some hardware specs are from <a href="https://github.com/buildcores/buildcores-open-db" target="_blank" rel="noopener">BuildCores OpenDB</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. We picked and reformatted fields; <a href="/hardware-specs-opendb.json">our version</a> has the same license.</p></footer></div><script>const tbody=document.getElementById("tbody"),search=document.getElementById("search"),statusText=document.getElementById("statusText");let timer;const HW=[["motherboard","Motherboard"],["memory","Memory"],["disks","Disk"],["gpu","Graphics"],["monitors","Monitor"],["mouse","Mouse"],["keyboard","Keyboard"]];function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+<style>
+:root{color-scheme:dark;--card:#111b30;--muted:#a9bdd9;--amber:#ffc258;--cyan:#53d7ff;--border:#304461}
+*{box-sizing:border-box}
+body{margin:0;color:#f5f8ff;background:#050918;font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+body:before{background:radial-gradient(ellipse at 75% 5%,#16396870,transparent 58%),radial-gradient(ellipse at 12% 65%,#983d162b,transparent 52%),linear-gradient(160deg,#080d21,#050919)}
+body:after{background:repeating-linear-gradient(90deg,transparent 0 23px,#509cef55 24px,transparent 26px 37px),repeating-linear-gradient(90deg,transparent 0 90px,#ffc25855 91px,transparent 94px 160px);mask-image:linear-gradient(90deg,#000,transparent 16% 84%,#000);transform:perspective(900px) rotateX(10deg) scale(1.6)}
+.wrap{max-width:1512px;margin:auto;padding:clamp(20px,4vw,60px) 5% 48px}
+header,.brand,.links,.toolbar,.switch,.facts{display:flex;align-items:center;gap:12px}
+header,.toolbar{justify-content:space-between;flex-wrap:wrap}
+.logo{width:clamp(52px,6vw,86px)}
+h1{font-size:clamp(30px,3.8vw,60px);letter-spacing:-.04em;line-height:1.08;margin:0;font-weight:850}
+.sub,.meta,footer{color:var(--muted);font-size:14px}
+.sub{margin-top:7px}
+a{color:var(--cyan)}
+.links{flex-wrap:wrap;font-size:14px;font-weight:600}
+.links a{text-decoration:none}
+.store{color:#151724;background:var(--amber);padding:10px 15px;border-radius:9px}
+.links a:hover{text-decoration:underline}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0;border-block:1px solid #476087;padding:18px 0;background:linear-gradient(90deg,transparent,#13294b75,transparent)}
+.stats div{padding-left:clamp(12px,3vw,54px);border-left:1px solid var(--border)}
+.stats div:first-child{border:0;padding:0}
+.stats span,.columns{color:#aac2e1;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.stats b{display:block;font-size:clamp(22px,2.1vw,34px);line-height:1.25}
+#statTop{color:var(--amber)}#statMachines{color:var(--cyan)}
+.switch{gap:4px;padding:4px;border:1px solid var(--border);background:#070e20;border-radius:12px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.switch button{padding:8px 18px;font-size:15px;font-weight:650;color:var(--muted);border-radius:8px}
+.switch [aria-pressed=true]{color:white;background:#253957;box-shadow:inset 0 1px #ffffff25}
+input{width:min(100%,360px);padding:11px 16px;border:1px solid #405776;background:#091123;border-radius:10px;font-size:15px}
+input::placeholder{color:var(--muted)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.columns,.summary{display:grid;grid-template-columns:7% 26% minmax(0,1fr) 19% 34px;align-items:center;gap:12px;padding:0 clamp(12px,2vw,34px)}
+.columns{margin:24px 0 12px}
+.columns span:first-child,.place{text-align:center}
+.columns span:last-child,.points{text-align:right}
+#tbody{list-style:none;padding:0;margin:0}
+.system{--tone:var(--cyan);--rim:#3f5b82;position:relative;background:linear-gradient(105deg,#13294680,transparent 27%,transparent 70%,#1c355a45),linear-gradient(#1b2941,#0c1323);border:1px solid var(--rim);border-radius:16px;box-shadow:inset 0 1px 3px #ffffff29,0 6px 0 #070c18,0 12px 20px #0005;margin-bottom:16px}
+.rank-1{--tone:var(--amber);--rim:#ffce72;background:linear-gradient(105deg,#62472aa6,transparent 30%,transparent 65%,#74491f66),linear-gradient(#2b3345,#101624);box-shadow:inset 0 0 16px #ffcd6845,0 0 8px #ffc25880,0 0 32px #ffa72e36,0 7px 0 #110f14}
+.rank-2{--tone:#d2e0f3;--rim:#8ba3c4}
+.rank-3{--tone:#ff9968;--rim:#c78065}
+.system:hover,.system:focus-within{border-color:var(--tone)}
+.summary{min-height:clamp(88px,7vw,114px);padding-block:15px}
+.place{color:var(--tone);font-size:clamp(17px,1.65vw,26px);font-weight:800;justify-self:center}
+.medal{display:grid;place-items:center;background:var(--tone);color:#141a27;border-radius:50%;width:2em;aspect-ratio:1;border:3px solid #182238;outline:2px solid var(--tone);box-shadow:inset 0 2px 6px #fff9}
+.user,.cpu{overflow-wrap:anywhere}
+.user{font-size:clamp(18px,1.7vw,27px);font-weight:750}
+.cpu{font-size:clamp(15px,1.4vw,22px);color:#dce7fa;font-weight:500}
+.points{color:var(--tone);font-weight:850;font-size:clamp(24px,2.4vw,38px);font-variant-numeric:tabular-nums;line-height:1.15}
+.track{display:block;background:#384969;height:5px;border-radius:5px;margin-top:10px}
+.track i{display:block;background:currentColor;height:100%;border-radius:inherit;box-shadow:0 0 9px currentColor}
+.toggle{color:#bdcee8;width:36px;height:40px}
+.toggle:before{content:"";display:inline-block;width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+.toggle[aria-expanded=true]:before{transform:rotate(225deg)}
+.toggle:after{content:"";position:absolute;inset:0;border-radius:16px}
+.cpu .spec{position:relative;z-index:1}
+.details{position:relative;padding:16px 3% 20px;border-top:1px solid #ffffff25;font-size:14px}
+.facts{flex-wrap:wrap;color:#c5ddfc;gap:8px 24px}
+.hw-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr));gap:10px 28px;margin-top:16px}
+.hw-item{display:grid;grid-template-columns:98px minmax(0,1fr);overflow-wrap:anywhere}
+.hw-item b{color:var(--muted)}
+.part+.part{margin-top:4px}
+.empty{text-align:center;padding:40px 10px}
+.paid,footer{margin-top:24px;font-size:13px;color:var(--muted)}
+footer{text-align:center}
+footer a{margin-left:5px}
+@media(max-width:760px){
+.wrap{padding:24px 14px}
+.stats{grid-template-columns:1fr 1fr;gap:12px 0;margin:18px 0}
+.stats div:nth-child(3){border:0;padding:0}
+.stats span{font-size:10px}
+.links{font-size:12px}
+.brand{gap:6px}
+h1{font-size:clamp(23px,6vw,32px)}
+.logo{width:40px}
+.sub{font-size:12px}
+input,.switch{width:100%}.switch button{flex:1;padding:8px 2px}
+.columns{display:none}
+#tbody{margin-top:18px}
+.summary{grid-template-columns:38px minmax(0,1fr) auto 22px;gap:6px 10px;padding:14px 10px}
+.place{grid-row:1/3}.cpu{grid-area:2/2/3/-1;font-size:13px}
+.points{font-size:20px}.track{margin-top:5px;height:3px}
+.toggle{width:22px;height:30px}
+.system{border-radius:12px}
+}
+@media(max-width:330px){
+.summary{grid-template-columns:34px minmax(0,1fr) 22px}
+.place{grid-row:1/4}
+.points{grid-area:2/2;text-align:left}
+.cpu{grid-area:3/2/4/-1}
+.toggle{grid-area:1/3/3/4}
+.hw-item{grid-template-columns:1fr}
+.stats span{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference){
+.system{animation:rise .42s ease-out backwards}
+.rank-2{animation-delay:.06s}.rank-1{animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:perspective(800px) translateY(20px) rotateX(8deg)}}
+}
+.hw a{color:inherit;text-decoration:underline;text-decoration-color:var(--amber);text-underline-offset:3px}
+.hw a:hover,.hw a:focus-visible{color:var(--amber)}
+.hw .spec,.cpu .spec{text-decoration:underline dotted var(--muted);text-underline-offset:3px;cursor:help}
+.spec:hover,.spec:focus-visible{color:var(--amber)}
+.spec-card{position:fixed;z-index:1001;width:min(330px,calc(100vw - 16px));padding:14px 16px;border-radius:6px;background:var(--card);border:1px solid var(--amber);box-shadow:0 12px 32px rgba(0,0,0,.55);color:var(--text);font-size:14px;font-weight:400;line-height:1.45;white-space:normal;cursor:auto}
+.spec-card strong{display:block;font-size:15px;margin-bottom:8px}
+.spec-card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
+.spec-card dt{color:var(--muted)}
+.spec-card dd{margin:0}
+.spec-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border);font-size:13px}
+.spec-links{color:var(--muted)}
+.spec-links a{color:inherit}
+.credit{margin:10px 0 0;font-size:13px}
+.spec-links a.buy{color:var(--amber)}
+</style></head><body><div class="wrap">
+<header>
+ <div class="brand"><img class="logo" src="/Pepper.png" alt=""><div>
+ <h1>HotCPU Benchmark</h1>
+ <div class="sub">30-second multi-core 3D ray trace · 1 point = 1 Apollo Moon Computer (1969)</div></div></div>
+ <div class="links"><a href="/">← hotcpu.github.rocks</a><a class="store" href="https://apps.microsoft.com/detail/9N4RGS8PMT7S" target="_blank" rel="noopener">Get HotCPU from Microsoft Store</a></div>
+</header>
+<section class="stats" aria-label="All-time statistics">
+ <div><span>Top Apollo power</span><b id="statTop">—</b></div>
+ <div><span>Ranked systems</span><b id="statMachines">—</b></div>
+ <div><span>Average score</span><b id="statAvg">—</b></div>
+ <div><span>Total benchmark runs</span><b id="statRuns">—</b></div>
+</section>
+<main>
+ <div class="toolbar">
+  <div class="switch" role="group" aria-label="Leaderboard period">
+   <button id="all" aria-pressed="true">All-time winners</button>
+   <button id="daily" aria-pressed="false">Today’s winners</button>
+  </div>
+  <input id="search" type="search" aria-label="Search by username or hardware" placeholder="Search by username or hardware" maxlength="80">
+ </div>
+ <div class="sub" id="statusText" role="status">Loading leaderboard…</div>
+ <div class="columns" aria-hidden="true"><span>Rank</span><span>User</span><span>Processor</span><span>Apollo score</span></div>
+ <ol id="tbody" aria-label="Benchmark leaderboard"></ol>
+</main>
+
+<footer>Powered by HotCPU · Cloudflare Workers &amp; D1 · <a href="/privacy.html">Privacy Policy</a> <a href="#" data-cookie-settings hidden>Cookie settings</a><p class="credit">Some hardware specs are from <a href="https://github.com/buildcores/buildcores-open-db" target="_blank" rel="noopener">BuildCores OpenDB</a>, licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>. We picked and reformatted fields; <a href="/hardware-specs-opendb.json">our version</a> has the same license.</p></footer></div><script>const tbody=document.getElementById("tbody"),search=document.getElementById("search"),statusText=document.getElementById("statusText");let timer;const HW=[["motherboard","Motherboard"],["memory","Memory"],["disks","Disk"],["gpu","Graphics"],["monitors","Monitor"],["mouse","Mouse"],["keyboard","Keyboard"]];function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 // parts:start (leaderboard-parts.mjs runs this block too)
 // Hardware names link to an Amazon search with the site's tracking ID. Names that say nothing about
 // the model, graphics built into the processor and the boards of ready-made PCs get no link.
@@ -139,9 +260,73 @@ tbody.addEventListener("focusout",e=>{if(cardFor&&e.relatedTarget&&!card.contain
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard();else if((e.key==="Enter"||e.key===" ")&&e.target.matches?.("span[data-spec]")){e.preventDefault();openCard(e.target)}});
 // Moving the focus with the keyboard can scroll the page: the card then follows its name.
 addEventListener("scroll",()=>{if(cardFor)cardFor.matches(":focus-visible")?placeCard():closeCard()},{capture:true,passive:true});addEventListener("resize",closeCard);
-function fmtScore(n){return String(Math.round(Number(n||0)*1000)).replace(/\B(?=(\d{3})+$)/g,".")}function fmtDate(iso){if(!iso)return"";const d=new Date(iso);if(isNaN(d))return iso;const two=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+" "+two(d.getHours())+":"+two(d.getMinutes())+":"+two(d.getSeconds())}const medalText=rank=>(["🥇 ","🥈 ","🥉 "][rank-1]||"")+"#"+rank,rankClass=rank=>rank<=3?"rank rank-"+rank:"rank";
-function showToday(today){
-  document.getElementById("todayText").textContent="Best scores since "+fmtDate(today.startsAt).slice(11,16)+" your time. The list starts over every day.";
-  document.getElementById("today").innerHTML=today.items.map(i=>"<li><span class=\""+rankClass(i.rank)+"\">"+medalText(i.rank)+"</span><span class=user>"+esc(i.displayName)+"</span><span class=meta>"+esc(i.cpuName)+"</span><span class=score-num>"+fmtScore(i.score)+"</span></li>").join("")||"<li class=empty>No scores yet today. Run HotCPU Benchmark to be the first!</li>";
+function fmtScore(n){return String(Math.round(Number(n||0)*1000)).replace(/\B(?=(\d{3})+$)/g,".")}function fmtDate(iso){if(!iso)return"";const d=new Date(iso);if(isNaN(d))return iso;const two=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+" "+two(d.getHours())+":"+two(d.getMinutes())+":"+two(d.getSeconds())}
+const all=document.getElementById("all"),daily=document.getElementById("daily");
+let todayMode=false,request=0;
+function row(i,index,top){
+  const rank=Number(i.rank),score=todayMode?i.score:i.bestScore;
+  const pct=top>0?Math.max(0,Math.min(100,score/top*100)):0;
+  const medal=rank<=3;
+  const facts=[i.appVersion&&"v"+esc(i.appVersion),i.runCount&&Number(i.runCount)+(i.runCount===1?" run":" runs"),
+    i.physicalCores&&Number(i.physicalCores)+" cores",i.logicalProcessors&&Number(i.logicalProcessors)+" threads",
+    i.peakTempC&&i.peakTempC.toFixed(1)+"°C",i.peakPowerW&&i.peakPowerW.toFixed(0)+" W",
+    !todayMode&&"Last score: "+fmtScore(i.score),esc(fmtDate(i.updatedAt))];
+  const hardware=HW.filter(([k])=>i.hardware?.[k]).map(([k,label])=>
+    '<div class="hw-item"><b>'+label+'</b><span>'+hwHtml(k,i.hardware[k])+'</span></div>').join("");
+  return '<li class="system rank-'+rank+'"><div class="summary">'+
+    '<span class="place '+(medal?'medal':'')+'" aria-label="Rank '+rank+'">'+(medal?'':'#')+rank+'</span>'+
+    '<span class="user">'+esc(i.displayName)+'</span><div class="cpu">'+nameHtml("cpu",i.cpuName)+'</div>'+
+    '<div class="points">'+fmtScore(score)+'<span class="track"><i style="width:'+pct.toFixed(2)+'%"></i></span></div>'+
+    (todayMode?'':'<button class="toggle" aria-expanded="false" aria-label="System details for '+esc(i.displayName)+'" aria-controls="specs-'+index+'"></button>')+
+    '</div>'+(todayMode?'':'<div class="details hw" hidden id="specs-'+index+'"><div class="facts">'+
+      facts.filter(Boolean).map(f=>'<span>'+f+'</span>').join("")+'</div>'+
+      (hardware?'<p class="paid">Underlined parts link to specs or paid Amazon searches. As an Amazon Associate I earn from qualifying purchases.</p><div class="hw-list">'+hardware+'</div>':'')+'</div>')+'</li>';
 }
-async function load(q=""){try{const url=q?"/api/benchmarks?q="+encodeURIComponent(q):"/api/benchmarks";const res=await fetch(url);const data=await res.json();if(!data.ok)throw new Error(data.error||"Failed");await specsReady;closeCard();showToday(data.today);document.getElementById("statTop").textContent=data.stats.topScore>0?fmtScore(data.stats.topScore):"—";document.getElementById("statMachines").textContent=data.stats.totalMachines.toLocaleString();document.getElementById("statAvg").textContent=data.stats.avgScore>0?fmtScore(data.stats.avgScore):"—";document.getElementById("statRuns").textContent=data.stats.totalRuns.toLocaleString();const items=data.items||[];statusText.textContent=items.length+" system"+(items.length===1?"":"s")+" shown";if(!items.length){tbody.innerHTML="<tr><td colspan=7 class=empty>"+(q?"No system matches “"+esc(q)+"”.":"No benchmark results yet. Run HotCPU Benchmark to claim #1!")+"</td></tr>";return}const maxScore=Math.max(1,data.stats.topScore||1);tbody.innerHTML=items.map(i=>{const pct=Math.max(4,Math.min(100,(i.bestScore/maxScore)*100));const medal=medalText(i.rank),rc=rankClass(i.rank);const cores=i.physicalCores?i.physicalCores+"C / "+i.logicalProcessors+"T":(i.logicalProcessors?i.logicalProcessors+"T":"");const pills=[];if(i.peakTempC)pills.push(i.peakTempC.toFixed(1)+"°C");if(i.peakPowerW)pills.push(i.peakPowerW.toFixed(0)+" W");const hw=HW.filter(([k])=>i.hardware&&i.hardware[k]).map(([k,label])=>"<div class=hw-item><b>"+label+"</b><span>"+hwHtml(k,i.hardware[k])+"</span></div>").join("");const rn=i.runCount>1?" · "+i.runCount+" runs":"";return "<tr><td class=\""+rc+"\">"+medal+"</td><td class=user-cell><div class=user>"+esc(i.displayName)+"</div><div class=meta>v"+esc(i.appVersion||"1.0")+rn+"</div></td><td class=cpu-cell><div class=cpu>"+nameHtml("cpu",i.cpuName)+"</div><div class=meta>"+esc(cores)+"</div></td><td class=hw>"+(hw?"<div class=hw-list>"+hw+"</div>":"<span class=\"meta none\">—</span>")+"</td><td class=score><div class=score-num>"+fmtScore(i.bestScore)+" <span class=meta>Best · Apollo</span></div><div class=meta>Last: "+fmtScore(i.score)+"</div><div class=bar-bg><div class=bar-fill style=\"width:"+pct.toFixed(1)+"%\"></div></div></td><td class=pills>"+(pills.length?pills.map(p=>"<span class=pill>"+esc(p)+"</span>").join(""):"<span class=\"meta none\">—</span>")+"</td><td class=\"meta date\">"+esc(fmtDate(i.updatedAt))+"</td></tr>"}).join("")}catch(e){statusText.textContent="Error loading data";tbody.innerHTML="<tr><td colspan=7 class=empty>Failed to load leaderboard.</td></tr>"}}search.addEventListener("input",()=>{clearTimeout(timer);timer=setTimeout(()=>load(search.value.trim()),200)});load();</script><script defer src="/visitor-stats.js"></script></body></html>
+tbody.addEventListener("click",e=>{
+  const button=e.target.closest(".toggle");
+  if(!button)return;
+  closeCard();
+  const details=document.getElementById(button.getAttribute("aria-controls"));
+  details.hidden=!details.hidden;
+  button.setAttribute("aria-expanded",String(!details.hidden));
+});
+async function load(){
+  const id=++request,q=search.value.trim();
+  try{
+    const res=await fetch("/api/benchmarks"+(!todayMode&&q?"?q="+encodeURIComponent(q):""));
+    const data=await res.json();
+    if(!data.ok)throw new Error(data.error||"Failed");
+    await specsReady;
+    if(id!==request)return;
+    closeCard();
+    const {stats,today}=data;
+    document.getElementById("statTop").textContent=stats.topScore>0?fmtScore(stats.topScore):"—";
+    document.getElementById("statMachines").textContent=stats.totalMachines.toLocaleString();
+    document.getElementById("statAvg").textContent=stats.avgScore>0?fmtScore(stats.avgScore):"—";
+    document.getElementById("statRuns").textContent=stats.totalRuns.toLocaleString();
+    const items=todayMode?today.items.filter(i=>[i.cpuName,i.displayName].some(s=>String(s||"").toLowerCase().includes(q.toLowerCase()))):data.items;
+    const top=todayMode?today.items[0]?.score:stats.topScore;
+    statusText.textContent=items.length+" system"+(items.length===1?"":"s")+" shown · "+(todayMode?
+      "Best scores since "+fmtDate(today.startsAt).slice(11,16)+" your time. Resets daily.":"Select a row for hardware and run details.");
+    tbody.innerHTML=items.map((i,n)=>row(i,n,top)).join("")||
+      '<li class="empty">'+(q?'No system matches “'+esc(q)+'”.':'No scores yet. Run HotCPU Benchmark to be the first!')+'</li>';
+  }catch(e){
+    if(id!==request)return;
+    statusText.textContent="Error loading data";
+    tbody.innerHTML='<li class="empty">Failed to load leaderboard.</li>';
+  }
+}
+function selectPeriod(isToday){
+  clearTimeout(timer);
+  todayMode=isToday;
+  all.setAttribute("aria-pressed",String(!isToday));
+  daily.setAttribute("aria-pressed",String(isToday));
+  search.placeholder=isToday?"Search by username or processor":"Search by username or hardware";
+  search.setAttribute("aria-label",search.placeholder);
+  load();
+}
+all.onclick=()=>selectPeriod(false);
+daily.onclick=()=>selectPeriod(true);
+search.addEventListener("input",()=>{clearTimeout(timer);request++;timer=setTimeout(load,200)});
+load();
+</script><script defer src="/visitor-stats.js"></script></body></html>
