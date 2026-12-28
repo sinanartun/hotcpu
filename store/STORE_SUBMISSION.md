@@ -2,8 +2,7 @@
 
 Yükleme dosyası: `rust\target\package\HotCPU_1.16.0.0_x64.msixupload` (yaklaşık 12 MB)
 Yeniden derlemek için: `rust\package.ps1` (benchmark'ı da derler; Rust ve Windows SDK kurulu olmalıdır)
-Sürüm adı kısa yazılır (1.13, düzeltme için 1.13.1). Paket ise dört sayı ister ve Store son sayının 0 olmasını şart koşar, bu yüzden paket sürümü 1.13.0.0 olur. Uygulama, web sitesi ve sıralama tablosu 1.13 gösterir.
-Derlemeden önce sürümü `rust\app\Cargo.toml`, `rust\Cargo.lock`, `benchmark\Cargo.toml` ve `benchmark\Cargo.lock` içinde yükseltin. Paketin sürümü ilkinden gelir. Göndermeden önce `rust` dalı `main` dalına alınmış olmalıdır: paketteki lisans metni kaynak kodu için oraya bağlantı verir.
+Uygulama sürümü 1.16, paket sürümü 1.16.0.0. Paket sürümü `rust/app/Cargo.toml` dosyasından gelir. Yeni sürümlerde hem uygulamanın hem benchmark’ın Cargo.toml ve Cargo.lock dosyalarını güncelleyin. Sensör kodu değişirse `rust/package.ps1` içindeki kaynak bağlantısını da o kodu içeren herkese açık GitHub commit’ine güncelleyin.
 
 Paket kimliği, Partner Center'da zaten ayrılmış olan uygulamayla eşleşiyor:
 `Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.16.0.0`.
@@ -16,7 +15,7 @@ Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına g
 1. https://partner.microsoft.com/dashboard/apps-and-games/overview adresine girin ve **hotcpu** uygulamasını açın.
 2. **Start update** (Güncellemeyi başlat) ile yeni bir gönderim açın.
 3. **Packages** bölümüne `HotCPU_1.16.0.0_x64.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
-4. **Store listings** > English (ve Türkçe varsa) bölümünde aşağıdaki **Açıklama** ve **What's new** metinlerini yapıştırın.
+4. **Store listings** bölümünde her iki İngilizce kayıt için aşağıdaki açıklamayı ve sürüm notlarını kullanın. Türkçe dahil diğer 28 dilin metinlerini `store/listings/store-listings.json` dosyasından alın.
 5. **Properties** bölümünde **Privacy policy URL** alanının dolu olduğunu kontrol edin (aşağıya bakın; Win32 uygulamalarında zorunludur).
 6. **Submission options** > **Notes for certification** alanına aşağıdaki sertifikasyon notunu yapıştırın.
 7. **Submit to the Store** ile gönderin. Sertifikasyon genellikle 1 ila 3 iş günü sürer.
@@ -37,61 +36,38 @@ HotCPU is a lightweight system tray app that shows your CPU temperature right in
 
 Features
 - Live CPU temperature in the system tray, colored by your own warning and critical thresholds
-- Desktop widgets for CPU, GPU, RAM, network and session electricity cost, in several styles and themes
+- Desktop widgets for CPU, GPU, RAM, disk, network and session electricity cost, in several styles and themes
 - Built-in 30-second multi-core CPU benchmark, scored in Apollo Moon Computers (1 point = 1 Apollo Guidance Computer)
 - Optional public leaderboard: a score is uploaded only when you choose to publish it, with or without your hardware details
 - Light and dark theme that follows Windows
 - Start with Windows (optional)
 - Available in 29 languages
 
-Partner Center'daki İngilizce açıklamalarda (iki İngilizce liste) "The app only goes online when..." cümlesini 1.13 ile şununla değiştirin:
+HotCPU is written in Rust. It checks the Microsoft Store for updates once a day unless you turn off automatic checks. You can also check manually. HotCPU downloads the optional PawnIO driver only with your permission. You decide whether to publish a benchmark score and which optional hardware details to include.
 
-> The app only goes online when you choose to install the PawnIO driver or to upload a benchmark score to the leaderboard, and once a day to look for a new version in the Microsoft Store. You can turn that check off.
+Error reports are off by default. If you enable them, HotCPU removes file paths and your Windows user name before sending reports to the developer.
 
-Diğer 28 dildeki cümle `store/listings/store-listings.json` içinde düzeltildi; Partner Center'a yeniden aktarılması gerekir.
-
-1.15 ile bu cümlenin arkasına şu eklendi (hata raporları) ve İngilizce açıklamadaki ".NET 8" ".NET 10" oldu. **1.16 ile ".NET 10" ifadesini "Rust" yapın:**
-
-> If you allow it, HotCPU also sends errors it catches to its developer, with file paths and your user name taken out; this is off by default.
-
-Diğer 28 dildeki cümle `store/listings/source/er115.py` içinde; `build.py` onu gizlilik paragrafının sonuna ekler.
+---
 
 ## Store açıklaması (Türkçe – Açıklama)
 
-> İsteğe bağlı bağımlılık: AMD Ryzen ve bazı Intel işlemcilerde CPU sıcaklığını okumak için ücretsiz, üçüncü taraf PawnIO sürücüsü gerekir (https://github.com/namazso/PawnIO.Setup). HotCPU onsuz da çalışır ve sürücüyü yalnızca siz seçerseniz kurar.
-
-HotCPU, CPU sıcaklığınızı doğrudan bildirim alanında gösteren hafif bir sistem tepsisi uygulamasıdır. İsterseniz GPU sıcaklığını da gösterir.
-
-Özellikler
-- Sistem tepsisinde canlı CPU sıcaklığı, kendi uyarı ve kritik eşiklerinize göre renklenir
-- CPU, GPU, RAM, ağ ve oturum elektrik maliyeti için farklı stil ve temalarda masaüstü widget'ları
-- Apollo Ay Bilgisayarı cinsinden puanlanan, 30 saniyelik çok çekirdekli dahili CPU benchmark'ı (1 puan = 1 Apollo bilgisayarı)
-- İsteğe bağlı herkese açık sıralama: puan yalnızca siz yayınlamayı seçerseniz, donanım bilgilerinizle veya onlarsız gönderilir
-- Windows'a uyan açık ve koyu tema
-- Windows ile başlatma (isteğe bağlı)
-- 29 dil desteği
+Türkçe açıklama için `store/listings/store-listings.json` dosyasındaki `tr.description` alanını kullanın.
 
 ---
 
 ## What's new in this version (English)
 
-- HotCPU is rewritten in Rust: the download is about five times smaller and it uses much less memory. Your settings, widgets and logs stay as they are
-- Settings and the menus work fully with the keyboard and with screen readers
-- Picking a currency for the cost widget fills in the usual electricity price there; you can still change it
-- Buttons in all themes are calmer and easier to read
-- Fixed: the benchmark did not open on PCs without the Visual C++ runtime, the bar of the cost widget was full from 100 W on, the GPU widget could show the graphics inside the processor instead of the graphics card, and settings could be lost when their file was in use
+- HotCPU now runs on Rust. The download is smaller and the app uses less memory. Your settings and widget positions carry over.
+- You can navigate Settings and menus with the keyboard or a screen reader.
+- Choose a currency in the cost widget to get a suggested electricity rate. You can edit it.
+- The benchmark now starts without the Visual C++ redistributable. We also fixed GPU selection, the cost bar and saving settings while the file is in use.
 
 ## Bu sürümde yenilikler (Türkçe)
 
-- HotCPU Rust ile yeniden yazıldı: indirme boyutu yaklaşık beşte birine indi ve çok daha az bellek kullanıyor. Ayarlarınız, widget'larınız ve günlükleriniz olduğu gibi kalıyor
-- Ayarlar ve menüler artık tamamen klavyeyle ve ekran okuyucularla kullanılabiliyor
-- Maliyet widget'ı için para birimi seçince o paranın olağan elektrik fiyatı kendiliğinden yazılıyor; değiştirebilirsiniz
-- Düğmeler bütün temalarda daha sakin ve daha okunaklı
-- Düzeltildi: benchmark, Visual C++ dosyaları olmayan bilgisayarlarda açılmıyordu, maliyet widget'ının çubuğu 100 W'tan sonra hep dolu görünüyordu ekran kartı widget'ı ekran kartı yerine işlemcinin içindeki grafik birimini gösterebiliyordu ve ayar dosyası meşgulken ayarlar kaybolabiliyordu
-
-Bu iki metin 1.16 için taslaktır; onaylanınca diğer 27 dile çevrilip `rn116.py` olarak eklenecek. Şu an listelerde 1.15'in metni duruyor.
-
-Diğer 27 dildeki metin `store/listings/store-listings.json` içinde (kaynağı `store/listings/source/rn115.py`; eski listeler `rn114.py` ve `rn113.py` içinde).
+- HotCPU artık Rust ile çalışıyor. İndirme boyutu küçüldü, bellek kullanımı azaldı. Ayarlarınız ve widget konumlarınız korunuyor.
+- Ayarlarda ve menülerde klavyeyle veya ekran okuyucuyla gezinebilirsiniz.
+- Maliyet widget’ında para birimi seçtiğinizde HotCPU bir elektrik birim fiyatı öneriyor. Bu fiyatı değiştirebilirsiniz.
+- Performans testi artık Visual C++ çalışma zamanı paketi olmadan da açılıyor. Ekran kartı seçimi, maliyet çubuğu ve dosya kullanımdayken ayarların kaydedilmesiyle ilgili hatalar giderildi.
 
 ---
 
@@ -113,7 +89,7 @@ Network use: the benchmark sends a score to https://hotcpu.github.rocks only whe
 
 Store politikası 10.5.1, Win32 (Desktop Bridge) uygulamaları için her zaman bir gizlilik politikası URL'si ister. Partner Center'da URL zaten doluysa ona dokunmayın. Yoksa `https://hotcpu.github.rocks/privacy.html` adresini girin (kaynağı: `website/privacy.html`). Gönderilen alanların tam listesi o sayfadadır.
 
-Partner Center'daki veri toplama sorularını da buna göre yanıtlayın: kullanıcı bir benchmark puanı yayınlarsa görünen ad, puan, işlemci ve bellek bilgisi, en yüksek sıcaklık ve güç, uygulama sürümü ve donanımdan türetilen bir SHA-256 kimliği gönderilir. 1.13 sürümünden itibaren kullanıcı isterse anakart, bellek, Windows'un kurulu olduğu disk, ekran kartı, monitör, fare ve klavye modelleri de gönderilir. Görünen ad, sonuç ve bu donanım bilgileri herkese açıktır. 1.15 sürümünden itibaren kullanıcı izin verirse yakalanan hatalar da gönderilir (hata metni, işlev adları, HotCPU ve Windows sürümü, 1.15'te .NET sürümü); bunlar herkese açık değildir ve kullanıcıya ya da bilgisayara bağlanmaz.
+Partner Center'daki veri toplama sorularını da buna göre yanıtlayın: kullanıcı bir benchmark puanı yayınlarsa görünen ad, puan, işlemci ve bellek bilgisi, en yüksek sıcaklık ve güç, uygulama sürümü ve donanımdan türetilen bir SHA-256 kimliği gönderilir. 1.13 sürümünden itibaren kullanıcı isterse anakart, bellek, Windows'un kurulu olduğu disk, ekran kartı, monitör, fare ve klavye modelleri de gönderilir. Görünen ad, sonuç ve bu donanım bilgileri herkese açıktır. 1.15 sürümünden itibaren kullanıcı izin verirse yakalanan hatalar da gönderilir (hata metni, işlev adları, HotCPU ve Windows sürümü, 1.15'te .NET sürümü, 1.16'da Rust bilgisi); bunlar herkese açık değildir ve kullanıcıya ya da bilgisayara bağlanmaz.
 
 ---
 

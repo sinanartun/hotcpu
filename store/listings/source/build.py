@@ -1,20 +1,41 @@
-import json, importlib.util, sys
-import rn115, er115
-T={}
-for m in ["tx1","tx2","tx3","tx4"]:
-    spec=importlib.util.spec_from_file_location(m, m+".py"); mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod); T.update(mod.T)
-out={}
-for k,v in T.items():
-    assert len(v["b"])==8 and len(v["f"])==10 and len(rn115.RN[k])==5, k
-    parts=[v["p1"], v["p2"], v["head"]+"\n"+"\n".join("- "+x for x in v["b"])]
-    if v.get("note"): parts.append(v["note"])
-    parts.append(v["p3"]+" "+er115.ER[k])  # error-report sentence from 1.15
-    desc="\n\n".join(parts)
-    rn=list(rn115.RN[k])  # 1.15 "What's new"; rn114.py and rn113.py keep older lists, tx1-tx4 the 1.0.12 list
-    if v.get("rnote"): rn.append(v["rnote"])
-    rel="\n".join("- "+x for x in rn)
-    out[k]={"title":"hotcpu","description":desc,"releaseNotes":rel,"features":v["f"]}
-    bad=[x for x in v["f"] if len(x)>200]
-    print(f"{k:8} desc={len(desc):5} rn={len(rel):5} maxfeat={max(len(x) for x in v['f'])}", "BAD" if len(rel)>1500 or len(desc)>10000 or bad else "")
-print(len(out))
-json.dump(out, open("store-listings.json","w",encoding="utf-8"), ensure_ascii=False, indent=1)
+import json
+from pathlib import Path
+
+import er115
+import rn116
+import tx1, tx2, tx3, tx4
+
+listing_dir = Path(__file__).resolve().parent.parent
+texts = {**tx1.T, **tx2.T, **tx3.T, **tx4.T}
+if len(texts) != 28 or texts.keys() != rn116.RN.keys() or texts.keys() != er115.ER.keys():
+    raise ValueError("The descriptions, privacy text and release notes must cover all 28 non-English listings.")
+
+
+def bullets(lines):
+    return "\n".join("- " + line for line in lines)
+
+
+out = {}
+for code, text in texts.items():
+    parts = [text["p1"], text["p2"], text["head"] + "\n" + bullets(text["b"])]
+    if text.get("note"):
+        parts.append(text["note"])
+    parts.append(text["p3"] + " " + er115.ER[code])
+    description = "\n\n".join(parts)
+    lines = rn116.RN[code].copy()
+    if text.get("rnote"):
+        lines.append(text["rnote"])
+    notes = bullets(lines)
+    features = text["f"]
+    if len(text["b"]) != 8 or len(features) != 10 or len(rn116.RN[code]) != 4:
+        raise ValueError(f"{code}: incomplete listing")
+    if len(notes) > 1500 or len(description) > 10000 or any(len(f) > 200 for f in features):
+        raise ValueError(f"{code}: Store text limit exceeded")
+    out[code] = {"title": "hotcpu", "description": description, "releaseNotes": notes, "features": features}
+
+guide = (listing_dir.parent / "STORE_SUBMISSION.md").read_text(encoding="utf-8")
+for code, notes in [("en", bullets(rn116.EN)), ("tr", out["tr"]["releaseNotes"])]:
+    if len(notes) > 1500 or notes not in guide:
+        raise ValueError(f"{code}: check the release notes in STORE_SUBMISSION.md")
+(listing_dir / "store-listings.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+print(f"Validated {len(out) + 1} languages.")

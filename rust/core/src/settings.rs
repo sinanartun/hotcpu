@@ -720,6 +720,32 @@ mod tests {
     }
 
     #[test]
+    fn settings_from_1_15_survive_the_first_save_in_rust() {
+        let folder = TempFolder::new();
+        let path = folder.file("settings.json");
+        let previous = r#"{
+            "Language":"tr-TR", "ThemeMode":"Dark", "RefreshIntervalMs":2500,
+            "CurrencySymbol":"₺", "ElectricityRatePerKwh":3.75,
+            "WidgetStyle":"Gauge", "ArrangedWidgetStyle":"Gauge",
+            "WidgetPositions":{"Gauge":{"Cpu":{"X":-400,"Y":60,"Width":200,"Height":100}}},
+            "SendErrorReports":false, "ErrorReportsOffered":true
+        }"#;
+        std::fs::write(&path, previous).unwrap();
+        let (file, mut settings) = SettingsFile::open(path.clone(), "US");
+        file.save(&mut settings);
+        let loaded = Settings::load(&path, "US");
+        assert_eq!(loaded.language.as_deref(), Some("tr-TR"));
+        assert_eq!(loaded.theme_mode, "Dark");
+        assert_eq!(loaded.refresh_interval_ms, 2500);
+        assert_eq!(loaded.currency_symbol, "₺");
+        assert_eq!(loaded.electricity_rate_per_kwh, 3.75);
+        assert_eq!(loaded.widget_style, "Gauge");
+        let cpu = loaded.spot(Slot::Cpu).unwrap();
+        assert_eq!((cpu.x, cpu.y, cpu.width, cpu.height), (-400, 60, 200, 100));
+        assert!(!loaded.send_error_reports && loaded.error_reports_offered);
+    }
+
+    #[test]
     fn saving_leaves_no_second_file_and_loses_nothing() {
         let folder = TempFolder::new();
         let path = folder.file("new folder/settings.json");
