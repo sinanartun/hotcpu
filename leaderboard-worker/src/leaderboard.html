@@ -53,7 +53,9 @@ input::placeholder{color:var(--muted)}
 .place{color:var(--tone);font-size:clamp(17px,1.65vw,26px);font-weight:800;justify-self:center}
 .medal{display:grid;place-items:center;background:var(--tone);color:#141a27;border-radius:50%;width:2em;aspect-ratio:1;border:3px solid #182238;outline:2px solid var(--tone);box-shadow:inset 0 2px 6px #fff9}
 .user,.cpu{overflow-wrap:anywhere}
-.user{font-size:clamp(18px,1.7vw,27px);font-weight:750}
+.user{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;font-size:clamp(18px,1.7vw,27px);font-weight:750}
+.version{max-width:100%;padding:2px 8px;border-radius:6px;border:1px solid #496887;background:#0a172b;color:#b9daef;font-size:13px;font-weight:600;line-height:1.4}
+.version b{color:var(--tone);font-variant-numeric:tabular-nums}
 .cpu{font-size:clamp(15px,1.4vw,22px);color:#dce7fa;font-weight:500}
 .points{color:var(--tone);font-weight:850;font-size:clamp(24px,2.4vw,38px);font-variant-numeric:tabular-nums;line-height:1.15}
 .track{display:block;background:#384969;height:5px;border-radius:5px;margin-top:10px}
@@ -90,6 +92,7 @@ input,.switch{width:100%}.switch button{flex:1;padding:8px 2px}
 #tbody{margin-top:18px}
 .summary{grid-template-columns:38px minmax(0,1fr) auto 22px;gap:6px 10px;padding:14px 10px}
 .place{grid-row:1/3}.cpu{grid-area:2/2/3/-1;font-size:13px}
+.version{font-size:12px;padding:2px 6px}
 .points{font-size:20px}.track{margin-top:5px;height:3px}
 .toggle{width:22px;height:30px}
 .system{border-radius:12px}
@@ -269,7 +272,9 @@ function row(i,index,top){
   const rank=Number(i.rank),score=todayMode?i.score:i.bestScore;
   const pct=top>0?Math.max(0,Math.min(100,score/top*100)):0;
   const medal=rank<=3;
-  const facts=[i.appVersion&&"v"+esc(i.appVersion),i.runCount&&Number(i.runCount)+(i.runCount===1?" run":" runs"),
+  const version=String(i.appVersion||"").trim().replace(/^v(?=\d)/i,"");
+  const badge=version?'<span class="version">HotCPU <b>v'+esc(version)+'</b></span>':'';
+  const facts=[version&&"Last upload: HotCPU v"+esc(version),i.runCount&&Number(i.runCount)+(i.runCount===1?" run":" runs"),
     i.physicalCores&&Number(i.physicalCores)+" cores",i.logicalProcessors&&Number(i.logicalProcessors)+" threads",
     i.peakTempC&&i.peakTempC.toFixed(1)+"°C",i.peakPowerW&&i.peakPowerW.toFixed(0)+" W",
     !todayMode&&"Last score: "+fmtScore(i.score),esc(fmtDate(i.updatedAt))];
@@ -284,7 +289,7 @@ function row(i,index,top){
   }).join("");
   return '<li class="system rank-'+rank+'"><div class="summary">'+
     '<span class="place '+(medal?'medal':'')+'" aria-label="Rank '+rank+'">'+(medal?'':'#')+rank+'</span>'+
-    '<span class="user">'+esc(i.displayName)+'</span><div class="cpu">'+nameHtml("cpu",i.cpuName)+'</div>'+
+    '<span class="user">'+esc(i.displayName)+badge+'</span><div class="cpu">'+nameHtml("cpu",i.cpuName)+'</div>'+
     '<div class="points">'+fmtScore(score)+'<span class="track"><i style="width:'+pct.toFixed(2)+'%"></i></span></div>'+
     '<button class="toggle" aria-expanded="false" aria-label="System details for '+esc(i.displayName)+'" aria-controls="specs-'+index+'"></button>'+
     '</div><div class="details hw" hidden id="specs-'+index+'"><div class="facts">'+
