@@ -48,6 +48,19 @@ CREATE TABLE IF NOT EXISTS error_reports (
   runtime_version TEXT NOT NULL,
   report_count INTEGER NOT NULL,
   first_seen TEXT NOT NULL,
-  last_seen TEXT NOT NULL
+  last_seen TEXT NOT NULL,
+  review_status TEXT NOT NULL DEFAULT 'new'
+  CHECK (review_status IN ('new', 'reviewed', 'mitigated', 'resolved')),
+  reviewed_at TEXT,
+  reviewed_count INTEGER NOT NULL DEFAULT 0 CHECK (reviewed_count >= 0),
+  review_notes TEXT NOT NULL DEFAULT '',
+  change_notes TEXT NOT NULL DEFAULT '',
+  fix_commit TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_error_reports_last_seen ON error_reports(last_seen);
+CREATE INDEX IF NOT EXISTS idx_error_review_queue ON error_reports(review_status, last_seen DESC);
+CREATE VIEW IF NOT EXISTS pending_error_reports AS
+  SELECT * FROM error_reports WHERE review_status = 'new';
+CREATE VIEW IF NOT EXISTS recurring_error_reports AS
+  SELECT *, report_count - reviewed_count AS reports_since_review
+  FROM error_reports WHERE review_status <> 'new' AND report_count > reviewed_count;
