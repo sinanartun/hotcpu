@@ -56,6 +56,8 @@ input::placeholder{color:var(--muted)}
 .user{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;font-size:clamp(18px,1.7vw,27px);font-weight:750}
 .version{max-width:100%;padding:2px 8px;border-radius:6px;border:1px solid #496887;background:#0a172b;color:#b9daef;font-size:13px;font-weight:600;line-height:1.4}
 .version b{color:var(--tone);font-variant-numeric:tabular-nums}
+.upload-meta{display:flex;align-items:center;flex-wrap:wrap;gap:3px 10px;max-width:100%}
+.upload-meta time{font-size:13px;font-weight:500;color:#bed0e8}
 .cpu{font-size:clamp(15px,1.4vw,22px);color:#dce7fa;font-weight:500}
 .points{color:var(--tone);font-weight:850;font-size:clamp(24px,2.4vw,38px);font-variant-numeric:tabular-nums;line-height:1.15}
 .track{display:block;background:#384969;height:5px;border-radius:5px;margin-top:10px}
@@ -266,6 +268,27 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard();else if(
 // Moving the focus with the keyboard can scroll the page: the card then follows its name.
 addEventListener("scroll",()=>{if(cardFor)cardFor.matches(":focus-visible")?placeCard():closeCard()},{capture:true,passive:true});addEventListener("resize",closeCard);
 function fmtScore(n){return String(Math.round(Number(n||0)*1000)).replace(/\B(?=(\d{3})+$)/g,".")}function fmtDate(iso){if(!iso)return"";const d=new Date(iso);if(isNaN(d))return iso;const two=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+" "+two(d.getHours())+":"+two(d.getMinutes())+":"+two(d.getSeconds())}
+const relative=new Intl.RelativeTimeFormat("en");
+function timeAgo(ms,now=Date.now()){
+  const seconds=(now-ms)/1000;
+  for(const [unit,size] of [["year",31536000],["month",2592000],["week",604800],["day",86400],["hour",3600],["minute",60]]){
+    if(seconds>=size)return relative.format(-Math.floor(seconds/size),unit);
+  }
+  return "just now";
+}
+function uploadTime(value){
+  if(!value)return "";
+  // SQLite timestamps without a zone are UTC, like the Worker's ISO timestamps.
+  const iso=/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(value)?value.replace(" ","T")+"Z":value;
+  const ms=Date.parse(iso);
+  return Number.isFinite(ms)?new Date(ms).toISOString():"";
+}
+setInterval(()=>{
+  const now=Date.now();
+  for(const el of tbody.querySelectorAll("time")){
+    el.textContent=timeAgo(Date.parse(el.dateTime),now);
+  }
+},60000);
 const all=document.getElementById("all"),daily=document.getElementById("daily");
 let todayMode=daily.getAttribute("aria-pressed")==="true",request=0;
 function row(i,index,top){
@@ -274,10 +297,12 @@ function row(i,index,top){
   const medal=rank<=3;
   const version=String(i.appVersion||"").trim().replace(/^v(?=\d)/i,"");
   const badge=version?'<span class="version">HotCPU <b>v'+esc(version)+'</b></span>':'';
+  const uploaded=uploadTime(i.updatedAt);
+  const age=uploaded?'<time datetime="'+uploaded+'" aria-label="Last upload: '+fmtDate(uploaded)+'">'+timeAgo(Date.parse(uploaded))+'</time>':'';
   const facts=[version&&"Last upload: HotCPU v"+esc(version),i.runCount&&Number(i.runCount)+(i.runCount===1?" run":" runs"),
     i.physicalCores&&Number(i.physicalCores)+" cores",i.logicalProcessors&&Number(i.logicalProcessors)+" threads",
     i.peakTempC&&i.peakTempC.toFixed(1)+"°C",i.peakPowerW&&i.peakPowerW.toFixed(0)+" W",
-    !todayMode&&"Last score: "+fmtScore(i.score),esc(fmtDate(i.updatedAt))];
+    !todayMode&&"Last score: "+fmtScore(i.score),fmtDate(uploaded)];
   const hardware=HW.map(([key,label])=>{
     const value=i.hardware?.[key]?.trim();
     let part='<span class="meta">Not provided</span>';
@@ -289,7 +314,7 @@ function row(i,index,top){
   }).join("");
   return '<li class="system rank-'+rank+'"><div class="summary">'+
     '<span class="place '+(medal?'medal':'')+'" aria-label="Rank '+rank+'">'+(medal?'':'#')+rank+'</span>'+
-    '<span class="user">'+esc(i.displayName)+badge+'</span><div class="cpu">'+nameHtml("cpu",i.cpuName)+'</div>'+
+    '<span class="user">'+esc(i.displayName)+'<span class="upload-meta">'+badge+age+'</span></span><div class="cpu">'+nameHtml("cpu",i.cpuName)+'</div>'+
     '<div class="points">'+fmtScore(score)+'<span class="track"><i style="width:'+pct.toFixed(2)+'%"></i></span></div>'+
     '<button class="toggle" aria-expanded="false" aria-label="System details for '+esc(i.displayName)+'" aria-controls="specs-'+index+'"></button>'+
     '</div><div class="details hw" hidden id="specs-'+index+'"><div class="facts">'+
