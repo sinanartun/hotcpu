@@ -138,8 +138,8 @@ input,.switch{width:100%}.switch button{flex:1;padding:8px 2px}
 <main>
  <div class="toolbar">
   <div class="switch" role="group" aria-label="Leaderboard period">
-   <button id="all" aria-pressed="true">All-time winners</button>
-   <button id="daily" aria-pressed="false">Today’s winners</button>
+   <button id="daily" aria-pressed="true">Today’s winners</button>
+   <button id="all" aria-pressed="false">All-time winners</button>
   </div>
   <input id="search" type="search" aria-label="Search by username or hardware" placeholder="Search by username or hardware" maxlength="80">
  </div>
@@ -264,7 +264,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCard();else if(
 addEventListener("scroll",()=>{if(cardFor)cardFor.matches(":focus-visible")?placeCard():closeCard()},{capture:true,passive:true});addEventListener("resize",closeCard);
 function fmtScore(n){return String(Math.round(Number(n||0)*1000)).replace(/\B(?=(\d{3})+$)/g,".")}function fmtDate(iso){if(!iso)return"";const d=new Date(iso);if(isNaN(d))return iso;const two=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+" "+two(d.getHours())+":"+two(d.getMinutes())+":"+two(d.getSeconds())}
 const all=document.getElementById("all"),daily=document.getElementById("daily");
-let todayMode=false,request=0;
+let todayMode=daily.getAttribute("aria-pressed")==="true",request=0;
 function row(i,index,top){
   const rank=Number(i.rank),score=todayMode?i.score:i.bestScore;
   const pct=top>0?Math.max(0,Math.min(100,score/top*100)):0;
