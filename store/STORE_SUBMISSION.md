@@ -1,11 +1,11 @@
-# HotCPU 1.16 (paket 1.16.0.0) – Microsoft Store gönderimi
+# HotCPU 1.16.1 (paket 1.16.1.0) – Microsoft Store gönderimi
 
-Yükleme dosyası: `rust\target\package\HotCPU_1.16.0.0_x64.msixupload` (yaklaşık 12 MB)
+Yükleme dosyası: `rust\target\package\HotCPU_1.16.1.0_x64.msixupload` (yaklaşık 12 MB)
 Yeniden derlemek için: `rust\package.ps1` (benchmark'ı da derler; Rust ve Windows SDK kurulu olmalıdır)
-Uygulama sürümü 1.16, paket sürümü 1.16.0.0. Paket sürümü `rust/app/Cargo.toml` dosyasından gelir. Yeni sürümlerde hem uygulamanın hem benchmark’ın Cargo.toml ve Cargo.lock dosyalarını güncelleyin. Sensör kodu değişirse `rust/package.ps1` içindeki kaynak bağlantısını da o kodu içeren herkese açık GitHub commit’ine güncelleyin.
+Uygulama sürümü 1.16.1, paket sürümü 1.16.1.0. Paket sürümü `rust/app/Cargo.toml` dosyasından gelir. Yeni sürümlerde hem uygulamanın hem benchmark’ın Cargo.toml ve Cargo.lock dosyalarını güncelleyin. Sensör kodu değişirse `rust/package.ps1` içindeki kaynak bağlantısını da o kodu içeren herkese açık GitHub commit’ine güncelleyin.
 
 Paket kimliği, Partner Center'da zaten ayrılmış olan uygulamayla eşleşiyor:
-`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.16.0.0`.
+`Name=47566synan.hotcpu`, `Publisher=CN=23A51628-79CC-43CA-89E6-46CBEB43305F`, `Version=1.16.1.0`.
 Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına gerek yoktur.
 
 ---
@@ -14,8 +14,8 @@ Mağaza paketi Microsoft tarafından imzalanır, bu yüzden `.pfx` anahtarına g
 
 1. https://partner.microsoft.com/dashboard/apps-and-games/overview adresine girin ve **hotcpu** uygulamasını açın.
 2. **Start update** (Güncellemeyi başlat) ile yeni bir gönderim açın.
-3. **Packages** bölümüne `HotCPU_1.16.0.0_x64.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
-4. **Store listings** bölümünde her iki İngilizce kayıt için aşağıdaki açıklamayı ve sürüm notlarını kullanın. Türkçe dahil diğer 28 dilin metinlerini `store/listings/store-listings.json` dosyasından alın.
+3. **Packages** bölümüne `HotCPU_1.16.1.0_x64.msixupload` dosyasını sürükleyin. Eski paketi kaldırın. Doğrulamanın yeşil olmasını bekleyin.
+4. **Store listings** bölümünde yalnızca sürüm notlarını güncelleyin. İki İngilizce kayıt için aşağıdaki metni, diğer 28 dil için `store/listings/store-listings.json` dosyasındaki releaseNotes alanını kullanın.
 5. **Properties** bölümünde **Privacy policy URL** alanının dolu olduğunu kontrol edin (aşağıya bakın; Win32 uygulamalarında zorunludur).
 6. **Submission options** > **Notes for certification** alanına aşağıdaki sertifikasyon notunu yapıştırın.
 7. **Submit to the Store** ile gönderin. Sertifikasyon genellikle 1 ila 3 iş günü sürer.
@@ -57,17 +57,13 @@ Türkçe açıklama için `store/listings/store-listings.json` dosyasındaki `tr
 
 ## What's new in this version (English)
 
-- HotCPU now runs on Rust. The download is smaller and the app uses less memory. Your settings and widget positions carry over.
-- You can navigate Settings and menus with the keyboard or a screen reader.
-- Choose a currency in the cost widget to get a suggested electricity rate. You can edit it.
-- The benchmark now starts without the Visual C++ redistributable. We also fixed GPU selection, the cost bar and saving settings while the file is in use.
+- HotCPU now retries the startup animation if Windows returns an invalid handle.
+- If a widget cannot draw, it pauses animations and waits longer between retries to reduce load when memory is low.
 
 ## Bu sürümde yenilikler (Türkçe)
 
-- HotCPU artık Rust ile çalışıyor. İndirme boyutu küçüldü, bellek kullanımı azaldı. Ayarlarınız ve widget konumlarınız korunuyor.
-- Ayarlarda ve menülerde klavyeyle veya ekran okuyucuyla gezinebilirsiniz.
-- Maliyet widget’ında para birimi seçtiğinizde HotCPU bir elektrik birim fiyatı öneriyor. Bu fiyatı değiştirebilirsiniz.
-- Performans testi artık Visual C++ çalışma zamanı paketi olmadan da açılıyor. Ekran kartı seçimi, maliyet çubuğu ve dosya kullanımdayken ayarların kaydedilmesiyle ilgili hatalar giderildi.
+- Windows geçersiz bir tanıtıcı döndürürse HotCPU açılış animasyonunu yeniden dener.
+- Bir widget çizilemezse animasyonu duraklatır ve yeniden denemeler arasındaki süreyi uzatır. Böylece bellek azaldığında sistem yükü azalır.
 
 ---
 

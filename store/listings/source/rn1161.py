@@ -1,0 +1,36 @@
+"""HotCPU 1.16.1 stability update."""
+EN = [
+    "HotCPU now retries the startup animation if Windows returns an invalid handle.",
+    "If a widget cannot draw, it pauses animations and waits longer between retries to reduce load when memory is low.",
+]
+
+RN = {
+    "tr": ["Windows geçersiz bir tanıtıcı döndürürse HotCPU açılış animasyonunu yeniden dener.", "Bir widget çizilemezse animasyonu duraklatır ve yeniden denemeler arasındaki süreyi uzatır. Böylece bellek azaldığında sistem yükü azalır."],
+    "de": ["HotCPU versucht bei einem ungültigen Windows-Handle erneut, die Startanimation anzuzeigen.", "Bei Zeichenfehlern pausieren Widgets ihre Animationen und verlängern die Abstände zwischen Versuchen. Das entlastet den PC bei knappem Speicher."],
+    "fr": ["HotCPU relance l’animation de démarrage si Windows renvoie un identificateur non valide.", "En cas d’erreur d’affichage, le widget suspend ses animations et espace ses tentatives pour alléger la charge lorsque la mémoire manque."],
+    "es": ["HotCPU vuelve a intentar mostrar la animación de inicio si Windows devuelve un identificador no válido.", "Si un widget no puede dibujarse, pausa las animaciones y espacia los reintentos para reducir la carga cuando queda poca memoria."],
+    "it": ["Se Windows restituisce un handle non valido, HotCPU riprova a mostrare l’animazione di avvio.", "In caso di errore di disegno, il widget sospende le animazioni e distanzia i tentativi per ridurre il carico quando la memoria scarseggia."],
+    "pt-br": ["O HotCPU tenta exibir a animação de inicialização novamente se o Windows retornar um identificador inválido.", "Se um widget não puder ser exibido, ele pausa as animações e aumenta o intervalo entre tentativas para reduzir a carga quando há pouca memória."],
+    "nl": ["HotCPU probeert de opstartanimatie opnieuw te tonen als Windows een ongeldige handle teruggeeft.", "Bij een tekenfout pauzeert de widget de animaties en wacht hij langer tussen pogingen om de belasting bij weinig geheugen te beperken."],
+    "sv": ["HotCPU försöker visa startanimationen igen om Windows returnerar ett ogiltigt handtag.", "Vid ritfel pausas widgetens animeringar och tiden mellan försöken ökar för att minska belastningen när minnet är knappt."],
+    "pl": ["Jeśli Windows zwróci nieprawidłowy uchwyt, HotCPU ponowi próbę wyświetlenia animacji startowej.", "W razie błędu rysowania widżet wstrzymuje animacje i wydłuża odstępy między próbami, aby zmniejszyć obciążenie przy małej ilości pamięci."],
+    "cs": ["Když Windows vrátí neplatný popisovač, HotCPU zkusí znovu zobrazit úvodní animaci.", "Při chybě vykreslení widget pozastaví animace a prodlouží intervaly mezi pokusy, aby snížil zátěž při nedostatku paměti."],
+    "ru": ["Если Windows возвращает недопустимый дескриптор, HotCPU повторяет попытку показать начальную анимацию.", "При ошибке отрисовки виджет приостанавливает анимацию и увеличивает интервалы между попытками, снижая нагрузку при нехватке памяти."],
+    "uk": ["Якщо Windows повертає неприпустимий дескриптор, HotCPU повторює спробу показати початкову анімацію.", "У разі помилки відображення віджет призупиняє анімацію та збільшує інтервали між спробами, щоб зменшити навантаження за нестачі пам’яті."],
+    "id": ["HotCPU mencoba menampilkan animasi awal lagi jika Windows mengembalikan handel yang tidak valid.", "Jika widget gagal digambar, animasi dijeda dan jeda antarpercobaan diperpanjang untuk mengurangi beban saat memori hampir habis."],
+    "vi": ["HotCPU thử hiển thị lại hoạt ảnh khởi động nếu Windows trả về mã định danh không hợp lệ.", "Khi gặp lỗi hiển thị, tiện ích tạm dừng hoạt ảnh và tăng thời gian giữa các lần thử để giảm tải khi thiếu bộ nhớ."],
+    "sw": ["HotCPU hujaribu tena kuonyesha uhuishaji wa kuanza ikiwa Windows inarudisha kitambulisho batili.", "Wijeti ikishindwa kuonekana, husitisha uhuishaji na kuongeza muda kati ya majaribio ili kupunguza mzigo kumbukumbu inapopungua."],
+    "ja": ["Windows が無効なハンドルを返した場合、起動アニメーションの表示を再試行します。", "ウィジェットの描画に失敗すると、アニメーションを一時停止し、再試行の間隔を延ばしてメモリ不足時の負荷を抑えます。"],
+    "ko": ["Windows가 잘못된 핸들을 반환하면 HotCPU가 시작 애니메이션 표시를 다시 시도합니다.", "위젯 그리기에 실패하면 애니메이션을 일시 중지하고 재시도 간격을 늘려 메모리가 부족할 때 부하를 줄입니다."],
+    "zh-hans": ["如果 Windows 返回无效句柄，HotCPU 会重新尝试显示启动动画。", "小组件绘制失败时会暂停动画并延长重试间隔，以减轻内存不足时的系统负担。"],
+    "zh-hant": ["如果 Windows 傳回無效的控制代碼，HotCPU 會再次嘗試顯示啟動動畫。", "小工具繪製失敗時會暫停動畫並延長重試間隔，以減輕記憶體不足時的系統負擔。"],
+    "ar": ["يعيد HotCPU محاولة عرض حركة بدء التشغيل إذا أعاد Windows معرّفًا غير صالح.", "إذا تعذّر رسم أداة، تتوقف حركتها مؤقتًا ويزداد الفاصل بين المحاولات لتخفيف الحمل عند انخفاض الذاكرة المتاحة."],
+    "fa": ["اگر Windows شناسه‌ای نامعتبر برگرداند، HotCPU دوباره تلاش می‌کند پویانمایی آغازین را نمایش دهد.", "اگر رسم ابزارک ممکن نباشد، پویانمایی موقتاً متوقف و فاصلهٔ تلاش‌ها بیشتر می‌شود تا هنگام کمبود حافظه فشار کمتری به سیستم وارد شود."],
+    "ur": ["اگر Windows غلط شناخت کنندہ واپس کرے تو HotCPU ابتدائی اینیمیشن دوبارہ دکھانے کی کوشش کرتا ہے۔", "ویجٹ دکھانے میں خرابی ہو تو اینیمیشن رک جاتی ہے اور کوششوں کا وقفہ بڑھ جاتا ہے تاکہ کم میموری کی صورت میں بوجھ کم ہو۔"],
+    "hi": ["Windows से अमान्य हैंडल मिलने पर HotCPU स्टार्टअप ऐनिमेशन फिर से दिखाने की कोशिश करता है।", "विजेट दिखाने में दिक्कत आने पर ऐनिमेशन रुकता है और कोशिशों के बीच का समय बढ़ता है, ताकि मेमोरी कम होने पर लोड घटे।"],
+    "bn": ["Windows অবৈধ হ্যান্ডেল পাঠালে HotCPU শুরুর অ্যানিমেশন আবার দেখানোর চেষ্টা করে।", "উইজেট আঁকা না গেলে অ্যানিমেশন থামে এবং চেষ্টার মধ্যবর্তী সময় বাড়ে, যাতে মেমরি কম থাকলে চাপ কমে।"],
+    "mr": ["Windows कडून अवैध हँडल मिळाल्यास HotCPU सुरुवातीचे अ‍ॅनिमेशन पुन्हा दाखवण्याचा प्रयत्न करते.", "विजेट दिसण्यात अडचण आल्यास अ‍ॅनिमेशन थांबते आणि प्रयत्नांमधील अंतर वाढते. त्यामुळे मेमरी कमी असताना भार कमी होतो."],
+    "pa": ["ਜੇ Windows ਗਲਤ ਹੈਂਡਲ ਵਾਪਸ ਕਰਦਾ ਹੈ ਤਾਂ HotCPU ਸ਼ੁਰੂਆਤੀ ਐਨੀਮੇਸ਼ਨ ਮੁੜ ਦਿਖਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਦਾ ਹੈ।", "ਵਿਜੈਟ ਦਿਖਾਉਣ ਵਿੱਚ ਗੜਬੜ ਹੋਣ ’ਤੇ ਐਨੀਮੇਸ਼ਨ ਰੁਕ ਜਾਂਦੀ ਹੈ ਅਤੇ ਕੋਸ਼ਿਸ਼ਾਂ ਵਿਚਲਾ ਸਮਾਂ ਵਧਦਾ ਹੈ ਤਾਂ ਜੋ ਘੱਟ ਮੈਮੋਰੀ ਵੇਲੇ ਬੋਝ ਘਟੇ।"],
+    "ta": ["Windows தவறான அடையாளங்காட்டியை வழங்கினால் தொடக்க அசைவூட்டத்தைக் காட்ட HotCPU மீண்டும் முயலும்.", "விட்ஜெட்டை வரைய முடியாவிட்டால் அசைவூட்டம் இடைநிறுத்தப்படும். நினைவகம் குறைவாக இருக்கும்போது சுமையைக் குறைக்க முயற்சிகளுக்கு இடையிலான நேரம் அதிகரிக்கும்."],
+    "te": ["Windows చెల్లని హ్యాండిల్‌ను ఇస్తే HotCPU ప్రారంభ యానిమేషన్‌ను మళ్లీ చూపడానికి ప్రయత్నిస్తుంది.", "విడ్జెట్‌ను గీయలేకపోతే యానిమేషన్ ఆగుతుంది. మెమరీ తక్కువగా ఉన్నప్పుడు భారం తగ్గించడానికి ప్రయత్నాల మధ్య విరామం పెరుగుతుంది."],
+}
