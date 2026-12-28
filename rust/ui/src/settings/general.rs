@@ -1,4 +1,4 @@
-//! The theme, the icon's font, the language, starting with Windows, updates and the settings file.
+//! The theme, the icon's font, the language, starting with Windows and the settings file.
 
 use std::cell::Cell;
 use std::collections::BTreeMap;
@@ -11,7 +11,6 @@ use hotcpu_core::temperature::{CELSIUS, Level};
 use hotcpu_core::texts::LANGUAGES_IN_ORDER;
 use hotcpu_core::theme::{self, Color, Theme};
 use hotcpu_core::tray::MAIN;
-use hotcpu_core::update::{self, Found};
 use hotcpu_core::{backup, text};
 use windows::Win32::Foundation::LPARAM;
 use windows::Win32::Globalization::{GetLocaleInfoEx, LOCALE_SENGLISHDISPLAYNAME};
@@ -31,7 +30,6 @@ const INTERVALS: [i32; 16] =
     [250, 500, 750, 1000, 1500, 2000, 2500, 3000, 4000, 5000, 10_000, 15_000, 20_000, 30_000, 45_000, 60_000];
 
 pub(super) struct General {
-    page: Rc<Page>,
     interval: (Rc<Control>, Rc<Control>),
     font_size: (Rc<Control>, Rc<Control>),
     font: Rc<Control>,
@@ -45,11 +43,6 @@ pub(super) struct General {
     was_asked: Cell<bool>,
     starts_with_windows: Rc<Control>,
     shows_temperature: Rc<Control>,
-    checks_for_updates: Rc<Control>,
-    check_now: Rc<Control>,
-    update_status: (Rc<Control>, Rc<Control>),
-    /// Of the status and its link.
-    status_place: Rect,
     sends_errors: Rc<Control>,
 }
 
@@ -122,22 +115,7 @@ impl General {
 
         let starts_with_windows = page.check(text("SettingsForm_General_StartWithWindows"), X, y)?;
         let shows_temperature = page.check(text("SettingsForm_General_ShowTrayTemperature"), X, y + 25.0)?;
-        let checks_for_updates = page.check(text("SettingsForm_General_CheckForUpdates"), X, y + 50.0)?;
-        y += 78.0;
-        let check_now = page.button(text("Update_CheckNow"), Role::Normal, X, y, 130.0)?;
-        builder.on_change(&check_now, |shell, parts| {
-            parts.general.check_now.set_enabled(false);
-            parts.general.show_status(shell, shell.look.text("Update_Checking"), false);
-            shell.host.check_for_updates();
-        });
-        let left = X + (builder.width(text("Update_CheckNow")) + 20.0).max(130.0) + 10.0;
-        let status_place = Rect::new(left, y, 520.0 - left, 28.0);
-        let status = page.paragraph("", FONT, Tone::Normal, status_place)?;
-        let store = page.link(text("Update_OpenStore"), left, y)?;
-        store.set_visible(false);
-        builder.on_change(&store, |shell, _| shell.host.open(update::PRODUCT_PAGE));
-        y += 46.0;
-
+        y += 50.0;
         let sends_errors = page.check(text("SettingsForm_General_SendErrorReports"), X, y)?;
         let details = page.link(text("ErrorReport_Details"), X + 18.0, y + 23.0)?;
         builder.on_change(&details, |shell, _| shell.host.open(errors::DETAILS_PAGE));
@@ -154,7 +132,6 @@ impl General {
         page.set_height(y + 42.0);
 
         Ok(Self {
-            page: Rc::clone(page),
             interval,
             font_size,
             font,
@@ -167,10 +144,6 @@ impl General {
             was_asked: Cell::default(),
             starts_with_windows,
             shows_temperature,
-            checks_for_updates,
-            check_now,
-            update_status: (status, store),
-            status_place,
             sends_errors,
         })
     }
@@ -188,7 +161,6 @@ impl General {
         self.language.choose(language_index(settings));
         self.starts_with_windows.set_checked(settings.start_with_windows);
         self.shows_temperature.set_checked(settings.show_tray_icon_temperature);
-        self.checks_for_updates.set_checked(settings.check_for_updates);
         self.sends_errors.set_checked(settings.send_error_reports);
     }
 
@@ -205,7 +177,6 @@ impl General {
         settings.language = language.map(|&code| code.into());
         settings.start_with_windows = self.starts_with_windows.is_checked();
         settings.show_tray_icon_temperature = self.shows_temperature.is_checked();
-        settings.check_for_updates = self.checks_for_updates.is_checked();
         settings.send_error_reports = self.sends_errors.is_checked();
     }
 
@@ -244,33 +215,6 @@ impl General {
 
     pub fn show_startup(&self, is_on: bool) {
         self.starts_with_windows.set_checked(is_on);
-    }
-
-    pub fn show_update_result(&self, shell: &Shell, found: Found) {
-        self.check_now.set_enabled(true);
-        match found {
-            // It has a window of its own.
-            Found::Update => self.show_status(shell, "", false),
-            Found::None => {
-                let text = shell.look.texts.format("Update_None", &[&shell.options.version]);
-                self.show_status(shell, &text, false);
-            }
-            Found::NoAnswer => self.show_status(shell, shell.look.text("Update_NoAnswer"), true),
-        }
-    }
-
-    /// In the middle of the height of the button beside it.
-    fn show_status(&self, shell: &Shell, text: &str, with_link: bool) {
-        let (label, link) = &self.update_status;
-        let room = self.status_place;
-        let height = shell.look.text_height(text, FONT, room.w);
-        let link_height = if with_link { 18.0 } else { 0.0 };
-        let top = room.y + (room.h - height - link_height) / 2.0;
-        label.set_text(text);
-        self.page.put(label, Rect { y: top, h: height, ..room });
-        let width = shell.look.text_width(shell.look.text("Update_OpenStore"), FONT) + 4.0;
-        self.page.put(link, Rect::new(room.x, top + height, width, 18.0));
-        link.set_visible(with_link);
     }
 }
 

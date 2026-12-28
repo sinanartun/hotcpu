@@ -8,9 +8,11 @@ publish.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 hotcpu-core = { path = "../core" }
+windows-collections = "0.101"
 windows-core = "0.101"
 windows-numerics = "0.101"
 windows = { workspace = true, features = [
+    "Services_Store",
     "Win32_Foundation",
     "Win32_Graphics_Direct2D",
     "Win32_Graphics_Direct2D_Common",

@@ -135,6 +135,7 @@ version = "0.1.0"
 dependencies = [
  "hotcpu-core",
  "windows",
+ "windows-collections",
  "windows-core",
  "windows-numerics",
 ]

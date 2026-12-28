@@ -8,6 +8,7 @@ mod publish;
 mod sensors;
 mod temperature;
 mod tray_scene;
+mod updates;
 mod widgets;
 
 use std::cell::{Cell, OnceCell, RefCell};
@@ -57,6 +58,7 @@ const COPIED_TIMER: usize = 2;
 const TRAY: usize = 2;
 /// The page of the benchmark.
 const BENCHMARK: usize = 5;
+const UPDATES: usize = 6;
 /// Sent to itself, so that a button is finished with its click when its window goes.
 const CLOSE: u32 = WM_APP + 1;
 const ASK_RESTART: u32 = WM_APP + 2;
@@ -123,6 +125,7 @@ struct Parts {
     navigation: Vec<Rc<Control>>,
     pages: Vec<Rc<Page>>,
     general: general::General,
+    updates: updates::Updates,
     temperature: temperature::Temperature,
     tray_scene: tray_scene::TrayScene,
     tray: sensors::SensorList,
@@ -277,10 +280,12 @@ impl SettingsWindow {
         }
     }
 
-    pub fn show_update_result(&self, found: Found) {
+    pub fn show_update_result(&self, found: Found, package: Option<hotcpu_core::update::PackageUpdate>) -> bool {
         if let Some(parts) = self.shell.parts.get() {
-            parts.general.show_update_result(&self.shell, found);
+            parts.updates.show_result(&self.shell, found, package);
+            return unsafe { IsWindowVisible(parts.updates.check.handle()).as_bool() };
         }
+        false
     }
 }
 
@@ -294,7 +299,6 @@ impl Shell {
         let version = format!("v{}", self.options.version);
         sidebar.line(&version, Font::regular(8.25), Tone::Dim, 19.0, 41.0)?;
 
-        let pages = (0..6).map(|_| page(Backdrop::Page, Border::None)).collect::<Result<Vec<_>>>()?;
         let names = [
             ("SettingsForm_Tab_General", "⚙"),
             ("SettingsForm_Tab_Temperature", "🌡"),
@@ -302,7 +306,9 @@ impl Shell {
             ("SettingsForm_Tab_Widgets", "🧩"),
             ("SettingsForm_Tab_Logging", "📝"),
             ("SettingsForm_Tab_Benchmark", "⚡"),
+            ("Update_Button", "↻"),
         ];
+        let pages = (0..names.len()).map(|_| page(Backdrop::Page, Border::None)).collect::<Result<Vec<_>>>()?;
         let mut navigation = Vec::new();
         for (at, (name, sign)) in names.into_iter().enumerate() {
             let place = Rect::new(10.0, 74.0 + 44.0 * at as f32, 176.0, 40.0);
@@ -323,6 +329,7 @@ impl Shell {
         save.on_change(with(&builder.owner, |shell: &Rc<Shell>| shell.save(false)));
 
         let parts = Parts {
+            updates: updates::Updates::build(&builder, &pages[UPDATES])?,
             general: general::General::build(&builder, &pages[0])?,
             temperature: temperature::Temperature::build(&builder, &pages[1])?,
             tray_scene: tray_scene::TrayScene::build(
@@ -352,6 +359,7 @@ impl Shell {
         let Some(parts) = self.parts.get() else { return Ok(()) };
         let settings = self.settings.borrow().clone();
         parts.general.load(self, &settings);
+        parts.updates.daily.set_checked(settings.check_for_updates);
         parts.temperature.load(&settings);
         parts.widgets.load(self, &settings)?;
         parts.logging.load(&settings);
@@ -452,6 +460,7 @@ impl Shell {
             // Asking the controls sends messages, so the settings are borrowed only afterwards.
             let mut settings = self.settings.borrow().clone();
             parts.general.store(&mut settings);
+            settings.check_for_updates = parts.updates.daily.is_checked();
             parts.temperature.store(&mut settings);
             parts.tray.store(&mut settings.tray_sensor_ids);
             parts.widgets.store(&mut settings);
@@ -614,7 +623,12 @@ impl Handler for Shell {
                 }
             }
             STARTUP_SET => self.startup_answered(*CHANGES.get(w.0).unwrap_or(&Change::Failed), l.0 != 0),
-            WM_TIMER if w.0 == TIMER => self.show_sensors(),
+            WM_TIMER if w.0 == TIMER => {
+                if let Some(parts) = self.parts.get() {
+                    parts.updates.poll(self);
+                }
+                self.show_sensors();
+            }
             WM_TIMER if w.0 == COPIED_TIMER => {
                 if let Some(parts) = self.parts.get() {
                     parts.benchmark.end_copied(self);

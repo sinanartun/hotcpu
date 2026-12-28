@@ -145,11 +145,8 @@ mod tests {
     #[test]
     fn translations_preserve_format_arguments() {
         fn arguments(text: &str) -> Vec<usize> {
-            let mut indices: Vec<_> = text
-                .split('{')
-                .skip(1)
-                .filter_map(|s| s.split_once('}')?.0.parse().ok())
-                .collect();
+            let mut indices: Vec<_> =
+                text.split('{').skip(1).filter_map(|s| s.split_once('}')?.0.parse().ok()).collect();
             indices.sort_unstable();
             indices
         }

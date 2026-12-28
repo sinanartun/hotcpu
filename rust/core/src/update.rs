@@ -123,7 +123,7 @@ fn describe(reported: [u16; 4], installed: [u16; 4]) -> String {
 }
 
 #[cfg(windows)]
-pub use store::{PRODUCT_PAGE, find};
+pub use store::{PRODUCT_PAGE, PackageUpdate, find};
 
 #[cfg(windows)]
 mod store {
@@ -132,6 +132,7 @@ mod store {
 
     use windows::ApplicationModel::{Package, PackageVersion};
     use windows::Services::Store::StoreContext;
+    pub use windows::Services::Store::StorePackageUpdate as PackageUpdate;
 
     use super::{Problem, describe};
 
@@ -141,7 +142,7 @@ mod store {
 
     /// What Windows would install now. Takes up to two minutes; an error when the Store does not
     /// answer, or for a copy without a package, which the Store knows nothing about.
-    pub fn find() -> Result<Option<String>, Problem> {
+    pub fn find() -> Result<Option<(String, PackageUpdate)>, Problem> {
         let (send, answer) = mpsc::channel();
         std::thread::spawn(move || send.send(ask()));
         let answer =
@@ -149,14 +150,14 @@ mod store {
         Ok(answer?)
     }
 
-    fn ask() -> windows::core::Result<Option<String>> {
+    fn ask() -> windows::core::Result<Option<(String, PackageUpdate)>> {
         let numbers = |v: PackageVersion| [v.Major, v.Minor, v.Build, v.Revision];
         let installed = Package::Current()?.Id()?;
         let family = installed.FamilyName()?;
         for update in StoreContext::GetDefault()?.GetAppAndOptionalStorePackageUpdatesAsync()?.join()? {
             let new = update.Package()?.Id()?;
             if new.FamilyName()? == family {
-                return Ok(Some(describe(numbers(new.Version()?), numbers(installed.Version()?))));
+                return Ok(Some((describe(numbers(new.Version()?), numbers(installed.Version()?)), update)));
             }
         }
         Ok(None)

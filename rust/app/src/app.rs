@@ -676,24 +676,36 @@ impl App {
 
     /// What the check for updates needs.
     pub fn go_on(self: &Rc<Self>, next: Next) {
+        self.handle_update(next, None);
+    }
+
+    fn handle_update(self: &Rc<Self>, next: Next, package: Option<update::PackageUpdate>) {
         if next.save_settings {
             self.save();
         }
-        if let (Some(found), Some(window)) = (next.tell, &*self.settings_window.borrow()) {
-            window.show_update_result(found);
-        }
-        if next.show_window {
+        // Keep manual checks on the Update page. If it was closed or the user
+        // switched pages while waiting, still notify them of an available update.
+        let shown_inline = next.tell.is_some_and(|found| {
+            self.settings_window.borrow().as_ref().is_some_and(|window| window.show_update_result(found, package))
+        });
+        if next.show_window && !shown_inline {
             self.show_update();
         }
         if next.ask_store
             && let Some(inbox) = self.inbox.get().cloned()
         {
             std::thread::spawn(move || {
-                let answer = update::find();
+                let mut package = None;
+                let answer = update::find().map(|result| {
+                    result.map(|(version, item)| {
+                        package = Some(item);
+                        version
+                    })
+                });
                 inbox.send(move |app| {
                     let is_busy = screens::is_fullscreen_program_active();
                     let next = app.updates.borrow_mut().answered(&mut app.settings.borrow_mut(), answer, is_busy);
-                    app.go_on(next);
+                    app.handle_update(next, package);
                 });
             });
         }
