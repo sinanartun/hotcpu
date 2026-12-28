@@ -82,12 +82,22 @@ async function handleGetMachine(db, rawId) {
   const rank = await computeRank(db, RANKED_TABLE, row.best_score);
   return jsonResponse({ ok: true, registered: true, displayName: row.display_name, lastScore: row.score, bestScore: row.best_score, cpuName: row.cpu_name, runCount: row.run_count, rank, updatedAt: row.updated_at });
 }
+// Both leaderboards expose the same published fields, never the machine ID.
+function systemDetails(r) {
+  return {
+    physicalCores: r.physical_cores, logicalProcessors: r.logical_processors,
+    totalMemoryMb: r.total_memory_mb, peakTempC: r.peak_temp_c, peakPowerW: r.peak_power_w,
+    appVersion: r.app_version, runCount: r.run_count, updatedAt: r.updated_at,
+    hardware: Object.fromEntries(HARDWARE_FIELDS.map(([field, column]) => [field, r[column]])),
+  };
+}
+
 // The best scores of the current day. A day starts at midnight UTC, so it is the same for every visitor.
 async function listToday(db) {
   const day = new Date().toISOString().slice(0, 10);
-  const res = await db.prepare(`SELECT display_name, cpu_name, day_best_score, updated_at FROM ${RANKED_TABLE} WHERE updated_at >= ? AND day_best_score > 0 ORDER BY day_best_score DESC, updated_at LIMIT ${TODAY_LIMIT}`).bind(day).all();
+  const res = await db.prepare(`SELECT ${LIST_COLUMNS}, day_best_score FROM ${RANKED_TABLE} WHERE updated_at >= ? AND day_best_score > 0 ORDER BY day_best_score DESC, updated_at LIMIT ${TODAY_LIMIT}`).bind(day).all();
   const rows = res.results || [];
-  return { startsAt: `${day}T00:00:00.000Z`, items: rows.map((r) => ({ rank: rows.findIndex((other) => other.day_best_score === r.day_best_score) + 1, displayName: r.display_name, cpuName: r.cpu_name, score: r.day_best_score, updatedAt: r.updated_at })) };
+  return { startsAt: `${day}T00:00:00.000Z`, items: rows.map((r) => ({ rank: rows.findIndex((other) => other.day_best_score === r.day_best_score) + 1, displayName: r.display_name, cpuName: r.cpu_name, score: r.day_best_score, ...systemDetails(r) })) };
 }
 async function handleListBenchmarks(db, url) {
   const limitParam = Number(url.searchParams.get("limit") || 100);
@@ -99,7 +109,7 @@ async function handleListBenchmarks(db, url) {
     .bind(...(q ? searched.map(() => "%" + q + "%") : []), limit).all();
   const rows = res.results || [];
   const statsRow = await db.prepare(`SELECT COUNT(*) AS total_machines, COALESCE(SUM(run_count), 0) AS total_runs, COALESCE(MAX(best_score), 0) AS top_score, COALESCE(AVG(best_score), 0) AS avg_score FROM ${RANKED_TABLE}`).first();
-  const items = rows.map((r) => ({ rank: r.rank, displayName: r.display_name, score: r.score, bestScore: r.best_score, scoreUnit: "kApollo", baselineDevice: "Apollo Moon Computer", cpuName: r.cpu_name, physicalCores: r.physical_cores, logicalProcessors: r.logical_processors, totalMemoryMb: r.total_memory_mb, durationSecs: r.duration_secs, samples: r.samples, peakTempC: r.peak_temp_c, peakPowerW: r.peak_power_w, appVersion: r.app_version, runCount: r.run_count, updatedAt: r.updated_at, hardware: Object.fromEntries(HARDWARE_FIELDS.map(([field, column]) => [field, r[column]])) }));
+  const items = rows.map((r) => ({ rank: r.rank, displayName: r.display_name, score: r.score, bestScore: r.best_score, scoreUnit: "kApollo", baselineDevice: "Apollo Moon Computer", cpuName: r.cpu_name, durationSecs: r.duration_secs, samples: r.samples, ...systemDetails(r) }));
   return jsonResponse({ ok: true, stats: { totalMachines: Number(statsRow?.total_machines ?? 0), totalRuns: Number(statsRow?.total_runs ?? 0), topScore: Number(statsRow?.top_score ?? 0), avgScore: Number(statsRow?.avg_score ?? 0) }, today: await listToday(db), items });
 }
 async function handleSubmitBenchmark(request, env) {

@@ -66,7 +66,9 @@ input::placeholder{color:var(--muted)}
 .details{position:relative;padding:16px 3% 20px;border-top:1px solid #ffffff25;font-size:14px}
 .facts{flex-wrap:wrap;color:#c5ddfc;gap:8px 24px}
 .hw-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr));gap:10px 28px;margin-top:16px}
-.hw-item{display:grid;grid-template-columns:98px minmax(0,1fr);overflow-wrap:anywhere}
+.details h2{margin:18px 0 4px;font-size:17px}
+.details .paid{margin:0}
+.hw-item{display:grid;grid-template-columns:112px minmax(0,1fr);overflow-wrap:anywhere;border-top:1px solid #ffffff1a;padding-top:10px}
 .hw-item b{color:var(--muted)}
 .part+.part{margin-top:4px}
 .empty{text-align:center;padding:40px 10px}
@@ -271,16 +273,23 @@ function row(i,index,top){
     i.physicalCores&&Number(i.physicalCores)+" cores",i.logicalProcessors&&Number(i.logicalProcessors)+" threads",
     i.peakTempC&&i.peakTempC.toFixed(1)+"°C",i.peakPowerW&&i.peakPowerW.toFixed(0)+" W",
     !todayMode&&"Last score: "+fmtScore(i.score),esc(fmtDate(i.updatedAt))];
-  const hardware=HW.filter(([k])=>i.hardware?.[k]).map(([k,label])=>
-    '<div class="hw-item"><b>'+label+'</b><span>'+hwHtml(k,i.hardware[k])+'</span></div>').join("");
+  const hardware=HW.map(([key,label])=>{
+    const value=i.hardware?.[key]?.trim();
+    let part='<span class="meta">Not provided</span>';
+    if(value)part=hwHtml(key,value);
+    else if(key==="memory"&&Number(i.totalMemoryMb)>0){
+      part=(Number(i.totalMemoryMb)/1024).toFixed(1)+" GB usable";
+    }
+    return '<div class="hw-item"><b>'+label+'</b><span>'+part+'</span></div>';
+  }).join("");
   return '<li class="system rank-'+rank+'"><div class="summary">'+
     '<span class="place '+(medal?'medal':'')+'" aria-label="Rank '+rank+'">'+(medal?'':'#')+rank+'</span>'+
     '<span class="user">'+esc(i.displayName)+'</span><div class="cpu">'+nameHtml("cpu",i.cpuName)+'</div>'+
     '<div class="points">'+fmtScore(score)+'<span class="track"><i style="width:'+pct.toFixed(2)+'%"></i></span></div>'+
-    (todayMode?'':'<button class="toggle" aria-expanded="false" aria-label="System details for '+esc(i.displayName)+'" aria-controls="specs-'+index+'"></button>')+
-    '</div>'+(todayMode?'':'<div class="details hw" hidden id="specs-'+index+'"><div class="facts">'+
+    '<button class="toggle" aria-expanded="false" aria-label="System details for '+esc(i.displayName)+'" aria-controls="specs-'+index+'"></button>'+
+    '</div><div class="details hw" hidden id="specs-'+index+'"><div class="facts">'+
       facts.filter(Boolean).map(f=>'<span>'+f+'</span>').join("")+'</div>'+
-      (hardware?'<p class="paid">Underlined parts link to specs or paid Amazon searches. As an Amazon Associate I earn from qualifying purchases.</p><div class="hw-list">'+hardware+'</div>':'')+'</div>')+'</li>';
+      '<h2>Other hardware</h2><p class="paid">Underlined parts link to specs or paid Amazon searches. As an Amazon Associate I earn from qualifying purchases.</p><div class="hw-list">'+hardware+'</div></div></li>';
 }
 tbody.addEventListener("click",e=>{
   const button=e.target.closest(".toggle");
@@ -304,7 +313,7 @@ async function load(){
     document.getElementById("statMachines").textContent=stats.totalMachines.toLocaleString();
     document.getElementById("statAvg").textContent=stats.avgScore>0?fmtScore(stats.avgScore):"—";
     document.getElementById("statRuns").textContent=stats.totalRuns.toLocaleString();
-    const items=todayMode?today.items.filter(i=>[i.cpuName,i.displayName].some(s=>String(s||"").toLowerCase().includes(q.toLowerCase()))):data.items;
+    const items=todayMode?today.items.filter(i=>[i.cpuName,i.displayName,...Object.values(i.hardware||{})].some(s=>String(s||"").toLowerCase().includes(q.toLowerCase()))):data.items;
     const top=todayMode?today.items[0]?.score:stats.topScore;
     statusText.textContent=items.length+" system"+(items.length===1?"":"s")+" shown · "+(todayMode?
       "Best scores since "+fmtDate(today.startsAt).slice(11,16)+" your time. Resets daily.":"Select a row for hardware and run details.");
@@ -321,8 +330,6 @@ function selectPeriod(isToday){
   todayMode=isToday;
   all.setAttribute("aria-pressed",String(!isToday));
   daily.setAttribute("aria-pressed",String(isToday));
-  search.placeholder=isToday?"Search by username or processor":"Search by username or hardware";
-  search.setAttribute("aria-label",search.placeholder);
   load();
 }
 all.onclick=()=>selectPeriod(false);
