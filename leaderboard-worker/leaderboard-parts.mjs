@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 
 export const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
-const block = read("src/leaderboard.html").match(/\/\/ parts:start.*\n([\s\S]*?)\/\/ parts:end/)[1];
+const block = read("src/leaderboard.html").match(/\/\/ parts:start.*\r?\n([\s\S]*?)\/\/ parts:end/)[1];
 export const { amazonQuery, hwParts, specKey } = new Function(`${block}; return { amazonQuery, hwParts, specKey };`)();
 
 // file: a saved /api/benchmarks response. Without it, the live site is asked.

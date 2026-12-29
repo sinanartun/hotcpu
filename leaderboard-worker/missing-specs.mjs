@@ -1,4 +1,4 @@
-// Lists the hardware on the leaderboard that opens no spec card: it is neither in
+// Lists hardware that only has a basic card because it is neither in
 // website/public/hardware-specs.json nor in the OpenDB file. Add it to the first one.
 // Usage: node leaderboard-worker/missing-specs.mjs [saved /api/benchmarks response]
 import { amazonQuery, leaderboardParts, read } from "./leaderboard-parts.mjs";

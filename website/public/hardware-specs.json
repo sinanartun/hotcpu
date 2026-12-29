@@ -1,5 +1,145 @@
 {
   "cpu": {
+    "amd ryzen ai 7 350": {
+      "title": "AMD Ryzen AI 7 350",
+      "specs": [
+        ["Architecture", "4 × Zen 5 + 4 × Zen 5c"],
+        ["Cores", "8 cores, 16 threads"],
+        ["Clock", "2.0 GHz, up to 5.0 GHz"],
+        ["Cache", "8 MB L2 + 16 MB L3"]
+      ],
+      "source": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-7-350.html"
+    },
+    "amd ryzen 7 8845hs": {
+      "title": "AMD Ryzen 7 8845HS",
+      "specs": [
+        ["Architecture", "Zen 4"],
+        ["Cores", "8 cores, 16 threads"],
+        ["Clock", "3.8 GHz, up to 5.1 GHz"],
+        ["Cache", "8 MB L2 + 16 MB L3"]
+      ],
+      "source": "https://www.amd.com/en/products/processors/laptop/ryzen/8000-series/amd-ryzen-7-8845hs.html"
+    },
+    "amd ryzen 7 4700u": {
+      "title": "AMD Ryzen 7 4700U",
+      "specs": [
+        ["Code name", "Renoir"],
+        ["Cores", "8 cores, 8 threads"],
+        ["Clock", "2.0 GHz, up to 4.1 GHz"],
+        ["Cache", "4 MB L2 + 8 MB L3"]
+      ],
+      "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-4000-series/amd-ryzen-7-4700u.html"
+    },
+    "amd ryzen 7 5700u": {
+      "title": "AMD Ryzen 7 5700U",
+      "specs": [
+        ["Code name", "Lucienne"],
+        ["Cores", "8 cores, 16 threads"],
+        ["Clock", "1.8 GHz, up to 4.3 GHz"],
+        ["Cache", "4 MB L2 + 8 MB L3"]
+      ],
+      "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700u.html"
+    },
+    "intel core i7-11800h": {
+      "title": "Intel Core i7-11800H",
+      "specs": [
+        ["Code name", "Tiger Lake"],
+        ["Cores", "8 cores, 16 threads"],
+        ["Clock", "Up to 4.6 GHz"],
+        ["Cache", "24 MB"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/213803/intel-core-i711800h-processor-24m-cache-up-to-4-60-ghz/specifications.html"
+    },
+    "intel core i7-8750h": {
+      "title": "Intel Core i7-8750H",
+      "specs": [
+        ["Code name", "Coffee Lake"],
+        ["Cores", "6 cores, 12 threads"],
+        ["Clock", "2.2 GHz, up to 4.1 GHz"],
+        ["Cache", "9 MB"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/134906/intel-core-i78750h-processor-9m-cache-up-to-4-10-ghz/specifications.html"
+    },
+    "intel core i7-1360p": {
+      "title": "Intel Core i7-1360P",
+      "specs": [
+        ["Code name", "Raptor Lake"],
+        ["Cores", "12 cores, 16 threads"],
+        ["Clock", "Up to 5.0 GHz"],
+        ["Cache", "18 MB"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/232155/intel-core-i71360p-processor-18m-cache-up-to-5-00-ghz/specifications.html"
+    },
+    "intel core i5-1235u": {
+      "title": "Intel Core i5-1235U",
+      "specs": [
+        ["Code name", "Alder Lake"],
+        ["Cores", "10 cores, 12 threads"],
+        ["Clock", "Up to 4.4 GHz"],
+        ["Cache", "12 MB"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/226266/intel-core-i51235u-processor-12m-cache-up-to-4-40-ghz-with-ipu/specifications.html"
+    },
+    "intel core i7-8550u": {
+      "title": "Intel Core i7-8550U",
+      "specs": [
+        ["Code name", "Kaby Lake"],
+        ["Cores", "4 cores, 8 threads"],
+        ["Clock", "1.8 GHz, up to 4.0 GHz"],
+        ["Cache", "8 MB"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/122589/intel-core-i78550u-processor-8m-cache-up-to-4-00-ghz/specifications.html"
+    },
+    "intel core i5-1035g1": {
+      "title": "Intel Core i5-1035G1",
+      "specs": [
+        ["Code name", "Ice Lake"],
+        ["Cores", "4 cores, 8 threads"],
+        ["Clock", "1.0 GHz, up to 3.6 GHz"],
+        ["Cache", "6 MB"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/196603/intel-core-i51035g1-processor-6m-cache-up-to-3-60-ghz/specifications.html"
+    },
+    "intel core i3-1115g4": {
+      "title": "Intel Core i3-1115G4",
+      "specs": [
+        ["Code name", "Tiger Lake"],
+        ["Cores", "2 cores, 4 threads"],
+        ["Clock", "Up to 4.1 GHz"],
+        ["Cache", "6 MB"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/208920/intel-core-i31115g4-processor-6m-cache-up-to-4-10-ghz-with-ipu/specifications.html"
+    },
+    "intel pentium g4500": {
+      "title": "Intel Pentium G4500",
+      "specs": [
+        ["Code name", "Skylake"],
+        ["Cores", "2 cores, 2 threads"],
+        ["Clock", "3.5 GHz"],
+        ["Cache", "3 MB"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/90730/intel-pentium-processor-g4500-3m-cache-3-50-ghz/specifications.html"
+    },
+    "intel celeron 6305": {
+      "title": "Intel Celeron 6305",
+      "specs": [
+        ["Code name", "Tiger Lake"],
+        ["Cores", "2 cores, 2 threads"],
+        ["Clock", "1.8 GHz (TDP-up)"],
+        ["Cache", "4 MB"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/products/sku/208646/intel-celeron-6305-processor-4m-cache-1-80-ghz-with-ipu/specifications.html"
+    },
+    "intel xeon e5-2673 v3": {
+      "title": "Intel Xeon E5-2673 v3",
+      "specs": [
+        ["Socket", "LGA2011-v3"],
+        ["Cores", "12 cores, 24 threads"],
+        ["Clock", "2.4 GHz, up to 3.1 GHz"],
+        ["Cache", "30 MB L3"]
+      ],
+      "source": "https://www.cpubenchmark.net/cpu.php?cpu=Intel+Xeon+E5-2673+v3+%40+2.40GHz"
+    },
     "amd ryzen 9 9950x3d": {
       "title": "AMD Ryzen 9 9950X3D",
       "specs": [
@@ -322,6 +462,58 @@
     }
   },
   "gpu": {
+    "nvidia geforce gtx 1060 6gb": {
+      "title": "NVIDIA GeForce GTX 1060 6GB",
+      "specs": [
+        ["CUDA cores", "1280"],
+        ["Clock", "1506 MHz, up to 1708 MHz"],
+        ["Memory", "6 GB"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/news/nvidia-geforce-gtx-1060/"
+    },
+    "nvidia geforce rtx 3080": {
+      "title": "NVIDIA GeForce RTX 3080",
+      "specs": [
+        ["CUDA cores", "8704 or 8960"],
+        ["Memory", "10 or 12 GB GDDR6X"]
+      ],
+      "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/30-series/rtx-3080-3080ti/"
+    },
+    "nvidia geforce rtx 3070 laptop gpu": {
+      "title": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "specs": [
+        ["CUDA cores", "5120"],
+        ["Boost", "1290–1620 MHz"],
+        ["Memory", "8 GB GDDR6"]
+      ],
+      "source": "https://www.nvidia.com/en-eu/geforce/laptops/30-series/"
+    },
+    "nvidia geforce rtx 3050 ti laptop gpu": {
+      "title": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "specs": [
+        ["CUDA cores", "2560"],
+        ["Boost", "1035–1695 MHz"],
+        ["Memory", "4 GB GDDR6"]
+      ],
+      "source": "https://www.nvidia.com/en-eu/geforce/laptops/30-series/"
+    },
+    "nvidia geforce 940mx": {
+      "title": "NVIDIA GeForce 940MX",
+      "specs": [
+        ["Architecture", "Maxwell"],
+        ["Memory", "DDR3 or GDDR5"]
+      ],
+      "source": "https://www.notebookcheck.net/NVIDIA-GeForce-940MX.156033.0.html"
+    },
+    "amd radeon 860m graphics": {
+      "title": "AMD Radeon 860M",
+      "specs": [
+        ["Type", "Integrated graphics"],
+        ["Graphics cores", "8"],
+        ["DirectX", "12"]
+      ],
+      "source": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-7-350.html"
+    },
     "nvidia geforce rtx 5080": {
       "title": "NVIDIA GeForce RTX 5080",
       "specs": [

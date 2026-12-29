@@ -117,8 +117,9 @@ input,.switch{width:100%}.switch button{flex:1;padding:8px 2px}
 .hw a:hover,.hw a:focus-visible{color:var(--amber)}
 .hw .spec,.cpu .spec{text-decoration:underline dotted var(--muted);text-underline-offset:3px;cursor:help}
 .spec:hover,.spec:focus-visible{color:var(--amber)}
-.spec-card{position:fixed;z-index:1001;width:min(330px,calc(100vw - 16px));padding:14px 16px;border-radius:6px;background:var(--card);border:1px solid var(--amber);box-shadow:0 12px 32px rgba(0,0,0,.55);color:var(--text);font-size:14px;font-weight:400;line-height:1.45;white-space:normal;cursor:auto}
+.spec-card{position:fixed;z-index:1001;width:min(330px,calc(100vw - 16px));max-height:calc(100dvh - 16px);overflow:auto;overflow-wrap:anywhere;padding:14px 16px;border-radius:6px;background:var(--card);border:1px solid var(--amber);box-shadow:0 12px 32px rgba(0,0,0,.55);color:#f5f8ff;font-size:14px;font-weight:400;line-height:1.45;white-space:normal;cursor:auto}
 .spec-card strong{display:block;font-size:15px;margin-bottom:8px}
+.spec-card .reported{font-size:12px;color:var(--cyan);margin-bottom:4px}
 .spec-card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
 .spec-card dt{color:var(--muted)}
 .spec-card dd{margin:0}
@@ -183,7 +184,7 @@ function hwParts(field,value){
     return{before:before||"",name,after:after||""};
   })};
 }
-// The key of a part in website/public/hardware-specs.json. Only an exact match shows a card, so an
+// Only an exact match gets catalogue specifications, so an
 // RTX 5080 Ti never gets the specs of an RTX 5080.
 function specKey(field,name){
   let key=name.replace(/\((R|TM)\)|[®™]/gi," ");
@@ -204,17 +205,48 @@ const specsReady=Promise.all([getJson("/hardware-specs.json"),getJson("/hardware
   }
 });
 const sourceLink=url=>"<a href=\""+esc(url)+"\" target=_blank rel=noopener>"+esc(url.includes("buildcores-open-db")?"BuildCores OpenDB":new URL(url).hostname.replace(/^www\./,""))+"</a>";
-function nameHtml(field,name){
-  if(!name)return"";
-  const key=specKey(field,name),fields=SPECS[field]||{},data=Object.hasOwn(fields,key)?" data-spec=\""+esc(field+":"+key)+"\"":"";
-  const query=field==="cpu"?"":amazonQuery(field,name);
-  if(query)return"<a href=\""+esc("https://www.amazon.com/s?k="+encodeURIComponent(query)+"&tag="+AMAZON_TAG)+"\" target=_blank rel=\"sponsored nofollow noopener\""+data+">"+esc(name)+"</a>";
-  return data?"<span class=spec role=button tabindex=0"+data+">"+esc(name)+"</span>":esc(name);
+// Unmatched parts use only what this system reported. Never share measurements by model.
+function reportedSpecs(field,item,part={},head=""){
+  const rows=[],add=(label,value)=>{if(value)rows.push([label,value])};
+  if(field==="cpu"){
+    if(item.physicalCores>0)add("Cores",item.physicalCores);
+    if(item.logicalProcessors>0)add("Threads",item.logicalProcessors);
+    if(item.peakTempC>0)add("Peak temperature",item.peakTempC.toFixed(1)+" °C");
+    if(item.peakPowerW>0)add("Peak power",item.peakPowerW.toFixed(1)+" W");
+    if(!rows.length)add("Type","Processor");
+  }else{
+    add("Type",HW.find(([key])=>key===field)[1]);
+    const before=(part.before||"").trim(),after=(part.after||"").trim();
+    if(field==="memory"){
+      add("Installed",head.replace(/ · $/,""));
+      add("Modules",before);
+      if(item.totalMemoryMb>0)add("Usable",(item.totalMemoryMb/1024).toFixed(1)+" GB");
+    }else{
+      add("Count",before.replace(/ ×$/,""));
+      if(field==="disks")add("Capacity",after.replace(/^\(|\)$/g,""));
+      if(field==="monitors")add("Display mode",after);
+    }
+    add("System CPU",item.cpuName);
+  }
+  return rows;
 }
-function hwHtml(field,value){
+function nameHtml(field,name,item,part,head){
+  if(!name)return"";
+  const key=specKey(field,name),known=Object.hasOwn(SPECS[field]||{},key);
+  let data=' data-spec="'+esc(field+":"+key)+'"';
+  if(!known)data+=' data-reported="'+esc(JSON.stringify(reportedSpecs(field,item,part,head)))+'"';
+  const query=part?.name?amazonQuery(field,name):"";
+  if(query)return"<a href=\""+esc("https://www.amazon.com/s?k="+encodeURIComponent(query)+"&tag="+AMAZON_TAG)+"\" target=_blank rel=\"sponsored nofollow noopener\""+data+">"+esc(name)+"</a>";
+  return "<span class=spec role=button tabindex=0"+data+">"+esc(name)+"</span>";
+}
+function hwHtml(field,value,item){
   const {head,parts}=hwParts(field,value);
+  if(!parts.length)return nameHtml(field,head,item);
   // The resolution and refresh rate stay together on one line.
-  const html=parts.map(part=>esc(part.before)+nameHtml(field,part.name)+(part.after?" <span class=part-end>"+esc(part.after.trim())+"</span>":""));
+  const html=parts.map(part=>{
+    if(!part.name)return nameHtml(field,(part.before+part.after).trim(),item,part,head);
+    return esc(part.before)+nameHtml(field,part.name,item,part,head)+(part.after?" <span class=part-end>"+esc(part.after.trim())+"</span>":"");
+  });
   if(html.length<2)return esc(head)+html.join("");
   // Several monitors, graphics cards and so on get a line each.
   return[esc(head.replace(/ · $/,"")),...html].filter(Boolean).map(line=>"<div class=part>"+line+"</div>").join("");
@@ -229,11 +261,13 @@ function openCard(name,at){
   if(cardFor===name&&card.isConnected)return;
   closeCard();
   if(!name.isConnected)return;
-  const [field,key]=name.dataset.spec.split(/:(.*)/s),spec=SPECS[field][key];
+  const [field,key]=name.dataset.spec.split(/:(.*)/s);
+  const spec=name.dataset.reported?{title:name.textContent,specs:JSON.parse(name.dataset.reported)}:SPECS[field][key];
   const buy=name.href?"<a class=buy href=\""+esc(name.href)+"\" target=_blank rel=\"sponsored nofollow noopener\">Search on Amazon</a>":"";
   // Specs that only a shop lists have no source: shops are not named on the page.
   const sources=[spec.source,spec.opendb].filter(Boolean).map(sourceLink).join(", ");
-  card.innerHTML="<strong>"+esc(spec.title)+"</strong><dl>"+spec.specs.map(([label,value])=>"<dt>"+esc(label)+"</dt><dd>"+esc(value)+"</dd>").join("")+"</dl>"+(sources||buy?"<div class=spec-links>"+(sources?"<span>Source: "+sources+"</span>":"")+buy+"</div>":"");
+  const origin=name.dataset.reported?'<div class="reported">Reported by HotCPU</div>':"";
+  card.innerHTML=origin+"<strong>"+esc(spec.title)+"</strong><dl>"+spec.specs.map(([label,value])=>"<dt>"+esc(label)+"</dt><dd>"+esc(value)+"</dd>").join("")+"</dl>"+(sources||buy?"<div class=spec-links>"+(sources?"<span>Source: "+sources+"</span>":"")+buy+"</div>":"");
   name.after(card);cardFor=name;name.setAttribute("aria-describedby",card.id);
   placeCard(at);
 }
@@ -306,20 +340,20 @@ function row(i,index,top){
   const hardware=HW.map(([key,label])=>{
     const value=i.hardware?.[key]?.trim();
     let part='<span class="meta">Not provided</span>';
-    if(value)part=hwHtml(key,value);
+    if(value)part=hwHtml(key,value,i);
     else if(key==="memory"&&Number(i.totalMemoryMb)>0){
-      part=(Number(i.totalMemoryMb)/1024).toFixed(1)+" GB usable";
+      part=nameHtml(key,(Number(i.totalMemoryMb)/1024).toFixed(1)+" GB usable",i);
     }
     return '<div class="hw-item"><b>'+label+'</b><span>'+part+'</span></div>';
   }).join("");
   return '<li class="system rank-'+rank+'"><div class="summary">'+
     '<span class="place '+(medal?'medal':'')+'" aria-label="Rank '+rank+'">'+(medal?'':'#')+rank+'</span>'+
-    '<span class="user">'+esc(i.displayName)+'<span class="upload-meta">'+badge+age+'</span></span><div class="cpu">'+nameHtml("cpu",i.cpuName)+'</div>'+
+    '<span class="user">'+esc(i.displayName)+'<span class="upload-meta">'+badge+age+'</span></span><div class="cpu">'+nameHtml("cpu",i.cpuName,i)+'</div>'+
     '<div class="points">'+fmtScore(score)+'<span class="track"><i style="width:'+pct.toFixed(2)+'%"></i></span></div>'+
     '<button class="toggle" aria-expanded="false" aria-label="System details for '+esc(i.displayName)+'" aria-controls="specs-'+index+'"></button>'+
     '</div><div class="details hw" hidden id="specs-'+index+'"><div class="facts">'+
       facts.filter(Boolean).map(f=>'<span>'+f+'</span>').join("")+'</div>'+
-      '<h2>Other hardware</h2><p class="paid">Underlined parts link to specs or paid Amazon searches. As an Amazon Associate I earn from qualifying purchases.</p><div class="hw-list">'+hardware+'</div></div></li>';
+      '<h2>Other hardware</h2><p class="paid">Hover, focus or tap an underlined part for details. Gold links also open paid Amazon searches. As an Amazon Associate I earn from qualifying purchases.</p><div class="hw-list">'+hardware+'</div></div></li>';
 }
 tbody.addEventListener("click",e=>{
   const button=e.target.closest(".toggle");
