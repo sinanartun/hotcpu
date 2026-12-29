@@ -70,9 +70,18 @@ mod live {
         Values {
             cpu: device("AMD Ryzen 9 9950X3D 16-Core Processor", wave(step, 45.0, 30.0, 0.45)),
             gpu: device("NVIDIA GeForce RTX 5080", wave(step, 70.0, 28.0, 0.3)),
+            gpu_scale: hotcpu_core::widgets::GpuScale { peak_mhz: 5000.0, peak_watts: 180.0, board_percent: None },
             needs_driver: false,
             power: Snapshot {
-                now: Sample { wall, cpu: 118.4, gpu: 96.2, overhead: 41.0, monitors: 32.0, is_estimated: true },
+                now: Sample {
+                    wall,
+                    cpu: 118.4,
+                    gpu: 96.2,
+                    overhead: 41.0,
+                    monitors: 32.0,
+                    is_estimated: true,
+                    ..Sample::default()
+                },
                 peak_watts: 412.6,
                 average_watts: 251.3,
                 kwh: 1.2345,

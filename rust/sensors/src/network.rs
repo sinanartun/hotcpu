@@ -14,6 +14,7 @@ use windows::Win32::NetworkManagement::IpHelper::{
     GAA_FLAG_SKIP_UNICAST, GetAdaptersAddresses, GetIfEntry2, IF_TYPE_OTHER, IF_TYPE_SOFTWARE_LOOPBACK, IF_TYPE_TUNNEL,
     IP_ADAPTER_ADDRESSES_LH, MIB_IF_ROW2, MIB_IPINTERFACE_ROW, MIB_NOTIFICATION_TYPE, NotifyIpInterfaceChange,
 };
+use windows::Win32::NetworkManagement::Ndis::NIIF_FILTER_INTERFACE;
 use windows::Win32::Networking::WinSock::AF_UNSPEC;
 
 use crate::sensors::{Key, Kind, SensorList, escape};
@@ -44,7 +45,7 @@ struct Adapter {
 
 struct Connection {
     adapter: Adapter,
-    last: Counters,
+    last: Option<Counters>,
     sensors: SensorList,
     uploaded: Key,
     downloaded: Key,
@@ -73,13 +74,24 @@ impl Network {
         if CHANGED.swap(false, Ordering::Relaxed) || !self.notified {
             self.refresh();
         }
-        self.connections
-            .iter_mut()
-            .map(|connection| {
-                connection.update();
-                connection.sensors.hardware(ICON, "Network")
-            })
-            .collect()
+        self.read_connections(interface)
+    }
+
+    fn read_connections(&mut self, read: impl Fn(u32) -> Option<MIB_IF_ROW2>) -> Vec<Hardware> {
+        let mut devices = Vec::with_capacity(self.connections.len());
+        self.connections.retain_mut(|connection| {
+            // A failed query is temporary. Keep the connection and try again next time.
+            let Some(row) = read(connection.adapter.index) else { return true };
+            // NDIS filters (QoS, WFP, Native WiFi) repeat the adapter's traffic. Drop them
+            // until the next interface change, regardless of their name or interface type.
+            if u32::from(row.InterfaceAndOperStatusFlags._bitfield) & NIIF_FILTER_INTERFACE != 0 {
+                return false;
+            }
+            connection.update(&row);
+            devices.push(connection.sensors.hardware(ICON, "Network"));
+            true
+        });
+        devices
     }
 
     /// New connections go to the end, the ones that are already shown keep their place.
@@ -105,25 +117,27 @@ impl Connection {
         let upload_speed = sensors.add("Upload Speed", 7, Kind::Throughput);
         let download_speed = sensors.add("Download Speed", 8, Kind::Throughput);
         let utilization = sensors.add("Network Utilization", 1, Kind::Load);
-        let last = match counters(adapter.index) {
-            Some((counters, _)) => counters,
-            None => Counters { sent: 0, received: 0, at: Instant::now() },
-        };
-        Self { adapter, last, sensors, uploaded, downloaded, upload_speed, download_speed, utilization }
+        Self { adapter, last: None, sensors, uploaded, downloaded, upload_speed, download_speed, utilization }
     }
 
-    fn update(&mut self) {
+    fn update(&mut self, row: &MIB_IF_ROW2) {
         const GIGABYTE: f64 = (1024 * 1024 * 1024) as f64;
-        let Some((now, bits_per_second)) = counters(self.adapter.index) else { return };
-        let seconds = (now.at - self.last.at).as_secs_f64();
-        let (sent, received) = traffic(self.last, now);
+        let now = Counters { sent: row.OutOctets, received: row.InOctets, at: Instant::now() };
+        // The first successful sample establishes the baseline for this connection.
+        let (upload, download) = match self.last.replace(now) {
+            Some(last) if now.at > last.at => {
+                let seconds = (now.at - last.at).as_secs_f64();
+                let (sent, received) = traffic(last, now);
+                (sent as f64 / seconds, received as f64 / seconds)
+            }
+            _ => (0.0, 0.0),
+        };
 
         self.sensors.set(self.uploaded, (now.sent as f64 / GIGABYTE) as f32);
         self.sensors.set(self.downloaded, (now.received as f64 / GIGABYTE) as f32);
-        self.sensors.set(self.upload_speed, (sent as f64 / seconds) as f32);
-        self.sensors.set(self.download_speed, (received as f64 / seconds) as f32);
-        self.sensors.set(self.utilization, utilization((sent + received) as f64 / seconds, bits_per_second));
-        self.last = now;
+        self.sensors.set(self.upload_speed, upload as f32);
+        self.sensors.set(self.download_speed, download as f32);
+        self.sensors.set(self.utilization, utilization(upload + download, row.ReceiveLinkSpeed));
     }
 }
 
@@ -145,13 +159,11 @@ fn utilization(bytes_per_second: f64, bits_per_second: u64) -> f32 {
     (bytes_per_second * 8.0 / bits_per_second as f64 * 100.0).min(100.0) as f32
 }
 
-/// The counters of an interface and its speed in bits per second.
-fn counters(index: u32) -> Option<(Counters, u64)> {
+fn interface(index: u32) -> Option<MIB_IF_ROW2> {
     let mut row = MIB_IF_ROW2 { InterfaceIndex: index, ..Default::default() };
     // SAFETY: the row says which interface is meant, the rest is filled in.
     let result = unsafe { GetIfEntry2(&mut row) };
-    let counters = Counters { sent: row.OutOctets, received: row.InOctets, at: Instant::now() };
-    (result == ERROR_SUCCESS).then_some((counters, row.ReceiveLinkSpeed))
+    (result == ERROR_SUCCESS).then_some(row)
 }
 
 /// All interfaces except loopback, tunnels and those of an unknown kind.
@@ -200,6 +212,49 @@ fn adapters() -> Option<Vec<Adapter>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use windows::Win32::NetworkManagement::IpHelper::{IF_TYPE_ETHERNET_CSMACD, IF_TYPE_IEEE80211};
+    use windows::Win32::NetworkManagement::Ndis::NIIF_HARDWARE_INTERFACE;
+
+    fn network(count: u32) -> Network {
+        let connections = (1..=count)
+            .map(|index| Connection::new(Adapter { id: index.to_string(), name: format!("Link {index}"), index }))
+            .collect();
+        Network { connections, notified: true }
+    }
+
+    #[test]
+    fn wifi_and_ethernet_each_appear_once_despite_filter_layers() {
+        let mut network = network(9);
+        let devices = network.read_connections(|index| {
+            // Wi-Fi with four filters, Ethernet with three. Filters have the same type as their adapter.
+            let kind = if index <= 5 { IF_TYPE_IEEE80211 } else { IF_TYPE_ETHERNET_CSMACD };
+            let mut row = MIB_IF_ROW2 { Type: kind, ..Default::default() };
+            row.InterfaceAndOperStatusFlags._bitfield = match index {
+                1 | 6 => NIIF_HARDWARE_INTERFACE,
+                9 => NIIF_FILTER_INTERFACE | NIIF_HARDWARE_INTERFACE,
+                _ => NIIF_FILTER_INTERFACE,
+            } as u8;
+            Some(row)
+        });
+        assert_eq!(devices.iter().map(|d| d.name.as_str()).collect::<Vec<_>>(), ["Link 1", "Link 6"]);
+        let next = network.read_connections(|index| {
+            assert!(matches!(index, 1 | 6));
+            Some(MIB_IF_ROW2::default())
+        });
+        assert_eq!(next.len(), 2);
+    }
+
+    #[test]
+    fn failed_first_read_is_retried_without_counting_past_traffic() {
+        let mut network = network(1);
+        assert!(network.read_connections(|_| None).is_empty());
+        let devices = network.read_connections(|_| {
+            Some(MIB_IF_ROW2 { InOctets: 8_000_000_000, OutOctets: 125_000, ..Default::default() })
+        });
+        assert_eq!(devices.len(), 1);
+        let speeds = devices[0].sensors.iter().filter(|s| s.kind == "Throughput").map(|s| s.value);
+        assert_eq!(speeds.collect::<Vec<_>>(), [0.0, 0.0]);
+    }
 
     #[test]
     fn counters_may_start_again() {

@@ -13,11 +13,9 @@ use crate::number::Culture;
 use crate::reading::{Device, Reading};
 use crate::settings::{RATE, Settings};
 use crate::text::{contains, fold, is_blank, same, starts_with};
-use crate::time::Utc;
+use crate::time::{SampleClock, Utc};
 
 const MAX_HISTORY: usize = 40;
-/// A longer gap means that the PC slept.
-const MAX_GAP_SECONDS: f64 = 15.0;
 
 /// The draw at one moment, in watts.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -28,6 +26,9 @@ pub struct Sample {
     pub overhead: f64,
     pub monitors: f64,
     pub is_estimated: bool,
+    /// A PSU can still tell us the total when package power is unavailable.
+    pub cpu_missing: bool,
+    pub measured_efficiency_percent: Option<i32>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -48,7 +49,7 @@ pub struct Snapshot {
 }
 
 pub struct PowerTracker {
-    last: Option<Utc>,
+    clock: SampleClock,
     kwh: f64,
     duration: Duration,
     now: Sample,
@@ -59,10 +60,10 @@ pub struct PowerTracker {
 impl Default for PowerTracker {
     fn default() -> Self {
         Self {
-            last: None,
+            clock: SampleClock::default(),
             kwh: 0.0,
             duration: Duration::ZERO,
-            now: Sample { is_estimated: true, ..Sample::default() },
+            now: Sample { is_estimated: true, cpu_missing: true, ..Sample::default() },
             peak: 0.0,
             history: VecDeque::new(),
         }
@@ -79,13 +80,15 @@ impl PowerTracker {
         now: Utc,
     ) -> Snapshot {
         self.now = sample(reading, settings, connected);
+        if self.now.wall <= 0.0 {
+            self.pause();
+            return self.snapshot(settings);
+        }
         self.peak = self.peak.max(self.now.wall);
-        if let Some(passed) = self.last.and_then(|last| now.since(last)).filter(|d| d.as_secs_f64() <= MAX_GAP_SECONDS)
-        {
+        if let Some(passed) = self.clock.tick(now, settings.refresh_interval_ms) {
             self.duration += passed;
             self.kwh += self.now.wall * passed.as_secs_f64() / 3_600_000.0;
         }
-        self.last = Some(now);
         self.history.push_back(self.now.wall as f32);
         if self.history.len() > MAX_HISTORY {
             self.history.pop_front();
@@ -93,11 +96,15 @@ impl PowerTracker {
         self.snapshot(settings)
     }
 
+    pub fn pause(&mut self) {
+        self.clock.restart(None);
+    }
+
     pub fn reset(&mut self, now: Utc) {
         self.kwh = 0.0;
         self.duration = Duration::ZERO;
         self.peak = self.now.wall;
-        self.last = Some(now);
+        self.clock.restart((self.now.wall > 0.0).then_some(now));
         self.history.clear();
         if self.now.wall > 0.0 {
             self.history.push_back(self.now.wall as f32);
@@ -117,7 +124,10 @@ impl PowerTracker {
             hourly_cost: self.now.wall / 1000.0 * rate,
             daily_cost: average / 1000.0 * 24.0 * rate,
             duration: self.duration,
-            psu_efficiency_percent: settings.psu_efficiency_percent.clamp(60, 100),
+            psu_efficiency_percent: self
+                .now
+                .measured_efficiency_percent
+                .unwrap_or(settings.psu_efficiency_percent.clamp(60, 100)),
             currency: symbol(&settings.currency_symbol).into(),
             rate_per_kwh: rate,
             history: self.history.iter().copied().collect(),
@@ -128,30 +138,71 @@ impl PowerTracker {
 pub fn sample(reading: Option<&Reading>, settings: &Settings, connected: &[String]) -> Sample {
     let overhead = f64::from(settings.base_system_overhead_watts.clamp(0, 300));
     let efficiency = f64::from(settings.psu_efficiency_percent.clamp(60, 100)) / 100.0;
-    let nothing = Sample { overhead, is_estimated: true, ..Sample::default() };
+    let nothing = Sample { overhead, is_estimated: true, cpu_missing: true, ..Sample::default() };
     let Some(reading) = reading.filter(|r| !r.devices.is_empty()) else { return nothing };
 
-    let first = |kind: &str| reading.devices.iter().find(|d| same(&d.kind, kind));
     let monitors = monitor_watts(settings, connected);
-    let cpu = first("Cpu").and_then(|d| watts(d, &["Package", "Total", "PPT"])).unwrap_or(0.0);
+    let mut cpus = reading.devices.iter().filter(|d| same(&d.kind, "Cpu")).peekable();
+    let mut cpu_missing = cpus.peek().is_none();
+    let mut cpu = 0.0;
+    for package in cpus {
+        if let Some(w) = cpu_watts(package) {
+            cpu += w;
+        } else {
+            cpu_missing = true;
+        }
+    }
     let gpu: f64 = reading
         .devices
         .iter()
         .filter(|d| starts_with(&d.kind, "Gpu"))
         // An integrated GPU is part of the CPU package; it would count twice.
         .filter(|d| cpu <= 0.0 || !is_integrated(d))
-        .filter_map(|d| watts(d, &["Package", "Total", "Board"]))
+        .filter_map(gpu_watts)
         .fold(0.0, |sum, w| sum + w); // An empty `sum()` is -0, which would be written as "-0 W".
 
-    if let Some(psu) = first("Psu").and_then(|d| watts(d, &["Input", "Total", "AC"])).filter(|w| *w > 0.0) {
-        let overhead = (psu - cpu - gpu).max(0.0);
-        return Sample { wall: psu + monitors, cpu, gpu, overhead, monitors, is_estimated: false };
+    let mut sample = Sample { cpu, gpu, monitors, cpu_missing, ..nothing };
+    let supplies = || reading.devices.iter().filter(|d| same(&d.kind, "Psu"));
+    // Only an explicit AC input is a wall reading. Neither a rail nor the
+    // biggest power sensor is necessarily the input of the supply.
+    if let Some(input) =
+        supplies().find_map(|d| named_watts(d, &["Input", "Input Power", "AC Input", "AC Power", "PSU In"]))
+    {
+        sample.wall = input + monitors;
+        sample.overhead = (input - cpu - gpu).max(0.0);
+        sample.is_estimated = false;
+        return sample;
     }
-    let inside = cpu + gpu + overhead;
-    if inside <= 0.0 {
-        return Sample { cpu, gpu, ..nothing };
+    for psu in supplies() {
+        let Some(output) = named_watts(psu, &["PSU Out", "Total watts", "Total Output", "Output Power", "DC Output"])
+        else {
+            continue;
+        };
+        let measured = psu
+            .sensors
+            .iter()
+            .find(|s| same(&s.kind, "Level") && contains(&s.name, "Efficiency") && (1.0..=100.0).contains(&s.value))
+            .map(|s| f64::from(s.value));
+        sample.measured_efficiency_percent = measured.map(|p| p.round() as i32);
+        sample.wall = output / measured.map_or(efficiency, |percent| percent / 100.0) + monitors;
+        sample.overhead = (output - cpu - gpu).max(0.0);
+        return sample;
     }
-    Sample { wall: inside / efficiency + monitors, cpu, gpu, overhead, monitors, is_estimated: true }
+    // Without package power or a PSU total we would bill only part of the PC.
+    if !cpu_missing {
+        sample.wall = (cpu + gpu + overhead) / efficiency + monitors;
+    }
+    sample
+}
+
+fn named_watts(device: &Device, names: &[&str]) -> Option<f64> {
+    names.iter().find_map(|name| {
+        device
+            .sensors
+            .iter()
+            .find(|s| same(&s.kind, "Power") && same(&s.name, name) && s.value > 0.0 && s.value < 5000.0)
+            .map(|s| f64::from(s.value))
+    })
 }
 
 /// Monitors without an entry in the settings are not counted.
@@ -165,14 +216,29 @@ fn monitor_watts(settings: &Settings, connected: &[String]) -> f64 {
         .fold(0.0, |sum, w| sum + w)
 }
 
-/// The power sensor with one of these names, or the one with the highest value.
-fn watts(device: &Device, names: &[&str]) -> Option<f64> {
-    let valid = || device.sensors.iter().filter(|s| same(&s.kind, "Power") && (0.0..5000.0).contains(&s.value));
-    valid()
-        .find(|s| names.iter().any(|name| contains(&s.name, name)))
-        .map(|s| s.value)
-        .or_else(|| valid().map(|s| s.value).reduce(f32::max))
-        .map(f64::from)
+/// Keep widget and cost estimates on the same sensor. A single core or
+/// connector can still report readings when the package sensor is absent.
+pub(crate) fn cpu_watts(device: &Device) -> Option<f64> {
+    named_watts(device, &["Package", "CPU Package", "Total", "CPU Total", "Total Power", "PPT", "CPU PPT"])
+}
+
+pub(crate) fn gpu_watts(device: &Device) -> Option<f64> {
+    named_watts(
+        device,
+        &[
+            "Board",
+            "Board Power",
+            "GPU Board Power",
+            "Total",
+            "GPU Total",
+            "Package",
+            "GPU Package",
+            "PPT",
+            "GPU PPT",
+            "Power",
+            "GPU Power",
+        ],
+    )
 }
 
 fn pattern(text: &str) -> Regex {
@@ -287,6 +353,58 @@ mod tests {
     fn a_measuring_power_supply_comes_first() {
         let sample = take(vec![cpu(120.0), nvidia(60.0), psu(265.0)], &settings(91, 40), &[]);
         assert_eq!((sample.wall, sample.overhead, sample.is_estimated), (265.0, 85.0, false));
+    }
+
+    #[test]
+    fn supply_output_is_converted_once_and_rails_are_never_wall_power() {
+        let mut msi = device("MSI", "Psu", "PSU Out", 450.0);
+        msi.sensors.push(sensor("PSU Efficiency", 90.0, "Level", "%", "efficiency"));
+        let settings = settings(80, 40);
+        let from_output = take(vec![msi.clone(), cpu(100.0), nvidia(300.0)], &settings, &[]);
+        assert_eq!(from_output.wall, 500.0);
+        assert_eq!(from_output.measured_efficiency_percent, Some(90));
+        assert!(from_output.is_estimated);
+        msi.sensors.push(sensor("Input Power", 501.0, "Power", "W", "input"));
+        let direct = take(vec![msi], &settings, &[]);
+        assert_eq!(direct.wall, 501.0);
+        assert!(!direct.is_estimated);
+        let mut corsair = device("Corsair", "Psu", "+12V", 250.0);
+        assert_eq!(take(vec![cpu(120.0), corsair.clone()], &settings, &[]).wall, 200.0);
+        corsair.sensors.push(sensor("Total Output", 320.0, "Power", "W", "total"));
+        assert_eq!(take(vec![corsair], &settings, &[]).wall, 400.0);
+    }
+
+    #[test]
+    fn every_cpu_package_counts_and_missing_power_does_not_bill_a_partial_reading() {
+        let settings = settings(100, 0);
+        let full = cpu_reading(65.0, vec![cpu(50.0), cpu(150.0), nvidia(50.0)]);
+        let missing = cpu_reading(65.0, vec![cpu(50.0), device("CPU2", "Cpu", "Core", 5.0), nvidia(50.0)]);
+        let mut tracker = PowerTracker::default();
+        let mut record = |reading, time| tracker.record(Some(reading), &settings, &[], at(time));
+        assert_eq!(record(&full, 0).now.cpu, 200.0);
+        let partial = record(&missing, 4);
+        assert!(partial.now.cpu_missing && partial.now.wall == 0.0);
+        assert_eq!(record(&full, 8).kwh, 0.0);
+        let next = record(&full, 12);
+        assert_eq!(next.duration, Duration::from_secs(4));
+        assert!(near(next.kwh, 250.0 * 4.0 / 3_600_000.0));
+    }
+
+    #[test]
+    fn slow_refresh_counts_energy_and_cost_but_never_sleep() {
+        let reading = cpu_reading(55.0, vec![cpu(250.0)]);
+        for ms in [15_000, 20_000, 30_000, 45_000, 60_000] {
+            let settings = Settings { refresh_interval_ms: ms, electricity_rate_per_kwh: 2.0, ..settings(100, 0) };
+            let mut tracker = PowerTracker::default();
+            let gap = Duration::from_millis(ms as u64 + 100);
+            tracker.record(Some(&reading), &settings, &[], at(0));
+            let after = tracker.record(Some(&reading), &settings, &[], at(0) + gap);
+            assert_eq!(after.duration, gap);
+            assert!(near(after.cost, 500.0 * gap.as_secs_f64() / 3_600_000.0));
+            tracker.pause();
+            let resumed = tracker.record(Some(&reading), &settings, &[], at(0) + gap + gap);
+            assert_eq!((resumed.kwh, resumed.duration), (after.kwh, gap));
+        }
     }
 
     #[test]

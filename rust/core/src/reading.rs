@@ -52,11 +52,18 @@ impl Device {
         self.temperatures().map(|s| s.value).reduce(f32::max)
     }
 
-    /// The core temperature of a graphics card. Hot spot and memory normally run 10-20 °C higher and
-    /// would raise false alarms, so they only count when there is no core sensor.
+    /// Display only a core reading. Memory and hot spot stay available separately.
+    pub fn gpu_core_temperature(&self) -> Option<f32> {
+        let valid = || self.temperatures().filter(|s| s.value.is_finite() && s.value > 0.0);
+        valid()
+            .find(|s| text::starts_with(&s.name, "Core") || text::same(&s.name, "GPU Core"))
+            .or_else(|| valid().find(|s| text::same(&s.name, "GPU") || text::same(&s.name, "Edge")))
+            .map(|s| s.value)
+    }
+
+    /// Keep a fallback for alerts on cards without a core sensor.
     pub fn gpu_temperature(&self) -> Option<f32> {
-        let core = self.temperatures().find(|s| text::starts_with(&s.name, "Core"));
-        core.map(|s| s.value).or_else(|| self.max_temperature())
+        self.gpu_core_temperature().or_else(|| self.max_temperature())
     }
 }
 
@@ -122,7 +129,7 @@ impl Reading {
 
     pub fn tooltip(&self, unit: Unit, texts: &Texts) -> String {
         let cpu = self.cpu_tooltip(unit, texts);
-        match self.graphics_card().and_then(Device::max_temperature) {
+        match self.graphics_card().and_then(Device::gpu_core_temperature) {
             Some(gpu) => format!("{cpu} | GPU: {}", unit.text(gpu.into(), &texts.culture)),
             None => cpu,
         }
@@ -201,7 +208,7 @@ mod tests {
         assert_eq!(gpu.gpu_temperature(), Some(60.0));
         let reading = cpu_reading(50.0, vec![gpu]);
         let tooltip = reading.tooltip(Unit::Celsius, &Texts::new("en-US"));
-        assert_eq!(tooltip, "AMD Ryzen 9 9950X3D: 50°C | GPU: 70°C");
+        assert_eq!(tooltip, "AMD Ryzen 9 9950X3D: 50°C | GPU: 60°C");
     }
 
     #[test]

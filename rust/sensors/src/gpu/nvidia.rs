@@ -95,6 +95,14 @@ fn fan_name(count: usize, number: impl std::fmt::Display) -> String {
     if count > 1 { format!("GPU Fan {number}") } else { "GPU Fan".into() }
 }
 
+/// Use the same GPU utilization counter as nvidia-smi. NVAPI supplies
+/// the other engines and backs up cards where NVML has no reading.
+fn loads(nvapi: Option<[Option<f32>; 4]>, nvml: Option<f32>) -> [Option<f32>; 4] {
+    let mut values = nvapi.unwrap_or_default();
+    values[0] = nvml.or(values[0]);
+    values
+}
+
 impl Nvidia {
     fn new(api: &Rc<NvApi>, nvml: Option<&Rc<Nvml>>, index: usize, gpu: Gpu) -> Self {
         let name = match api.full_name(gpu) {
@@ -183,9 +191,11 @@ impl Nvidia {
         }
         controls.iter().for_each(|&(_, key)| sensors.show(key));
 
+        let managed = nvml.and_then(|n| Some((n, n.device(api.bus_id(gpu), index)?)));
+        let initial = loads(api.loads(gpu), managed.and_then(|(n, device)| n.gpu_load(device)));
         let mut loads = Vec::new();
         let names = ["GPU Core", "GPU Memory Controller", "GPU Video Engine", "GPU Bus"];
-        for (i, load) in api.loads(gpu).into_iter().flatten().enumerate() {
+        for (i, load) in initial.into_iter().enumerate() {
             if load.is_some() {
                 loads.push((i, sensors.add(names[i], i, Kind::Load)));
             }
@@ -211,7 +221,7 @@ impl Nvidia {
 
         let mut management = None;
         let mut windows = None;
-        if let Some((nvml, device)) = nvml.and_then(|n| Some((n, n.device(api.bus_id(gpu), index)?))) {
+        if let Some((nvml, device)) = managed {
             management = Some(Management {
                 nvml: nvml.clone(),
                 device,
@@ -278,11 +288,12 @@ impl Nvidia {
             windows.engines.update(sensors, &info);
         }
 
-        // Without any sensors the driver had no data yet, and the last values stay.
-        if let Some(settings) = api.thermal_settings(gpu) {
-            for (&key, sensor) in self.temperatures.iter().zip(settings.sensors.iter().take(settings.count as usize)) {
-                sensors.set(key, sensor.current as f32);
-            }
+        // The fine-grained reading can override this tick's coarse value,
+        // but a driver failure must not leave the previous temperature on screen.
+        let settings = api.thermal_settings(gpu);
+        for (i, &key) in self.temperatures.iter().enumerate() {
+            let sensor = settings.as_ref().filter(|t| i < t.count as usize).and_then(|t| t.sensors.get(i));
+            sensors.set_or_clear(key, sensor.map(|s| s.current as f32));
         }
         if self.thermal_mask != 0
             && let Some(data) = api.thermal_sensors(gpu, self.thermal_mask)
@@ -294,12 +305,15 @@ impl Nvidia {
             // Zero means that the card does not have the sensor.
             sensors.set_or_clear(self.hot_spot, exact.hot_spot.filter(|&t| t != 0.0));
             sensors.set_or_clear(self.memory_junction, exact.memory_junction.filter(|&t| t != 0.0));
+        } else {
+            sensors.clear(self.hot_spot);
+            sensors.clear(self.memory_junction);
         }
 
-        if let Some(data) = api.clocks(gpu, self.clock_version).filter(|_| !self.clocks.is_empty()) {
-            for &(i, key) in self.clocks.iter().filter(|&&(i, _)| data.clocks[i].present & 1 != 0) {
-                sensors.set(key, data.clocks[i].frequency as f32 / 1000.0);
-            }
+        let clocks = api.clocks(gpu, self.clock_version);
+        for &(i, key) in &self.clocks {
+            let clock = clocks.as_ref().map(|data| &data.clocks[i]).filter(|c| c.present & 1 != 0);
+            sensors.set_or_clear(key, clock.map(|c| c.frequency as f32 / 1000.0));
         }
 
         let status = api.fan_status(gpu).filter(|s| s.count > 0);
@@ -329,17 +343,14 @@ impl Nvidia {
             }
         }
 
-        if let Some(values) = api.loads(gpu) {
-            for &(i, key) in &self.loads {
-                if let Some(load) = values[i] {
-                    sensors.set(key, load);
-                }
-            }
+        let loads = loads(api.loads(gpu), self.management.as_ref().and_then(|m| m.nvml.gpu_load(m.device)));
+        for &(i, key) in &self.loads {
+            sensors.set_or_clear(key, loads[i]);
         }
-        if let Some(topology) = api.power_topology(gpu) {
-            for &(i, key) in self.powers.iter().filter(|&&(i, _)| i < topology.count as usize) {
-                sensors.set(key, topology.entries[i].usage as f32 / 1000.0);
-            }
+        let topology = api.power_topology(gpu);
+        for &(i, key) in &self.powers {
+            let entry = topology.as_ref().filter(|t| i < t.count as usize).map(|t| &t.entries[i]);
+            sensors.set_or_clear(key, entry.map(|e| e.usage as f32 / 1000.0));
         }
         if let Some(key) = self.voltage
             && let Some(volts) = api.core_voltage(gpu)
@@ -362,9 +373,7 @@ impl Nvidia {
                 (*sent, nvml.bytes_per_second(*device, Direction::Sent)),
             ];
             for (key, value) in values {
-                if let Some(value) = value {
-                    sensors.set(key, value);
-                }
+                sensors.set_or_clear(key, value);
             }
         }
 
@@ -494,6 +503,15 @@ impl Connector {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nvml_overrides_only_the_core_and_zero_is_a_valid_reading() {
+        let engines = [Some(89.0), Some(42.0), None, Some(15.0)];
+        assert_eq!(loads(Some(engines), Some(0.0)), [Some(0.0), Some(42.0), None, Some(15.0)]);
+        assert_eq!(loads(Some(engines), None), engines);
+        assert_eq!(loads(None, Some(30.0)), [Some(30.0), None, None, None]);
+        assert_eq!(loads(None, None), [None; 4]);
+    }
 
     #[test]
     fn the_series_comes_from_the_name() {

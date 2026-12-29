@@ -12,7 +12,7 @@ use hotcpu_core::power::Snapshot;
 use hotcpu_core::settings::Settings;
 use hotcpu_core::texts::Texts;
 use hotcpu_core::theme::{self, Theme};
-use hotcpu_core::widgets::{DeviceMetrics, Slot};
+use hotcpu_core::widgets::{DeviceMetrics, GpuScale, Slot};
 use windows::Win32::Foundation::*;
 use windows::Win32::UI::WindowsAndMessaging::*;
 use windows::core::{Result, w};
@@ -26,6 +26,7 @@ use widget::Widget;
 pub struct Values {
     pub cpu: DeviceValues,
     pub gpu: DeviceValues,
+    pub gpu_scale: GpuScale,
     /// The CPU temperature is missing because PawnIO is not installed or only lets administrators in.
     pub needs_driver: bool,
     pub power: Snapshot,

@@ -2,7 +2,7 @@
 // If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 // Ported from LibreHardwareMonitor 0.9.6 (Interop/NvidiaML.cs).
 
-//! NVIDIA's management library: power and traffic on the PCIe bus.
+//! NVIDIA's management library: utilization, power and traffic on the PCIe bus.
 
 use std::ffi::{CString, c_char, c_void};
 
@@ -11,6 +11,13 @@ use crate::dll::Dll;
 const SUCCESS: i32 = 0;
 
 pub type Device = *mut c_void;
+
+#[repr(C)]
+#[derive(Default)]
+struct Utilization {
+    gpu: u32,
+    memory: u32,
+}
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -37,6 +44,7 @@ pub struct Nvml {
     by_index: ByIndex,
     by_bus: unsafe extern "C" fn(*const c_char, *mut Device) -> i32,
     power: unsafe extern "C" fn(Device, *mut u32) -> i32,
+    utilization: Option<unsafe extern "C" fn(Device, *mut Utilization) -> i32>,
     throughput: unsafe extern "C" fn(Device, i32, *mut u32) -> i32,
     pci_info: unsafe extern "C" fn(Device, *mut PciInfo) -> i32,
 }
@@ -58,6 +66,7 @@ impl Nvml {
                     .or_else(|| dll.function(c"nvmlDeviceGetHandleByIndex"))?,
                 by_bus: dll.function(c"nvmlDeviceGetHandleByPciBusId_v2")?,
                 power: dll.function(c"nvmlDeviceGetPowerUsage")?,
+                utilization: dll.function(c"nvmlDeviceGetUtilizationRates"),
                 throughput: dll.function(c"nvmlDeviceGetPcieThroughput")?,
                 pci_info: dll.function(c"nvmlDeviceGetPciInfo_v2")?,
             };
@@ -70,13 +79,21 @@ impl Nvml {
         // SAFETY: each call writes one handle; the text ends with a zero.
         unsafe {
             if let Some(bus) = bus {
-                let id = CString::new(format!(" 0000:{bus:02X}:00.0")).expect("no zero in it");
+                let id = CString::new(format!("0000:{bus:02X}:00.0")).expect("no zero in it");
                 if (self.by_bus)(id.as_ptr(), &mut device) == SUCCESS {
                     return Some(device);
                 }
             }
             ((self.by_index)(index as u32, &mut device) == SUCCESS).then_some(device)
         }
+    }
+
+    pub fn gpu_load(&self, device: Device) -> Option<f32> {
+        let query = self.utilization?;
+        let mut rates = Utilization::default();
+        // SAFETY: the handle comes from this library. The output is nvmlUtilization_t.
+        let status = unsafe { query(device, &mut rates) };
+        (status == SUCCESS && rates.gpu <= 100).then_some(rates.gpu as f32)
     }
 
     pub fn watts(&self, device: Device) -> Option<f32> {

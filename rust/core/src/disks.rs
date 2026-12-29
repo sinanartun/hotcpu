@@ -6,11 +6,9 @@ use std::collections::{HashMap, VecDeque};
 use crate::metrics::push;
 use crate::reading::Reading;
 use crate::text;
-use crate::time::Utc;
+use crate::time::{SampleClock, Utc};
 
 const HISTORY: usize = 40;
-/// After a longer gap (the widget was hidden, the PC slept) an average says nothing about now.
-const MAX_GAP_SECONDS: f64 = 30.0;
 
 /// One look at a disk.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -82,7 +80,7 @@ impl Disk {
 #[derive(Default)]
 pub struct DiskTracker {
     known: HashMap<String, Known>,
-    last: Option<Utc>,
+    clock: SampleClock,
 }
 
 #[derive(Default)]
@@ -95,17 +93,15 @@ struct Known {
 }
 
 impl DiskTracker {
-    pub fn record(&mut self, samples: Vec<Sample>, now: Utc) -> Vec<Disk> {
-        let seconds = self.last.and_then(|last| now.since(last)).map_or(0.0, |d| d.as_secs_f64());
-        let is_comparable = seconds > 0.0 && seconds <= MAX_GAP_SECONDS;
-        self.last = Some(now);
+    pub fn record(&mut self, samples: Vec<Sample>, now: Utc, interval_ms: i32) -> Vec<Disk> {
+        let seconds = self.clock.tick(now, interval_ms).map_or(0.0, |d| d.as_secs_f64());
         self.known.retain(|id, _| samples.iter().any(|s| s.id == *id));
 
         let mut record = |sample: Sample| {
             let is_known = self.known.contains_key(&sample.id);
             let known = self.known.entry(sample.id.clone()).or_default();
             let (mut read_speed, mut write_speed) = (0.0, 0.0);
-            if is_known && is_comparable {
+            if is_known && seconds > 0.0 {
                 read_speed = (sample.read_bytes - known.read).max(0) as f64 / seconds;
                 write_speed = (sample.written_bytes - known.written).max(0) as f64 / seconds;
                 push(&mut known.reads, read_speed, HISTORY);
@@ -181,8 +177,12 @@ mod windows {
     }
 
     impl DiskMonitor {
+        pub fn pause(&self) {
+            self.tracker.lock().unwrap_or_else(PoisonError::into_inner).clock.restart(None);
+        }
+
         /// Hands the disks to `done` on another thread. Skipped while the last look is not finished.
-        pub fn poll(&self, reading: Arc<Reading>, done: impl FnOnce(Vec<Disk>) + Send + 'static) {
+        pub fn poll(&self, reading: Arc<Reading>, interval_ms: i32, done: impl FnOnce(Vec<Disk>) + Send + 'static) {
             if self.is_busy.swap(true, Ordering::AcqRel) {
                 return;
             }
@@ -192,7 +192,11 @@ mod windows {
                 for sample in &mut samples {
                     sample.celsius = sample.celsius.or_else(|| find_temperature(&reading, &sample.name));
                 }
-                let disks = monitor.tracker.lock().unwrap_or_else(PoisonError::into_inner).record(samples, Utc::now());
+                let disks = monitor.tracker.lock().unwrap_or_else(PoisonError::into_inner).record(
+                    samples,
+                    Utc::now(),
+                    interval_ms,
+                );
                 done(disks);
                 monitor.is_busy.store(false, Ordering::Release);
             });
@@ -400,21 +404,36 @@ mod tests {
     #[test]
     fn the_speed_is_the_change_over_time() {
         let mut tracker = DiskTracker::default();
-        assert_eq!(tracker.record(vec![sample("a", 5_000_000, 0)], at(0))[0].read_speed, 0.0);
-        let disk = tracker.record(vec![sample("a", 9_000_000, 1_000_000)], at(2)).remove(0);
+        assert_eq!(tracker.record(vec![sample("a", 5_000_000, 0)], at(0), 1000)[0].read_speed, 0.0);
+        let disk = tracker.record(vec![sample("a", 9_000_000, 1_000_000)], at(2), 1000).remove(0);
         assert_eq!((disk.read_speed, disk.write_speed, disk.peak_speed), (2e6, 5e5, 2.5e6));
         assert_eq!(
             (disk.read_history.as_slice(), disk.used_percent(), disk.free_bytes()),
             (&[2e6f32][..], Some(60.0), 400)
         );
         // After a long pause or when the counter starts again there is no speed.
-        assert_eq!(tracker.record(vec![sample("a", 9_000_000_000, 0)], at(3600))[0].read_speed, 0.0);
-        assert_eq!(tracker.record(vec![sample("a", 5, 0)], at(3601))[0].read_speed, 0.0);
+        assert_eq!(tracker.record(vec![sample("a", 9_000_000_000, 0)], at(3600), 1000)[0].read_speed, 0.0);
+        assert_eq!(tracker.record(vec![sample("a", 5, 0)], at(3601), 1000)[0].read_speed, 0.0);
+    }
+
+    #[test]
+    fn long_intervals_preserve_disk_rates_and_resume_restarts_the_baseline() {
+        for ms in [30_000, 45_000, 60_000] {
+            let mut tracker = DiskTracker::default();
+            tracker.record(vec![sample("a", 0, 0)], at(0), ms);
+            let gap = Duration::from_millis(ms as u64 + 100);
+            let bytes = i64::from(ms + 100) * 10_000;
+            let disk = tracker.record(vec![sample("a", bytes, bytes / 2)], at(0) + gap, ms).remove(0);
+            assert_eq!((disk.read_speed, disk.write_speed), (10e6, 5e6));
+            tracker.clock.restart(None);
+            let wake = tracker.record(vec![sample("a", bytes * 2, bytes)], at(0) + gap + gap, ms).remove(0);
+            assert_eq!((wake.read_speed, wake.write_speed), (0.0, 0.0));
+        }
     }
 
     #[test]
     fn the_chosen_disk_comes_first_then_the_one_with_windows() {
-        let disks = DiskTracker::default().record(vec![sample("a", 0, 0), sample("system", 0, 0)], at(0));
+        let disks = DiskTracker::default().record(vec![sample("a", 0, 0), sample("system", 0, 0)], at(0), 1000);
         for (chosen, id) in [(Some("a"), "a"), (None, "system"), (Some("unplugged"), "system")] {
             assert_eq!(select(&disks, chosen).unwrap().sample.id, id);
         }

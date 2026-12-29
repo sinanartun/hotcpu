@@ -499,6 +499,7 @@ fn draw_style(
         bar_load: metrics.load,
         max_megahertz: known(settings.cpu_boost_clock, 5500.0),
         max_watts: known(settings.cpu_tdp, 125.0) * 1.4,
+        power_percent: None,
     });
     let look = Look { style, theme: look.theme(), texts: &look.texts, unit: settings.unit() };
     c.within(place, |c| {

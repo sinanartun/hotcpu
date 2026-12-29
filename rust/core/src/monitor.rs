@@ -128,18 +128,16 @@ impl Assembly {
         zones.iter().for_each(|s| history.add(&s.identifier, s.value, now));
         drop(history);
 
-        if !system.devices.is_empty() {
+        if system.is_new && !system.devices.is_empty() {
             self.system = system.devices;
-            if system.is_new {
-                self.system_at = Some(now);
-            }
+            self.system_at = Some(now);
         } else if self.system_at.is_none_or(|at| now.duration_since(at) > VALUES_VALID) {
             self.system.clear();
         }
 
         let mut devices: Vec<Device> = self.system.iter().filter(|d| !d.sensors.is_empty()).cloned().collect();
         sort(&mut devices);
-        let cpu = devices.iter().rfind(|d| d.kind == "Cpu");
+        let cpu = primary_cpu(&devices);
         let temperature = cpu.and_then(main_cpu_temperature).filter(|&t| t > 0.0);
         if let Some(cpu) = cpu {
             self.cpu_name = Some(cpu.name.clone());
@@ -201,6 +199,11 @@ fn sort(devices: &mut [Device]) {
         "Battery" => 7,
         _ => 3, // fan controllers
     });
+}
+
+/// Use the same package for the name, temperature, widget values and history.
+pub(crate) fn primary_cpu(devices: &[Device]) -> Option<&Device> {
+    devices.iter().rfind(|d| d.kind.eq_ignore_ascii_case("Cpu"))
 }
 
 /// The one temperature that stands for the processor.
@@ -382,6 +385,42 @@ mod tests {
         assert_eq!((reading.temperature, reading.cpu_name.as_str()), (61.0, "Test Cpu"));
         assert!(reading.cpu_status == CpuStatus::Available && !reopen);
         assert_eq!(assembly.history.lock().unwrap().of("Package"), [61.0]);
+    }
+
+    #[test]
+    fn a_widget_never_combines_two_cpu_packages() {
+        let mut second = device(
+            "Cpu",
+            &[
+                ("Total", 90.0, "Load"),
+                ("Package", 85.0, "Temperature"),
+                ("Package", 150.0, "Power"),
+                ("Cores (Average)", 4500.0, "Clock"),
+            ],
+        );
+        second.name = "Socket 2".into();
+        second.sensors[0].identifier = "/cpu/1/load/0".into();
+        let mut assembly = Assembly::default();
+        let system = new(vec![cpu(Some(50.0)), second]);
+        let (reading, _) = assembly.put_together(system, Answer::default(), vec![], &READY, Instant::now());
+        let result = crate::widgets::DeviceMetrics::cpu(&reading);
+        assert_eq!(result.model, "Socket 2");
+        assert_eq!(
+            (result.celsius, result.load, result.megahertz, result.watts),
+            (Some(85.0), Some(90.0), Some(4500.0), Some(150.0))
+        );
+        assert_eq!(result.load_identifier.as_deref(), Some("/cpu/1/load/0"));
+    }
+
+    #[test]
+    fn a_cached_worker_response_also_expires() {
+        let mut assembly = Assembly::default();
+        let now = Instant::now();
+        let ram = device("Memory", &[("Used", 16.0, "Data"), ("Available", 16.0, "Data")]);
+        assembly.put_together(new(vec![ram.clone()]), Answer::default(), vec![], &READY, now);
+        let old = Answer { devices: vec![ram], is_new: false };
+        let (reading, _) = assembly.put_together(old, Answer::default(), vec![], &READY, now + Duration::from_secs(11));
+        assert!(reading.devices.is_empty());
     }
 
     #[test]

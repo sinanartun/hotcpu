@@ -76,7 +76,7 @@ mod sheet {
         let device = |slot, metrics, history| {
             let bars = (None, None);
             let (bar_celsius, bar_load) = bars;
-            let (max_megahertz, max_watts) = (5500.0, 125.0 * 1.4);
+            let (max_megahertz, max_watts) = if slot == Slot::Gpu { (2700.0, 360.0) } else { (5500.0, 125.0 * 1.4) };
             Content::Device(Device {
                 slot,
                 metrics: Some(metrics),
@@ -85,20 +85,35 @@ mod sheet {
                 bar_load,
                 max_megahertz,
                 max_watts,
+                power_percent: None,
             })
         };
+        let (cpu_watts, gpu_watts) = (f64::from(cpu.watts.unwrap()), f64::from(gpu.watts.unwrap()));
+        let wall = (cpu_watts + gpu_watts + 41.0) / 0.9 + 32.0;
+        let duration = Duration::from_secs(3600 + 23 * 60 + 45);
+        let average_watts = 251.3;
+        let kwh = average_watts * duration.as_secs_f64() / 3_600_000.0;
+        let rate = 0.35;
         let snapshot = Snapshot {
-            now: Sample { wall: 287.4, cpu: 118.4, gpu: 96.2, overhead: 41.0, monitors: 32.0, is_estimated: true },
-            peak_watts: 412.6,
-            average_watts: 251.3,
-            kwh: 1.2345,
-            cost: 0.4321,
-            hourly_cost: 0.1006,
-            daily_cost: 2.1109,
-            duration: Duration::from_secs(3600 + 23 * 60 + 45),
+            now: Sample {
+                wall,
+                cpu: cpu_watts,
+                gpu: gpu_watts,
+                overhead: 41.0,
+                monitors: 32.0,
+                is_estimated: true,
+                ..Sample::default()
+            },
+            peak_watts: 582.6,
+            average_watts,
+            kwh,
+            cost: kwh * rate,
+            hourly_cost: wall * rate / 1000.0,
+            daily_cost: average_watts * 24.0 * rate / 1000.0,
+            duration,
             psu_efficiency_percent: 90,
             currency: "₺".into(),
-            rate_per_kwh: 0.35,
+            rate_per_kwh: rate,
             history: wave(40, 260.0, 90.0, 0.35),
         };
         let memory = Memory { used_gb: 45.3, available_gb: 18.4, total_gb: 63.7, percent: 71.1 };
@@ -129,7 +144,7 @@ mod sheet {
         let contents = [
             device(Slot::Cpu, &cpu, &histories[0]),
             device(Slot::Gpu, &gpu, &histories[1]),
-            Content::Cost { snapshot: &snapshot, bar_watts: 287.4 },
+            Content::Cost { snapshot: &snapshot, bar_watts: wall as f32 },
             Content::Memory { memory: &memory, history: &histories[2], bar_percent: 71.1 },
             Content::Network(&session),
             Content::Disk(Some(&disk)),

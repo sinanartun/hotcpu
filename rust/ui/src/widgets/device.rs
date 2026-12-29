@@ -139,11 +139,12 @@ impl Page<'_> {
     }
 
     fn clock_part(&self) -> f32 {
-        self.megahertz.map_or(0.0, |v| (v / self.device.max_megahertz).clamp(0.02, 1.0))
+        self.megahertz.map_or(0.0, |v| (v / self.device.max_megahertz).clamp(0.0, 1.0))
     }
 
     fn power_part(&self) -> f32 {
-        self.watts.map_or(0.0, |v| (v / self.device.max_watts).clamp(0.02, 1.0))
+        self.watts
+            .map_or(0.0, |v| self.device.power_percent.map_or(v / self.device.max_watts, |p| p / 100.0).clamp(0.0, 1.0))
     }
 
     /// "CPU  ·  AMD Ryzen 9", shortened to the width.

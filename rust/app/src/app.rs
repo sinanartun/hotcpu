@@ -117,6 +117,12 @@ impl Handler for Messages {
             WM_TIMER if w.0 == LOG_TIMER => app.write_log(),
             WM_TIMER if w.0 == CHECK_TIMER => app.check_setup(),
             WM_DISPLAYCHANGE => app.find_monitors(),
+            WM_POWERBROADCAST if matches!(w.0 as u32, PBT_APMSUSPEND | PBT_APMRESUMEAUTOMATIC) => {
+                app.power.borrow_mut().pause();
+                app.metrics.borrow_mut().pause();
+                app.disks.pause();
+                return Some(LRESULT(1));
+            }
             // Windows shuts down: nothing may be left half written.
             WM_ENDSESSION if w.0 != 0 => app.close(),
             _ => return None,
@@ -237,7 +243,7 @@ impl App {
         }
         let now = Utc::now();
         self.power.borrow_mut().record(Some(&reading), &self.settings.borrow(), &self.connected.borrow(), now);
-        self.metrics.borrow_mut().record(&reading, now);
+        self.metrics.borrow_mut().record(&reading, now, self.settings.borrow().refresh_interval_ms);
         self.benchmark.record(&reading);
         *self.reading.borrow_mut() = Some(Arc::clone(&reading));
         self.show_icons();
@@ -266,6 +272,7 @@ impl App {
         Values {
             cpu: DeviceValues::default(),
             gpu: DeviceValues::default(),
+            gpu_scale: Default::default(),
             needs_driver: false,
             power: self.power.borrow().snapshot(&self.settings.borrow()),
             power_devices: String::new(),
@@ -303,6 +310,12 @@ impl App {
         };
         let session = self.metrics.borrow().session();
         desk.update(|values| {
+            if let Some(current) = &gpu.metrics {
+                if values.gpu.metrics.as_ref().is_none_or(|last| last.model != current.model) {
+                    values.gpu_scale = Default::default();
+                }
+                values.gpu_scale.record(current, &reading);
+            }
             (values.cpu, values.gpu, values.needs_driver) = (cpu, gpu, needs_driver(&reading));
             (values.power, values.power_devices) = (power, power_devices);
             (values.memory, values.memory_history, values.session) = (memory, memory_history, session);
@@ -311,7 +324,8 @@ impl App {
         if desk.is_visible(Slot::Disk)
             && let Some(inbox) = self.inbox.get().cloned()
         {
-            self.disks.poll(reading, move |disks| {
+            let interval_ms = self.settings.borrow().refresh_interval_ms;
+            self.disks.poll(reading, interval_ms, move |disks| {
                 inbox.send(move |app| {
                     if let Some(desk) = app.desk.get() {
                         desk.update(|values| values.disks = disks);

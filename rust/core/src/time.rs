@@ -9,6 +9,29 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer};
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Utc(i64);
 
+/// Time between sensor readings. A change of refresh rate can take one more
+/// reading to take effect. Allow for the time spent reading the hardware too.
+#[derive(Default)]
+pub(crate) struct SampleClock {
+    last: Option<Utc>,
+    interval: Duration,
+}
+
+impl SampleClock {
+    pub fn tick(&mut self, now: Utc, interval_ms: i32) -> Option<Duration> {
+        let interval = Duration::from_millis(interval_ms.clamp(250, 60_000) as u64);
+        let expected = self.interval.max(interval);
+        self.interval = interval;
+        let elapsed = now.since(self.last.replace(now)?)?;
+        let limit = (expected + expected / 2).max(Duration::from_secs(15));
+        (elapsed <= limit).then_some(elapsed)
+    }
+
+    pub fn restart(&mut self, at: Option<Utc>) {
+        self.last = at;
+    }
+}
+
 const PER_SECOND: i64 = 10_000_000;
 const PER_DAY: i64 = 86_400 * PER_SECOND;
 /// Days from 0001-01-01 to 1970-01-01.

@@ -5,11 +5,9 @@ use std::collections::VecDeque;
 use crate::number::Culture;
 use crate::reading::{Device, Reading, Sensor};
 use crate::text;
-use crate::time::Utc;
+use crate::time::{SampleClock, Utc};
 
 const HISTORY: usize = 40;
-/// After a longer gap (the PC slept) the speed says nothing about the time in between.
-const MAX_GAP_SECONDS: f64 = 15.0;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Memory {
@@ -47,27 +45,27 @@ pub struct MetricsTracker {
     peak_download: f64,
     downloaded_bytes: f64,
     uploaded_bytes: f64,
-    last: Option<Utc>,
+    clock: SampleClock,
     download_history: VecDeque<f32>,
     upload_history: VecDeque<f32>,
 }
 
 impl MetricsTracker {
-    pub fn record(&mut self, reading: &Reading, now: Utc) {
-        let memory = Memory::of(reading);
-        if memory.total_gb > 0.0 || memory.percent > 0.0 {
-            push(&mut self.memory_history, memory.percent, HISTORY);
-            self.memory = memory;
+    pub fn record(&mut self, reading: &Reading, now: Utc, interval_ms: i32) {
+        self.memory = Memory::of(reading);
+        if self.memory.total_gb > 0.0 {
+            push(&mut self.memory_history, self.memory.percent, HISTORY);
+        } else {
+            self.memory_history.clear();
         }
 
         self.traffic = Traffic::of(reading);
         self.peak_download = self.peak_download.max(self.traffic.download);
-        let passed = self.last.and_then(|last| now.since(last)).map_or(0.0, |d| d.as_secs_f64());
-        if passed <= MAX_GAP_SECONDS {
+        if let Some(elapsed) = self.clock.tick(now, interval_ms) {
+            let passed = elapsed.as_secs_f64();
             self.downloaded_bytes += self.traffic.download * passed;
             self.uploaded_bytes += self.traffic.upload * passed;
         }
-        self.last = Some(now);
         push(&mut self.download_history, self.traffic.download, HISTORY);
         push(&mut self.upload_history, self.traffic.upload, HISTORY);
     }
@@ -92,9 +90,13 @@ impl MetricsTracker {
         self.downloaded_bytes = 0.0;
         self.uploaded_bytes = 0.0;
         self.peak_download = self.traffic.download;
-        self.last = Some(now);
+        self.clock.restart(Some(now));
         self.download_history.clear();
         self.upload_history.clear();
+    }
+
+    pub fn pause(&mut self) {
+        self.clock.restart(None);
     }
 }
 
@@ -111,7 +113,9 @@ impl Memory {
     pub fn of(reading: &Reading) -> Self {
         let is_virtual = |name: &str| text::contains(name, "Virtual");
         let all = || reading.devices.iter().filter(|d| text::same(&d.kind, "Memory"));
-        let Some(memory) = all().find(|d| !is_virtual(&d.name)).or_else(|| all().next()) else {
+        let Some(memory) =
+            all().find(|d| !is_virtual(&d.name) && d.sensors.iter().any(|s| text::same(&s.kind, "Data")))
+        else {
             return Self::default();
         };
         let of_kind =
@@ -121,9 +125,12 @@ impl Memory {
                 .find(|s| text::same(&s.name, name))
                 .or_else(|| of_kind(kind).find(|s| text::contains(&s.name, part) && !is_virtual(&s.name)))
         };
-        let value = |sensor: Option<&Sensor>| sensor.map_or(0.0, |s| s.value.into());
-        let used_gb: f64 = value(find("Data", "Memory Used", "Used"));
-        let available_gb: f64 = value(find("Data", "Memory Available", "Available"));
+        let (Some(used), Some(available)) =
+            (find("Data", "Memory Used", "Used"), find("Data", "Memory Available", "Available"))
+        else {
+            return Self::default();
+        };
+        let (used_gb, available_gb) = (f64::from(used.value), f64::from(available.value));
         let total_gb = used_gb + available_gb;
         let percent = match find("Load", "Memory", "") {
             Some(load) => load.value.into(),
@@ -323,6 +330,34 @@ mod tests {
     }
 
     #[test]
+    fn missing_physical_ram_does_not_leave_old_values_or_substitute_the_page_file() {
+        let mut tracker = MetricsTracker::default();
+        let data = [("Used", 16.0, "Data", "GB"), ("Available", 16.0, "Data", "GB")];
+        let reading = cpu_reading(50.0, vec![device("Total Memory", "Memory", &data)]);
+        let start = Utc::now();
+        tracker.record(&reading, start, 500);
+        assert_eq!(tracker.memory().0.percent, 50.0);
+        let missing = cpu_reading(50.0, vec![device("Virtual Memory", "Memory", &data)]);
+        tracker.record(&missing, start + Duration::from_secs(90), 500);
+        assert_eq!(tracker.memory(), (&Memory::default(), vec![]));
+        tracker.record(&reading, start + Duration::from_secs(91), 500);
+        assert_eq!(tracker.memory().1, [50.0]);
+    }
+
+    #[test]
+    fn traffic_at_one_minute_intervals_skips_the_resume_sample() {
+        let mut tracker = MetricsTracker::default();
+        let reading = cpu_reading(50.0, vec![adapter("Wi-Fi", 1e6, 250e3)]);
+        let start = Utc::now();
+        tracker.record(&reading, start, 60_000);
+        tracker.record(&reading, start + Duration::from_millis(60_100), 60_000);
+        tracker.pause();
+        tracker.record(&reading, start + Duration::from_secs(120), 60_000);
+        let session = tracker.session();
+        assert_eq!((session.downloaded_bytes, session.uploaded_bytes), (60_100_000.0, 15_025_000.0));
+    }
+
+    #[test]
     fn virtual_adapters_only_count_alone() {
         let ether = adapter("vEthernet (Default Switch)", 9e6, 1e6);
         let real = adapter("Realtek Gaming 2.5GbE Family Controller", 12.5e6, 2.5e6);
@@ -339,7 +374,7 @@ mod tests {
         let start = Utc::parse("2026-12-14T12:00:00Z").unwrap();
         let reading = cpu_reading(50.0, vec![adapter("Ethernet", 1e6, 250e3)]);
         for seconds in [0, 2, 62, 64] {
-            tracker.record(&reading, start + Duration::from_secs(seconds));
+            tracker.record(&reading, start + Duration::from_secs(seconds), 1000);
         }
         let session = tracker.session();
         assert_eq!((session.downloaded_bytes, session.uploaded_bytes), (4e6, 1e6));

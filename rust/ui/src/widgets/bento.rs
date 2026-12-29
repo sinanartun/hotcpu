@@ -49,7 +49,9 @@ pub fn memory(c: &Canvas, look: &Look, memory: &Memory, history: &[f32], bar_per
     title(c, theme, &format!("{} · RAM", texts.upper("Widget_Memory")));
 
     let mut y = PAD + 22.0;
-    c.text(&format!("{}%", memory.percent.round_ties_even()), HERO, theme.text, PAD - 2.0, y);
+    let available = memory.total_gb > 0.0;
+    let percent = if available { format!("{}%", memory.percent.round_ties_even()) } else { "--%".into() };
+    c.text(&percent, HERO, theme.text, PAD - 2.0, y);
     let amount = if memory.total_gb > 0.0 {
         format!("{} / {} GB", number(memory.used_gb, 1), number(memory.total_gb, 1))
     } else {
@@ -62,7 +64,7 @@ pub fn memory(c: &Canvas, look: &Look, memory: &Memory, history: &[f32], bar_per
     y += 42.0;
     let track = Rect::new(PAD, y, width, 7.0);
     let paint = Paint::Linear(track, 0.0, theme.accent, theme.load);
-    bar(c, track, 3.0, bar_percent / 100.0, faint(theme, 40, 26), paint);
+    bar(c, track, 3.0, if available { bar_percent / 100.0 } else { 0.0 }, faint(theme, 40, 26), paint);
 
     y += 16.0;
     let tile = (width - 8.0) / 2.0;
@@ -71,7 +73,8 @@ pub fn memory(c: &Canvas, look: &Look, memory: &Memory, history: &[f32], bar_per
         let rect = Rect::new(PAD + i as f32 * (tile + 8.0), y, tile, 44.0);
         tile_card(c, theme, rect, 5.0);
         c.text(texts.get(label), SMALL, theme.dim_text, rect.x + 8.0, rect.y + 5.0);
-        c.text(&format!("{} GB", number(gb, 1)), TILE_VALUE, theme.text, rect.x + 8.0, rect.y + 19.0);
+        let value = if available { format!("{} GB", number(gb, 1)) } else { "--".into() };
+        c.text(&value, TILE_VALUE, theme.text, rect.x + 8.0, rect.y + 19.0);
     }
 
     let chart = chart_card(c, theme, area, y + 54.0, 5.0, (texts.get("Widget_MemoryTrend"), ""), SMALL);
@@ -164,6 +167,7 @@ pub fn cost(c: &Canvas, look: &Look, snapshot: &Snapshot, bar_watts: f32, area: 
     let width = area.w - 2.0 * PAD;
     let right = area.w - PAD;
     let now = &snapshot.now;
+    let available = now.wall > 0.0;
     let watts = |w: f64| format!("{} W", w.round_ties_even());
     let money = |amount: f64| format_cost(amount, &snapshot.currency);
     parts::glow(c, theme, area);
@@ -171,7 +175,9 @@ pub fn cost(c: &Canvas, look: &Look, snapshot: &Snapshot, bar_watts: f32, area: 
     parts::bolt(c, PAD, PAD + 1.0, 13.0, theme.accent);
     c.text(&c.cut(&texts.upper("Widget_SessionCost"), TITLE, width - 84.0), TITLE, theme.text, PAD + 16.0, PAD);
     text_left_of(c, &format_duration(snapshot.duration), NOTE, theme.dim_text, right - 22.0, PAD + 2.0);
-    let source = if now.is_estimated {
+    let source = if !available {
+        "CPU · -- W".into()
+    } else if now.is_estimated {
         texts.format("Widget_EstWallDraw", &[&snapshot.psu_efficiency_percent.to_string()])
     } else {
         texts.get("Widget_DirectPsu").into()
@@ -179,15 +185,20 @@ pub fn cost(c: &Canvas, look: &Look, snapshot: &Snapshot, bar_watts: f32, area: 
     c.text(&source, NOTE, theme.dim_text, PAD, PAD + 18.0);
 
     let mut y = PAD + 36.0;
-    let hourly = texts.format("Widget_PerHour", &[&money(snapshot.hourly_cost)]);
+    let hourly = if available { texts.format("Widget_PerHour", &[&money(snapshot.hourly_cost)]) } else { "--".into() };
     let pill = c.measure(&hourly, PILL).0 + 14.0;
     let pill = Rect::new(right - pill, y + 3.0, pill, 22.0);
     parts::badge(c, theme, pill, theme.background_gradient().0, theme.accent, &hourly, PILL);
-    let daily = format!("≈ {}", texts.format("Widget_PerDay", &[&money(snapshot.daily_cost)]));
+    let has_total = available || !snapshot.duration.is_zero();
+    let daily = if has_total {
+        format!("≈ {}", texts.format("Widget_PerDay", &[&money(snapshot.daily_cost)]))
+    } else {
+        "--".into()
+    };
     text_left_of(c, &daily, NOTE, theme.dim_text, right - 2.0, pill.bottom() + 2.0);
 
     // The amount gives way to the two on the right when it is long.
-    let total = money(snapshot.cost);
+    let total = if has_total { money(snapshot.cost) } else { "--".into() };
     let room = pill.x.min(right - 2.0 - c.measure(&daily, NOTE).0) - (PAD - 2.0);
     let font = c.fit(&total, HERO, room);
     let drop = (c.measure(&total, HERO).1 - c.measure(&total, font).1) / 2.0;
@@ -195,7 +206,8 @@ pub fn cost(c: &Canvas, look: &Look, snapshot: &Snapshot, bar_watts: f32, area: 
 
     y += 42.0;
     c.text(texts.get("Widget_WallPower"), LABEL, theme.dim_text, PAD, y);
-    let energy = format!("{}  ·  {} kWh", watts(now.wall), texts.culture.fixed(snapshot.kwh, 3));
+    let wall = if available { watts(now.wall) } else { "-- W".into() };
+    let energy = format!("{wall}  ·  {} kWh", texts.culture.fixed(snapshot.kwh, 3));
     text_left_of(c, &energy, VALUE, theme.text, right, y - 1.0);
 
     y += 18.0;
@@ -214,7 +226,7 @@ pub fn cost(c: &Canvas, look: &Look, snapshot: &Snapshot, bar_watts: f32, area: 
         let rect = Rect::new(PAD + i as f32 * (tile + 6.0), y, tile, 44.0);
         tile_card(c, theme, rect, 9.0);
         c.text(&c.cut(label, NOTE, rect.w - 9.0), NOTE, theme.dim_text, rect.x + 8.0, rect.y + 5.0);
-        let value = watts(value);
+        let value = if i == 0 && now.cpu_missing { "-- W".into() } else { watts(value) };
         let is_long = c.measure(&value, TILE_VALUE).0 > rect.w - 10.0;
         let font = if is_long { Font::semibold(9.0) } else { TILE_VALUE };
         c.text(&value, font, theme.text, rect.x + 8.0, rect.y + 19.0);

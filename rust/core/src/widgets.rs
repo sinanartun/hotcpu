@@ -142,7 +142,7 @@ pub struct DeviceMetrics {
 
 impl DeviceMetrics {
     pub fn cpu(reading: &Reading) -> Self {
-        let device = reading.devices.iter().find(|d| d.kind.eq_ignore_ascii_case("Cpu"));
+        let device = crate::monitor::primary_cpu(&reading.devices);
         let sensors = Sensors(device.map_or(&[], |d| &d.sensors));
         let name = Some(reading.cpu_name.as_str()).filter(|n| !n.trim().is_empty());
         let load = sensors
@@ -151,13 +151,12 @@ impl DeviceMetrics {
             .or_else(|| sensors.first("Load", |_| true));
         let clock = |s: &Sensor| contains(&s.name, "Average") && !contains(&s.name, "Effective") && s.value > 0.0;
         let clock = sensors.first("Clock", clock).or_else(|| sensors.highest("Clock"));
-        let watts = sensors.first("Power", |s| contains(&s.name, "Package") && s.value > 0.0);
         Self {
             model: name.or(device.map(|d| d.name.as_str())).unwrap_or("CPU").into(),
             celsius: reading.has_cpu_temperature().then_some(reading.temperature),
             load: load.map(|s| s.value),
             megahertz: clock.map(|s| s.value),
-            watts: watts.or_else(|| sensors.highest("Power")).map(|s| s.value),
+            watts: device.and_then(crate::power::cpu_watts).map(|w| w as f32),
             load_identifier: load.map(|s| s.identifier.clone()),
         }
     }
@@ -165,16 +164,45 @@ impl DeviceMetrics {
     pub fn gpu(reading: &Reading) -> Self {
         let device = reading.graphics_card();
         let sensors = Sensors(device.map_or(&[], |d| &d.sensors));
-        let load = sensors.first("Load", |s| contains(&s.name, "Core")).or_else(|| sensors.first("Load", |_| true));
-        let clock = sensors.first("Clock", |s| contains(&s.name, "Core") && s.value > 0.0);
+        let core = |s: &Sensor| ["Core", "GPU Core", "GPU"].iter().any(|name| s.name.eq_ignore_ascii_case(name));
+        let load = sensors.first("Load", |s| core(s) && (0.0..=100.0).contains(&s.value));
+        let clock = sensors.first("Clock", |s| core(s) && s.value.is_finite() && s.value > 0.0);
         Self {
             model: device.map_or("GPU", |d| &d.name).into(),
-            celsius: device.and_then(|d| d.max_temperature()),
+            celsius: device.and_then(|d| d.gpu_core_temperature()),
             load: load.map(|s| s.value),
-            megahertz: clock.or_else(|| sensors.highest("Clock")).map(|s| s.value),
-            watts: sensors.first("Power", |s| s.value > 0.0).map(|s| s.value),
+            megahertz: clock.map(|s| s.value),
+            watts: device.and_then(crate::power::gpu_watts).map(|w| w as f32),
             load_identifier: load.map(|s| s.identifier.clone()),
         }
+    }
+}
+
+/// Scale GPU dials against the selected card's own peaks. Prefer the
+/// board power percentage when the driver reports it directly.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct GpuScale {
+    pub peak_mhz: f32,
+    pub peak_watts: f32,
+    pub board_percent: Option<f32>,
+}
+
+impl GpuScale {
+    pub fn record(&mut self, metrics: &DeviceMetrics, reading: &Reading) {
+        self.peak_mhz = self.peak_mhz.max(metrics.megahertz.unwrap_or_default());
+        self.peak_watts = self.peak_watts.max(metrics.watts.unwrap_or_default());
+        self.board_percent = reading.graphics_card().and_then(|gpu| {
+            gpu.sensors
+                .iter()
+                .find(|s| {
+                    s.kind == "Load"
+                        && (s.name.eq_ignore_ascii_case("Board Power")
+                            || s.name.eq_ignore_ascii_case("GPU Board Power"))
+                        && s.value.is_finite()
+                        && s.value >= 0.0
+                })
+                .map(|s| s.value)
+        });
     }
 }
 
@@ -195,6 +223,55 @@ impl<'a> Sensors<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::reading::{Device, cpu_reading, sensor};
+
+    #[test]
+    fn individual_cores_and_power_connectors_are_not_device_totals() {
+        let device = |kind: &str, name: &str| Device {
+            name: kind.into(),
+            kind: kind.into(),
+            sensors: vec![sensor(name, 10.0, "Power", "W", "partial")],
+        };
+        let reading = cpu_reading(50.0, vec![device("Cpu", "Core #1"), device("GpuNvidia", "12VHPWR Connector")]);
+        assert_eq!(DeviceMetrics::cpu(&reading).watts, None);
+        assert_eq!(DeviceMetrics::gpu(&reading).watts, None);
+    }
+
+    #[test]
+    fn gpu_never_reports_memory_in_place_of_the_core() {
+        let mut gpu = Device {
+            name: "RTX".into(),
+            kind: "GpuNvidia".into(),
+            sensors: vec![
+                sensor("Memory Junction", 73.0, "Temperature", "°C", "mem-temp"),
+                sensor("Memory", 80.0, "Load", "%", "mem-load"),
+                sensor("Memory", 14801.0, "Clock", "MHz", "mem-clock"),
+                sensor("Board Power", 52.0, "Load", "%", "board"),
+            ],
+        };
+        let missing = DeviceMetrics::gpu(&cpu_reading(50.0, vec![gpu.clone()]));
+        assert_eq!(
+            (missing.celsius, missing.megahertz, missing.load, missing.load_identifier),
+            (None, None, None, None)
+        );
+        gpu.sensors.extend([
+            sensor("Core", 41.0, "Temperature", "°C", "core-temp"),
+            sensor("Core", 0.0, "Load", "%", "core-load"),
+            sensor("Core", 2500.0, "Clock", "MHz", "core-clock"),
+            sensor("Package", 185.0, "Power", "W", "package"),
+        ]);
+        let reading = cpu_reading(50.0, vec![gpu]);
+        let mut metrics = DeviceMetrics::gpu(&reading);
+        assert_eq!((metrics.celsius, metrics.megahertz, metrics.load), (Some(41.0), Some(2500.0), Some(0.0)));
+        assert_eq!(metrics.load_identifier.as_deref(), Some("core-load"));
+        let mut scale = GpuScale::default();
+        scale.record(&metrics, &reading);
+        assert_eq!(scale.board_percent, Some(52.0));
+        metrics.megahertz = Some(800.0);
+        metrics.watts = Some(30.0);
+        scale.record(&metrics, &reading);
+        assert_eq!((scale.peak_mhz, scale.peak_watts), (2500.0, 185.0));
+    }
 
     #[test]
     fn unknown_styles_become_the_default() {

@@ -94,8 +94,8 @@ struct Cpu {
 }
 
 struct LoadKeys {
-    /// By thread number.
-    threads: Vec<Option<Key>>,
+    /// Ordered by (processor group, number within the group).
+    threads: Vec<Key>,
     total_and_max: Option<(Key, Key)>,
 }
 
@@ -146,7 +146,7 @@ impl Cpu {
         let mut sensors = SensorList::new(&info.name, format!("/{make}/{index}"));
         let clock = TimeStampCounter::new(&cores[0][0]);
         let package = Package { cores, index, clock };
-        let loads = Loads::new().map(|loads| (loads, LoadKeys::add(&package, &mut sensors)));
+        let loads = Loads::new(&package).map(|loads| (loads, LoadKeys::add(&package, &mut sensors)));
         Some(Self { package, sensors, loads, registers: None })
     }
 
@@ -179,16 +179,15 @@ fn open_registers(package: &Package, sensors: &mut SensorList) -> Result<Option<
 
 impl LoadKeys {
     fn add(package: &Package, sensors: &mut SensorList) -> Self {
-        let count = package.cores.iter().map(Vec::len).sum();
-        let mut threads = vec![None; count];
+        let mut threads = Vec::new();
         for (i, core) in package.cores.iter().enumerate() {
             for (j, thread) in core.iter().enumerate() {
-                let Some(place) = threads.get_mut(thread.number) else { continue };
+                let number = usize::from(thread.group) * 64 + thread.number;
                 let suffix = if core.len() > 1 { format!(" Thread #{}", j + 1) } else { String::new() };
                 let name = package.core_name(i) + &suffix;
-                let key = sensors.add(&name, thread.number + 2, Kind::Load);
+                let key = sensors.add(&name, number + 2, Kind::Load);
                 sensors.show(key);
-                *place = Some(key);
+                threads.push((number, key));
             }
         }
         let total_and_max = (package.cores.len() > 1).then(|| {
@@ -198,17 +197,16 @@ impl LoadKeys {
             sensors.show(max);
             (total, max)
         });
-        Self { threads, total_and_max }
+        threads.sort_unstable_by_key(|&(number, _)| number);
+        Self { threads: threads.into_iter().map(|(_, key)| key).collect(), total_and_max }
     }
 
     fn set(&self, loads: &Loads, sensors: &mut SensorList) {
-        let (total, threads) = loads.percent(self.threads.len());
+        let (total, threads) = loads.percent();
         let mut max = 0f32;
         for (key, load) in self.threads.iter().zip(threads) {
-            if let Some(key) = key {
-                sensors.set(*key, load);
-                max = max.max(load);
-            }
+            sensors.set(*key, load);
+            max = max.max(load);
         }
         if let Some((total_key, max_key)) = self.total_and_max {
             sensors.set(total_key, total);

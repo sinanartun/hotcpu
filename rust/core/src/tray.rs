@@ -226,7 +226,7 @@ pub fn main_hover_text(reading: &Reading, settings: &Settings, texts: &Texts) ->
     let unit = settings.unit();
     let mut all = reading.cpu_tooltip(unit, texts);
     for gpu in reading.devices.iter().filter(|d| d.kind.contains("Gpu")) {
-        let Some(celsius) = gpu.max_temperature() else { continue };
+        let Some(celsius) = gpu.gpu_core_temperature() else { continue };
         let value = format!(": {}", unit.text(celsius.into(), &texts.culture));
         let room = MAX_LENGTH.saturating_sub(length(&all) + 1);
         if room < length(&value) + 8 {
@@ -405,7 +405,7 @@ mod tests {
         assert!(text.ends_with("…: 83°C") && length(&text) <= MAX_LENGTH, "{text}");
 
         let mut reading = reading(61.0, CpuStatus::Available);
-        reading.devices = vec![device(&name, "GpuNvidia", vec![sensor]); 3];
+        reading.devices = vec![device(&name, "GpuNvidia", vec![degrees("Core", 83.0, "/gpu")]); 3];
         let text = main_hover_text(&reading, &settings, &texts);
         assert!(text.ends_with("…: 83°C") && length(&text) == MAX_LENGTH && text.lines().count() == 2, "{text}");
     }

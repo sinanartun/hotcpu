@@ -3,7 +3,7 @@
 
 use hotcpu_core::disks::Disk;
 use hotcpu_core::metrics::{Session, format_bytes_per_second, format_data, format_disk_size, format_speed};
-use hotcpu_core::power::with_currency;
+use hotcpu_core::power::{format_duration, with_currency};
 use hotcpu_core::texts::Texts;
 use hotcpu_core::theme::{Color, Theme};
 use hotcpu_core::widgets::Style;
@@ -27,6 +27,7 @@ pub struct Values {
     second_color: Color,
     percent: f32,
     second_percent: f32,
+    third_percent: f32,
     first: Stat,
     second: Stat,
     third: Stat,
@@ -83,6 +84,12 @@ fn part(value: f64, whole: f64) -> f32 {
     (100.0 * value / whole).clamp(0.0, 100.0) as f32
 }
 
+/// The same scale as the watt dial, integrated over the session. A session
+/// at a constant 300 W uses half the energy of one at 600 W for the same time.
+fn energy_percent(kwh: f64, seconds: f64) -> f32 {
+    if seconds > 0.0 { part(kwh, f64::from(MAX_WATTS) * seconds / 3_600_000.0) } else { 0.0 }
+}
+
 impl Values {
     pub fn of(content: &Content, look: &Look) -> Self {
         let Look { style, theme, texts, .. } = look;
@@ -91,24 +98,40 @@ impl Values {
             Content::Cost { snapshot, bar_watts } => {
                 let now = &snapshot.now;
                 let money = |amount: f64, decimals| with_currency(&number(amount, decimals), &snapshot.currency);
-                let wall = format!("{} W", now.wall.round_ties_even());
-                let seconds = snapshot.duration.as_secs();
-                let duration = format!("{:02}:{:02}:{:02}", seconds / 3600 % 24, seconds / 60 % 60, seconds % 60);
+                let available = now.wall > 0.0;
+                let wall = if available {
+                    let prefix = if now.is_estimated { "≈ " } else { "" };
+                    format!("{prefix}{} W", now.wall.round_ties_even())
+                } else {
+                    "-- W".into()
+                };
+                let duration = format_duration(snapshot.duration);
+                let cost = if available || !snapshot.duration.is_zero() {
+                    money(snapshot.cost, if snapshot.cost < 0.1 { 3 } else { 2 })
+                } else {
+                    "--".into()
+                };
+                let watts = if available { (100.0 * bar_watts / MAX_WATTS).clamp(0.0, 100.0) } else { 0.0 };
                 Self {
                     title: texts.upper("Widget_CostShort"),
                     command: "cost",
                     subtitle: format!("{wall} · {duration}"),
-                    hero: money(snapshot.cost, if snapshot.cost < 0.1 { 3 } else { 2 }),
+                    hero: cost,
                     badge: wall.clone(),
                     color: theme.power,
                     second_color: theme.accent,
-                    percent: (100.0 * bar_watts / MAX_WATTS).clamp(0.0, 100.0),
-                    second_percent: part(now.gpu, now.wall.max(1.0)),
+                    percent: watts,
+                    second_percent: energy_percent(snapshot.kwh, snapshot.duration.as_secs_f64()),
+                    third_percent: watts,
                     first: stat(texts.upper("Widget_Wall"), wall),
                     second: stat(texts.upper("Widget_Energy"), format!("{} kWh", number(snapshot.kwh, 3))),
                     third: stat(
                         texts.upper("Widget_Rate"),
-                        texts.format("Widget_PerHour", &[&money(snapshot.hourly_cost, 2)]),
+                        if available {
+                            texts.format("Widget_PerHour", &[&money(snapshot.hourly_cost, 2)])
+                        } else {
+                            "--".into()
+                        },
                     ),
                     first_percent: None,
                     history: snapshot.history.clone(),
@@ -116,25 +139,31 @@ impl Values {
                 }
             }
             Content::Memory { memory, history, bar_percent } => {
-                let percent = *bar_percent;
-                let [used, free, total] =
-                    [memory.used_gb, memory.available_gb, memory.total_gb].map(|gb| format!("{} GB", number(gb, 1)));
+                let available = memory.total_gb > 0.0;
+                let percent = if available { *bar_percent } else { 0.0 };
+                let [used, free, total] = [memory.used_gb, memory.available_gb, memory.total_gb]
+                    .map(|gb| if available { format!("{} GB", number(gb, 1)) } else { "--".into() });
                 Self {
                     title: "RAM".into(),
                     command: "ram",
-                    subtitle: format!("{used} / {total}"),
-                    hero: format!("{}%", percent.round_ties_even()),
-                    badge: format!("{}/{} GB", number(memory.used_gb, 1), number(memory.total_gb, 0)),
-                    color: if percent >= 85.0 {
+                    subtitle: if available { format!("{used} / {total}") } else { texts.get("Widget_Reading").into() },
+                    hero: if available { format!("{}%", memory.percent.round_ties_even()) } else { "--%".into() },
+                    badge: if available {
+                        format!("{}/{} GB", number(memory.used_gb, 1), number(memory.total_gb, 1))
+                    } else {
+                        "--".into()
+                    },
+                    color: if memory.percent >= 85.0 {
                         theme.temperature
-                    } else if percent >= 70.0 {
+                    } else if memory.percent >= 70.0 {
                         theme.warning
                     } else {
                         theme.accent
                     },
                     second_color: theme.clock,
                     percent,
-                    second_percent: (100.0 - percent).clamp(0.0, 100.0),
+                    second_percent: if available { (100.0 - percent).clamp(0.0, 100.0) } else { 0.0 },
+                    third_percent: if available { 100.0 } else { 0.0 },
                     first: stat(texts.upper("Widget_InUse"), used),
                     second: stat(texts.upper("Widget_Free"), free),
                     third: stat(texts.upper("Widget_Total"), total),
@@ -159,6 +188,7 @@ impl Values {
                     second_color: theme.accent,
                     percent: part(now.download, full),
                     second_percent: part(now.upload, full),
+                    third_percent: 0.0, // A session total has no capacity limit.
                     first: stat(texts.upper("Widget_Down"), down),
                     second: stat(texts.upper("Widget_Up"), up),
                     third: stat(texts.upper("Widget_Session"), totals),
@@ -186,6 +216,7 @@ impl Values {
                     second_color: theme.accent,
                     percent: used_percent,
                     second_percent: if peak > 0.0 { part(speed.unwrap_or(0.0), peak) } else { 0.0 },
+                    third_percent: disk.and_then(Disk::used_percent).map_or(0.0, |used| (100.0 - used) as f32),
                     first: stat(texts.get("Widget_TempShort"), temperature),
                     second: stat(texts.upper("Widget_Speed"), both),
                     // These two do not show the free space elsewhere.
@@ -356,13 +387,8 @@ impl Page<'_> {
         let cells = [
             (v.percent, v.color, &v.hero, &v.title),
             (v.second_percent, v.second_color, &v.second.value, &v.second.label),
-            (
-                v.first_percent.unwrap_or((v.percent * 0.85).clamp(8.0, 100.0)),
-                self.accent,
-                &v.first.value,
-                &v.first.label,
-            ),
-            ((100.0 - v.percent).clamp(8.0, 100.0), self.second, &v.third.value, &v.third.label),
+            (v.first_percent.unwrap_or(v.percent), self.accent, &v.first.value, &v.first.label),
+            (v.third_percent, self.second, &v.third.value, &v.third.label),
         ];
         for (i, (percent, color, value, label)) in cells.into_iter().enumerate() {
             let rect = Rect::new(pad + (i % 2) as f32 * (w + gap), top + (i / 2) as f32 * (h + gap), w, h);
@@ -540,7 +566,12 @@ impl Page<'_> {
         self.text(&command, Font::mono_bold(9.0), self.accent, (pad, 10.0, width - 22.0, 18.0), Left);
         self.hero(Font::mono_bold(15.0), theme.text, (pad, 34.0, width, 26.0), Left);
         let lit = self.lit(PIECES);
-        let meter = format!("[{}{}] {}%", "#".repeat(lit), "-".repeat(PIECES - lit), number(v.percent.into(), 0));
+        let label = if v.command == "ram" || v.command == "disk" {
+            v.hero.clone()
+        } else {
+            format!("{}%", number(v.percent.into(), 0))
+        };
+        let meter = format!("[{}{}] {label}", "#".repeat(lit), "-".repeat(PIECES - lit));
         let font = Font::mono(8.4);
         self.text(&meter, font, self.accent, (pad, 64.0, width, 18.0), Left);
 
@@ -647,5 +678,51 @@ pub fn chart(c: &Canvas, theme: &Theme, rect: Rect, first: &[f32], second: &[f32
     }
     if second.len() > 1 {
         c.line(&parts::points(place, second, 0.0, high), Pen::new(colors.1, 1.5));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use hotcpu_core::{metrics::Memory, power::PowerTracker, settings::Settings, temperature::Unit};
+    use std::time::Duration;
+
+    #[test]
+    fn ram_numbers_do_not_lag_the_reading_and_the_total_ring_is_full() {
+        let texts = Texts::new("tr-TR");
+        let look =
+            Look { style: Style::RingMatrix, theme: Theme::find("Dark", false), texts: &texts, unit: Unit::Celsius };
+        let ram = Memory { used_gb: 12.0, available_gb: 4.0, total_gb: 16.0, percent: 75.0 };
+        let values = |memory, bar_percent| Values::of(&Content::Memory { memory, history: &[], bar_percent }, &look);
+        let moving = values(&ram, 40.0);
+        assert_eq!(moving.hero, "75%");
+        let settled = values(&ram, 75.0);
+        assert_eq!(
+            (settled.first_percent.unwrap_or(settled.percent), settled.second_percent, settled.third_percent),
+            (75.0, 25.0, 100.0)
+        );
+        let missing = values(&Memory::default(), 75.0);
+        assert_eq!((missing.hero.as_str(), missing.first.value.as_str(), missing.third_percent), ("--%", "--", 0.0));
+    }
+
+    #[test]
+    fn energy_dial_uses_kwh_and_duration_and_hours_do_not_wrap() {
+        let texts = Texts::new("en-US");
+        let look =
+            Look { style: Style::Cockpit, theme: Theme::find("Dark", false), texts: &texts, unit: Unit::Celsius };
+        let mut snapshot = PowerTracker::default().snapshot(&Settings::default());
+        let values =
+            |snapshot: &hotcpu_core::power::Snapshot| Values::of(&Content::Cost { snapshot, bar_watts: 150.0 }, &look);
+        assert_eq!(values(&snapshot).hero, "--");
+        snapshot.duration = Duration::from_secs(25 * 3600);
+        snapshot.kwh = 7.5;
+        snapshot.now.wall = 150.0;
+        let before = values(&snapshot);
+        assert!(before.subtitle.ends_with("25:00:00"));
+        assert_eq!(before.second_percent, 50.0);
+        snapshot.now.gpu = 120.0;
+        assert_eq!(values(&snapshot).second_percent, 50.0);
+        snapshot.kwh = 3.75;
+        assert_eq!(values(&snapshot).second_percent, 25.0);
     }
 }

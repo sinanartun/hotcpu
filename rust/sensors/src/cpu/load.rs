@@ -5,7 +5,10 @@
 //! How busy each logical processor was since the last reading.
 
 use windows::Wdk::System::SystemInformation::{NtQuerySystemInformation, SystemProcessorPerformanceInformation};
+use windows::Win32::System::Threading::GetActiveProcessorGroupCount;
 use windows::Win32::System::WindowsProgramming::SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION;
+
+use super::{Package, Pinned};
 
 /// In units of 100 ns.
 #[derive(Debug, Clone, Copy)]
@@ -15,19 +18,22 @@ struct Times {
 }
 
 pub struct Loads {
+    processors: Vec<(u16, usize)>,
     last: Vec<Times>,
     /// 0 to 1.
     idle: Vec<f64>,
 }
 
 impl Loads {
-    pub fn new() -> Option<Self> {
-        let last = times()?;
-        Some(Self { idle: vec![1.0; last.len()], last })
+    pub(super) fn new(package: &Package) -> Option<Self> {
+        let mut processors: Vec<_> = package.cores.iter().flatten().map(|t| (t.group, t.number)).collect();
+        processors.sort_unstable();
+        let last = package_times(&processors, times)?;
+        Some(Self { processors, idle: vec![1.0; last.len()], last })
     }
 
     pub fn update(&mut self) {
-        if let Some(now) = times()
+        if let Some(now) = package_times(&self.processors, times)
             && let Some(idle) = idle_shares(&self.last, &now)
         {
             self.idle = idle;
@@ -35,12 +41,11 @@ impl Loads {
         }
     }
 
-    /// The load of the first `count` processors together, and of each.
-    pub fn percent(&self, count: usize) -> (f32, impl Iterator<Item = f32>) {
-        let count = count.min(self.idle.len());
+    /// The load of this package and each of its logical processors.
+    pub fn percent(&self) -> (f32, impl Iterator<Item = f32>) {
         let load = |idle: f64| ((1.0 - idle) * 10_000.0).round() as f32 / 100.0;
-        let average = self.idle[..count].iter().sum::<f64>() / count.max(1) as f64;
-        (load(average), self.idle[..count].iter().map(move |&idle| load(idle)))
+        let average = self.idle.iter().sum::<f64>() / self.idle.len().max(1) as f64;
+        (load(average), self.idle.iter().map(move |&idle| load(idle)))
     }
 }
 
@@ -56,8 +61,21 @@ fn idle_shares(last: &[Times], now: &[Times]) -> Option<Vec<f64>> {
         .collect()
 }
 
-/// Of the processors in this thread's group.
-fn times() -> Option<Vec<Times>> {
+/// A socket may start in the middle of a group, or span several groups.
+fn package_times(processors: &[(u16, usize)], read: impl Fn(u16, usize) -> Option<Vec<Times>>) -> Option<Vec<Times>> {
+    let mut result = Vec::with_capacity(processors.len());
+    for group in processors.chunk_by(|a, b| a.0 == b.0) {
+        let all = read(group[0].0, group[0].1)?;
+        for &(_, number) in group {
+            result.push(*all.get(number)?);
+        }
+    }
+    Some(result)
+}
+
+fn times(group: u16, number: usize) -> Option<Vec<Times>> {
+    // SAFETY: the count takes no arguments. Pinned restores our affinity on return.
+    let _pin = if unsafe { GetActiveProcessorGroupCount() } > 1 { Some(Pinned::to(group, number)?) } else { None };
     let mut all = [SYSTEM_PROCESSOR_PERFORMANCE_INFORMATION::default(); 64];
     let mut returned = 0;
     // SAFETY: the size passed is the size of the buffer. A group has at most 64 processors.
@@ -86,11 +104,20 @@ mod tests {
     fn load_is_the_time_not_spent_idle() {
         let last = [Times { idle: 0, total: 0 }, Times { idle: 500, total: 1000 }];
         let now = [Times { idle: 750_000, total: 1_000_000 }, Times { idle: 500, total: 1_001_000 }];
-        let loads = Loads { last: now.into(), idle: idle_shares(&last, &now).unwrap() };
-        let (total, threads) = loads.percent(8);
+        let loads =
+            Loads { processors: vec![(0, 0), (0, 1)], last: now.into(), idle: idle_shares(&last, &now).unwrap() };
+        let (total, threads) = loads.percent();
         assert_eq!(total, 62.5);
         assert_eq!(threads.collect::<Vec<_>>(), [25.0, 100.0]);
 
         assert!(idle_shares(&now, &now).is_none());
+    }
+
+    #[test]
+    fn a_package_uses_only_its_own_threads_in_each_group() {
+        let read = |group, _| Some((0..4).map(|i| Times { idle: i64::from(group) * 10 + i, total: 100 }).collect());
+        let rows = package_times(&[(0, 2), (0, 3), (1, 0), (1, 2)], read).unwrap();
+        assert_eq!(rows.iter().map(|t| t.idle).collect::<Vec<_>>(), [2, 3, 10, 12]);
+        assert!(package_times(&[(0, 4)], read).is_none());
     }
 }

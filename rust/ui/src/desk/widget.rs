@@ -315,8 +315,8 @@ impl Widget {
         let targets = match self.slot {
             Slot::Cpu => device(&values.cpu),
             Slot::Gpu => device(&values.gpu),
-            Slot::Cost => [Some(values.power.now.wall as f32), None],
-            Slot::Ram => [Some(values.memory.percent as f32), None],
+            Slot::Cost => [(values.power.now.wall > 0.0).then_some(values.power.now.wall as f32), None],
+            Slot::Ram => [(values.memory.total_gb > 0.0).then_some(values.memory.percent as f32), None],
             Slot::Network | Slot::Disk => return,
         };
         let mut bars = self.bars.get();
@@ -393,10 +393,8 @@ impl Widget {
         let (settings, texts, values) = (desk.settings.borrow(), desk.texts.borrow(), desk.values.borrow());
         let look = Look { style: settings.style(), theme: desk.theme.get(), texts: &texts, unit: settings.unit() };
         let [first, second] = self.bars.get().map(|bar| bar.shown());
-        let device = |values| self.device(&settings, values, first, second);
         let content = match self.slot {
-            Slot::Cpu => device(&values.cpu),
-            Slot::Gpu => device(&values.gpu),
+            Slot::Cpu | Slot::Gpu => self.device(&settings, &values, first, second),
             Slot::Cost => {
                 Content::Cost { snapshot: &values.power, bar_watts: first.unwrap_or(values.power.now.wall as f32) }
             }
@@ -415,19 +413,26 @@ impl Widget {
     fn device<'a>(
         &self,
         settings: &Settings,
-        values: &'a DeviceValues,
+        values: &'a super::Values,
         bar_celsius: Option<f32>,
         bar_load: Option<f32>,
     ) -> Content<'a> {
         let known = |value: i32, otherwise: f32| if value > 0 { value as f32 } else { otherwise };
+        let (values, max_megahertz, max_watts, power_percent) = if self.slot == Slot::Gpu {
+            let scale = values.gpu_scale;
+            (&values.gpu, scale.peak_mhz.max(1.0), scale.peak_watts.max(1.0), scale.board_percent)
+        } else {
+            (&values.cpu, known(settings.cpu_boost_clock, 5500.0), known(settings.cpu_tdp, 125.0) * 1.4, None)
+        };
         Content::Device(Device {
             slot: self.slot,
             metrics: values.metrics.as_ref(),
             history: &values.load_history,
             bar_celsius,
             bar_load,
-            max_megahertz: known(settings.cpu_boost_clock, 5500.0),
-            max_watts: known(settings.cpu_tdp, 125.0) * 1.4,
+            max_megahertz,
+            max_watts,
+            power_percent,
         })
     }
 
@@ -449,8 +454,25 @@ impl Widget {
         };
         match self.slot {
             Slot::Cpu => device(&values.cpu),
+            Slot::Gpu if matches!(desk.settings.borrow().style(), Style::IStat | Style::RingMatrix) => {
+                let mut label = device(&values.gpu);
+                let scale = values.gpu_scale;
+                let mut peaks = Vec::new();
+                if scale.peak_mhz > 0.0 {
+                    peaks.push(format!("{:.0} MHz", scale.peak_mhz));
+                }
+                if scale.board_percent.is_none() && scale.peak_watts > 0.0 {
+                    peaks.push(format!("{:.0} W", scale.peak_watts));
+                }
+                if !peaks.is_empty() {
+                    label.push('\n');
+                    label.push_str(&texts.format("Widget_Peak", &[&peaks.join(" · ")]));
+                }
+                label
+            }
             Slot::Gpu => device(&values.gpu),
             Slot::Cost => values.power_devices.clone(),
+            Slot::Ram if values.memory.total_gb <= 0.0 => texts.get("Widget_Reading").into(),
             Slot::Ram => {
                 format!("{}: {}", texts.get("Widget_Memory"), metrics::format_data(values.memory.total_gb * 1e9))
             }

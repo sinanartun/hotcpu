@@ -59,10 +59,11 @@ impl Memory {
     pub fn read(&mut self) -> Vec<Hardware> {
         let mut status = MEMORYSTATUSEX { dwLength: size_of::<MEMORYSTATUSEX>() as u32, ..Default::default() };
         // SAFETY: the structure says its own size.
-        if unsafe { GlobalMemoryStatusEx(&mut status) }.is_ok() {
-            self.page_file.set(status.ullTotalPageFile, status.ullAvailPageFile);
-            self.physical.set(status.ullTotalPhys, status.ullAvailPhys);
+        if unsafe { GlobalMemoryStatusEx(&mut status) }.is_err() {
+            return self.dimms.read(ICON);
         }
+        self.page_file.set(status.ullTotalPageFile, status.ullAvailPageFile);
+        self.physical.set(status.ullTotalPhys, status.ullAvailPhys);
         let mut hardware =
             Vec::from([&self.page_file, &self.physical].map(|pool| pool.sensors.hardware(ICON, "Memory")));
         hardware.extend(self.dimms.read(ICON));

@@ -60,6 +60,7 @@ pub struct Device<'a> {
     /// Full scale of the bars for clock and power.
     pub max_megahertz: f32,
     pub max_watts: f32,
+    pub power_percent: Option<f32>,
 }
 
 impl Content<'_> {
