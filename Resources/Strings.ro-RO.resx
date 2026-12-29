@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Activați jurnalizarea</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU nu poate scrie jurnalul senzorilor. În setări, alegeți un folder cu permisiuni de scriere și introduceți un nume de fișier.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Calea fișierului jurnal:</value>
   </data>

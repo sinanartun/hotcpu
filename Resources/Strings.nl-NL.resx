@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Logboekregistratie inschakelen</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU kan het sensorlogboek niet schrijven. Kies in de instellingen een map met schrijfrechten en voer een bestandsnaam in.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Logboekpad:</value>
   </data>

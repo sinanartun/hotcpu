@@ -123,6 +123,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>ログを有効にする</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>センサーログを書き込めません。設定で書き込み可能なフォルダーを選び、ファイル名を入力してください。</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>ログのパス:</value>
   </data>

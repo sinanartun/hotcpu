@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Attiva la registrazione</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU non riesce a scrivere il registro dei sensori. Nelle impostazioni, scegli una cartella con permessi di scrittura e inserisci un nome file.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Percorso del registro:</value>
   </data>

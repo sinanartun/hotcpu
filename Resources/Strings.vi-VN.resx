@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Bật ghi nhật ký</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU không thể ghi nhật ký cảm biến. Trong phần cài đặt, hãy chọn thư mục có quyền ghi và nhập tên tệp.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Đường dẫn nhật ký:</value>
   </data>

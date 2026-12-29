@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Ota kirjautus käyttöön</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU ei voi kirjoittaa anturilokia. Valitse asetuksissa kansio, johon sinulla on kirjoitusoikeus, ja anna tiedostonimi.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Kirjautumispolut:</value>
   </data>

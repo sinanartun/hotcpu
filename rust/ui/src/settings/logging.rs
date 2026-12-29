@@ -15,7 +15,7 @@ const FORMATS: [&str; 3] = ["CSV", "JSON", "TXT"];
 
 pub(super) struct Logging {
     is_on: Rc<Control>,
-    path: Rc<Control>,
+    pub(super) path: Rc<Control>,
     seconds: Rc<Control>,
     format: Rc<Control>,
     average: Rc<Control>,

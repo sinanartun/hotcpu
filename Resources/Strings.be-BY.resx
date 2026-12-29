@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Уключыць лагаванне</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>Не ўдалося запісаць журнал датчыкаў. У наладах выберыце папку, у якую можна запісваць, і ўвядзіце імя файла.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Шлях да лагаў:</value>
   </data>

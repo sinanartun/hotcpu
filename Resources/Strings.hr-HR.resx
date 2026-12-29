@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Omogući zapisivanje dnevnika</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU ne može zapisati dnevnik senzora. U postavkama odaberite mapu u koju možete pisati i unesite naziv datoteke.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Putanja zapisa:</value>
   </data>

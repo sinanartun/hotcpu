@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>لاگنگ فعال کریں</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU سینسر لاگ نہیں لکھ سکتا۔ ترتیبات میں ایسا فولڈر منتخب کریں جس میں لکھنے کی اجازت ہو اور فائل کا نام درج کریں۔</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>لاگ کا راستہ:</value>
   </data>

@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>เปิดการบันทึกข้อมูล</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU เขียนบันทึกเซ็นเซอร์ไม่ได้ ในการตั้งค่า ให้เลือกโฟลเดอร์ที่มีสิทธิ์เขียนและป้อนชื่อไฟล์</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>เส้นทางบันทึก:</value>
   </data>

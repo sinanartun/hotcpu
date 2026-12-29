@@ -126,6 +126,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Günlüklemeyi etkinleştir</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU sensör günlüğünü yazamıyor. Ayarlarda yazma izniniz olan bir klasör seçip dosya adını girin.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Günlük yolu:</value>
   </data>

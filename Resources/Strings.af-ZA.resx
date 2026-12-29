@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Aktiveer logging</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU kan nie die sensorlog skryf nie. Kies in Instellings ’n vouer waarin jy kan skryf en voer ’n lêernaam in.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Logpad:</value>
   </data>

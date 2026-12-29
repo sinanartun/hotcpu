@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Aktifkan pencatatan</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU tidak dapat menulis log sensor. Di Pengaturan, pilih folder yang memiliki izin tulis dan masukkan nama file.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Lokasi log:</value>
   </data>

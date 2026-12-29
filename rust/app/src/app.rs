@@ -607,9 +607,16 @@ impl App {
     fn write_log(&self) {
         let Some(reading) = self.reading.borrow().clone() else { return };
         let (settings, now) = (self.settings.borrow(), DateTime::local());
+        if !settings.log_enabled {
+            return;
+        }
         let mut log = self.log.borrow_mut();
-        if let Some(entry) = log.entry(&reading, &settings, now) {
-            log.write(&entry, &settings, now);
+        if let Some(entry) = log.entry(&reading, &settings, now)
+            && let Some(warning) = log.write(&entry, &settings, now)
+        {
+            drop(log);
+            drop(settings);
+            self.notify("SettingsForm_Tab_Logging", warning);
         }
     }
 

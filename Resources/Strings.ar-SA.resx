@@ -123,6 +123,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>تفعيل التسجيل</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>تعذّرت كتابة سجل المستشعرات. في الإعدادات، اختر مجلدًا لديك إذن بالكتابة فيه وأدخل اسم الملف.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>مسار السجل:</value>
   </data>

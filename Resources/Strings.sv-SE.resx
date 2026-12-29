@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Aktivera loggning</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU kan inte skriva sensorloggen. Välj en mapp med skrivbehörighet i inställningarna och ange ett filnamn.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Loggsökväg:</value>
   </data>

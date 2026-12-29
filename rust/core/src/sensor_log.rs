@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 use std::fs::{self, File, OpenOptions};
-use std::io::{self, BufRead, BufReader, Write};
+use std::io::{self, BufRead, BufReader, Read, Write};
 use std::path::Path;
 
 use crate::log;
@@ -48,8 +48,23 @@ pub struct SensorLog {
     /// The last column name of each sensor. One that is missing for a moment keeps its column, so
     /// that a new file is not started for it.
     names: HashMap<String, String>,
-    /// The file that was written last, and its first line.
-    header: Option<(String, String)>,
+    /// One warning per outage, even with a one-second logging interval.
+    failed_path: Option<String>,
+}
+
+type LogResult<T> = Result<T, (&'static str, io::Error)>;
+
+/// Used by Settings and again at write time, since the target may have changed.
+pub fn check_path(name: &str) -> io::Result<()> {
+    let path = Path::new(name);
+    if path.file_name().is_none() || matches!(name.rsplit(['/', '\\']).next().unwrap_or("").trim(), "" | "." | "..") {
+        return Err(io::Error::new(io::ErrorKind::InvalidInput, "A log file name is required"));
+    }
+    match fs::symlink_metadata(path) {
+        Ok(info) if !info.is_file() => Err(io::Error::new(io::ErrorKind::InvalidInput, "Not a regular log file")),
+        Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e),
+        _ => Ok(()),
+    }
 }
 
 impl SensorLog {
@@ -95,62 +110,96 @@ impl SensorLog {
         Some(Entry { time: now.to_string(), columns })
     }
 
-    /// Never fails, but leaves a trace.
-    pub fn write(&mut self, entry: &Entry, settings: &Settings, now: DateTime) {
-        if settings.log_path.is_empty() {
-            return;
+    /// The translation key for a tray warning, once until logging succeeds or the path changes.
+    pub fn write(&mut self, entry: &Entry, settings: &Settings, now: DateTime) -> Option<&'static str> {
+        if let Err((stage, error)) = self.try_write(entry, settings, now) {
+            if self.failed_path.as_ref() != Some(&settings.log_path) {
+                self.failed_path = Some(settings.log_path.clone());
+                log::error("Logger", stage, &error.into());
+                return Some("SettingsForm_Logging_WriteFailed");
+            }
+        } else {
+            self.failed_path = None;
         }
-        if let Err(e) = self.try_write(entry, settings, now) {
-            log::error("Logger", &format!("Cannot write sensor log to {}", settings.log_path), &e.into());
-        }
+        None
     }
 
-    fn try_write(&mut self, entry: &Entry, settings: &Settings, now: DateTime) -> io::Result<()> {
-        let path = Path::new(&settings.log_path);
-        if let Some(folder) = path.parent().filter(|f| !f.as_os_str().is_empty()) {
-            fs::create_dir_all(folder)?;
-        }
-        match Format::parse(&settings.log_format) {
-            Format::Json => append(path, &json(entry)),
-            Format::Txt => append(path, &txt(entry)),
-            Format::Csv => {
-                let header = csv_row("Timestamp", entry.columns.iter().map(|(name, _)| csv(name)));
-                self.start_file(&settings.log_path, header, now)?;
-                append(path, &csv_row(&csv(&entry.time), entry.columns.iter().map(|(_, v)| csv(&number(*v)))))
-            }
-        }
-    }
-
-    /// A file with other columns is put aside, and a new one started.
-    fn start_file(&mut self, path: &str, header: String, now: DateTime) -> io::Result<()> {
-        let mut exists = Path::new(path).exists();
-        if exists {
-            let known = self.header.take().filter(|(p, _)| same(p, path)).map(|(_, header)| header);
-            if known.or_else(|| first_line(path)).as_ref() != Some(&header) {
-                let t = now;
-                let day = format!("{:04}{:02}{:02}", t.year, t.month, t.day);
-                let old = format!("{path}.{day}_{:02}{:02}{:02}.bak", t.hour, t.minute, t.second);
-                // When it cannot be moved, the rows go on in the old file.
-                exists = Path::new(&old).exists() || fs::rename(path, old).is_err();
-            }
-        }
-        if !exists {
-            append(Path::new(path), &header)?;
-        }
-        self.header = Some((path.into(), header));
-        Ok(())
+    fn try_write(&self, entry: &Entry, settings: &Settings, now: DateTime) -> LogResult<()> {
+        let (header, row) = match Format::parse(&settings.log_format) {
+            Format::Json => (None, json(entry)),
+            Format::Txt => (None, txt(entry)),
+            Format::Csv => (
+                Some(csv_row("Timestamp", entry.columns.iter().map(|(name, _)| csv(name)))),
+                csv_row(&csv(&entry.time), entry.columns.iter().map(|(_, v)| csv(&number(*v)))),
+            ),
+        };
+        append(&row, || open_log(&settings.log_path, header.as_deref(), now))
     }
 }
 
-fn append(path: &Path, line: &str) -> io::Result<()> {
-    let mut file = OpenOptions::new().append(true).create(true).open(path)?;
-    file.write_all(format!("{line}{NEW_LINE}").as_bytes())
+/// Retry preparation once if the destination disappeared. Never replay a possibly partial write.
+fn append<'a>(row: &str, mut open: impl FnMut() -> LogResult<(File, Option<&'a str>)>) -> LogResult<()> {
+    let (mut file, header) = match open() {
+        Err((_, e)) if e.kind() == io::ErrorKind::NotFound => open()?,
+        result => result?,
+    };
+    let text = match header {
+        Some(header) => format!("{header}{NEW_LINE}{row}{NEW_LINE}"),
+        None => format!("{row}{NEW_LINE}"),
+    };
+    file.write_all(text.as_bytes()).map_err(|e| ("Writing sensor log", e))
 }
 
-fn first_line(path: &str) -> Option<String> {
-    let mut line = String::new();
-    BufReader::new(File::open(path).ok()?).read_line(&mut line).ok()?;
-    Some(line.trim_start_matches('\u{feff}').trim_end_matches(['\r', '\n']).into())
+/// Return the open file and the header it still needs. Only rotate a readable, regular CSV.
+fn open_log<'a>(name: &str, header: Option<&'a str>, now: DateTime) -> LogResult<(File, Option<&'a str>)> {
+    check_path(name).map_err(|e| ("Checking sensor log path", e))?;
+    let path = Path::new(name);
+    if let Some(folder) = path.parent().filter(|f| !f.as_os_str().is_empty()) {
+        fs::create_dir_all(folder).map_err(|e| ("Creating sensor log folder", e))?;
+    }
+    let file = OpenOptions::new()
+        .append(true)
+        .read(header.is_some())
+        .create(true)
+        .open(path)
+        .map_err(|e| ("Opening sensor log", e))?;
+    let Some(header) = header else { return Ok((file, None)) };
+    let line = read_header(&file).map_err(|e| ("Reading sensor log header", e))?;
+    if line.is_empty() {
+        return Ok((file, Some(header)));
+    }
+    if line.trim_start_matches('\u{feff}').trim_end_matches(['\r', '\n']) == header {
+        return Ok((file, None));
+    }
+
+    let day = format!("{:04}{:02}{:02}", now.year, now.month, now.day);
+    let old = format!("{name}.{day}_{:02}{:02}{:02}.bak", now.hour, now.minute, now.second);
+    if Path::new(&old).try_exists().map_err(|e| ("Checking sensor log backup", e))? {
+        return Err(("Backing up sensor log", io::ErrorKind::AlreadyExists.into()));
+    }
+    check_path(name).map_err(|e| ("Checking sensor log before backup", e))?;
+    fs::rename(path, old).map_err(|e| ("Backing up sensor log", e))?;
+    let new = File::create_new(path).map_err(|e| ("Creating new sensor log", e))?;
+    Ok((new, Some(header)))
+}
+
+/// A quoted sensor name can span lines. Refuse an incomplete or oversized header before rotation.
+fn read_header(file: &File) -> io::Result<String> {
+    let mut reader = BufReader::new(file).take(1024 * 1024);
+    let mut header = String::new();
+    let mut quoted = false;
+    loop {
+        let start = header.len();
+        let count = reader.read_line(&mut header)?;
+        if reader.limit() == 0 || (count == 0 && quoted) {
+            return Err(io::Error::new(io::ErrorKind::InvalidData, "Invalid sensor log header"));
+        }
+        // Escaped quotes always come in pairs.
+        quoted ^= header[start..].matches('"').count() % 2 == 1;
+        if !quoted {
+            return Ok(header);
+        }
+    }
 }
 
 /// With a decimal point in every language: a comma would start the next column.
@@ -251,6 +300,138 @@ mod tests {
         assert_eq!(csv("a \"b\""), "\"a \"\"b\"\"\"");
         assert_eq!(csv("line1\nline2"), "\"line1\nline2\"");
         assert_eq!(number(Some(45.5)), "45.5");
+    }
+
+    #[test]
+    fn a_missing_target_is_reopened_once_before_writing() {
+        let folder = TempFolder::new();
+        for (name, header, row) in [
+            ("log.csv", Some("Timestamp,CPU"), "t,45.0"),
+            ("log.json", None, r#"{"Timestamp":"t","CPU":45}"#),
+            ("log.txt", None, "[t] CPU: 45.0"),
+        ] {
+            let path = folder.file(name);
+            let mut attempts = 0;
+            append(row, || {
+                attempts += 1;
+                if attempts == 1 {
+                    return Err(("Opening sensor log", io::Error::from_raw_os_error(2)));
+                }
+                open_log(path.to_str().unwrap(), header, now())
+            })
+            .unwrap();
+            assert_eq!(attempts, 2);
+            let content = fs::read_to_string(path).unwrap();
+            assert_eq!(content.lines().collect::<Vec<_>>(), header.into_iter().chain([row]).collect::<Vec<_>>());
+        }
+    }
+
+    #[test]
+    fn retry_is_bounded_and_only_for_missing_targets_before_the_write() {
+        use io::ErrorKind::{NotFound, PermissionDenied};
+        for (kind, expected) in [(NotFound, 2), (PermissionDenied, 1)] {
+            let mut attempts = 0;
+            let (stage, error) = append("row", || {
+                attempts += 1;
+                Err(("Opening sensor log", kind.into()))
+            })
+            .unwrap_err();
+            assert_eq!((attempts, stage, error.kind()), (expected, "Opening sensor log", kind));
+        }
+
+        let folder = TempFolder::new();
+        let path = folder.file("read-only");
+        fs::write(&path, "original").unwrap();
+        let mut attempts = 0;
+        let (stage, _) = append("row", || {
+            attempts += 1;
+            Ok((File::open(&path).unwrap(), None))
+        })
+        .unwrap_err();
+        assert_eq!((attempts, stage), (1, "Writing sensor log"));
+        assert_eq!(fs::read_to_string(path).unwrap(), "original");
+    }
+
+    #[test]
+    fn a_warning_is_shown_once_and_logging_resumes_when_the_path_works_again() {
+        let folder = TempFolder::new();
+        let path = folder.file("measurements");
+        let settings = Settings { log_path: path.to_string_lossy().into(), ..Settings::default() };
+        let entry = Entry { time: "t".into(), columns: vec![("CPU".into(), Some(45.0))] };
+        let mut log = SensorLog::default();
+        for _ in 0..2 {
+            fs::create_dir(&path).unwrap();
+            assert_eq!(log.write(&entry, &settings, now()), Some("SettingsForm_Logging_WriteFailed"));
+            assert_eq!(log.write(&entry, &settings, now()), None);
+            fs::remove_dir(&path).unwrap();
+            assert_eq!(log.write(&entry, &settings, now()), None);
+            assert_eq!(fs::read_to_string(&path).unwrap().lines().collect::<Vec<_>>(), ["Timestamp,CPU", "t,45.0"]);
+            fs::remove_file(&path).unwrap();
+        }
+    }
+
+    #[test]
+    fn a_backup_collision_preserves_both_files_and_does_not_mix_columns() {
+        let folder = TempFolder::new();
+        let path = folder.file("sensors.csv");
+        let backup = folder.file("sensors.csv.20260508_100000.bak");
+        fs::write(&path, "Timestamp,CPU\nt,45.0\n").unwrap();
+        fs::write(&backup, "previous").unwrap();
+        let settings = Settings { log_path: path.to_string_lossy().into(), ..Settings::default() };
+        let entry = Entry { time: "t".into(), columns: vec![("GPU".into(), Some(37.0))] };
+        let (_, error) = SensorLog::default().try_write(&entry, &settings, now()).unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::AlreadyExists);
+        assert_eq!(fs::read_to_string(&path).unwrap(), "Timestamp,CPU\nt,45.0\n");
+        assert_eq!(fs::read_to_string(backup).unwrap(), "previous");
+    }
+
+    #[test]
+    fn a_directory_is_never_rotated_or_written_as_a_log() {
+        let folder = TempFolder::new();
+        let directory = folder.file("photos");
+        fs::create_dir(&directory).unwrap();
+        fs::write(directory.join("original"), b"keep").unwrap();
+        let mut settings = Settings::default();
+        let entry = Entry { time: "t".into(), columns: vec![] };
+        for format in ["CSV", "JSON", "TXT"] {
+            settings.log_format = format.into();
+            for name in ["photos", "photos\\", "photos/", "missing/subfolder/", "missing/subfolder\\"] {
+                settings.log_path = folder.file(name).to_string_lossy().into();
+                let result = SensorLog::default().try_write(&entry, &settings, now());
+                assert!(directory.is_dir(), "{format}: {name} was moved");
+                assert_eq!(fs::read(directory.join("original")).unwrap(), b"keep");
+                assert!(result.is_err(), "{format}: {name}");
+                assert_eq!(fs::read_dir(&folder.0).unwrap().count(), 1);
+            }
+        }
+    }
+
+    #[test]
+    fn a_multiline_sensor_name_does_not_rotate_the_csv_on_every_measurement() {
+        let folder = TempFolder::new();
+        let path = folder.file("sensors.csv");
+        let settings = Settings { log_path: path.to_string_lossy().into(), ..Settings::default() };
+        let entry = Entry { time: "t".into(), columns: vec![("CPU\n\"Core\"".into(), Some(45.0))] };
+        let log = SensorLog::default();
+        log.try_write(&entry, &settings, now()).unwrap();
+        log.try_write(&entry, &settings, now()).unwrap();
+        assert_eq!(fs::read_dir(&folder.0).unwrap().count(), 1);
+        assert_eq!(fs::read_to_string(path).unwrap().matches("t,45.0").count(), 2);
+    }
+
+    #[test]
+    fn a_header_that_cannot_be_read_is_not_a_different_header() {
+        let folder = TempFolder::new();
+        let path = folder.file("sensors.csv");
+        let settings = Settings { log_path: path.to_string_lossy().into(), ..Settings::default() };
+        let entry = Entry { time: "t".into(), columns: vec![] };
+        for contents in [vec![0xff, 0xff], b"Timestamp,\"unfinished\n".to_vec(), vec![b'x'; 1024 * 1024]] {
+            fs::write(&path, &contents).unwrap();
+            let (stage, _) = SensorLog::default().try_write(&entry, &settings, now()).unwrap_err();
+            assert_eq!(stage, "Reading sensor log header");
+            assert!(fs::read(&path).unwrap() == contents);
+            assert_eq!(fs::read_dir(&folder.0).unwrap().count(), 1);
+        }
     }
 
     #[test]

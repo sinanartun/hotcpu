@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Ieslēgt žurnālošanu</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU nevar ierakstīt sensoru žurnālu. Iestatījumos izvēlieties mapi ar rakstīšanas atļauju un ievadiet faila nosaukumu.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Žurnāla ceļš:</value>
   </data>

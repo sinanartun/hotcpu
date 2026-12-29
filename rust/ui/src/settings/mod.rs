@@ -19,6 +19,7 @@ use hotcpu_core::benchmark::run::Benchmark;
 use hotcpu_core::hotkey::Hotkey;
 use hotcpu_core::log::{self, Problem};
 use hotcpu_core::reading::Reading;
+use hotcpu_core::sensor_log;
 use hotcpu_core::settings::Settings;
 use hotcpu_core::startup::{self, Change};
 use hotcpu_core::texts::Texts;
@@ -56,6 +57,7 @@ const TIMER: usize = 1;
 const COPIED_TIMER: usize = 2;
 /// The page of the tray icons.
 const TRAY: usize = 2;
+const LOGGING: usize = 4;
 /// The page of the benchmark.
 const BENCHMARK: usize = 5;
 const UPDATES: usize = 6;
@@ -339,7 +341,7 @@ impl Shell {
             )?,
             tray: sensors::SensorList::for_tray(&builder, &pages[TRAY])?,
             widgets: widgets::Widgets::build(&builder, &pages[3])?,
-            logging: logging::Logging::build(&builder, &pages[4])?,
+            logging: logging::Logging::build(&builder, &pages[LOGGING])?,
             benchmark: benchmark::BenchmarkPage::build(&builder, &pages[BENCHMARK])?,
             sidebar,
             bottom,
@@ -454,17 +456,31 @@ impl Shell {
     /// Takes over all values. The file is written when Windows has answered.
     fn save(&self, restarts: bool) {
         let Some(parts) = self.parts.get() else { return };
-        self.restarts.set(restarts);
-        parts.save.set_enabled(false);
         let wants_start = {
             // Asking the controls sends messages, so the settings are borrowed only afterwards.
             let mut settings = self.settings.borrow().clone();
+            parts.logging.store(&mut settings);
+            // An empty path returns to the default when the settings are saved.
+            if settings.log_enabled
+                && !settings.log_path.trim().is_empty()
+                && sensor_log::check_path(&settings.log_path).is_err()
+            {
+                self.show_page(LOGGING);
+                self.message(
+                    self.look.text("SettingsForm_Logging_WriteFailed"),
+                    self.look.text("SettingsForm_Tab_Logging"),
+                    MB_OK | MB_ICONWARNING,
+                );
+                parts.logging.path.focus();
+                return;
+            }
+            self.restarts.set(restarts);
+            parts.save.set_enabled(false);
             parts.general.store(&mut settings);
             settings.check_for_updates = parts.updates.daily.is_checked();
             parts.temperature.store(&mut settings);
             parts.tray.store(&mut settings.tray_sensor_ids);
             parts.widgets.store(&mut settings);
-            parts.logging.store(&mut settings);
             settings.benchmark_display_name = parts.benchmark.name();
             let wants_start = settings.start_with_windows;
             *self.settings.borrow_mut() = settings;

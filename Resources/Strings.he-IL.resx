@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>הפעלת יומן אירועים</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>לא ניתן לכתוב את יומן החיישנים. בהגדרות יש לבחור תיקייה עם הרשאת כתיבה ולהזין שם קובץ.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>נתיב היומן:</value>
   </data>

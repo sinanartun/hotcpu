@@ -123,6 +123,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>लॉगिंग सक्षम करें</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU सेंसर लॉग नहीं लिख पा रहा है। सेटिंग में ऐसा फ़ोल्डर चुनें जिसमें लिखने की अनुमति हो और फ़ाइल का नाम दर्ज करें।</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>लॉग पाथ:</value>
   </data>

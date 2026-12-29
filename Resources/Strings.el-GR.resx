@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Ενεργοποίηση καταγραφής</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>Το HotCPU δεν μπορεί να γράψει το αρχείο καταγραφής αισθητήρων. Στις ρυθμίσεις, επιλέξτε φάκελο με δικαίωμα εγγραφής και εισαγάγετε όνομα αρχείου.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Οδός καταγραφής:</value>
   </data>

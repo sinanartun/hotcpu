@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Увімкнути запис журналу</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>Не вдалося записати журнал датчиків. У налаштуваннях виберіть папку з правом запису та введіть ім’я файлу.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Шлях до журналу:</value>
   </data>

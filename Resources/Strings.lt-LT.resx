@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Įjungti žurnalavimą</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>„HotCPU“ negali įrašyti jutiklių žurnalo. Nuostatose pasirinkite aplanką, kuriame galite rašyti, ir įveskite failo pavadinimą.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Žurnalo kelias:</value>
   </data>

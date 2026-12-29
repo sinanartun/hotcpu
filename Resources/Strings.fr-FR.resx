@@ -123,6 +123,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Activer le journal</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU ne peut pas enregistrer le journal des capteurs. Dans les paramètres, choisissez un dossier accessible en écriture et saisissez un nom de fichier.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Chemin du journal :</value>
   </data>

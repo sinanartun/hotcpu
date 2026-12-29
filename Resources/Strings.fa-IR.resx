@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>فعال کردن گزارش‌گیری</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU نمی‌تواند گزارش حسگرها را بنویسد. در تنظیمات، پوشه‌ای را انتخاب کنید که اجازهٔ نوشتن در آن دارید و نام فایل را وارد کنید.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>مسیر گزارش:</value>
   </data>

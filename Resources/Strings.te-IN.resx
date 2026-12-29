@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>లాగింగ్‌ను ప్రారంభించు</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU సెన్సార్ లాగ్‌ను రాయలేకపోతోంది. సెట్టింగ్‌లలో రాయడానికి అనుమతి ఉన్న ఫోల్డర్‌ను ఎంచుకుని ఫైల్ పేరు నమోదు చేయండి.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>లాగ్ మార్గం:</value>
   </data>

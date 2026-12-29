@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>লগিং চালু করুন</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU সেন্সর লগ লিখতে পারছে না। সেটিংসে এমন একটি ফোল্ডার বেছে নিন যেখানে লেখার অনুমতি আছে এবং ফাইলের নাম লিখুন।</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>লগের পাথ:</value>
   </data>

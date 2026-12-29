@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Washa uwekaji kumbukumbu</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU haiwezi kuandika kumbukumbu za vitambuzi. Katika Mipangilio, chagua folda yenye ruhusa ya kuandika na uweke jina la faili.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Njia ya kumbukumbu:</value>
   </data>

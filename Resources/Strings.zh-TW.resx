@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>啟用記錄</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>無法寫入感應器記錄。請在設定中選擇有寫入權限的資料夾，並輸入檔案名稱。</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>記錄檔路徑：</value>
   </data>

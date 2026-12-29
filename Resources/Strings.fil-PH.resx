@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Pag-enable ng pag-record ng log</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>Hindi maisulat ng HotCPU ang log ng sensor. Sa Mga Setting, pumili ng folder na puwede mong sulatan at maglagay ng pangalan ng file.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Landas ng log:</value>
   </data>

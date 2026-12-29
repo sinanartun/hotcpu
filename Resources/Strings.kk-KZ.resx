@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Журналдауды қосу</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU сенсорлар журналын жаза алмады. Параметрлерден жазуға рұқсатыңыз бар қалтаны таңдап, файл атауын енгізіңіз.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Журнал жолы:</value>
   </data>

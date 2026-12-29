@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Naplózás engedélyezése</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>A HotCPU nem tudja írni az érzékelők naplóját. A beállításokban válasszon egy írható mappát, és adjon meg egy fájlnevet.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Naplóút:</value>
   </data>

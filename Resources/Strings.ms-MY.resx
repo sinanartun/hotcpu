@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Aktifkan rekod log</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU tidak dapat menulis log penderia. Dalam Tetapan, pilih folder yang membenarkan anda menulis dan masukkan nama fail.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Laluan log:</value>
   </data>

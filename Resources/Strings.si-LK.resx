@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>ලොග් කිරීම සක්‍රිය කරන්න</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU හට සංවේදක ලොගය ලිවිය නොහැක. සැකසීම් තුළ ලිවීමට අවසර ඇති ෆෝල්ඩරයක් තෝරා ගොනු නාමයක් ඇතුළත් කරන්න.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>ලොග් මාර්ගය:</value>
   </data>

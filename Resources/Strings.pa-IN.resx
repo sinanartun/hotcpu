@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>ਲੌਗਿੰਗ ਚਾਲੂ ਕਰੋ</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU ਸੈਂਸਰ ਲੌਗ ਨਹੀਂ ਲਿਖ ਸਕਦਾ। ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਉਹ ਫੋਲਡਰ ਚੁਣੋ ਜਿਸ ਵਿੱਚ ਲਿਖਣ ਦੀ ਇਜਾਜ਼ਤ ਹੈ ਅਤੇ ਫਾਈਲ ਦਾ ਨਾਮ ਦਰਜ ਕਰੋ।</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>ਲੌਗ ਮਾਰਗ:</value>
   </data>

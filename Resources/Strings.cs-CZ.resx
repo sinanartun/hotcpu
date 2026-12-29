@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Zapnout protokolování</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU nemůže zapsat protokol snímačů. V nastavení vyberte složku s oprávněním k zápisu a zadejte název souboru.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Cesta k protokolu:</value>
   </data>

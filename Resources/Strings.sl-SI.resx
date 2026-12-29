@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Omogočite beleženje</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU ne more zapisati dnevnika tipal. V nastavitvah izberite mapo, v katero lahko pišete, in vnesite ime datoteke.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Pot do datoteke:</value>
   </data>

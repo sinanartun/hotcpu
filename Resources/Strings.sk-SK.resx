@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Povolenie zapisovania do súboru</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU nemôže zapísať denník snímačov. V nastaveniach vyberte priečinok s právom na zápis a zadajte názov súboru.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Cesta k logu:</value>
   </data>

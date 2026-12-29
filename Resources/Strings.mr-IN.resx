@@ -144,6 +144,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>लॉगिंग सुरू करा</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU सेन्सर लॉग लिहू शकत नाही. सेटिंग्जमध्ये लिहिण्याची परवानगी असलेले फोल्डर निवडा आणि फाइलचे नाव द्या.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>लॉग पथ:</value>
   </data>

@@ -123,6 +123,9 @@
   <data name="SettingsForm_Logging_Enable" xml:space="preserve">
     <value>Protokollierung aktivieren</value>
   </data>
+  <data name="SettingsForm_Logging_WriteFailed" xml:space="preserve">
+    <value>HotCPU kann das Sensorprotokoll nicht schreiben. Wählen Sie in den Einstellungen einen Ordner mit Schreibzugriff und geben Sie einen Dateinamen ein.</value>
+  </data>
   <data name="SettingsForm_Logging_LogPath" xml:space="preserve">
     <value>Protokollpfad:</value>
   </data>
