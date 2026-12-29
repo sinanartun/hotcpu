@@ -258,6 +258,250 @@
     }
   },
   "motherboard": {
+    "dell inc. 0ytxh5": {
+      "title": "Dell 0YTXH5",
+      "specs": [
+        ["Type", "Desktop motherboard"],
+        ["Platform", "Dell Pro Max Tower T2 FCT2250"],
+        ["Memory", "DDR5"]
+      ],
+      "source": "https://browser.geekbench.com/v7/cpu/173234"
+    },
+    "arl macan_arx": {
+      "title": "ARL Macan_ARX",
+      "specs": [
+        ["Chipset", "Intel HM870"],
+        ["Memory", "DDR5"]
+      ],
+      "source": "https://valid.x86.fr/mwbkrb"
+    },
+    "asus tx gaming b860m wifi": {
+      "title": "ASUS TX Gaming B860M WiFi",
+      "specs": [
+        ["Chipset", "Intel B860"],
+        ["Socket", "LGA1851"],
+        ["Memory", "4 × DDR5"]
+      ],
+      "source": "https://www.asus.com.cn/motherboards-components/motherboards/others/tx-gaming-b860m-wifi/techspec/"
+    },
+    "casper bilgisayar sistemleri nlze 001": {
+      "title": "Casper NLZE 001",
+      "specs": [
+        ["Type", "Laptop motherboard"],
+        ["Platform", "Excalibur G911"],
+        ["Memory", "DDR5"]
+      ],
+      "source": "https://browser.geekbench.com/v6/compute/2244723"
+    },
+    "asus rog strix x570-e gaming": {
+      "title": "ASUS ROG Strix X570-E Gaming",
+      "specs": [
+        ["Chipset", "AMD X570"],
+        ["Socket", "AM4"],
+        ["Memory", "DDR4"]
+      ],
+      "source": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_X570-E_GAMING/E15826_ROG_STRIX_X570-E_GAMING_UM_v2_WEB.pdf#page=18"
+    },
+    "asus tuf b450-plus gaming": {
+      "title": "ASUS TUF B450-Plus Gaming",
+      "specs": [
+        ["Chipset", "AMD B450"],
+        ["Socket", "AM4"],
+        ["Memory", "DDR4"]
+      ],
+      "source": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_B450M-PLUS_GAMING/E14220_TUF_B450-PLUS_GAMING_UM_WEB_060418.pdf?model=TUF+B450-PLUS+GAMING#page=11"
+    },
+    "gigabyte z790 ud ac": {
+      "title": "Gigabyte Z790 UD AC",
+      "specs": [
+        ["Chipset", "Intel Z790"],
+        ["Socket", "LGA1700"],
+        ["Memory", "4 × DDR5"]
+      ],
+      "source": "https://www.gigabyte.com/nz/Motherboard/Z790-UD-AC-rev-1x/sp"
+    },
+    "asus rog strix b550-a gaming": {
+      "title": "ASUS ROG Strix B550-A Gaming",
+      "specs": [
+        ["Chipset", "AMD B550"],
+        ["Socket", "AM4"],
+        ["Memory", "DDR4"]
+      ],
+      "source": "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b550-a-gaming-model/spec/"
+    },
+    "asus tuf z390-plus gaming (wi-fi)": {
+      "title": "ASUS TUF Z390-Plus Gaming (Wi-Fi)",
+      "specs": [
+        ["Chipset", "Intel Z390"],
+        ["Socket", "LGA1151"],
+        ["Memory", "4 × DDR4"]
+      ],
+      "source": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1151/TUF_Z390-PLUS_GAMING_WI-FI/E15014_TUF_Z390-PLUS_GAMING_WiFi_UM_v2_web.pdf#page=16"
+    },
+    "hp 8df4": {
+      "title": "HP 8DF4",
+      "specs": [
+        ["Type", "Laptop motherboard"],
+        ["Platform", "HP OmniBook 5 16-ag1xxx"],
+        ["Memory", "LPDDR5"]
+      ],
+      "source": "https://openbenchmarking.org/result/2612040-NE-GOBLINRUN60"
+    },
+    "asus fa607nuq": {
+      "title": "ASUS FA607NUQ",
+      "specs": [
+        ["Platform", "TUF Gaming A16"],
+        ["Memory", "DDR5 SO-DIMM"],
+        ["Storage", "M.2 PCIe 4.0 NVMe"]
+      ],
+      "source": "https://www.asus.com/sg/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2024/techspec/"
+    },
+    "amentmen x99-k3": {
+      "title": "Amentmen X99-K3",
+      "specs": [
+        ["Socket", "LGA2011-3"],
+        ["Memory", "DDR3"]
+      ],
+      "source": "https://pcmehanik.ru/brends/amentmen/"
+    },
+    "gigabyte a320m-s2h-cf": {
+      "title": "Gigabyte GA-A320M-S2H",
+      "specs": [
+        ["Chipset", "AMD A320"],
+        ["Socket", "AM4"],
+        ["Memory", "2 × DDR4"]
+      ],
+      "source": "https://www.gigabyte.com/Motherboard/GA-A320M-S2H-rev-20/sp"
+    },
+    "gigabyte a520m k v2": {
+      "title": "Gigabyte A520M K V2",
+      "specs": [
+        ["Chipset", "AMD A520"],
+        ["Socket", "AM4"],
+        ["Memory", "2 × DDR4"]
+      ],
+      "source": "https://www.gigabyte.com/Motherboard/A520M-K-V2-rev-10/SP"
+    },
+    "msi ms-17ln": {
+      "title": "MSI MS-17LN",
+      "specs": [
+        ["Type", "Laptop motherboard"],
+        ["Memory", "2 × DDR5 SO-DIMM"]
+      ],
+      "source": "https://download-2.msi.com/archive/mnu_exe/nb/MS-158N_MS-17LN_v1.3_English.pdf#page=31"
+    },
+    "asus gl704gw": {
+      "title": "ASUS GL704GW",
+      "specs": [
+        ["Type", "Laptop motherboard"],
+        ["Memory", "DDR4"],
+        ["Storage", "M.2 PCIe NVMe"]
+      ],
+      "source": "https://rog.asus.com/articles/rogs-geforce-rtx-gaming-laptop-guide-meet-the-latest-generation-of-a-growing-family/"
+    },
+    "msi ms-1582": {
+      "title": "MSI MS-1582",
+      "specs": [
+        ["Type", "Laptop motherboard"],
+        ["Chipset", "Intel HM570"],
+        ["Memory", "DDR4"]
+      ],
+      "source": "https://valid.x86.fr/b66ib3"
+    },
+    "asus prime h310m-k": {
+      "title": "ASUS Prime H310M-K",
+      "specs": [
+        ["Chipset", "Intel H310"],
+        ["Socket", "LGA1151"],
+        ["Memory", "DDR4"]
+      ],
+      "source": "https://www.asus.com/motherboards-components/motherboards/prime/prime-h310m-k/techspec/"
+    },
+    "gigabyte h510m h": {
+      "title": "Gigabyte H510M H",
+      "specs": [
+        ["Chipset", "Intel H510"],
+        ["Socket", "LGA1200"],
+        ["Memory", "DDR4"]
+      ],
+      "source": "https://download.gigabyte.com/FileList/Manual/mb_manual_h510m-h_1001_e.pdf#page=4"
+    },
+    "microsoft corporation microsoft surface pro, 11th edition": {
+      "title": "Microsoft Surface Pro (11th Edition)",
+      "specs": [
+        ["Type", "Tablet motherboard"],
+        ["Memory", "LPDDR5X"],
+        ["Storage", "Removable Gen 4 SSD"]
+      ],
+      "source": "https://learn.microsoft.com/en-us/surface/tech-specs/surface-pro-intel-tech-specs"
+    },
+    "adl callisto_adu": {
+      "title": "ADL Callisto_ADU",
+      "specs": [
+        ["Chipset", "Intel Alder Lake PCH"],
+        ["Memory", "DDR4"]
+      ],
+      "source": "https://valid.cpuid.com/np0mi91d"
+    },
+    "dell inc. 0m21vd": {
+      "title": "Dell 0M21VD",
+      "specs": [
+        ["Type", "Laptop motherboard"],
+        ["Platform", "Precision 3551"]
+      ]
+    },
+    "hp 83f9": {
+      "title": "HP 83F9",
+      "specs": [
+        ["Type", "Laptop motherboard"],
+        ["Platform", "HP 15-cc series"]
+      ],
+      "source": "https://h30434.www3.hp.com/t5/Notebook-Hardware-and-Upgrade-Questions/Is-it-possible-to-upgrade-the-Gpu-from-hp-15-cc107nt/m-p/8181982"
+    },
+    "lenovo 310b": {
+      "title": "Lenovo 310B",
+      "specs": [
+        ["Socket", "LGA1151"],
+        ["Memory", "DDR4"],
+        ["Chipset", "Intel Q270"]
+      ],
+      "source": "https://valid.x86.fr/ejhwr1"
+    },
+    "hp 881d": {
+      "title": "HP 881D",
+      "specs": [
+        ["Type", "Laptop motherboard"],
+        ["Package", "FCBGA1449"],
+        ["Memory", "DDR4"]
+      ],
+      "source": "https://valid.x86.fr/q4cya7"
+    },
+    "asus z170m-plus": {
+      "title": "ASUS Z170M-Plus",
+      "specs": [
+        ["Chipset", "Intel Z170"],
+        ["Socket", "LGA1151"],
+        ["Memory", "4 × DDR4"]
+      ],
+      "source": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1151/Z170M-PLUS/E10768__Z170M-PLUS_UM_WEB.pdf#page=17"
+    },
+    "msi h110m pro-vh plus (ms-7a15)": {
+      "title": "MSI H110M Pro-VH Plus",
+      "specs": [
+        ["Chipset", "Intel H110"],
+        ["Socket", "LGA1151"],
+        ["Memory", "2 × DDR4"]
+      ],
+      "source": "https://www.msi.com/Motherboard/H110M-PRO-VH-PLUS/Specification"
+    },
+    "samsung electronics co., ltd. np550xda-kp3br": {
+      "title": "Samsung NP550XDA-KP3BR",
+      "specs": [
+        ["Type", "Laptop motherboard"],
+        ["Memory", "DDR4"],
+        ["SSD slots", "1"]
+      ]
+    },
     "asrock x870e taichi": {
       "title": "ASRock X870E Taichi",
       "specs": [
@@ -272,6 +516,233 @@
     }
   },
   "memory": {
+    "jhe6400u3816jgrgb": {
+      "title": "JUHOR JHE6400U3816JGRGB",
+      "specs": [
+        ["Capacity", "16 GB"],
+        ["Type", "DDR5"]
+      ],
+      "source": "https://www.memorybenchmark.net/ram.php?ram=JUHOR+JHE6400U3816JGRGB+16GB"
+    },
+    "f4-3600c16-16gvkc": {
+      "title": "G.Skill F4-3600C16-16GVKC",
+      "specs": [
+        ["Capacity", "16 GB"],
+        ["Type", "DDR4 UDIMM"]
+      ]
+    },
+    "cmk32gx4m2b3200c16": {
+      "title": "Corsair Vengeance LPX CMK32GX4M2B3200C16",
+      "specs": [
+        ["Kit", "2 × 16 GB"],
+        ["Rated speed", "DDR4-3200"],
+        ["Latency", "CL16"]
+      ],
+      "source": "https://www.corsair.com/us/en/p/memory/cmk32gx4m2b3200c16/vengeancea-lpx-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk32gx4m2b3200c16"
+    },
+    "kf552c40-16": {
+      "title": "Kingston KF552C40-16",
+      "specs": [
+        ["Capacity", "16 GB"],
+        ["Type", "288-pin DDR5 UDIMM"]
+      ]
+    },
+    "cp16g4dfra32a.m16fe": {
+      "title": "Crucial Pro CP16G4DFRA32A.M16FE",
+      "specs": [
+        ["Capacity", "16 GB"],
+        ["Type", "288-pin DIMM"],
+        ["Rated speed", "DDR4-3200"]
+      ]
+    },
+    "cmw16gx4m2z3600c18": {
+      "title": "Corsair Vengeance RGB Pro CMW16GX4M2Z3600C18",
+      "specs": [
+        ["Kit", "2 × 8 GB"],
+        ["Rated speed", "DDR4-3600"],
+        ["Latency", "CL18"]
+      ],
+      "source": "https://www.corsair.com/ww/de/p/memory/cmw16gx4m2z3600c18/vengeancea-rgb-pro-16gb-2-x-8gb-ddr4-dram-3600mhz-c18-amd-ryzen-memory-kit-a-black-cmw16gx4m2z3600c18"
+    },
+    "h58ge6ak8bx104": {
+      "title": "SK hynix H58GE6AK8BX104",
+      "specs": [
+        ["Type", "LPDDR5X"],
+        ["Chip density", "48 Gbit"],
+        ["Package", "315-ball BGA"]
+      ]
+    },
+    "9905789-068.a00g": {
+      "title": "Kingston 9905789-068.A00G",
+      "specs": [
+        ["Capacity", "32 GB"],
+        ["Type", "DDR5"]
+      ],
+      "source": "https://valid.x86.fr/b8n0dg"
+    },
+    "9.a01lf": {
+      "title": "Termiter 9.A01LF",
+      "specs": [
+        ["Type", "DDR3"],
+        ["Capacity", "8 GB"]
+      ],
+      "source": "https://xmrig.com/benchmark/3pjBRa"
+    },
+    "cmv4gx3m1a1333c9": {
+      "title": "Corsair CMV4GX3M1A1333C9",
+      "specs": [
+        ["Capacity", "4 GB"],
+        ["Type", "DDR3 DIMM"],
+        ["Rated speed", "DDR3-1333"]
+      ],
+      "source": "https://www.corsair.com/eu/en/p/memory/cmv4gx3m1a1333c9/corsair-memory-a-4gb-ddr3-memory-cmv4gx3m1a1333c9"
+    },
+    "rmsa3340mb88hbf-3200": {
+      "title": "Ramaxel RMSA3340MB88HBF-3200",
+      "specs": [
+        ["Capacity", "16 GB"],
+        ["Type", "260-pin SO-DIMM"],
+        ["Rated speed", "DDR4-3200"]
+      ]
+    },
+    "kf3200c16d4/16gx": {
+      "title": "Kingston KF3200C16D4/16GX",
+      "specs": [
+        ["Capacity", "16 GB"],
+        ["Rated speed", "DDR4-3200"],
+        ["Latency", "CL16"]
+      ],
+      "source": "https://laptopjudge.com/kingston-kf3200c16d4-16gx-ram-die-type/"
+    },
+    "hmcg66agbsa095n": {
+      "title": "SK hynix HMCG66AGBSA095N",
+      "specs": [
+        ["Capacity", "8 GB"],
+        ["Type", "262-pin SO-DIMM"],
+        ["Rated speed", "DDR5-5600"]
+      ]
+    },
+    "m471a2k43cb1-ctd": {
+      "title": "Samsung M471A2K43CB1-CTD",
+      "specs": [
+        ["Capacity", "16 GB"],
+        ["Type", "SO-DIMM"],
+        ["Rated speed", "DDR4-2666"]
+      ],
+      "source": "https://image.semiconductor.samsung.com/resources/data-sheet/M471A2K43CB1-CTD00.pdf#page=1"
+    },
+    "m471a1k43eb1-cwe": {
+      "title": "Samsung M471A1K43EB1-CWE",
+      "specs": [
+        ["Capacity", "8 GB"],
+        ["Type", "SO-DIMM"],
+        ["Rated speed", "DDR4-3200"]
+      ],
+      "source": "https://faq.gigabyte.com/FileUpload/FAQ/global/4014/AERO%2015%20OLED_%20AERO%2017%20HDR_11th_ENG_1012.pdf#page=1"
+    },
+    "m471a1g44ab0-cwe": {
+      "title": "Samsung M471A1G44AB0-CWE",
+      "specs": [
+        ["Capacity", "8 GB"],
+        ["Type", "SO-DIMM"],
+        ["Rated speed", "DDR4-3200"]
+      ],
+      "source": "https://faq.gigabyte.com/FileUpload/FAQ/global/4014/AERO%2015%20OLED_%20AERO%2017%20HDR_11th_ENG_1012.pdf#page=1"
+    },
+    "cmk16gx4m2a2400c16": {
+      "title": "Corsair Vengeance LPX CMK16GX4M2A2400C16",
+      "specs": [
+        ["Kit", "2 × 8 GB"],
+        ["Rated speed", "DDR4-2400"],
+        ["Latency", "CL16"]
+      ],
+      "source": "https://www.corsair.com/ww/en/p/memory/cmk16gx4m2a2400c16/vengeancea-lpx-16gb-2-x-8gb-ddr4-dram-2400mhz-c16-memory-kit-black-cmk16gx4m2a2400c16"
+    },
+    "hmaa1gs6cjr6n-xn": {
+      "title": "SK hynix HMAA1GS6CJR6N-XN",
+      "specs": [
+        ["Capacity", "8 GB"],
+        ["Type", "260-pin SO-DIMM"],
+        ["Rated speed", "DDR4-3200"]
+      ],
+      "source": "https://product.skhynix.com/files/pcms/Products/TechnicalResources/DataSheet/TR-20201119010110015.pdf#page=3"
+    },
+    "h58g56bk8bx068": {
+      "title": "SK hynix H58G56BK8BX068",
+      "specs": [
+        ["Type", "LPDDR5X"],
+        ["Chip density", "32 Gbit"]
+      ]
+    },
+    "8atf1g64hz-3g2r1": {
+      "title": "Micron 8ATF1G64HZ-3G2R1",
+      "specs": [
+        ["Capacity", "8 GB"],
+        ["Type", "260-pin SO-DIMM"],
+        ["Rated speed", "DDR4-3200"]
+      ],
+      "source": "https://faq.gigabyte.com/FileUpload/FAQ/global/4269/AERO16_12_HDD%26RAM_ENG.pdf#page=1"
+    },
+    "ao1p24hc8t1-bqxs": {
+      "title": "ADATA AO1P24HC8T1-BQXS",
+      "specs": [
+        ["Capacity", "8 GB"],
+        ["Type", "260-pin SO-DIMM"],
+        ["Rated speed", "DDR4-2400"]
+      ]
+    },
+    "9905700-046.a00g": {
+      "title": "Kingston 9905700-046.A00G",
+      "specs": [
+        ["Capacity", "16 GB"],
+        ["Type", "260-pin DDR4 SO-DIMM"]
+      ]
+    },
+    "hma851s6cjr6n-xn": {
+      "title": "SK hynix HMA851S6CJR6N-XN",
+      "specs": [
+        ["Capacity", "4 GB"],
+        ["Type", "260-pin SO-DIMM"],
+        ["Rated speed", "DDR4-3200"]
+      ],
+      "source": "https://product.skhynix.com/files/pcms/Products/TechnicalResources/DataSheet/TR-20201119010116005.pdf#page=1"
+    },
+    "kkrvfx-mif": {
+      "title": "Kingston KKRVFX-MIF",
+      "specs": [
+        ["Capacity", "8 GB"],
+        ["Type", "260-pin DDR4 SO-DIMM"]
+      ]
+    },
+    "hma81gs6cjr8n-xn": {
+      "title": "SK hynix HMA81GS6CJR8N-XN",
+      "specs": [
+        ["Capacity", "8 GB"],
+        ["Type", "260-pin SO-DIMM"],
+        ["Rated speed", "DDR4-3200"]
+      ],
+      "source": "https://product.skhynix.com/files/pcms/Products/TechnicalResources/DataSheet/TR-20201119010116005.pdf#page=1"
+    },
+    "bls4g4d240fsc.8fbd": {
+      "title": "Crucial Ballistix BLS4G4D240FSC.8FBD",
+      "specs": [
+        ["Capacity", "4 GB"],
+        ["Type", "288-pin UDIMM"],
+        ["Rated speed", "DDR4-2400"],
+        ["Latency", "CL16"]
+      ],
+      "source": "https://content.crucial.com/content/dam/ballistix/dram-products/sport-series/ddr4/sport-lt-2016/flyer/ballistix-sport-lt-ddr4-productflyer-a4-es-mx.pdf#page=2"
+    },
+    "kvr24n17s8/4": {
+      "title": "Kingston ValueRAM KVR24N17S8/4",
+      "specs": [
+        ["Capacity", "4 GB"],
+        ["Rated speed", "DDR4-2400"],
+        ["Latency", "CL17"],
+        ["Voltage", "1.2 V"]
+      ],
+      "source": "https://www.kingston.com/datasheets/KVR24N17S8_4.pdf#page=1"
+    },
     "f5-6000j2836f48g": {
       "title": "G.Skill F5-6000J2836F48G",
       "specs": [
@@ -360,6 +831,219 @@
     }
   },
   "disks": {
+    "p4-480": {
+      "title": "KingSpec P4-480",
+      "specs": [
+        ["Capacity", "480 GB"],
+        ["Interface", "SATA 6 Gb/s"],
+        ["Size", "2.5 in"]
+      ],
+      "source": "https://www.kingspec.com/product/25-inch-sata-ssd-p4-series.html"
+    },
+    "wd_black sn7100 500gb": {
+      "title": "WD_BLACK SN7100 500 GB",
+      "specs": [
+        ["Capacity", "500 GB"],
+        ["Interface", "PCIe 4.0, NVMe"]
+      ],
+      "source": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn7100-nvme-internal-ssd"
+    },
+    "wd_black sn770 2tb": {
+      "title": "WD_BLACK SN770 2 TB",
+      "specs": [
+        ["Capacity", "2 TB"],
+        ["Interface", "PCIe 4.0, NVMe"],
+        ["Read", "Up to 5,150 MB/s"]
+      ],
+      "source": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-ssd/product-brief-wd-black-sn770-nvme-ssd.pdf#page=2"
+    },
+    "st12000dm0007-2gr116": {
+      "title": "Seagate BarraCuda Pro ST12000DM0007",
+      "specs": [
+        ["Capacity", "12 TB"],
+        ["Type", "SATA hard drive"],
+        ["Spindle speed", "7200 rpm"]
+      ],
+      "source": "https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100818004a.pdf#page=7"
+    },
+    "wd_black sn850x 1000gb": {
+      "title": "WD_BLACK SN850X 1 TB",
+      "specs": [
+        ["Capacity", "1 TB"],
+        ["Interface", "PCIe 4.0, NVMe"],
+        ["Size", "M.2 2280"],
+        ["Read", "Up to 7,300 MB/s"]
+      ],
+      "source": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn850x-nvme-ssd.pdf#page=2"
+    },
+    "samsung ssd 990 evo plus 1tb": {
+      "title": "Samsung 990 EVO Plus 1 TB",
+      "specs": [
+        ["Capacity", "1 TB"],
+        ["Size", "M.2 2280"],
+        ["Interface", "PCIe 4.0 / 5.0, NVMe"]
+      ],
+      "source": "https://www.samsung.com/uk/business/memory-storage/nvme-ssd/990-evo-plus-1tb-nvme-pcie-gen-4-mz-v9s1t0bw/"
+    },
+    "samsung ssd 870 evo 500gb": {
+      "title": "Samsung 870 EVO 500 GB",
+      "specs": [
+        ["Capacity", "500 GB"],
+        ["Interface", "SATA 6 Gb/s"],
+        ["Size", "2.5 in"]
+      ],
+      "source": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129500053000.pdf#page=3"
+    },
+    "kbg60znv1t02 kioxia": {
+      "title": "KIOXIA BG6 · KBG60ZNV1T02",
+      "specs": [
+        ["Capacity", "1 TB"],
+        ["Size", "M.2 2280"],
+        ["Interface", "PCIe 4.0 ×4"],
+        ["Protocol", "NVMe 1.4c"],
+        ["Max weight", "5.9 g"]
+      ],
+      "source": "https://americas.kioxia.com/en-us/business/ssd/client-ssd/bg6.html"
+    },
+    "samsung mzvl21t0hclr-00bl2": {
+      "title": "Samsung PM9A1 · MZVL21T0HCLR-00BL2",
+      "specs": [
+        ["Capacity", "1 TB"],
+        ["Interface", "PCIe 4.0 ×4, NVMe"],
+        ["Size", "M.2 2280"]
+      ],
+      "source": "https://www.notebookcheck.net/2x-Samsung-PM9A1-1TB-RAID-0-SSD-Benchmarks.623632.0.html"
+    },
+    "hs-ssd-e1000 512g": {
+      "title": "Hikvision E1000 512 GB",
+      "specs": [
+        ["Capacity", "512 GB"],
+        ["Interface", "PCIe"],
+        ["Flash", "3D NAND"]
+      ]
+    },
+    "adata legend 800": {
+      "title": "ADATA Legend 800",
+      "specs": [
+        ["Size", "M.2 2280"],
+        ["Interface", "PCIe 4.0 ×4"]
+      ],
+      "source": "https://www.adata.com/storage/downloadfile/datasheet_legend_800_pcie_gen4_x4_m2_2280_ssd.pdf#page=2"
+    },
+    "samsung mzvl81t0helb-00btw": {
+      "title": "Samsung PM9C1 · MZVL81T0HELB-00BTW",
+      "specs": [
+        ["Capacity", "1 TB"],
+        ["Interface", "PCIe 4.0 ×4, NVMe"]
+      ],
+      "source": "https://www.notebookcheck.net/Samsung-PM9C1-MZVL81T0HELB-00BTW-SSD-Benchmarks.934980.0.html"
+    },
+    "intel ssdpeknw512g8": {
+      "title": "Intel 660p · SSDPEKNW512G8",
+      "specs": [
+        ["Capacity", "512 GB"],
+        ["Interface", "PCIe 3.0 ×4"],
+        ["Size", "M.2 2280"],
+        ["Flash", "QLC"]
+      ],
+      "source": "https://cdrdv2-public.intel.com/811639/PCN118006-00.pdf#page=2"
+    },
+    "kingston om8pdp3512b-ai1": {
+      "title": "Kingston OM8PDP3512B-AI1",
+      "specs": [
+        ["Capacity", "512 GB"],
+        ["Interface", "PCIe 3.0, NVMe"],
+        ["Size", "M.2 2280"]
+      ],
+      "source": "https://www.notebookcheck.net/1-GB-NAND-Flash-vs-OM8PDP3512B-AI1_473_3717.247594.0.html"
+    },
+    "kingston sa400s37240g": {
+      "title": "Kingston A400 · SA400S37/240G",
+      "specs": [
+        ["Capacity", "240 GB"],
+        ["Interface", "SATA III"],
+        ["Size", "2.5 in, 7 mm"]
+      ],
+      "source": "https://www.kingston.com/en/memory/search?partId=SA400S37%2F240G"
+    },
+    "samsung mzalq512hblu-00bl2": {
+      "title": "Samsung MZALQ512HBLU-00BL2",
+      "specs": [
+        ["Capacity", "512 GB"],
+        ["Interface", "PCIe 3.0 ×4"],
+        ["Protocol", "NVMe 1.4"]
+      ],
+      "source": "https://smarthdd.com/database/SAMSUNG-MZALQ512HBLU-00BL2/5L2QFXM7/"
+    },
+    "mz9l4512hblu-00bmv-samsung": {
+      "title": "Samsung MZ9L4512HBLU-00BMV",
+      "specs": [
+        ["Capacity", "512 GB"],
+        ["Type", "SSD"]
+      ],
+      "source": "https://www.notebookcheck.net/Laptop-solid-state-disks-HDD-SSD-benchmarks.22089.0.html"
+    },
+    "wd pc sn740 sddqnqd-512g-1014": {
+      "title": "WD PC SN740 · SDDQNQD-512G-1014",
+      "specs": [
+        ["Capacity", "512 GB"],
+        ["Size", "M.2 2280"],
+        ["Interface", "PCIe 4.0 ×4, NVMe"],
+        ["Encryption", "Self-encrypting drive"]
+      ],
+      "source": "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/pc-sn740-nvme-ssd/product-brief-pc-sn740-nvme-ssd.pdf#page=2"
+    },
+    "samsung mzalq256hajd-000l2": {
+      "title": "Samsung MZALQ256HAJD-000L2",
+      "specs": [
+        ["Capacity", "256 GB"],
+        ["Interface", "PCIe 3.0 ×4"],
+        ["Protocol", "NVMe 1.3"]
+      ],
+      "source": "https://smarthdd.com/database/SAMSUNG-MZALQ256HAJD-000L2/AL2QFXV7/"
+    },
+    "samsung mzvmx1t0hcld-00bh1": {
+      "title": "Samsung MZVMX1T0HCLD-00BH1",
+      "specs": [
+        ["Capacity", "1 TB"],
+        ["Interface", "PCIe 4.0 ×4"],
+        ["Protocol", "NVMe 2.0"]
+      ],
+      "source": "https://smarthdd.com/database/SAMSUNG-MZVMX1T0HCLD-00BH1/HPS1NLXE/"
+    },
+    "aarvex 128gb nvme": {
+      "title": "Aarvex 128 GB NVMe",
+      "specs": [
+        ["Capacity", "128 GB"],
+        ["Interface", "PCIe, NVMe"]
+      ],
+      "source": "https://www.aarvex.com/product/aarvex-pcie-nvme-ssd-ax650/"
+    },
+    "ct120bx500ssd1": {
+      "title": "Crucial BX500 · CT120BX500SSD1",
+      "specs": [
+        ["Capacity", "120 GB"],
+        ["Interface", "SATA 6 Gb/s"],
+        ["Size", "2.5 in"]
+      ],
+      "source": "https://manuals.plus/m/3c0c9dc41f555dde18ea31a0de547e1d735debb9c6e9094d199f85ddc6286ea1.pdf#page=1"
+    },
+    "kingston sa400s3": {
+      "title": "Kingston A400 · SA400S3",
+      "specs": [
+        ["Type", "Solid-state drive"],
+        ["Interface", "SATA"]
+      ],
+      "source": "https://www.kingston.com/en/ssd/a400-solid-state-drive/"
+    },
+    "netac nvme ssd 250gb": {
+      "title": "Netac NVMe SSD 250 GB",
+      "specs": [
+        ["Type", "Solid-state drive"],
+        ["Interface", "PCIe, NVMe"]
+      ],
+      "source": "https://smarthdd.com/database/Netac-NVMe-SSD-250GB/SN13161/"
+    },
     "kingston sfyr2s2t0": {
       "title": "Kingston FURY Renegade G5 2 TB",
       "specs": [
@@ -462,6 +1146,83 @@
     }
   },
   "gpu": {
+    "intel uhd graphics": {
+      "title": "Intel UHD Graphics",
+      "specs": [
+        ["Type", "Integrated graphics"],
+        ["DirectX", "12"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/support/articles/000005524/processors.html"
+    },
+    "intel uhd graphics 630": {
+      "title": "Intel UHD Graphics 630",
+      "specs": [
+        ["DirectX", "12"],
+        ["OpenGL", "4.6"],
+        ["Vulkan", "1.3"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/support/articles/000005524/processors.html"
+    },
+    "radeon rx 580 series": {
+      "title": "AMD Radeon RX 580 Series",
+      "specs": [
+        ["Memory", "GDDR5"],
+        ["DirectX", "12"]
+      ],
+      "source": "https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-600-500-400/radeon-rx-500-series/radeon-rx-580.html"
+    },
+    "базовый видеоадаптер (майкрософт)": {
+      "title": "Microsoft Basic Display Adapter",
+      "specs": [
+        ["Type", "Generic display driver"],
+        ["Platform", "Windows"]
+      ],
+      "source": "https://learn.microsoft.com/en-us/windows-hardware/drivers/display/microsoft-basic-display-driver"
+    },
+    "intel iris xe graphics": {
+      "title": "Intel Iris Xe Graphics",
+      "specs": [
+        ["DirectX", "12"],
+        ["OpenGL", "4.6"],
+        ["Vulkan", "1.3"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/support/articles/000005524/processors.html"
+    },
+    "intel uhd graphics 620": {
+      "title": "Intel UHD Graphics 620",
+      "specs": [
+        ["DirectX", "12"],
+        ["OpenGL", "4.6"],
+        ["Vulkan", "1.3"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/support/articles/000005524/processors.html"
+    },
+    "intel hd graphics 530": {
+      "title": "Intel HD Graphics 530",
+      "specs": [
+        ["DirectX", "12"],
+        ["OpenGL", "4.6"],
+        ["Vulkan", "1.3"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/support/articles/000005524/processors.html"
+    },
+    "amd radeon hd 6900 series": {
+      "title": "AMD Radeon HD 6900 Series",
+      "specs": [
+        ["Memory", "GDDR5"],
+        ["Bus per GPU", "256 bit"]
+      ],
+      "source": "https://metavo.metacentrum.cz/export/sites/meta/cs/seminars/seminar4/AMD_HPC_Brno.pdf#page=36"
+    },
+    "intel hd graphics 630": {
+      "title": "Intel HD Graphics 630",
+      "specs": [
+        ["DirectX", "12"],
+        ["OpenGL", "4.6"],
+        ["Vulkan", "1.3"]
+      ],
+      "source": "https://www.intel.com/content/www/us/en/support/articles/000005524/processors.html"
+    },
     "nvidia geforce gtx 1060 6gb": {
       "title": "NVIDIA GeForce GTX 1060 6GB",
       "specs": [
@@ -729,6 +1490,139 @@
     }
   },
   "monitors": {
+    "b160qan03.y": {
+      "title": "AUO B160QAN03.Y",
+      "specs": [
+        ["Size", "16 in"],
+        ["Panel", "LTPS TFT-LCD"],
+        ["Resolution", "2560 × 1600"],
+        ["Max refresh", "240 Hz"]
+      ],
+      "source": "https://www.panelook.com/modelsearch.php/B160QAN03.Y_AUO_16.0_LCM_overview_69798.html"
+    },
+    "aoc 24g2w1g4": {
+      "title": "AOC 24G2W1G4",
+      "specs": [
+        ["Size", "24 in"],
+        ["Panel", "IPS"],
+        ["Resolution", "1920 × 1080"],
+        ["Refresh range", "48–144 Hz"]
+      ],
+      "source": "https://www.neowin.net/news/nvidia-49649-driver-brings-game-ready-status-for-gotg-aoe-iv-and-many-more/"
+    },
+    "acer vg270 m3": {
+      "title": "Acer Nitro VG270 M3",
+      "specs": [
+        ["Size", "27 in"],
+        ["Panel", "IPS"],
+        ["Resolution", "1920 × 1080"],
+        ["Max refresh", "180 Hz"]
+      ],
+      "source": "https://www.acer.com/gb-en/monitors/gaming/nitro-vg0/pdp/UM.HV0EE.303"
+    },
+    "asus xg32vqr": {
+      "title": "ASUS ROG Strix XG32VQR",
+      "specs": [
+        ["Size", "31.5 in"],
+        ["Panel", "VA"],
+        ["Resolution", "2560 × 1440"],
+        ["Max refresh", "144 Hz"]
+      ],
+      "source": "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-xg32vqr-model/spec/"
+    },
+    "samsung u28e590": {
+      "title": "Samsung U28E590",
+      "specs": [
+        ["Size", "28 in"],
+        ["Panel", "TN"],
+        ["Resolution", "3840 × 2160"],
+        ["Max refresh", "60 Hz"]
+      ],
+      "source": "https://images.samsung.com/is/content/samsung/assets/de/display/pdf/Datenblatt_Monitor_U28E590DSL.pdf#page=1"
+    },
+    "mng007qx2-1": {
+      "title": "CSOT MNG007QX2-1",
+      "specs": [
+        ["Size", "16 in"],
+        ["Panel", "Oxide TFT-LCD"],
+        ["Refresh rate", "144 Hz"]
+      ],
+      "source": "https://www.panelook.com/MNG007QX2-1_CSOT_16.0_LCM_overview_66401.html"
+    },
+    "a22fab-ragl": {
+      "title": "Xiaomi A22i (A22FAB-RAGL)",
+      "specs": [
+        ["Size", "21.45 in"],
+        ["Resolution", "1920 × 1080"],
+        ["Max refresh", "75 Hz"]
+      ],
+      "source": "https://i05.appmifile.com/User-Guide-Upload-mi.com/Instruction-manual/48343-Xiaomi-Monitor-A22i-UserGuide-US.pdf#page=3"
+    },
+    "benq ml2441": {
+      "title": "BenQ ML2441",
+      "specs": [
+        ["Size", "23.6 in"],
+        ["Panel", "LED-backlit LCD"],
+        ["Resolution", "1920 × 1080"]
+      ],
+      "source": "https://esupportdownload.benq.com/esupport/MTV/UserManual/MTV_um_User%20Manual_20110211_163527_LCD%20TV_um_User%20Manual_20100503_152530ML2241_ML2441%20EU%20UG_EN%5B1%5D.pdf#page=58"
+    },
+    "samsung s24f350": {
+      "title": "Samsung S24F350",
+      "specs": [
+        ["Size", "24 in"],
+        ["Resolution", "1920 × 1080"],
+        ["Max refresh", "60 Hz"]
+      ],
+      "source": "https://www.samsung.com/ie/business/monitors/flat/led-ls24f350fhuxen/"
+    },
+    "hp p27h g5": {
+      "title": "HP P27h G5",
+      "specs": [
+        ["Size", "27 in"],
+        ["Resolution", "1920 × 1080"],
+        ["Max refresh", "75 Hz"]
+      ],
+      "source": "https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=c08407444#page=3"
+    },
+    "lp129wt342166": {
+      "title": "LP129WT342166 (LGD077B)",
+      "specs": [
+        ["Size", "13 in"],
+        ["Panel", "IPS"],
+        ["Resolution", "2880 × 1920"],
+        ["Max refresh", "120 Hz"]
+      ],
+      "source": "https://laptopmedia.com/screen/lp129wt342166-lgd077b/"
+    },
+    "hp e243": {
+      "title": "HP EliteDisplay E243",
+      "specs": [
+        ["Size", "23.8 in"],
+        ["Panel", "IPS"],
+        ["Resolution", "1920 × 1080"]
+      ],
+      "source": "https://support.hp.com/us-en/product/product-specs/hp-elitedisplay-e243-23.8-inch-monitor/17210316"
+    },
+    "benq gw2790": {
+      "title": "BenQ GW2790",
+      "specs": [
+        ["Size", "27 in"],
+        ["Panel", "IPS"],
+        ["Resolution", "1920 × 1080"]
+      ],
+      "source": "https://www.benq.com/en-us/monitor/home/gw2790/spec.html"
+    },
+    "msi mp271": {
+      "title": "MSI Pro MP271",
+      "specs": [
+        ["Size", "27 in"],
+        ["Panel", "IPS"],
+        ["Resolution", "1920 × 1080"],
+        ["Max refresh", "75 Hz"]
+      ],
+      "source": "https://us.msi.com/Business-Productivity-Monitor/PRO-MP271/Specification"
+    },
     "aoc cu34g2xp": {
       "title": "AOC CU34G2XP",
       "specs": [
@@ -825,7 +1719,96 @@
       "source": "https://iiyama.com/pdf/Product/863/en.pdf"
     }
   },
+  "keyboard": {
+    "keychron v6": {
+      "title": "Keychron V6",
+      "specs": [
+        ["Type", "Full-size mechanical keyboard"],
+        ["Firmware", "QMK"],
+        ["Backlight", "RGB"]
+      ],
+      "source": "https://www.keychron.com/collections/ansi-keyboard/products/keychron-v6-qmk-custom-mechanical-keyboard"
+    },
+    "logitech gaming keyboard g910": {
+      "title": "Logitech G910",
+      "specs": [
+        ["Type", "Mechanical keyboard"],
+        ["Backlight", "RGB"]
+      ],
+      "source": "https://www.logitech.com/assets/64403/2/g910-orion-spectrum-rgb-mechanical-gaming-keyboard.pdf#page=3"
+    },
+    "razer blackwidow x chroma": {
+      "title": "Razer BlackWidow X Chroma",
+      "specs": [
+        ["Switches", "Razer mechanical"],
+        ["Backlight", "Chroma RGB"]
+      ],
+      "source": "https://dl.razer.com/master-guides/BWXChroma/BlackWidow-X-Chroma-00000534-OMG-ZH-CN.pdf#page=6"
+    },
+    "dell kb216 wired keyboard": {
+      "title": "Dell KB216",
+      "specs": [
+        ["Type", "Wired keyboard"],
+        ["Connection", "USB"]
+      ],
+      "source": "https://www.dell.com/en-us/shop/keyboardsmice/apd/dell-wired-keyboard-kb216-us-english-black/nvcfk/-"
+    }
+  },
   "mouse": {
+    "sonix evoluent verticalmouse 4": {
+      "title": "Evoluent VerticalMouse 4",
+      "specs": [
+        ["Type", "Vertical mouse"],
+        ["Buttons", "6 programmable"]
+      ],
+      "source": "https://evoluent.com/documents/vm4_brochure_letter.pdf#page=1"
+    },
+    "razer basilisk v3": {
+      "title": "Razer Basilisk V3",
+      "specs": [
+        ["Connection", "Wired"],
+        ["Sensor", "Optical, up to 26,000 DPI"],
+        ["Lighting", "11 RGB zones"]
+      ],
+      "source": "https://www.razer.com/newsroom/product-news/the-new-razer-basilisk-v3-everything-a-gamer-wants-in-a-customizable-gaming-mouse"
+    },
+    "logitech gaming mouse g402": {
+      "title": "Logitech G402 Hyperion Fury",
+      "specs": [
+        ["Sensor", "Optical"],
+        ["Sensitivity", "Up to 4000 DPI"],
+        ["Buttons", "8 programmable"]
+      ],
+      "source": "https://www.logitech.com/assets/51742/2/g402-hyperion-fury.pdf#page=4"
+    },
+    "razer deathadder elite": {
+      "title": "Razer DeathAdder Elite",
+      "specs": [
+        ["Sensor", "Optical, up to 16,000 DPI"],
+        ["Tracking", "450 IPS"],
+        ["Polling rate", "1000 Hz"]
+      ],
+      "source": "https://www.razer.com/newsroom/product-news/razer-unleashes-the-deathadder-elite-gaming-mouse"
+    },
+    "razer firefly": {
+      "title": "Razer Firefly",
+      "specs": [
+        ["Type", "Mouse mat"],
+        ["Surface", "Micro-textured"],
+        ["Lighting", "Razer Chroma"],
+        ["Connection", "USB"]
+      ],
+      "source": "https://dl.razer.com/master-guides/RazerSynapse3/FireFly-00003072-en.pdf#page=6"
+    },
+    "razer lancehead tournament edition": {
+      "title": "Razer Lancehead Tournament Edition",
+      "specs": [
+        ["Sensor", "Optical, 16,000 DPI"],
+        ["Tracking", "450 IPS"],
+        ["Connection", "Wired"]
+      ],
+      "source": "https://www.razer.com/newsroom/product-news/razer-unveils-the-razer-lancehead-wireless-gaming-mouse"
+    },
     "logitech g203 lightsync gaming mouse": {
       "title": "Logitech G203 LIGHTSYNC",
       "specs": [

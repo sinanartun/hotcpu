@@ -226,7 +226,6 @@ function reportedSpecs(field,item,part={},head=""){
       if(field==="disks")add("Capacity",after.replace(/^\(|\)$/g,""));
       if(field==="monitors")add("Display mode",after);
     }
-    add("System CPU",item.cpuName);
   }
   return rows;
 }
