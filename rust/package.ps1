@@ -93,7 +93,7 @@ $licenses = @(
     "HotCPU: MIT License, https://github.com/sinanartun/hotcpu", ""
     Get-Content "$root\LICENSE" -Raw -Encoding utf8
     "", "hotcpu-sensors.exe: Mozilla Public License 2.0. Its source, ported from LibreHardwareMonitor,"
-    "RAMSPDToolkit and DiskInfoToolkit: https://github.com/sinanartun/hotcpu/tree/03029422341c6e860fb7a0ffe5c3407be45fe7e0/rust/sensors", ""
+    "RAMSPDToolkit and DiskInfoToolkit: https://github.com/sinanartun/hotcpu/tree/7931a63d7059c88d0387f774aefecf22bedf2095/rust/sensors", ""
     Get-Content "$PSScriptRoot\sensors\LICENSE" -Raw -Encoding utf8
     "", "The PawnIO modules in hotcpu-sensors.exe: LGPL 2.1, https://github.com/namazso/PawnIO.Modules", ""
     Get-Content "$PSScriptRoot\sensors\modules\COPYING" -Raw -Encoding utf8

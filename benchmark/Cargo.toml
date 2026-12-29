@@ -1,6 +1,6 @@
 [package]
 name = "hotcpu-benchmark"
-version = "1.16.3"
+version = "1.17.0"
 edition = "2021"
 description = "HotCPU multi-threaded CPU ray-tracing benchmark with optional leaderboard upload"
 license = "MIT"
