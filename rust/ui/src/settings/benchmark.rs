@@ -394,8 +394,13 @@ impl BenchmarkPage {
         self.on_another_thread(shell, || {
             std::thread::scope(|scope| {
                 let hardware = scope.spawn(hardware::read);
-                let machine = leaderboard::find(identity::machine_id());
-                Answer::Found(hardware.join().unwrap_or_default(), machine)
+                match identity::machine_id() {
+                    Ok(id) => {
+                        let machine = leaderboard::find(id);
+                        Answer::Found(hardware.join().unwrap_or_default(), machine)
+                    }
+                    Err(problem) => Answer::Published(Err(problem)),
+                }
             })
         });
     }
@@ -474,7 +479,8 @@ impl BenchmarkPage {
         self.set_outcome(shell.look.texts.format("Bench_Uploading", &[SITE]), Tone::Dim);
         self.on_another_thread(shell, move || {
             let hardware = choice.shares_hardware.then_some(&hardware);
-            Answer::Published(leaderboard::publish(&run, identity::machine_id(), &choice.name, hardware))
+            let publish = |id| leaderboard::publish(&run, id, &choice.name, hardware);
+            Answer::Published(identity::machine_id().and_then(publish))
         });
     }
 

@@ -31,15 +31,17 @@ pub struct Request {
 }
 
 impl Request {
-    fn arguments(&self, files: &Files, machine_id: &str) -> Vec<String> {
+    /// Without an id the benchmark must not publish: it would take an id of its own, which is another
+    /// computer on the leaderboard. Its scores can still be published in HotCPU's settings.
+    fn arguments(&self, files: &Files, machine_id: Option<&str>) -> Vec<String> {
         let path = |path: PathBuf| path.to_string_lossy().into_owned();
         let mut arguments: Vec<String> = [
             ("--app-version", self.version.clone()),
             ("--output", path(files.result())),
             ("--thermals", path(files.thermals())),
             ("--hardware", path(files.hardware())),
-            ("--upload-url", leaderboard::UPLOAD.into()),
-            ("--machine-id", machine_id.into()),
+            ("--upload-url", machine_id.map_or("", |_| leaderboard::UPLOAD).into()),
+            ("--machine-id", machine_id.unwrap_or_default().into()),
             ("--lang", self.language.into()),
             ("--theme", palette(self.theme)),
         ]
@@ -197,7 +199,7 @@ mod windows {
             let mut results = Results::new(self.files.clone());
             log::info("Benchmark", &format!("Starting {}", request.program.display()));
             let mut process = Command::new(&request.program)
-                .args(request.arguments(&self.files, identity::machine_id()))
+                .args(request.arguments(&self.files, identity::machine_id().ok()))
                 .current_dir(request.program.parent().unwrap_or(Path::new(".")))
                 .creation_flags(WITHOUT_CONSOLE)
                 .spawn()
@@ -241,7 +243,7 @@ mod tests {
             name: name.into(),
         };
         let files = Files("results".into());
-        let arguments = request("", "Light").arguments(&files, "abc");
+        let arguments = request("", "Light").arguments(&files, Some("abc"));
         let value = |name: &str| arguments.iter().position(|a| a == name).map(|at| arguments[at + 1].as_str());
         assert_eq!(value("--app-version"), Some("1.15"));
         assert!(value("--output").unwrap().ends_with("benchmark-last-result.json"));
@@ -254,9 +256,13 @@ mod tests {
         assert!(palette.starts_with("dark=0,background=F3F3F3,") && palette.contains(",accent=CD5C00,"), "{palette}");
 
         let hostile = "x\\\" --upload-url \"https://evil.example\\";
-        let arguments = request(&format!(" {hostile} "), "Nord").arguments(&files, "abc");
+        let arguments = request(&format!(" {hostile} "), "Nord").arguments(&files, Some("abc"));
         assert_eq!(arguments.last().map(String::as_str), Some(hostile));
         assert!(arguments.iter().any(|a| a.starts_with("dark=1,background=2E3440,")));
+
+        let arguments = request("", "Light").arguments(&files, None);
+        let value = |name: &str| arguments.iter().position(|a| a == name).map(|at| arguments[at + 1].as_str());
+        assert_eq!((value("--upload-url"), value("--machine-id")), (Some(""), Some("")));
     }
 
     #[test]

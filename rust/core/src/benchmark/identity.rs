@@ -29,32 +29,36 @@ fn normalized(text: &str) -> String {
     if is_empty { String::new() } else { text }
 }
 
-/// Asks Windows once, which takes a moment.
+/// Asks Windows, which takes a moment, until it has answered once. An error when Windows does not
+/// answer: an id without the serial numbers would be another computer on the leaderboard.
 #[cfg(windows)]
-pub fn machine_id() -> &'static str {
+pub fn machine_id() -> Result<&'static str, crate::log::Problem> {
     use std::sync::OnceLock;
 
-    use super::wmi::Wmi;
-    use crate::log;
-
     static ID: OnceLock<String> = OnceLock::new();
-    ID.get_or_init(|| {
-        let wmi = Wmi::connect().map_err(|e| log::error("Benchmark", "Asking for the hardware failed", &e.into())).ok();
-        let first = |class: &str, property: &str| {
-            let found = wmi.as_ref().map_or(Ok(Vec::new()), |wmi| wmi.query(class, &[property]));
-            let rows = found.unwrap_or_else(|e| {
-                log::error("Benchmark", &format!("Asking for {property} failed"), &e.into());
-                Vec::new()
-            });
-            rows.into_iter().flatten().find(|value| !crate::text::is_blank(value)).unwrap_or_default()
-        };
-        hash(
-            &first("Win32_Processor", "ProcessorId"),
-            &first("Win32_BaseBoard", "SerialNumber"),
-            &first("Win32_ComputerSystemProduct", "UUID"),
-            &std::env::var("COMPUTERNAME").unwrap_or_default(),
-        )
-    })
+    if let Some(id) = ID.get() {
+        return Ok(id);
+    }
+    let id = ask().map_err(crate::log::Problem::from).inspect_err(|problem| {
+        crate::log::error("Benchmark", "Asking for the hardware failed", problem);
+    })?;
+    Ok(ID.get_or_init(|| id))
+}
+
+#[cfg(windows)]
+fn ask() -> windows::core::Result<String> {
+    let wmi = super::wmi::Wmi::connect()?;
+    let first = |class: &str, property: &str| {
+        let rows = wmi.query(class, &[property])?;
+        let found = rows.into_iter().flatten().find(|value| !crate::text::is_blank(value));
+        Ok::<_, windows::core::Error>(found.unwrap_or_default())
+    };
+    Ok(hash(
+        &first("Win32_Processor", "ProcessorId")?,
+        &first("Win32_BaseBoard", "SerialNumber")?,
+        &first("Win32_ComputerSystemProduct", "UUID")?,
+        &std::env::var("COMPUTERNAME").unwrap_or_default(),
+    ))
 }
 
 #[cfg(test)]
@@ -81,6 +85,6 @@ mod tests {
     #[test]
     #[ignore = "shows the state of this computer"]
     fn id_of_this_computer() {
-        println!("machine id starts with {}", &machine_id()[..6]);
+        println!("machine id starts with {}", &machine_id().unwrap()[..6]);
     }
 }

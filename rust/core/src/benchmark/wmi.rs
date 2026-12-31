@@ -1,6 +1,7 @@
 //! Questions to Windows' own list of the hardware.
 
 use std::sync::Once;
+use std::time::Duration;
 
 use windows::Win32::System::Com::*;
 use windows::Win32::System::Rpc::{RPC_C_AUTHN_WINNT, RPC_C_AUTHZ_NONE};
@@ -24,8 +25,27 @@ impl Drop for Com {
     }
 }
 
+/// Between the tries to connect.
+const PAUSES: [Duration; 3] = [Duration::from_millis(250), Duration::from_millis(500), Duration::from_millis(1000)];
+
+/// Tries once more after each pause, and gives the last answer.
+fn persist<T>(pauses: &[Duration], mut attempt: impl FnMut() -> Result<T>) -> Result<T> {
+    for pause in pauses {
+        if let Ok(found) = attempt() {
+            return Ok(found);
+        }
+        std::thread::sleep(*pause);
+    }
+    attempt()
+}
+
 impl Wmi {
+    /// Windows can refuse for a moment, so this takes up to two seconds before it gives up.
     pub fn connect() -> Result<Self> {
+        persist(&PAUSES, Self::try_connect)
+    }
+
+    fn try_connect() -> Result<Self> {
         // Beside a thread with windows, WMI leaves an event behind each time the last other thread is
         // done with COM. So COM stays on for the threads without windows.
         static STAYS_ON: Once = Once::new();
@@ -80,5 +100,27 @@ impl Wmi {
                 rows.push(properties.iter().map(|name| property(name).unwrap_or_default()).collect());
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use windows::Win32::Foundation::E_FAIL;
+
+    use super::*;
+
+    #[test]
+    fn a_refusal_is_tried_again_but_not_forever() {
+        let run = |succeeds_at: usize| {
+            let mut tries = 0;
+            let result = persist(&[Duration::ZERO; 3], || {
+                tries += 1;
+                if tries == succeeds_at { Ok(tries) } else { Err(E_FAIL.into()) }
+            });
+            (result.ok(), tries)
+        };
+        assert_eq!(run(1), (Some(1), 1));
+        assert_eq!(run(4), (Some(4), 4));
+        assert_eq!(run(5), (None, 4));
     }
 }
